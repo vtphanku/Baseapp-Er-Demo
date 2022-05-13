@@ -1,0 +1,124 @@
+# Gitattributes
+
+# Default
+* text=auto
+
+# Env
+env eol=crlf
+*.env eol=crlf
+
+# Bash
+*.sh text eol=lf
+
+# PHP
+*.php eol=crlf
+*.twig eol=crlf
+*.inc eol=crlf
+
+# Git
+.editorconfig  text eol=lf
+.gitattributes text eol=lf
+.gitconfig     text eol=lf
+.gitignore     text eol=lf
+.htaccess      text eol=lf
+*.npmignore    text eol=lf
+*.yaml         text eol=lf
+*.yml          text eol=lf
+Makefile       text eol=lf
+makefile       text eol=lf
+
+# IDE configuration
+.editorconfig text
+
+# Apache
+.htaccess text
+*.conf text
+
+# Docker
+*.dockerignore text
+Dockerfile text
+
+# Database
+*.sql text
+
+## MySQL Workbench Files
+*.mwb eol=crlf
+*.bak eol=crlf
+
+# Project documentation
+*.markdown eol=crlf
+*.md eol=crlf
+AUTHORS text
+CHANGELOG text
+CHANGES text
+CONTRIBUTING text
+COPYING text
+copyright text
+*COPYRIGHT* text
+INSTALL text
+license text
+LICENSE text
+NEWS text
+readme text
+*README* text
+TODO text
+
+# HTML/Style
+*.csv eol=crlf
+*.css eol=crlf
+*.html eol=crlf
+*.sass eol=crlf
+*.scss eol=crlf
+
+# Generic documents
+*.xml text
+*.csv text
+*.txt text
+
+# MS Documents
+*.doc   binary diff=exif
+*.docx  binary diff=docx
+*.xls   binary diff=exif
+*.xlsx  binary diff=exif
+*.xlt   binary diff=exif
+*.xltm  binary diff=exif
+*.ppt   binary diff=exif
+*.pptx  binary diff=exif
+
+# Adobe
+*.pdf   binary diff=exif
+
+# JavaScript
+*.js eol=crlf
+*.json eol=crlf
+*.mustache eol=crlf
+*.ts eol=crlf
+*.vue eol=crlf
+
+# NPM/Yarn
+.browserslistrc text
+*.npmignore text
+*.yaml text
+*.yml text
+
+# Video
+*.mp4 binary
+
+# Graphics
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.tif binary
+*.tiff binary
+*.ico binary
+*.pdf binary
+*.svg text
+*.svgz binary
+
+# Fonts
+*.ttf binary
+*.eot binary
+*.otf binary
+*.woff binary
+*.woff2 binary

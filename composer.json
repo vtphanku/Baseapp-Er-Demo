@@ -1,0 +1,25 @@
+{
+    "name": "sait/baseapp",
+    "type": "project",
+    "description": "Base app for SAIT",
+    "homepage": "https://code.vt.edu/VTStudentAffairs/baseapp",
+    "license": "MIT",
+    "require": {
+        "php": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+    },
+    "suggest": {
+    },
+    "autoload": {
+    },
+    "autoload-dev": {
+    },
+    "scripts": {
+    },
+    "support": {
+        "forum": "http://forum.codeigniter.com/",
+        "source": "https://github.com/codeigniter4/CodeIgniter4",
+        "slack": "https://codeigniterchat.slack.com"
+    }
+}
