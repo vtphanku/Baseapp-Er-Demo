@@ -109,7 +109,7 @@ function exe_sed() {
   case $(get_sed_version) in
 
   "$SED_BSD")
-    sed -bi "" "s;$NEEDLE;$REPLACEMENT;g" "$FILE"
+    sed -i "" "s;$NEEDLE;$REPLACEMENT;g" "$FILE"
     ;;
 
   "$SED_GNU")
@@ -988,18 +988,16 @@ log " Processing setup " "$SYSTEM"
 log "---------------------------------------------------------------------------" "$SYSTEM"
 log "" "$SYSTEM"
 
-#install_submodules
-#process_public_htaccess
+install_submodules
+process_public_htaccess
 
-# if [[ "$SET_UP_ENVIRONMENT_FILE" == 1 ]]; then
-#  process_env_file
-# fi
+if [[ "$SET_UP_ENVIRONMENT_FILE" == 1 ]]; then
+ process_env_file
+fi
 
 if [[ "$IS_LOCAL_DEVELOPMENT_ENVIRONMENT" == 1 ]]; then
   generate_httpd_conf_aliases_file
 fi
-
-exit 1
 
 if [[ "$RUN_DATABASE_MIGRATIONS" == 1 ]]; then
   run_database_migrations

@@ -5,6 +5,7 @@
 */
 
 <template>
+  <SALoadingOverlay v-show="isLoading"></SALoadingOverlay>
   <div class="container-fluid">
     <div class="row">
       <div class="col-12">
@@ -97,13 +98,14 @@ import {formatCI4Timestamps} from "@/composables/CI4Converters";
 import FileDownloadService from "@/services/FileDownloadService";
 import InputText from "primevue/inputtext";
 import PageTitleManager from "@/composables/PageTitleManager";
+import SALoadingOverlay from "@/components/SALoadingOverlay";
 
 export default {
   /** The name of this component. */
   name: 'FileUploadExample',
   /** Registers the other components used within this component. */
   components: {
-    // SALoadingOverlay,
+    SALoadingOverlay,
     Toast,
     FileUpload,
     DataTable,
@@ -118,7 +120,7 @@ export default {
   data() {
     return {
       pageTitle: "File Upload",
-      dataTableLoading: true,
+      dataTableLoading: false,
       fileUploadService: null,
       fileDownloadService: null,
       files: [],
@@ -242,6 +244,7 @@ export default {
     async uploader(event) {
       // Activating the loading overlay.
       this.isLoading = true;
+      this.dataTableLoading = true;
 
       // Creating the form data object that will be sent to the server.
       let formData = new FormData();
@@ -272,6 +275,7 @@ export default {
       }).finally(() => {
         // Turning off the loading overlay.
         this.isLoading = false;
+        this.dataTableLoading = false;
       });
     },
   }
