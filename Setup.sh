@@ -868,7 +868,7 @@ function auto_version_question() {
       ACTIVATE_GIT_HOOKS_AUTO_VERSION=1
       break
       ;;
-    development)
+    no)
       log "Git hooks auto version will not be activated." "$INFO"
       ACTIVATE_GIT_HOOKS_AUTO_VERSION=0
       break
@@ -895,6 +895,29 @@ function activate_auto_version() {
   fi
 }
 
+function generate_httpd_conf_aliases_file() {
+  local CURRENT_DIRECTORY
+  CURRENT_DIRECTORY=$(pwd)
+  local HTTP_CONF_ALIAS_FILE="./httpd_conf_aliases.txt"
+  local APP_DIRECTORY=${APP_SUB_DIRECTORY%/}
+
+  log "Generating the httpd.conf aliases needed for the application." "$INFO"
+
+  if ! touch "$HTTP_CONF_ALIAS_FILE"; then
+    log "Creation of $HTTP_CONF_ALIAS_FILE failed." "$ERROR"
+  fi
+
+  if ! echo "Alias \"$APP_DIRECTORY/fwa\" \"$CURRENT_DIRECTORY/CIDSAF/public/fwa\"" > "$HTTP_CONF_ALIAS_FILE"; then
+    log "Writing to $HTTP_CONF_ALIAS_FILE failed." "$ERROR"
+  fi
+
+  if ! echo "Alias \"$APP_DIRECTORY\" \"$CURRENT_DIRECTORY/public/\"" >>"$HTTP_CONF_ALIAS_FILE"; then
+    log "Writing to $HTTP_CONF_ALIAS_FILE failed." "$ERROR"
+  fi
+
+  log "Generated the httpd.conf aliases needed for the application." "$INFO"
+}
+
 #-----------------------------------------------------------------------------------------------------------------------
 #-----------------------------------------------------------------------------------------------------------------------
 # Process
@@ -907,8 +930,6 @@ log "---------------------------------------------------------------------------
 log " App Setup : $SCRIPT_VERSION_CLEAN" "$SYSTEM"
 log "---------------------------------------------------------------------------" "$SYSTEM"
 log "" "$SYSTEM"
-
-
 
 log "Checking for established .env file." "$INFO"
 
@@ -967,12 +988,18 @@ log " Processing setup " "$SYSTEM"
 log "---------------------------------------------------------------------------" "$SYSTEM"
 log "" "$SYSTEM"
 
-install_submodules
-process_public_htaccess
+#install_submodules
+#process_public_htaccess
 
-if [[ "$SET_UP_ENVIRONMENT_FILE" == 1 ]]; then
-  process_env_file
+# if [[ "$SET_UP_ENVIRONMENT_FILE" == 1 ]]; then
+#  process_env_file
+# fi
+
+if [[ "$IS_LOCAL_DEVELOPMENT_ENVIRONMENT" == 1 ]]; then
+  generate_httpd_conf_aliases_file
 fi
+
+exit 1
 
 if [[ "$RUN_DATABASE_MIGRATIONS" == 1 ]]; then
   run_database_migrations

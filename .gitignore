@@ -129,4 +129,6 @@ nb-configuration.xml
 !/public/**
 # Do not commit the Baseapp public .htaccess file to the repository.
 /public/.htaccess
+# Do not commit the generated file.
+httpd_conf_aliases.txt
 
