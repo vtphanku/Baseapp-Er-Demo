@@ -13,8 +13,7 @@ This documentation explains the parts of the env files.
 NOTE: Dot env files must have CRLF line endings! The DotEnv package within the application will not be able to read the
 env file if the line endings are incorrect.
 
-An inactive and empty env file is provided within this project.
-The beginning env file is located at <project root>/env.
+An inactive and empty env file is provided within this project. The beginning env file is located at <project root>/env.
 
 Below is the basic instructions and description of the minimum setting that must be set in an `.env` file if for some
 reason you are not able to use the `./Setup.sh` setup script to generate the `.env` file.
@@ -25,9 +24,8 @@ reason you are not able to use the `./Setup.sh` setup script to generate the `.e
 
 ###### Minimum settings required.
 
-All configurations within the `/env` file are commented out by default.
-The comment symbol in the env file is the hash symbol. Remove the hash symbol in front of the configuration to activate
-the configuration.
+All configurations within the `/env` file are commented out by default. The comment symbol in the env file is the hash
+symbol. Remove the hash symbol in front of the configuration to activate the configuration.
 
 - Environment
     - CI_ENVIRONMENT: This configuration determines the mode in which the application will run.
@@ -36,6 +34,13 @@ the configuration.
               be still presented to an end user when they occur.
             - `development`: This mode will cause the application to show all errors and warnings.
             - `testing`: The mode is the same as the development mode but is here for configurations for unit testing.
+    - app.baseURL: This configuration **must** always be set to the URL in which the application will be available. Base
+      URLs **must** always end in a trailing slash.
+        - Note: Below is examples of what a base URL could be set to.
+            - MacOS local development: http://localhost:8888/baseapp/
+            - Windows local development: http://localhost/baseapp/
+            - Pre-production server: https://pprd-saapps.students.vt.edu/baseapp/
+            - Production server: https://saapps.students.vt.edu/baseapp/
 - Database
     - @see [CodeIgniter Database Configuration]
         - The following must be set if the application needs to use a database.
@@ -84,5 +89,7 @@ the configuration.
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 
 [Joseph Pahl]: <phanku@vt.edu>
+
 [CodeIgniter Security Library Reference]: <https://codeigniter.com/user_guide/libraries/security.html?highlight=csrf#token-regeneration>
+
 [CodeIgniter Database Configuration]: <https://codeigniter.com/user_guide/database/configuration.html>
