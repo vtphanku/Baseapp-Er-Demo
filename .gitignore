@@ -127,4 +127,6 @@ nb-configuration.xml
 
 # Ensure the distrabution files are included in the repository.
 !/public/**
+# Do not commit the Baseapp public .htaccess file to the repository.
+/public/.htaccess
 

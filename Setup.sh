@@ -22,7 +22,8 @@ ENV_FILENAME=".env"
 # Defines the app sub directory file.
 APP_SUB_DIRECTORY_FILE="./.appsubdirectory"
 APP_GIT_SUBMODULES_FILE="./.gitmodules"
-PUBLIC_HTACCESS_FILE="./public/.htaccess"
+PUBLIC_HTACCESS_DIRECTORY="./public/"
+PUBLIC_HTACCESS_FILE="$PUBLIC_HTACCESS_DIRECTORY.htaccess.org"
 
 #-----------------------------------------------------------------------------------------------------------------------
 #-----------------------------------------------------------------------------------------------------------------------
@@ -294,25 +295,22 @@ function end_processing() {
 } # End end_processing
 
 # Handles backing up any file.
-function bk_file() {
+function create_from_org_file() {
   local FILE_PATH="$1"
+  local TEMP_NAME=${FILE_PATH%.org}
+  local FINAL_NAME=${TEMP_NAME##*/}
 
   if [[ ! -f "$FILE_PATH" ]]; then
-    log "File could not be located for backup process." "$ERROR"
+    log "File could not be located." "$ERROR"
     end_processing 1
   fi
 
-  if cp "$FILE_PATH" "$FILE_PATH.bk"; then
-    log "File backup successful." "$DEBUG"
+  if cp "$FILE_PATH" "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"; then
+    log "File created successful." "$DEBUG"
   else
-    log "File backup failed." "$ERROR"
+    log "File creation failed." "$ERROR"
     end_processing 1
   fi
-}
-
-function safe_for_sed() {
-  local $STRING="$1"
-
 }
 
 #-----------------------------------------------------------------------------------------------------------------------
@@ -785,10 +783,10 @@ function install_submodules() {
 }
 
 # Handles updating the .htaccess file in the CIDSAF public folder.
-function process_public_htaccss() {
-  log "Backing up the .htaccess file before executing the modification." "$DEBUG"
-  bk_file "$PUBLIC_HTACCESS_FILE"
-  log "Htaccess backup file has been created." "$DEBUG"
+function process_public_htaccess() {
+  log "Creating .htaccess from original." "$DEBUG"
+  create_from_org_file "$PUBLIC_HTACCESS_FILE"
+  log "Htaccess file has been created." "$DEBUG"
   log "Modifying htaccess file." "$DEBUG"
   exe_sed "	RewriteBase /baseapp/" "	RewriteBase $APP_SUB_DIRECTORY" "$PUBLIC_HTACCESS_FILE"
   log "./public/.htaccess updated." "$INFO"
@@ -910,6 +908,8 @@ log " App Setup : $SCRIPT_VERSION_CLEAN" "$SYSTEM"
 log "---------------------------------------------------------------------------" "$SYSTEM"
 log "" "$SYSTEM"
 
+
+
 log "Checking for established .env file." "$INFO"
 
 if [ -f "$ENV_FILENAME" ]; then
@@ -968,7 +968,7 @@ log "---------------------------------------------------------------------------
 log "" "$SYSTEM"
 
 install_submodules
-process_public_htaccss
+process_public_htaccess
 
 if [[ "$SET_UP_ENVIRONMENT_FILE" == 1 ]]; then
   process_env_file
