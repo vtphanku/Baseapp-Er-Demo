@@ -1,7 +1,7 @@
 CIDSAF
 ===================
 
-###### DV: @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+###### DV: @version 0.0.0.A_002_23c1d12_2022-05-18_10:31:06
 ### Version: @tag 0.0.0.A
 
 #### Author: [Joseph Pahl]
@@ -20,6 +20,10 @@ CIDSAF
 - [Joseph Pahl]
 
 ## Topics
+
+### Command line tools
+- [Composer command line set up for SAIT dev workstations](./Documentation/README_topics/Composer_command_set_VT_workstations.md)
+- [Node/NPM command line set up for SAIT dev workstations](./Documentation/README_topics/Node_command_set_VT_workstations.md)
 
 ### Version Control
 - [Auto version for files](./Documentation/README_topics/Auto_Version_for_Files.md)
