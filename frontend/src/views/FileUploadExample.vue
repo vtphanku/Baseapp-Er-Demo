@@ -1,7 +1,7 @@
 /**
 * Provides example of file upload and download.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+* @version 0.0.0.A_004_f8d30cc_2022-05-18_14:25:53
 */
 
 <template>
@@ -96,6 +96,7 @@ import {convertBytes} from "@/composables/BytesConverter";
 import {formatCI4Timestamps} from "@/composables/CI4Converters";
 import FileDownloadService from "@/services/FileDownloadService";
 import InputText from "primevue/inputtext";
+import PageTitleManager from "@/composables/PageTitleManager";
 
 export default {
   /** The name of this component. */
@@ -116,6 +117,7 @@ export default {
    */
   data() {
     return {
+      pageTitle: "File Upload",
       dataTableLoading: true,
       fileUploadService: null,
       fileDownloadService: null,
@@ -133,6 +135,7 @@ export default {
   created() {
     this.fileUploadService = new FileUploadService();
     this.fileDownloadService = new FileDownloadService();
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
   /**
    * The mounted method is automatically executed when this component is mounted in the DOM.
