@@ -1,10 +1,14 @@
 BaseApp
 ===================
 
-###### DV: @version 0.0.0.A_011_98935ca_2022-05-19_09:30:58
+###### DV: @version 0.0.0.A_012_747f5b7_2022-05-19_13:44:08
 ### Version: @tag 0.0.0.A
 
 #### Author: [Joseph Pahl]
+
+## Description
+BaseApp is the starter application to be used for creating applications using CIDSAF 2.
+This description should be replaced by a description 
 
 ### Deployment locations
 | Environment       | URL |

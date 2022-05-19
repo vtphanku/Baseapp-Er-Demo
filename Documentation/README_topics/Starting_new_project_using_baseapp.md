@@ -2,11 +2,13 @@
 Starting a new project using BaseApp
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_011_98935ca_2022-05-19_09:30:58
+###### DV: @version 0.0.0.A_012_747f5b7_2022-05-19_13:44:08
 
 ### Version: @tag 2.0.0.A
 
 #### Author: [Joseph Pahl]
+##### References:
+- [Mirroring a repository]
 
 Follow the instructions below to start a new project and or how to push to a specific branch that in an existing
 repository.
@@ -45,6 +47,10 @@ repository.
    ```
 6) Flip the `Allowed to force push` switch on the `main` branch so that it is inactive.
 7) Clone the newly created remote repository as you normally would. 
+
+<a name="exsisting_project"></a>
+## Mirror into a branch in an existing project
+
 
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 
