@@ -990,13 +990,10 @@ log "" "$SYSTEM"
 
 install_submodules
 process_public_htaccess
+generate_httpd_conf_aliases_file
 
 if [[ "$SET_UP_ENVIRONMENT_FILE" == 1 ]]; then
  process_env_file
-fi
-
-if [[ "$IS_LOCAL_DEVELOPMENT_ENVIRONMENT" == 1 ]]; then
-  generate_httpd_conf_aliases_file
 fi
 
 if [[ "$RUN_DATABASE_MIGRATIONS" == 1 ]]; then
