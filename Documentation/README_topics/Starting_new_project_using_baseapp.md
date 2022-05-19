@@ -2,7 +2,7 @@
 Starting a new project using BaseApp
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_013_2575820_2022-05-19_14:22:01
+###### DV: @version 0.0.0.A_014_c0129f2_2022-05-19_14:23:48
 
 ### Version: @tag 2.0.0.A
 
@@ -19,6 +19,7 @@ repository.
 - [Mirror into a branch in an existing project](#exsisting_project)
 
 <a name="new_project"></a>
+
 ## Mirror into a new project
 
 1) Log in to [VT Gitlab] and create a new repository. Make sure to initialize the repository with a README.
@@ -27,32 +28,32 @@ repository.
    the [VT Gitlab] site.
 4) Flip the `Allowed to force push` switch on the `main` branch so that it is active.
 5) Clone the [BaseApp] onto your local development environment.
-    1) Use the following command to clone the [BaseApp] repository onto your local development environment.
+6) Use the following command to clone the [BaseApp] repository onto your local development environment.
    ```bash
-   git clone --bare https://code.vt.edu/VTStudentAffairs/baseapp.git
+   git clone --bare https://code.vt.edu/VTStudentAffairs/baseapp.git 
    ```
-    2) Change directory into the mirrored repository.
+7) Change directory into the mirrored repository.
    ```bash
    cd ./baseapp.git
    ```
-    3) Execute a Git push with the mirror flag to the new repository using the SSH clone link for the new repository.
-       Replace the <Gitlab SSH clone link> with the actual link from [VT Gitlab].
+8) Execute a Git push with the mirror flag to the new repository using the SSH clone link for the new repository.
+   Replace the <Gitlab SSH clone link> with the actual link from [VT Gitlab].
    ```bash
    git push --mirror <Gitlab SSH clone link>
    ```
-    4) Change directory to parent directory of the bare local repository.
+9) Change directory to parent directory of the bare local repository.
    ```bash
    cd ..
    ```
-    5) Remove the bare local repository from your local.
-   ```bash
-   rm -rf ./baseapp.git
-   ```
-6) Flip the `Allowed to force push` switch on the `main` branch so that it is inactive.
-7) Clone the newly created remote repository as you normally would.
-
+10) Remove the bare local repository from your local.
+    ```bash
+    rm -rf ./baseapp.git
+    ```
+11) Flip the `Allowed to force push` switch on the `main` branch so that it is inactive.
+12) Clone the newly created remote repository as you normally would.
 
 <a name="exsisting_project"></a>
+
 ## Mirror into a branch in an existing project
 
 1) Log in to [VT Gitlab] and select the repository in which you want to create a CIDSAF 2 branch.
@@ -90,7 +91,7 @@ repository.
    ```bash
    rm -rf ../baseapp.git
    ```
-12) Use target repository as normal. 
+12) Use target repository as normal.
 
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 
