@@ -1,7 +1,7 @@
 /**
 * Provides the main interface.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+* @version 0.0.0.A_010_26a02da_2022-05-19_08:40:56
 */
 
 <template>
@@ -29,6 +29,8 @@
 
 <script>
 
+import PageTitleManager from "@/composables/PageTitleManager";
+
 export default {
   name: 'MainView',
 
@@ -37,9 +39,11 @@ export default {
 
   data() {
     return {
+      pageTitle: "Home"
     }
   },
   created() {
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
   mounted() {
   }
