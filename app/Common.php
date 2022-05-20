@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The goal of this file is to allow developers a location
  * where they can overwrite core procedural functions and
@@ -12,8 +11,13 @@
  * that you'd like to use throughout your entire application
  *
  * @see: https://codeigniter4.github.io/CodeIgniter4/
+ *
+ * @version 0.0.0.A_015_6705002_2022-05-20_14:27:50
+ * @package App
+ * @noinspection PhpMultipleClassDeclarationsInspection
  */
 
+use Config\Services;
 use Config\View;
 
 if (! function_exists('baseView')) {
@@ -31,7 +35,7 @@ if (! function_exists('baseView')) {
     function baseView(array $data = [], array $options = []): string
     {
 
-        $renderer = \Config\Services::FrameworkView();
+        $renderer = Services::FrameworkView();
 
         $saveData = config(View::class)->saveData;
 
