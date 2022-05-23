@@ -2,7 +2,7 @@
 Starting a new project using BaseApp
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_016_352a166_2022-05-23_11:21:46
+###### DV: @version 0.0.0.A_018_c61f444_2022-05-23_14:33:11
 
 ### Version: @tag 2.0.0.A
 
@@ -69,7 +69,7 @@ repository.
    ```
 6) Add a new remote to the mirrored repository that points at the target repository.
    ```bash
-   get remote add target <SSH clone URL to target repository>
+   git remote add target <SSH clone URL to target repository>
    ```
 7) Create a new branch with the exact name of the branch created in the target repository.
    ```bash
