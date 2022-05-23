@@ -2,7 +2,7 @@
 Starting a new project using BaseApp
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_014_c0129f2_2022-05-19_14:23:48
+###### DV: @version 0.0.0.A_016_352a166_2022-05-23_11:21:46
 
 ### Version: @tag 2.0.0.A
 
@@ -75,23 +75,19 @@ repository.
    ```bash
    git branch <branch name>
    ```
-8) Checkout the newly created branch.
-   ```bash
-   git branch <branch name>
-   ```
-9) Force push the branch into the target repository.
+8) Force push the branch into the target repository.
    ```bash
    git push target <branch name> --force
    ```
-10) Change directory to parent directory.
+9) Change directory to parent directory.
    ```bash
    cd ..
    ```
-11) Delete the mirrored repository.
+10) Delete the mirrored repository.
    ```bash
    rm -rf ../baseapp.git
    ```
-12) Use target repository as normal.
+11) Use target repository as normal.
 
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 
