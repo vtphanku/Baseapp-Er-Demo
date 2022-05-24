@@ -2,7 +2,7 @@
 Starting a new project using BaseApp
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_019_d9bd23c_2022-05-24_08:04:34
+###### DV: @version 0.0.0.A_020_c59eca0_2022-05-24_08:07:22
 
 ### Version: @tag 2.0.0.A
 
@@ -85,7 +85,7 @@ repository.
    ```
 10) Delete the mirrored repository.
    ```bash
-   rm -rf ../baseapp.git
+   rm -rf ./baseapp.git
    ```
 11) Use target repository as normal.
 
