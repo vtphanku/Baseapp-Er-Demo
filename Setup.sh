@@ -785,6 +785,9 @@ function process_public_htaccess() {
 
   log "Htaccess file has been created." "$DEBUG"
   log "Modifying htaccess file." "$DEBUG"
+
+
+
   exe_sed "	RewriteBase /baseapp/" "	RewriteBase $APP_SUB_DIRECTORY" "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"
   log "./public/.htaccess updated." "$INFO"
 }
@@ -893,10 +896,26 @@ function activate_auto_version() {
 }
 
 function generate_httpd_conf_aliases_file() {
-  local CURRENT_DIRECTORY
-  CURRENT_DIRECTORY=$(pwd)
   local HTTP_CONF_ALIAS_FILE="./httpd_conf_aliases.txt"
   local APP_DIRECTORY=${APP_SUB_DIRECTORY%/}
+
+  # Fetching the real project absolute path based on OS.
+  local REAL_PROJECT_PATH
+  REAL_PROJECT_PATH=$(
+    (
+        case $(get_OS) in
+
+        "$OS_MAC" | "$OS_BSD")
+          pwd
+          ;;
+
+        "$OS_CYGWIN" | "$OS_MSYS" | "$OS_LINUX_GNU" | "$OS_WIN32")
+          pwd -W
+          ;;
+
+        esac
+      )
+    )
 
   log "Generating the httpd.conf aliases needed for the application." "$INFO"
 
@@ -904,11 +923,11 @@ function generate_httpd_conf_aliases_file() {
     log "Creation of $HTTP_CONF_ALIAS_FILE failed." "$ERROR"
   fi
 
-  if ! echo "Alias \"$APP_DIRECTORY/fwa\" \"$CURRENT_DIRECTORY/CIDSAF/public/fwa\"" >"$HTTP_CONF_ALIAS_FILE"; then
+  if ! echo "Alias \"$APP_DIRECTORY/fwa\" \"$REAL_PROJECT_PATH/CIDSAF/public/fwa\"" >"$HTTP_CONF_ALIAS_FILE"; then
     log "Writing to $HTTP_CONF_ALIAS_FILE failed." "$ERROR"
   fi
 
-  if ! echo "Alias \"$APP_DIRECTORY\" \"$CURRENT_DIRECTORY/public/\"" >>"$HTTP_CONF_ALIAS_FILE"; then
+  if ! echo "Alias \"$APP_DIRECTORY\" \"$REAL_PROJECT_PATH/public/\"" >>"$HTTP_CONF_ALIAS_FILE"; then
     log "Writing to $HTTP_CONF_ALIAS_FILE failed." "$ERROR"
   fi
 
