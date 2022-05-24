@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the routes configurations.
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 0.0.0.A_026_60de942_2022-05-24_16:02:10
  * @package App\Config
  * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection DuplicatedCode
@@ -26,6 +26,7 @@ if (file_exists(SYSTEMPATH . 'Config/Routes.php')) {
  */
 $routes->setDefaultNamespace('App\Controllers');
 $routes->setDefaultController('HomeVue');
+//$routes->setDefaultController('HomeVue');
 $routes->setDefaultMethod('index');
 $routes->setTranslateURIDashes(false);
 $routes->set404Override();
@@ -39,7 +40,8 @@ $routes->setAutoRoute(true);
 
 // We get a performance increase by specifying the default
 // route since we don't have to scan directories.
-$routes->get('/', 'HomeVue::index');
+//$routes->get('/', 'HomeVue::index');
+$routes->get('/', 'Home::index');
 //$routes->get('/mail', 'SendMail::index');
 /*
  * --------------------------------------------------------------------
