@@ -786,8 +786,6 @@ function process_public_htaccess() {
   log "Htaccess file has been created." "$DEBUG"
   log "Modifying htaccess file." "$DEBUG"
 
-
-
   exe_sed "	RewriteBase /baseapp/" "	RewriteBase $APP_SUB_DIRECTORY" "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"
   log "./public/.htaccess updated." "$INFO"
 }
@@ -1029,4 +1027,4 @@ if [[ "$ACTIVATE_GIT_HOOKS_AUTO_VERSION" == 1 ]]; then
 fi
 
 log "Setup complete" "$INFO"
-end_processing 0
+:end_processing 0
