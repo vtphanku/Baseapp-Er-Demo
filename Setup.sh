@@ -311,6 +311,8 @@ function create_from_org_file() {
     log "File creation failed." "$ERROR"
     end_processing 1
   fi
+
+  echo "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"
 }
 
 #-----------------------------------------------------------------------------------------------------------------------
@@ -785,10 +787,10 @@ function install_submodules() {
 # Handles updating the .htaccess file in the CIDSAF public folder.
 function process_public_htaccess() {
   log "Creating .htaccess from original." "$DEBUG"
-  create_from_org_file "$PUBLIC_HTACCESS_FILE"
+  NEW_HTACCESS_FILE=$(create_from_org_file "$PUBLIC_HTACCESS_FILE")
   log "Htaccess file has been created." "$DEBUG"
   log "Modifying htaccess file." "$DEBUG"
-  exe_sed "	RewriteBase /baseapp/" "	RewriteBase $APP_SUB_DIRECTORY" "$PUBLIC_HTACCESS_FILE"
+  exe_sed "	RewriteBase /baseapp/" "	RewriteBase $APP_SUB_DIRECTORY" "$NEW_HTACCESS_FILE"
   log "./public/.htaccess updated." "$INFO"
 }
 
