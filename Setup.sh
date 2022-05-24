@@ -294,27 +294,6 @@ function end_processing() {
   exit "$EXIT_CODE"
 } # End end_processing
 
-# Handles backing up any file.
-function create_from_org_file() {
-  local FILE_PATH="$1"
-  local TEMP_NAME=${FILE_PATH%.org}
-  local FINAL_NAME=${TEMP_NAME##*/}
-
-  if [[ ! -f "$FILE_PATH" ]]; then
-    log "File could not be located." "$ERROR"
-    end_processing 1
-  fi
-
-  if cp "$FILE_PATH" "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"; then
-    log "File created successful." "$DEBUG"
-  else
-    log "File creation failed." "$ERROR"
-    end_processing 1
-  fi
-
-  echo "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"
-}
-
 #-----------------------------------------------------------------------------------------------------------------------
 #-----------------------------------------------------------------------------------------------------------------------
 # Variables
@@ -787,10 +766,26 @@ function install_submodules() {
 # Handles updating the .htaccess file in the CIDSAF public folder.
 function process_public_htaccess() {
   log "Creating .htaccess from original." "$DEBUG"
-  NEW_HTACCESS_FILE=$(create_from_org_file "$PUBLIC_HTACCESS_FILE")
+
+  # Removing .org from the file name.
+  local TEMP_NAME=${PUBLIC_HTACCESS_FILE%.org}
+  local FINAL_NAME=${TEMP_NAME##*/}
+
+  if [[ ! -f "$PUBLIC_HTACCESS_FILE" ]]; then
+    log "File could not be located." "$ERROR"
+    end_processing 1
+  fi
+
+  if cp "$PUBLIC_HTACCESS_FILE" "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"; then
+    log "File created successful." "$DEBUG"
+  else
+    log "File creation failed." "$ERROR"
+    end_processing 1
+  fi
+
   log "Htaccess file has been created." "$DEBUG"
   log "Modifying htaccess file." "$DEBUG"
-  exe_sed "	RewriteBase /baseapp/" "	RewriteBase $APP_SUB_DIRECTORY" "$NEW_HTACCESS_FILE"
+  exe_sed "	RewriteBase /baseapp/" "	RewriteBase $APP_SUB_DIRECTORY" "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"
   log "./public/.htaccess updated." "$INFO"
 }
 
@@ -909,7 +904,7 @@ function generate_httpd_conf_aliases_file() {
     log "Creation of $HTTP_CONF_ALIAS_FILE failed." "$ERROR"
   fi
 
-  if ! echo "Alias \"$APP_DIRECTORY/fwa\" \"$CURRENT_DIRECTORY/CIDSAF/public/fwa\"" > "$HTTP_CONF_ALIAS_FILE"; then
+  if ! echo "Alias \"$APP_DIRECTORY/fwa\" \"$CURRENT_DIRECTORY/CIDSAF/public/fwa\"" >"$HTTP_CONF_ALIAS_FILE"; then
     log "Writing to $HTTP_CONF_ALIAS_FILE failed." "$ERROR"
   fi
 
@@ -995,7 +990,7 @@ process_public_htaccess
 generate_httpd_conf_aliases_file
 
 if [[ "$SET_UP_ENVIRONMENT_FILE" == 1 ]]; then
- process_env_file
+  process_env_file
 fi
 
 if [[ "$RUN_DATABASE_MIGRATIONS" == 1 ]]; then
