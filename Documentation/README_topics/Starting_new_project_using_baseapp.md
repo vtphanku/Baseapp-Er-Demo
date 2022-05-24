@@ -2,7 +2,7 @@
 Starting a new project using BaseApp
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_018_c61f444_2022-05-23_14:33:11
+###### DV: @version 0.0.0.A_019_d9bd23c_2022-05-24_08:04:34
 
 ### Version: @tag 2.0.0.A
 
@@ -30,7 +30,7 @@ repository.
 5) Clone the [BaseApp] onto your local development environment.
 6) Use the following command to clone the [BaseApp] repository onto your local development environment.
    ```bash
-   git clone --bare https://code.vt.edu/VTStudentAffairs/baseapp.git 
+   git clone --bare git@code.vt.edu:VTStudentAffairs/baseapp.git 
    ```
 7) Change directory into the mirrored repository.
    ```bash
@@ -61,7 +61,7 @@ repository.
 3) Open a terminal in your local development environment.
 4) Execute the following command to create the local mirror of [BaseApp].
    ```bash
-   git clone --bare https://code.vt.edu/VTStudentAffairs/baseapp.git
+   git clone --bare git@code.vt.edu:VTStudentAffairs/baseapp.git
    ```
 5) Change directory into the mirrored repository.
    ```bash
