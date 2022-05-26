@@ -1,7 +1,7 @@
 /**
  * Provides the AJAX service for use on the front end.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 0.0.0.A_027_63b18d0_2022-05-26_09:51:05
  */
 
 // Imports
@@ -176,6 +176,10 @@ export default class AjaxService {
                     })
                     // The server returned a non 200 response.
                     .catch((error) => {
+                        // Resetting the http request headers to remove the csrf token.
+                        this.reset();
+                        // Resetting the CSRF token in app state for the next request.
+                        this.headersCheck(error.response.headers);
                         throw new AppException("Payload could not be delivered.", error);
                     });
             // Executing a GET method to the server.
@@ -214,6 +218,10 @@ export default class AjaxService {
                     })
                     // The server returned a non 200 response.
                     .catch((error) => {
+                        // Resetting the http request headers to remove the csrf token.
+                        this.reset();
+                        // Resetting the CSRF token in app state for the next request.
+                        this.headersCheck(error.response.headers);
                         throw new AppException("Payload could not be delivered.", error);
                     });
             // Executing a PUT method to the server.
@@ -235,6 +243,10 @@ export default class AjaxService {
                     })
                     // Executing a PUT method to the server.
                     .catch((error) => {
+                        // Resetting the http request headers to remove the csrf token.
+                        this.reset();
+                        // Resetting the CSRF token in app state for the next request.
+                        this.headersCheck(error.response.headers);
                         throw new AppException("Payload could not be delivered.", error);
                     });
             // An invalid method was called.
