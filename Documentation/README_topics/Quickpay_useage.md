@@ -2,7 +2,7 @@
 Quickpay Usage
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_038_b8fa21a_2022-06-08_13:09:35
+###### DV: @version 0.0.0.A_039_4e75fac_2022-06-08_13:10:16
 
 ### Version: @tag 2.0.0.A
 
@@ -28,14 +28,14 @@ Notes about the Virginia Tech Quickpay service:
    See [Quickpay Abstracted Configuration](../../CIDSAF/app/Config/Abstracted/Quickpay.php) for more information.
 
 ```php
-    /** @var string Defines the order type. */
-    protected string $orderType = 'TheOrderType';
-    /** @var string Defines the testing mode secret key. */
-    protected string $secretKeyTesting = 'TheTestingSecretKey';    
-    /** @var string Defines the production mode secret key. */
-    protected string $secretKeyProduction = 'TheProductionSecretKey';
-    /** @var string Defines the Quickpay URL to be used in production mode. */    
-    protected string $redirectURL = 'http://TheURLQuickpayWillReturnTheUserToUponSuccessfulTransaction';
+/** @var string Defines the order type. */
+protected string $orderType = 'TheOrderType';
+/** @var string Defines the testing mode secret key. */
+protected string $secretKeyTesting = 'TheTestingSecretKey';    
+/** @var string Defines the production mode secret key. */
+protected string $secretKeyProduction = 'TheProductionSecretKey';
+/** @var string Defines the Quickpay URL to be used in production mode. */    
+protected string $redirectURL = 'http://TheURLQuickpayWillReturnTheUserToUponSuccessfulTransaction';
 ```
 
 3) Add the following `use` statements to the controller where the application will need to generate a Quickpay URL for
