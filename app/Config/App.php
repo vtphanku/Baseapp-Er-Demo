@@ -13,7 +13,7 @@ use CodeIgniter\Config\BaseConfig;
 
 /**
  * Provides the default application configurations.
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.0_041_9147c3c_2022-06-08_13:22:50
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  * @noinspection PhpMultipleClassDeclarationsInspection
@@ -37,7 +37,7 @@ class App extends BaseConfig
      *
      * @var string
      */
-    public $baseURL = 'http://localhost:8080/';
+    public $baseURL = '';
 
     /**
      * --------------------------------------------------------------------------
@@ -48,9 +48,11 @@ class App extends BaseConfig
      * something else. If you are using mod_rewrite to remove the page set this
      * variable so that it is blank.
      *
+     * Default without mod_rewrite active: 'index.php'
+     * Default with mod_rewrite active: ''
+     *
      * @var string
      */
-    // public $indexPage = 'index.php';
     public $indexPage = '';
 
     /**
@@ -123,7 +125,6 @@ class App extends BaseConfig
      *
      * @var string
      */
-    //public $appTimezone = 'America/Chicago';
     public $appTimezone = 'America/New_York';
 
     /**
@@ -209,9 +210,12 @@ class App extends BaseConfig
      *
      * @var string
      *
+     * Default: WRITEPATH . 'session'
+     *
+     * -------------------------------------------------------------------------
      * NOTE: Due to how phpCAS works the session save path MUST be set to null.
+     * -------------------------------------------------------------------------
      */
-//    public $sessionSavePath = WRITEPATH . 'session';
     public $sessionSavePath = NULL;
 
     /**

@@ -2,10 +2,11 @@
 /**
  * Provides the constants needed for the application.
  * @author Joseph Pahl <phanku@vt.edu>
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.0_041_9147c3c_2022-06-08_13:22:50
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  * @noinspection DuplicatedCode
+ * @todo Add HTTP response codes.
  */
 
 /*

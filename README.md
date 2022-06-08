@@ -2,7 +2,7 @@ BaseApp
 ===================
 
 ###### DV: @version 0.0.0.A_037_cdbdb08_2022-06-08_13:07:39
-### Version: @tag 0.0.0.A
+### Version: @tag 1.0.0
 
 #### Author: [Joseph Pahl]
 
