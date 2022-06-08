@@ -2,7 +2,7 @@
 Quickpay Usage
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_039_4e75fac_2022-06-08_13:10:16
+###### DV: @version 0.0.0.A_040_407d6fe_2022-06-08_13:15:03
 
 ### Version: @tag 2.0.0.A
 
@@ -61,7 +61,7 @@ $quickpay = new QuickPay(new QuickpayConfiguration(QuickpayAbstracted::MODE_TEST
 $orderNumber = 1;
 $amount = 99.99;
 $customerName = "Bob Smith";
-$quickpayPaymentURL = $quickpay->generateQuickpayUrl($orderNumber, $amount, $customerName);
+$quickpayPaymentURL = $quickpay->generateQuickpayURL($orderNumber, $amount, $customerName);
 ```
 
 See the [Quickpay Commerce Manager] documentation for more information.
