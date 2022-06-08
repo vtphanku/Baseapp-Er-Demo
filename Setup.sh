@@ -903,11 +903,11 @@ function generate_httpd_conf_aliases_file() {
     (
         case $(get_OS) in
 
-        "$OS_MAC" | "$OS_BSD")
+        "$OS_MAC" | "$OS_BSD" | "$OS_LINUX_GNU")
           pwd
           ;;
 
-        "$OS_CYGWIN" | "$OS_MSYS" | "$OS_LINUX_GNU" | "$OS_WIN32")
+        "$OS_CYGWIN" | "$OS_MSYS" | "$OS_WIN32")
           pwd -W
           ;;
 
