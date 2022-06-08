@@ -1027,4 +1027,4 @@ if [[ "$ACTIVATE_GIT_HOOKS_AUTO_VERSION" == 1 ]]; then
 fi
 
 log "Setup complete" "$INFO"
-:end_processing 0
+end_processing 0
