@@ -2,7 +2,7 @@
 Quickpay Usage
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_037_cdbdb08_2022-06-08_13:07:39
+###### DV: @version 0.0.0.A_038_b8fa21a_2022-06-08_13:09:35
 
 ### Version: @tag 2.0.0.A
 
@@ -25,7 +25,7 @@ Notes about the Virginia Tech Quickpay service:
 1) Create a Quickpay configuration class that extends `App\Config\Abstracted\Quickpay`. It is recommended to call the
    created Quickpay configuration class `Quickpay`.
 2) The Quickpay configuration class created at minimum must declare and populate the following class properties.
-   See [Quickpay Abstracted Configuration] for more information.
+   See [Quickpay Abstracted Configuration](../../CIDSAF/app/Config/Abstracted/Quickpay.php) for more information.
 
 ```php
     /** @var string Defines the order type. */
@@ -69,8 +69,6 @@ See the [Quickpay Commerce Manager] documentation for more information.
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 
 [Quickpay Commerce Manager]: documents/Quickpay_commerce_manager.pdf
-
-[Quickpay Abstracted Configuration]: ../../CIDSAF/app/Config/Abstracted/Quickpay.php
 
 [Becky Ford]: <huffmanb@vt.edu>
 
