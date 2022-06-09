@@ -2,7 +2,7 @@
 Quickpay Usage
 ------------------------------------------------------------
 
-###### DV: @version 0.0.0.A_040_407d6fe_2022-06-08_13:15:03
+###### DV: @version 1.0.0_047_1bc1cd0_2022-06-09_11:30:18
 
 ### Version: @tag 2.0.0.A
 
@@ -63,6 +63,22 @@ $amount = 99.99;
 $customerName = "Bob Smith";
 $quickpayPaymentURL = $quickpay->generateQuickpayURL($orderNumber, $amount, $customerName);
 ```
+
+### Quickpay production and testing modes
+
+The Quickpay library can be switched between production and testing mode by instantiating a Quickpay configuration
+object, that extends `App\Config\Abstracted\Quickpay`, with an argument
+of `App\Config\Abstracted\Quickpay::MODE_PRODUCTION` or `App\Config\Abstracted\Quickpay::MODE_TESTING`.
+
+The logic that leverages the Quickpay library should be heavily tested in while the library is configured for testing
+mode before switching the mode to production.
+
+The steps that must be performed to set the Quickpay library into production mode.
+
+### Quickpay credit card testing information
+
+Quickpay provides a testing mode URL within their service. Then Quickpay testing URL will be used when the Quickpay
+configuration object is instantiated an argument of `App\Config\Abstracted\Quickpay::MODE_TESTING`.
 
 See the [Quickpay Commerce Manager] documentation for more information.
 
