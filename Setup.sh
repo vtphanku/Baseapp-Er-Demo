@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# @todo Configure checks to allow the base url path to be root.
 
 #-----------------------------------------------------------------------------------------------------------------------
 #-----------------------------------------------------------------------------------------------------------------------
@@ -978,7 +977,7 @@ if [ -f "$APP_SUB_DIRECTORY_FILE" ]; then
   log "App sub directory file found. Checking configuration." "$INFO"
 
   APP_SUB_DIRECTORY=$(cat "$APP_SUB_DIRECTORY_FILE")
-  if [[ "$APP_SUB_DIRECTORY" =~ ^/.*?$ ]]; then
+  if [[ "$APP_SUB_DIRECTORY" =~ ^/[.*]?$ ]]; then
     log "Provided subdirectory is valid. Setting application to subdirectory: $APP_SUB_DIRECTORY" "$INFO"
   else
     log "Invalid sub directory configuration detected." "$ERROR"
@@ -996,7 +995,7 @@ else
     echo -e ""
     read -erp "Provide the sub directory of the application: " APP_SUB_DIRECTORY
 
-    if [[ ! "$APP_SUB_DIRECTORY" =~ ^/.*?$ ]]; then
+    if [[ ! "$APP_SUB_DIRECTORY" =~ ^/[.*]?$ ]]; then
       log "Invalid sub directory entered." "$ERROR"
     else
       break
