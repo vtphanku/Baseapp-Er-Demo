@@ -784,7 +784,13 @@ function process_public_htaccess() {
   log "Htaccess file has been created." "$DEBUG"
   log "Modifying htaccess file." "$DEBUG"
 
-  exe_sed "	RewriteBase /baseapp/" "	RewriteBase $APP_SUB_DIRECTORY" "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"
+  if [[ "$APP_SUB_DIRECTORY" =~ ^/$ ]]; then
+    # Configuration has indicated that there is no subdirectory being used for the application.
+    exe_sed "	RewriteBase /baseapp/" " # RewriteBase /baseapp/" "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"
+  else
+    exe_sed "	RewriteBase /baseapp/" "	RewriteBase $APP_SUB_DIRECTORY" "$PUBLIC_HTACCESS_DIRECTORY$FINAL_NAME"
+  fi
+
   log "./public/.htaccess updated." "$INFO"
 }
 
@@ -972,7 +978,7 @@ if [ -f "$APP_SUB_DIRECTORY_FILE" ]; then
   log "App sub directory file found. Checking configuration." "$INFO"
 
   APP_SUB_DIRECTORY=$(cat "$APP_SUB_DIRECTORY_FILE")
-  if [[ "$APP_SUB_DIRECTORY" =~ ^/.*/$ ]]; then
+  if [[ "$APP_SUB_DIRECTORY" =~ ^/.*?$ ]]; then
     log "Provided subdirectory is valid. Setting application to subdirectory: $APP_SUB_DIRECTORY" "$INFO"
   else
     log "Invalid sub directory configuration detected." "$ERROR"
@@ -981,12 +987,16 @@ if [ -f "$APP_SUB_DIRECTORY_FILE" ]; then
 else
   while :; do
     log "App sub directory file has not been established." "$INFO"
-    log "NOTE: The provided sub directory must start and with with a forward slash." "$INFO"
-    log "Example: /test/" "$INFO"
+    log "NOTE:" "$INFO"
+    log "The provided sub directory must start with with a forward slash." "$INFO"
+    log "A ending forward slash must be included a sub directory is used." "$INFO"
+    log "Examples:" "$INFO"
+    log "          /" "$INFO"
+    log "          /baseapp/" "$INFO"
     echo -e ""
     read -erp "Provide the sub directory of the application: " APP_SUB_DIRECTORY
 
-    if [[ ! "$APP_SUB_DIRECTORY" =~ ^/.*/$ ]]; then
+    if [[ ! "$APP_SUB_DIRECTORY" =~ ^/.*?$ ]]; then
       log "Invalid sub directory entered." "$ERROR"
     else
       break
