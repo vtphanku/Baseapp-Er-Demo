@@ -2,7 +2,7 @@
 Quickpay Usage
 ------------------------------------------------------------
 
-###### DV: @version 1.0.0_047_1bc1cd0_2022-06-09_11:30:18
+###### DV: @version 1.0.0_048_0fa6bb2_2022-06-14_08:18:46
 
 ### Version: @tag 2.0.0.A
 
@@ -73,7 +73,15 @@ of `App\Config\Abstracted\Quickpay::MODE_PRODUCTION` or `App\Config\Abstracted\Q
 The logic that leverages the Quickpay library should be heavily tested in while the library is configured for testing
 mode before switching the mode to production.
 
+Note: The redirect URL that is set within the application must be whitelisted by [Becky Ford] before Quickpay will
+function correctly.
+
 The steps that must be performed to set the Quickpay library into production mode.
+1) The application must be set up and configured on a server.
+2) The redirect URL, both for testing and production modes, must be whitelisted in Quickpay.
+3) The Quickpay configuration must be set into production mode.
+4) When ready to move into production [Becky Ford] must be contacted to notify her that the application is ready for testing in production mode.
+5) Becky will then conduct a test with a real credit card and report any issues identified.
 
 ### Quickpay credit card testing information
 
@@ -81,6 +89,23 @@ Quickpay provides a testing mode URL within their service. Then Quickpay testing
 configuration object is instantiated an argument of `App\Config\Abstracted\Quickpay::MODE_TESTING`.
 
 See the [Quickpay Commerce Manager] documentation for more information.
+
+Use the following credit card information to test the Quickpay transaction system while in testing mode.
+
+| Card Type        | Card Number      | Expiration Date               | CVV Values |
+|------------------|------------------|-------------------------------|------------|
+| Visa             | 4111111111111111 | Any MM/YYYY combo after today | 999        |
+| MasterCard       | 5454545454545454 | Any MM/YYYY combo after today | 998        |
+| American Express | 378282246310005  | Any MM/YYYY combo after today | 9997       |
+| Discover         | 6011111111111117 | Any MM/YYYY combo after today | 996        |
+
+| Here is payment logic to generate the following results for credit card transactions. |
+|---------------------------------------------------------------------------------------|
+| Success: All amounts that do not match the patterns below.                            |
+| Decline: Any amount that ends in .11 ($1.11, 20.11, 1000.11)                          |
+| Error: Any amount that ends in .21 ($1.21, 20.21, 1000.21)                            |
+| Unknown: Any amount that ends in .31 ($1.31, 20.31, 1000.31)                          |
+
 
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 

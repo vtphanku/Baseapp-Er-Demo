@@ -1,7 +1,7 @@
 BaseApp
 ===================
 
-###### DV: @version 0.0.0.A_037_cdbdb08_2022-06-08_13:07:39
+###### DV: @version 1.0.0_048_0fa6bb2_2022-06-14_08:18:46
 ### Version: @tag 1.0.0
 
 #### Author: [Joseph Pahl]
@@ -45,6 +45,7 @@ This description should be replaced by a description
 - [Running database migrations](./Documentation/README_topics/Running_databse_migrations.md)
 - [How to handle flash messages in non-SPA](./Documentation/README_topics/Handle_flash_messages_non_spa.md)
 - [Quickpay usage](./Documentation/README_topics/Quickpay_useage.md)
+- [How to send email](./Documentation/README_topics/Send_email_service.md)
 
 ### VUE JS
 - [Building SPA front ends for pre-production/production](./Documentation/README_topics/Building_spa_front_ends_production.md)
