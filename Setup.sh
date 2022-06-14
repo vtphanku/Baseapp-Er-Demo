@@ -167,9 +167,6 @@ LOG_PREFIX_WARN="[WARN]"
 LOG_PREFIX_ERROR="[ERROR]"
 LOG_PREFIX_SYSTEM="[SYSTEM]"
 
-# Get date in ISO format.
-NOW="$(date +"%Y-%m-%d_%s")"
-
 # -----------
 # Places a line of text in the log file.
 # @param $1 Message
@@ -795,19 +792,21 @@ function process_public_htaccess() {
 function run_database_migrations() {
   log "Executing database migrations and seeds." "$INFO"
 
-  (
-    if ! cd ./CIDSAF; then
-      log "CD failed." "$ERROR"
-      end_processing 1
-    fi
+  if [[ ! -x ./InitializeDB.sh ]]; then
+    log "InitializeDB is not executable. Attempting to change mode." "$DEBUG"
 
-    if ./Initialize.sh; then
-      log "Database migrations and seeds have executed." "$DEBUG"
-    else
-      log "Database migrations and seeds failed." "$ERROR"
+    if ! chmod 775 ./InitializeDB.sh; then
+      log "InitializeDB mode could not be changed to executable mode." "$ERROR"
       end_processing 1
     fi
-  )
+  fi
+
+  if ./InitializeDB.sh; then
+    log "Database migrations and seeds have executed." "$DEBUG"
+  else
+    log "Database migrations and seeds failed." "$ERROR"
+    end_processing 1
+  fi
 
   log "Database migrations and seeds have been executed." "$INFO"
 }
