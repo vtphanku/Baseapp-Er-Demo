@@ -2,7 +2,7 @@
 /**
  * Provides the constants needed for the application.
  * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.0.0_041_9147c3c_2022-06-08_13:22:50
+ * @version 1.0.0_055_157e472_2022-06-16_11:18:04
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  * @noinspection DuplicatedCode
@@ -17,7 +17,8 @@
  | Constants to be used inside SAIT environments
  |
  */
-defined('SAIT_LOGO') || define('SAIT_LOGO', FCPATH . '/dist/img/VT-DSA-Logo.jpg');
+defined('SAIT_LOGO') || define('SAIT_LOGO', ROOTPATH . 'CIDSAF/public/fwa/image/VT-DSA-Logo.jpg');
+defined('IS_BASE_APP') || define('IS_BASE_APP', TRUE);
 
 /*
 |-----------------------------------------------------------------------------------------------------------------------
