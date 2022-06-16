@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the autoload configurations.
- * @version 1.0.0_055_157e472_2022-06-16_11:18:04
+ * @version 1.0.0_056_ef7450f_2022-06-16_12:17:37
  * @package App\Config
  * @noinspection PhpMultipleClassDeclarationsInspection
  */
@@ -49,7 +49,7 @@ class Autoload extends AutoloadConfig
     public $psr4 = [
         APP_NAMESPACE => APPPATH, // For custom app namespace
         'Config'      => APPPATH . 'Config',
-        'CIDSAFEmailViews' => ROOTPATH . 'CIDSAF/app/Views/email',
+        'CIDSAFEmailViews' => ROOTPATH . 'CIDSAF/app/Views/email/',
     ];
 
     /**
@@ -90,5 +90,6 @@ class Autoload extends AutoloadConfig
      *
      * @var array<int, string>
      */
-    public $files = [];
+    public $files = [
+    ];
 }
