@@ -1,7 +1,7 @@
 BaseApp
 ===================
 
-###### DV: @version 1.0.0_049_d3543f1_2022-06-14_09:05:37
+###### DV: @version 1.0.0_057_7e41dd1_2022-06-24_11:43:59
 
 ### Version: @tag 1.0.0
 
@@ -58,6 +58,7 @@ Review the [CIDSAF documentation] for information and usage.
 ### Version Control
 
 - [Auto version for files](./Documentation/README_topics/Auto_Version_for_Files.md)
+- [Enforce Linux based permissions on files](./Documentation/README_topics/Enforce_Linux_based_permissions_on_files.md)
 
 ### Installation/Setup
 
