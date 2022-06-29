@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the email service configurations.
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.0_059_5ca8b2f_2022-06-29_12:36:03
  * @package App\Config
  * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpMissingFieldTypeInspection
@@ -41,7 +41,7 @@ class Email extends BaseConfig
      *
      * @var string
      */
-    public $protocol = 'smtp';
+    public $protocol = 'mail';
 
     /**
      * The server path to Sendmail.
