@@ -58,6 +58,7 @@ Review the [CIDSAF documentation] for information and usage.
 ### Version Control
 
 - [Auto version for files](./Documentation/README_topics/Auto_Version_for_Files.md)
+- [Enforce Linux based permissions on files](./Documentation/README_topics/Enforce_Linux_based_permissions_on_files.md)
 
 ### Installation/Setup
 
