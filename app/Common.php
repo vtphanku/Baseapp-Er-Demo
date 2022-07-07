@@ -12,7 +12,7 @@
  *
  * @see: https://codeigniter4.github.io/CodeIgniter4/
  *
- * @version 1.0.0_060_ac7e0c1_2022-07-07_10:56:42
+ * @version 1.0.0_061_f11ca25_2022-07-07_13:33:26
  * @package App
  * @noinspection PhpMultipleClassDeclarationsInspection
  */
@@ -34,21 +34,11 @@ if (! function_exists('baseView')) {
      */
     function baseView(array $data = [], array $options = []): string
     {
-
-        $renderer = Services::FrameworkView();
-
-        $saveData = config(View::class)->saveData;
-
-        if (array_key_exists('saveData', $options)) {
-            $saveData = (bool) $options['saveData'];
-            unset($options['saveData']);
-        }
-
-        return $renderer->setData($data, 'raw')->render('system/baseView', $options, $saveData);
+        return frameWorkView('system/baseView', $data, $options);
     }
 }
 
-if (! function_exists('accessDeniedView')) {
+if (! function_exists('frameWorkView')) {
     /**
      * Grabs the current RendererInterface-compatible class
      * and tells it to render the specified view. Simply provides
@@ -60,7 +50,7 @@ if (! function_exists('accessDeniedView')) {
      *
      * @param array $options Unused - reserved for third-party extensions.
      */
-    function accessDeniedView(array $data = [], array $options = []): string
+    function frameWorkView(string $view = '', array $data = [], array $options = []): string
     {
         $renderer = Services::FrameworkView();
 
@@ -71,7 +61,6 @@ if (! function_exists('accessDeniedView')) {
             unset($options['saveData']);
         }
 
-        return $renderer->setData($data, 'raw')->render('system/accessDenied', $options, $saveData);
+        return $renderer->setData($data, 'raw')->render($view, $options, $saveData);
     }
 }
-
