@@ -16,7 +16,7 @@ use CodeIgniter\View\View;
  * Email configurations are loaded in from the Application Configurations database table.
  *
  * @author Matthew Martin <matthewmartin@vt.edu>
- * @version 1.0.0_064_ff85589_2022-07-07_13:40:24
+ * @version 1.0.0_065_2497f47_2022-07-08_15:51:04
  * @package App\Services
  * @copyright Virginia Tech, All Rights Reserved.
  * @property $request The object that represents the current request.
@@ -34,7 +34,7 @@ class FrameWorkView extends View
         parent::__construct(config('View'));
 
         $this->viewPath = ROOTPATH . 'CIDSAF/app/Views/';
-        $this->_log_message("View path set to ROOTPATH . /CIDSAF/app/Views.");
+        $this->logMessage("View path set to ROOTPATH . /CIDSAF/app/Views.");
     } //__construct
 } //SAEmail
 

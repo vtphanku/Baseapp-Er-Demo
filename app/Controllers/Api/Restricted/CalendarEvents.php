@@ -27,7 +27,7 @@ use ReflectionException;
 /**
  * Provides the API end point for calendar events.
  * @author Joseph Pahl <phanku@vt.edu>
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.0_065_2497f47_2022-07-08_15:51:04
  * @package App\Controllers\Api\Restricted
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -89,13 +89,13 @@ class CalendarEvents extends SAITRestController
         parent::initController($request, $response, $logger);
 
         // Announcing controller init.
-        $this->_log_message("Init controller method called.");
+        $this->logMessage("Init controller method called.");
 
         // Establish models that will be global to this controller here.
         $this->calendarEventsModel = new CalendarEventsModel();
 
         // Announcing the initialization of the user groups model.
-        $this->_log_message("Model(s) initialized.");
+        $this->logMessage("Model(s) initialized.");
     } // End initController
 
     /**
@@ -116,13 +116,13 @@ class CalendarEvents extends SAITRestController
     protected function _create(): Response
     {
         // Announcing the method called.
-        $this->_log_message("Create method called for resource.");
+        $this->logMessage("Create method called for resource.");
 
         // Fetching and translating the payload.
         $payload = $this->_readJSONPayload(self::JSON_PAYLOAD_RETURN_ARRAY);
 
         // Announcing the payload content.
-        $this->_log_message("Request payload.", LOG_LEVEL_DEBUG, ['payload' => $payload]);
+        $this->logMessage("Request payload.", LOG_LEVEL_DEBUG, ['payload' => $payload]);
 
         $calendarEntity = new CalendarEventEntity($payload);
 
@@ -132,7 +132,7 @@ class CalendarEvents extends SAITRestController
         // Setting try catch for any database exceptions thrown.
         try
         {
-            $this->_log_message("Saving the resource entity.");
+            $this->logMessage("Saving the resource entity.");
 
             // Attempting to save the data to the database.
             if (!$this->calendarEventsModel->insert($calendarEntity))
@@ -141,7 +141,7 @@ class CalendarEvents extends SAITRestController
                 $errors = $this->calendarEventsModel->errors();
 
                 // Logging the error message.
-                $this->_log_message(
+                $this->logMessage(
                     "A database error occurred while saving the resource entity.",
                     LOG_LEVEL_ERROR,
                     ['error' => print_r($errors, TRUE)]
@@ -153,14 +153,14 @@ class CalendarEvents extends SAITRestController
             }
 
             // Announcing the user creation.
-            $this->_log_message("Resource created successfully.");
+            $this->logMessage("Resource created successfully.");
             $calendarEntity = $this->calendarEventsModel->find($this->calendarEventsModel->getInsertID());
         }
         catch (mysqli_sql_exception $e)
         {
             // A database exception has been caught.
             // Logging the message.
-            $this->_log_message(
+            $this->logMessage(
                 "A database exception was caught.",
                 LOG_LEVEL_ERROR,
                 [
@@ -192,20 +192,20 @@ class CalendarEvents extends SAITRestController
     protected function _read(string $id = ''): Response
     {
         // Announcing the read method call.
-        $this->_log_message("Read method accessed.");
+        $this->logMessage("Read method accessed.");
 
         // Was an ID provided?
         if (!empty($id))
         {
             // An ID was provided.
-            $this->_log_message("ID given: " . $id);
+            $this->logMessage("ID given: " . $id);
 
             $calendarEventEntity = $this->calendarEventsModel->find($id);
 
             // Did the database find the user group?
             if (empty($calendarEventEntity))
             {
-                $this->_log_message("api.error.no.resource", LOG_LEVEL_INFO);
+                $this->logMessage("api.error.no.resource", LOG_LEVEL_INFO);
                 return $this->failNotFound(lang('api.error.no.resource'));
             }
 
@@ -213,7 +213,7 @@ class CalendarEvents extends SAITRestController
             return $this->respond($calendarEventEntity);
         }
 
-        $this->_log_message("No ID was given. Returning all entities.");
+        $this->logMessage("No ID was given. Returning all entities.");
 
         return $this->respond($this->calendarEventsModel->findAll());
     } // End _read
@@ -226,11 +226,11 @@ class CalendarEvents extends SAITRestController
     protected function _update(string $id = ''): Response
     {
         // Announcing the method call.
-        $this->_log_message("Update method called for id: $id");
+        $this->logMessage("Update method called for id: $id");
 
         if (!$this->is_valid_id($id))
         {
-            $this->_log_message(lang('api.error.invalid.id'),
+            $this->logMessage(lang('api.error.invalid.id'),
                 LOG_LEVEL_ERROR,
                 ['id' => $id]
             );
@@ -244,7 +244,7 @@ class CalendarEvents extends SAITRestController
         if (empty($calendarEntity))
         {
             // Announcing that there is no resource.
-            $this->_log_message(lang('api.error.no.resource'),
+            $this->logMessage(lang('api.error.no.resource'),
                 LOG_LEVEL_ERROR,
                 ['id' => $id]
             );
@@ -266,7 +266,7 @@ class CalendarEvents extends SAITRestController
         if (!$this->calendarEventsModel->save($calendarEntity))
         {
             // The model refused to update the user record.
-            $this->_log_message('A database error occurred while updating a resource.',
+            $this->logMessage('A database error occurred while updating a resource.',
                 LOG_LEVEL_ERROR,
                 ['id' => $id, 'data' => $calendarEntity]
             );
@@ -288,12 +288,12 @@ class CalendarEvents extends SAITRestController
     protected function _delete(string $id = ''): Response
     {
         // Announcing the method call.
-        $this->_log_message("Delete method called for id: $id");
+        $this->logMessage("Delete method called for id: $id");
 
         // Validating the provided ID from the front end.
         if (!$this->is_valid_id($id))
         {
-            $this->_log_message(lang('api.error.invalid.id'), LOG_LEVEL_ERROR, ['id' => $id]);
+            $this->logMessage(lang('api.error.invalid.id'), LOG_LEVEL_ERROR, ['id' => $id]);
             return $this->failValidationErrors(lang('api.error.invalid.id'));
         }
 
@@ -301,7 +301,7 @@ class CalendarEvents extends SAITRestController
 
         if (empty($calendarEventEntity))
         {
-            $this->_log_message(lang('api.error.invalid.id'), LOG_LEVEL_ERROR, ['id' => $id]);
+            $this->logMessage(lang('api.error.invalid.id'), LOG_LEVEL_ERROR, ['id' => $id]);
             return $this->failResourceGone(lang('api.error.invalid.id'));
         }
 
@@ -314,7 +314,7 @@ class CalendarEvents extends SAITRestController
         if (!$this->calendarEventsModel->delete($id))
         {
             // The model refused to update the user record.
-            $this->_log_message('A database error occurred while deleting a resource.',
+            $this->logMessage('A database error occurred while deleting a resource.',
                 LOG_LEVEL_ERROR,
                 ['id' => $id]
             );
