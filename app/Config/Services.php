@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the services configurations.
- * @version 1.0.0_066_9fff1aa_2022-07-18_14:20:14
+ * @version 1.0.0_067_7063974_2022-07-18_15:26:26
  * @package App\Config
  * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpUnused
@@ -71,6 +71,7 @@ class Services extends BaseService
      * Return the session manager.
      *
      * @return Session
+     * @noinspection DuplicatedCode
      */
     public static function session(?App $config = null, bool $getShared = true)
     {

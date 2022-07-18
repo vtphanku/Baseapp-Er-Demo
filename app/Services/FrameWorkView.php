@@ -1,11 +1,12 @@
 <?php
 /**
- * SAEmail service
+ * FrameWorkView service
  */
 
 namespace App\Services;
 
 use App\Traits\LogTrait;
+use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\View\View;
 
 /**
@@ -16,10 +17,10 @@ use CodeIgniter\View\View;
  * Email configurations are loaded in from the Application Configurations database table.
  *
  * @author Matthew Martin <matthewmartin@vt.edu>
- * @version 1.0.0_065_2497f47_2022-07-08_15:51:04
+ * @version 1.0.0_067_7063974_2022-07-18_15:26:26
  * @package App\Services
  * @copyright Virginia Tech, All Rights Reserved.
- * @property $request The object that represents the current request.
+ * @property RequestInterface $request The object that represents the current request.
  */
 class FrameWorkView extends View
 {
@@ -34,8 +35,9 @@ class FrameWorkView extends View
         parent::__construct(config('View'));
 
         $this->viewPath = ROOTPATH . 'CIDSAF/app/Views/';
-        $this->logMessage("View path set to ROOTPATH . /CIDSAF/app/Views.");
-    } //__construct
-} //SAEmail
+        $this->logMessage("View path set to $this->viewPath");
+
+    } // End __construct
+} // End FrameWorkView
 
 /* Do not include closing PHP tag. */

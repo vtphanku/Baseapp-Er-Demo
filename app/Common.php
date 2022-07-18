@@ -12,11 +12,13 @@
  *
  * @see: https://codeigniter4.github.io/CodeIgniter4/
  *
- * @version 1.0.0_061_f11ca25_2022-07-07_13:33:26
+ * @version 1.0.0_067_7063974_2022-07-18_15:26:26
  * @package App
  * @noinspection PhpMultipleClassDeclarationsInspection
  */
 
+use CodeIgniter\HTTP\ResponseInterface;
+use Config\SEO;
 use Config\Services;
 use Config\View;
 
@@ -62,5 +64,28 @@ if (! function_exists('frameWorkView')) {
         }
 
         return $renderer->setData($data, 'raw')->render($view, $options, $saveData);
+    }
+}
+
+if (! function_exists('accessDenied')) {
+    /**
+     * Sets the status code and body of the provided response to access denied.
+     * @param ResponseInterface $response The response interface.
+     * @return ResponseInterface The response interface.
+     */
+    function accessDenied(ResponseInterface $response): ResponseInterface
+    {
+        // Setting HTTP response code to 401: Unauthorized.
+        $response->setStatusCode(401);
+        $response->setBody(baseView([
+            'application_navigation' => view('system/applicationNavigation'),
+            'site' => [
+                'pageTitle' => 'Access Denied'
+            ],
+            'seo' => new SEO(),
+            'content' => frameWorkView('system/accessDenied')
+        ]));
+
+        return $response;
     }
 }
