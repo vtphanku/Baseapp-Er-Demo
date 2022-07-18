@@ -1,9 +1,9 @@
 BaseApp
 ===================
 
-###### DV: @version 1.0.0_060_ac7e0c1_2022-07-07_10:56:42
+###### DV: @version 1.0.0.RC1_068_fa08b96_2022-07-18_15:45:43
 
-### Version: @tag 1.0.0
+### Version: @tag 1.0.0.RC1
 
 #### Author: [Joseph Pahl]
 
@@ -40,6 +40,11 @@ established project that [CIDSAF] has been updated.
 
 ```bash
 git submodule update --init --recursive --remote
+```
+
+Auto version for files.
+```bash
+git config core.hooksPath ./.githooks
 ```
 
 Review the [CIDSAF documentation] for information and usage.
