@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the services configurations.
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.0_066_9fff1aa_2022-07-18_14:20:14
  * @package App\Config
  * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpUnused
@@ -9,7 +9,13 @@
 
 namespace Config;
 
+use App\Libraries\CIDSAFSession;
 use CodeIgniter\Config\BaseService;
+use CodeIgniter\Session\Handlers\Database\MySQLiHandler;
+use CodeIgniter\Session\Handlers\Database\PostgreHandler;
+use CodeIgniter\Session\Handlers\DatabaseHandler;
+use CodeIgniter\Session\Session;
+use Config\Services as AppServices;
 
 /**
  * Services Configuration file.
@@ -61,4 +67,45 @@ class Services extends BaseService
         return static::getSharedInstance('FrameWorkView');
     }
 
+    /**
+     * Return the session manager.
+     *
+     * @return Session
+     */
+    public static function session(?App $config = null, bool $getShared = true)
+    {
+        if ($getShared) {
+            return static::getSharedInstance('session', $config);
+        }
+
+        $config ??= config('App');
+        $logger = AppServices::logger();
+
+        $driverName = $config->sessionDriver;
+
+        if ($driverName === DatabaseHandler::class) {
+            $DBGroup = $config->sessionDBGroup ?? config(Database::class)->defaultGroup;
+            $db      = Database::connect($DBGroup);
+
+            $driver = $db->getPlatform();
+
+            if ($driver === 'MySQLi') {
+                $driverName = MySQLiHandler::class;
+            } elseif ($driver === 'Postgre') {
+                $driverName = PostgreHandler::class;
+            }
+        }
+
+        $driver = new $driverName($config, AppServices::request()->getIPAddress());
+        $driver->setLogger($logger);
+
+        $session = new CIDSAFSession($driver, $config);
+        $session->setLogger($logger);
+
+        if (session_status() === PHP_SESSION_NONE) {
+            $session->start();
+        }
+
+        return $session;
+    }
 }

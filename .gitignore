@@ -125,10 +125,14 @@ nb-configuration.xml
 /phpunit*.xml
 /.phpunit.*.cache
 
-# Ensure the distrabution files are included in the repository.
-!/public/**
+# Exclude the SPA distrabution files and folders.
+/public/dist/**
+
 # Do not commit the Baseapp public .htaccess file to the repository.
 /public/.htaccess
+
 # Do not commit the generated file.
 httpd_conf_aliases.txt
+
+# Place application only exclusions here.
 
