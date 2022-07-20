@@ -1,7 +1,7 @@
 BaseApp
 ===================
 
-###### DV: @version 1.0.0.RC1_068_fa08b96_2022-07-18_15:45:43
+###### DV: @version 1.0.0.RC1_069_030d1ae_2022-07-20_10:21:51
 
 ### Version: @tag 1.0.0.RC1
 
@@ -18,7 +18,6 @@ This description should be replaced by a description
 |-------------------|-----|
 | Production        | TBD |
 | Staging           | TBD |
-| Development       | TBD |
 
 ## Contacts
 
@@ -48,6 +47,10 @@ git config core.hooksPath ./.githooks
 ```
 
 Review the [CIDSAF documentation] for information and usage.
+
+## Google Analytics
+The VRSA application has been assigned the following Google Analytics measurement ID:
+
 
 ## Topics
 
