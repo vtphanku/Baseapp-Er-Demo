@@ -2,7 +2,7 @@
  * Provides the application wide state management object.
  * This AppState stores the current user object.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.0.RC1_071_4a95b9f_2022-07-21_15:15:48
  */
 
 import { reactive } from 'vue';
@@ -90,6 +90,24 @@ export const AppState = reactive({
         hasPermission(permission) {
             if (this.user.permissions.length === 0) {return false;}
             return this.user.permissions.includes(permission);
+        },
+        /**
+         * Returns true if, and only if, the current user has all the specified permissions.
+         * @param permissions An array of permissions.
+         * @returns {boolean} True if the user has all the specified permissions.
+         */
+        hasPermissions(permissions) {
+            if (!Array.isArray(permissions)) {return false;}
+            return permissions.filter(permission => !this.hasPermission(permission)).length === 0;
+        },
+        /**
+         * Returns true if, and only if, the current user has at least one of the specified permissions.
+         * @param permissions An array of permissions.
+         * @returns {boolean} True if the user has at least one of the specified permissions.
+         */
+        hasOneOfPermissions(permissions) {
+            if (!Array.isArray(permissions)) {return false;}
+            return permissions.filter(permission => this.hasPermission(permission)).length !== 0;
         }
     }
 });
