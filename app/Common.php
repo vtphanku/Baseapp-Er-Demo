@@ -12,12 +12,13 @@
  *
  * @see: https://codeigniter4.github.io/CodeIgniter4/
  *
- * @version 1.0.0.RC1_072_b363b2e_2022-07-22_07:55:49
+ * @version 1.0.0.RC1_073_d1232a6_2022-07-22_08:15:31
  * @package App
  * @noinspection PhpMultipleClassDeclarationsInspection
  */
 
 use CodeIgniter\HTTP\ResponseInterface;
+use Config\Analytics;
 use Config\SEO;
 use Config\Services;
 use Config\View;
@@ -82,7 +83,7 @@ if (! function_exists('accessDenied')) {
             'site' => [
                 'pageTitle' => 'Access Denied'
             ],
-            'analytics' => '',
+            'analytics' => (new Analytics())->getAnalyticsRender(),
             'seo' => new SEO(),
             'content' => frameWorkView('system/accessDenied')
         ]));
