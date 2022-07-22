@@ -12,7 +12,7 @@
  *
  * @see: https://codeigniter4.github.io/CodeIgniter4/
  *
- * @version 1.0.0_067_7063974_2022-07-18_15:26:26
+ * @version 1.0.0.RC1_072_b363b2e_2022-07-22_07:55:49
  * @package App
  * @noinspection PhpMultipleClassDeclarationsInspection
  */
@@ -82,6 +82,7 @@ if (! function_exists('accessDenied')) {
             'site' => [
                 'pageTitle' => 'Access Denied'
             ],
+            'analytics' => '',
             'seo' => new SEO(),
             'content' => frameWorkView('system/accessDenied')
         ]));

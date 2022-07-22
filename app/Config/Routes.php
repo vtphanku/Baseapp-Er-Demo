@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the routes configurations.
- * @version 0.0.0.A_026_60de942_2022-05-24_16:02:10
+ * @version 1.0.0.RC1_072_b363b2e_2022-07-22_07:55:49
  * @package App\Config
  * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection DuplicatedCode
@@ -41,7 +41,7 @@ $routes->setAutoRoute(true);
 // We get a performance increase by specifying the default
 // route since we don't have to scan directories.
 //$routes->get('/', 'HomeVue::index');
-$routes->get('/', 'Home::index');
+$routes->get('/', 'HomeVue::index');
 //$routes->get('/mail', 'SendMail::index');
 /*
  * --------------------------------------------------------------------
