@@ -543,21 +543,47 @@ function env_questions() {
     esac
   done
 
-  if [[ "$IS_LOCAL_DEVELOPMENT_ENVIRONMENT" == 1 ]]; then
-    log "It the application SPA?" "$INFO"
+  log "It the application SPA?" "$INFO"
+  echo -e ""
+  PS3="Please select: "
+  select OPT in Yes No quit; do
+
+    case $OPT in
+    Yes)
+      log "Database migrations will be executed." "$INFO"
+      IS_SPA=1
+      break
+      ;;
+    No)
+      log "Database migrations will not be executed." "$INFO"
+      IS_SPA=0
+      break
+      ;;
+    quit)
+      log "Terminating process" "$ERROR"
+      end_processing 1
+      ;;
+    *)
+      log "Invalid selection!" "$ERROR"
+      ;;
+    esac
+  done
+
+  if [[ "$IS_SPA" == 1 ]]; then
+    log "Install Node modules?" "$INFO"
     echo -e ""
     PS3="Please select: "
     select OPT in Yes No quit; do
 
       case $OPT in
       Yes)
-        log "Database migrations will be executed." "$INFO"
-        IS_SPA=1
+        log "Node modules will be installed." "$INFO"
+        INSTALL_NODE_MODULES=1
         break
         ;;
       No)
-        log "Database migrations will not be executed." "$INFO"
-        IS_SPA=0
+        log "Node modules will not be installed." "$INFO"
+        INSTALL_NODE_MODULES=0
         break
         ;;
       quit)
@@ -569,62 +595,34 @@ function env_questions() {
         ;;
       esac
     done
+  fi
 
-    if [[ "$IS_SPA" == 1 ]]; then
-      log "Install Node modules?" "$INFO"
-      echo -e ""
-      PS3="Please select: "
-      select OPT in Yes No quit; do
+  if [[ "$INSTALL_NODE_MODULES" == 1 ]]; then
+    log "Build front end after node modules install?" "$INFO"
+    echo -e ""
+    PS3="Please select: "
+    select OPT in Yes No quit; do
 
-        case $OPT in
-        Yes)
-          log "Node modules will be installed." "$INFO"
-          INSTALL_NODE_MODULES=1
-          break
-          ;;
-        No)
-          log "Node modules will not be installed." "$INFO"
-          INSTALL_NODE_MODULES=0
-          break
-          ;;
-        quit)
-          log "Terminating process" "$ERROR"
-          end_processing 1
-          ;;
-        *)
-          log "Invalid selection!" "$ERROR"
-          ;;
-        esac
-      done
-    fi
-
-    if [[ "$INSTALL_NODE_MODULES" == 1 ]]; then
-      log "Build front end after node modules install?" "$INFO"
-      echo -e ""
-      PS3="Please select: "
-      select OPT in Yes No quit; do
-
-        case $OPT in
-        Yes)
-          log "Front end will be built after node modules are installed." "$INFO"
-          BUILD_FRONT_END=1
-          break
-          ;;
-        No)
-          log "Front end will not be built after node modules are installed." "$INFO"
-          BUILD_FRONT_END=0
-          break
-          ;;
-        quit)
-          log "Terminating process" "$ERROR"
-          end_processing 1
-          ;;
-        *)
-          log "Invalid selection!" "$ERROR"
-          ;;
-        esac
-      done
-    fi
+      case $OPT in
+      Yes)
+        log "Front end will be built after node modules are installed." "$INFO"
+        BUILD_FRONT_END=1
+        break
+        ;;
+      No)
+        log "Front end will not be built after node modules are installed." "$INFO"
+        BUILD_FRONT_END=0
+        break
+        ;;
+      quit)
+        log "Terminating process" "$ERROR"
+        end_processing 1
+        ;;
+      *)
+        log "Invalid selection!" "$ERROR"
+        ;;
+      esac
+    done
   fi
 }
 
@@ -906,19 +904,19 @@ function generate_httpd_conf_aliases_file() {
   local REAL_PROJECT_PATH
   REAL_PROJECT_PATH=$(
     (
-        case $(get_OS) in
+      case $(get_OS) in
 
-        "$OS_MAC" | "$OS_BSD" | "$OS_LINUX_GNU")
-          pwd
-          ;;
+      "$OS_MAC" | "$OS_BSD" | "$OS_LINUX_GNU")
+        pwd
+        ;;
 
-        "$OS_CYGWIN" | "$OS_MSYS" | "$OS_WIN32")
-          pwd -W
-          ;;
+      "$OS_CYGWIN" | "$OS_MSYS" | "$OS_WIN32")
+        pwd -W
+        ;;
 
-        esac
-      )
+      esac
     )
+  )
 
   log "Generating the httpd.conf aliases needed for the application." "$INFO"
 
