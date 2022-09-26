@@ -3,7 +3,7 @@ BaseApp
 
 ###### DV: @version 1.0.0.RC1_069_030d1ae_2022-07-20_10:21:51
 
-### Version: @tag 1.0.0.RC1
+### Version: @tag 1.0.1
 
 #### Author: [Joseph Pahl]
 
