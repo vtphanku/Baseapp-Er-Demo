@@ -2,7 +2,7 @@
  * Provides the application wide state management object.
  * This AppState stores the current user object.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 1.0.0.RC1_071_4a95b9f_2022-07-21_15:15:48
+ * @version 1.0.1_081_3848d2c_2022-10-04_14:07:40
  */
 
 import { reactive } from 'vue';
@@ -49,6 +49,10 @@ export const AppState = reactive({
         user: {
             userEntity: null,
             permissions: [],
+            isPrivilegedUser: false,
+        },
+        isPrivilegedUser() {
+            return this.user.isPrivilegedUser;
         },
         /**
          * Sets the current user fetched from the server.
