@@ -2,11 +2,16 @@
 /**
  * Provides the default navigation structure for the application.
  * @author Joseph Pahl <phanku@vt.edu>
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.1_085_c341e22_2022-10-05_08:52:01
  * @package App\Views\system
  * @copyright Virginia Tech, All Rights Reserved.
  */
 ?>
+<?php /*
+ //
+ // Code left below for reference.
+ //
+
 <ul id="vt_main_nav" role="presentation" aria-label="Pages in Site">
 
     <!-- Menu item with children example -->
@@ -32,4 +37,13 @@
 
     <!-- Single menu item example -->
     <li class="nav-item"><div class="link-wrapper"><a href="#" tabindex="-1">Single Menu Item</a></div></li>
+</ul>
+*/ ?>
+<ul id="vt_main_nav" role="presentation" aria-label="Pages in Site">
+    <!-- Single menu item example -->
+    <li class="nav-item">
+        <div class="link-wrapper">
+            <a href="<?= site_url('Logout')?>" tabindex="-1">Logout</a>
+        </div>
+    </li>
 </ul>
