@@ -1,7 +1,7 @@
 /*
  * Provides the modified Primevue theme for VT.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.1_094_84b1435_2022-10-18_15:34:56
  */
 
 :root {
@@ -3410,6 +3410,7 @@
 .p-timeline.p-timeline-vertical .p-timeline-event-opposite,
 .p-timeline.p-timeline-vertical .p-timeline-event-content {
   padding: 0 1rem;
+  line-height: 1;
 }
 .p-timeline.p-timeline-vertical .p-timeline-event-connector {
   width: 2px;
