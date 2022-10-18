@@ -1,7 +1,7 @@
 /**
 * Provides an example of how to handle forms within Vue.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.1_092_3bf93c5_2022-10-18_12:27:54
+* @version 1.0.1_094_84b1435_2022-10-18_15:34:56
 */
 
 <template>
@@ -138,6 +138,7 @@ export default {
    * @returns {Promise<void>}
    */
   async beforeRouteUpdate(to) {
+    console.log(to);
     this.activateStep(to.name);
   },
 
@@ -168,7 +169,6 @@ export default {
     },
 
     nextPage() {
-      console.log(this.items);
       if (this.currentStep >= this.maxStep) {
         console.log("Nothing to display.");
         return;

@@ -1,7 +1,7 @@
 /**
 * Provides the navigation component
 * @author Joseph Pahl phanku@vt.edu
-* @version 1.0.1_092_3bf93c5_2022-10-18_12:27:54
+* @version 1.0.1_094_84b1435_2022-10-18_15:34:56
 * @todo Add use of the AppStore object. The global state management.
 * @todo Determine protocol for how to handle permissions in this component.
 * @todo Determine overall quick solution for SSO login process.
@@ -96,6 +96,11 @@
   <li class="nav-item">
     <div class="link-wrapper">
       <router-link to="/StepsExample" v-on:click="closeNavigation">Steps Example</router-link>
+    </div>
+  </li>
+  <li class="nav-item">
+    <div class="link-wrapper">
+      <router-link to="/TimelineExample" v-on:click="closeNavigation">Timeline Example</router-link>
     </div>
   </li>
   <li class="nav-item">
