@@ -1,7 +1,7 @@
 /**
 * Provides an example of how to handle forms within Vue.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.1_089_6309035_2022-10-18_08:35:55
+* @version 1.0.1_092_3bf93c5_2022-10-18_12:27:54
 */
 
 <template>
@@ -23,16 +23,6 @@ export default {
   // Name of the component.
   name: 'BlankVue',
 
-  // Registering the other components used in this component.
-  components: {
-  },
-
-  /*
-   * Registers any Vue directives needed.
-   */
-  directives: {
-  },
-
   setup() {
   },
 
@@ -53,6 +43,13 @@ export default {
     };
   },
 
+  emits: {},
+  /*
+   * Registers any Vue directives needed.
+   */
+  directives: {},
+  // Registering the other components used in this component.
+  components: {},
   // Methods available in this component.
   methods: {},
   watch: {}

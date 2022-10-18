@@ -1,7 +1,7 @@
 /**
  * Provides the main entry point for the Vue frontend.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 1.0.1_089_6309035_2022-10-18_08:35:55
+ * @version 1.0.1_092_3bf93c5_2022-10-18_12:27:54
  */
 
 // Loading Vue
@@ -37,6 +37,7 @@ const ServerError = () => Promise.resolve(import('./views/system/ServerError'));
 const WysiwygExample = () => Promise.resolve(import('./views/WysiwygExample'));
 const FullCalendarExample = () => Promise.resolve(import('./views/FullCalendarExample'));
 const BlankVue = () => Promise.resolve(import('./views/BlankVue'));
+const StepsExample = () => Promise.resolve(import('./views/StepsExample'));
 
 
 
@@ -46,6 +47,7 @@ const routes = [
     {path: '/', name: 'Home', component: MainView},
     {path: '/ManageUsers', name: 'ManageUsers', component: ManageUsers},
     {path: '/ManageUserGroups', name: 'ManageUserGroups', component: ManageUserGroups},
+    {path: '/StepsExample/:step?', name: 'StepsExample', component: StepsExample},
     {path: '/DatatableBasicExample', name: "DatatableBasic", component: DataTableBasicExample},
     {path: '/DatatableDynamicColumnsExample', name: "DataTableDynamic", component: DataTableDynamicColumnsExample},
     {path: "/FileUpload", name: "FileUploadExample", component: FileUploadExample},
