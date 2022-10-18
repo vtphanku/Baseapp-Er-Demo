@@ -1,7 +1,8 @@
 /**
  * Provides the services needed for communicating with the user groups API endpoint.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.1_090_fa1e496_2022-10-18_08:44:08
+ * @since
  */
 
 // Imports
