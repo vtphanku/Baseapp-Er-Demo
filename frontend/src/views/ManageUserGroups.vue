@@ -1,0 +1,575 @@
+/**
+* Interface for managing user group permissions.
+* @author Matthew Martin - matthewmartin@vt.edu
+* @version 1.0.1_089_6309035_2022-10-18_08:35:55
+*/
+
+<template>
+  <SALoadingOverlay v-show="isLoading"></SALoadingOverlay>
+
+  <section class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <Card>
+          <template #title>
+            <button @click="showNewUserGroupDialog" class="btn btn-primary">New User Group</button>
+          </template>
+          <template #content>
+            <div class="row">
+              <div class="col-md-4 col-12">
+                <h2>User Group</h2>
+                <Listbox v-model="selectedUserGroup" :options="userGroups" optionLabel="name">
+                  <template #option="slotProps">
+                    <div v-if="slotProps.option.name">
+                      {{ slotProps.option.name }} ({{ slotProps.option.user_count }})
+                    </div>
+                  </template>
+                </Listbox>
+              </div>
+              <div class="col-md-8 col-12">
+                <h2>Permissions</h2>
+                <PickList v-model="selectedUserGroupPermissions" dataKey="id">
+                  <template #sourceheader>
+                    Available
+                  </template>
+                  <template #targetheader>
+                    Assigned
+                  </template>
+                  <template #item="slotProps">
+                    {{ slotProps.item.label }}
+                  </template>
+                </PickList>
+              </div>
+            </div>
+          </template>
+          <template #footer>
+            <button @click="deleteUserGroup" class="btn btn-primary" :disabled="deleteDisabled">Delete User Group
+            </button>
+          </template>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sadly I am a fan of the dirty state.  -->
+  <Dialog v-model:visible="createUserGroupDialog" :style="{width: '450px'}" header="New User Group" :modal="true"
+          class="p-fluid" @closed="v$.$reset()">
+    <div class="p-fluid grid p-3">
+      <div class="field col-12">
+            <span class="p-float-label">
+                <InputText id="newUserGroupName" type="text" v-model.trim="newUserGroup.name"
+                           :class="{'p-invalid': isSubmitted && (v$.newUserGroup.name.$error || userGroupAlreadyExists)}"
+                           @blur="resetCustomValidations"/>
+                <label for="newUserGroupName">Name</label>
+            </span>
+        <small v-if="userGroupAlreadyExists" class="p-error">The user group already exists. </small>
+        <small class="p-error" v-if="isSubmitted && v$.newUserGroup.name.$error">User group name is required.</small>
+      </div>
+    </div>
+    <template #footer>
+      <button class="pi pi-times btn btn-primary" @click="hideNewUserGroupDialog" :disabled="isSubmitting">
+        Cancel
+      </button>
+      <button class="pi pi-check btn btn-primary" @click="createNewUserGroup" :disabled="isSubmitting"> Save</button>
+    </template>
+  </Dialog>
+
+  <ConfirmPopup></ConfirmPopup>
+  <Toast/>
+</template>
+
+<script>
+
+import {AppState} from "@/state/AppState";
+
+// @see https://vuelidate-next.netlify.app/
+import useVuelidate from '@vuelidate/core';
+
+import Toast from 'primevue/toast';
+
+// Importing the SALoadingOverlay component.
+import SALoadingOverlay from "@/components/SALoadingOverlay";
+import PickList from 'primevue/picklist';
+import UserGroupsService from "@/services/UserGroupsService";
+import UserGroupPermissionsService from "@/services/UserGroupPermissionsService";
+import PermissionsService from "@/services/PermissionsService";
+import Card from 'primevue/card';
+import Listbox from 'primevue/listbox';
+import Dialog from 'primevue/dialog';
+import InputText from 'primevue/inputtext';
+
+import ConfirmPopup from 'primevue/confirmpopup';
+import PageTitleManager from "@/composables/PageTitleManager";
+import {required} from "@vuelidate/validators";
+
+/**
+ * Provides the manage users view.
+ */
+export default {
+  // Name of the component.
+  name: 'ManageUserGroups',
+  // Reference to user group service.
+  userGroupsService: null,
+  // Reference to user group permissions service.
+  UserGroupPermissionsService: null,
+  // Reference to permissions service.
+  PermissionsService: null,
+
+  // Registering the other components used in this component.
+  components: {
+    PickList,
+    Toast,
+    SALoadingOverlay,
+    ConfirmPopup,
+    Card,
+    Listbox,
+    Dialog,
+    InputText
+  },
+  // Setting up data points for this component.
+  data() {
+    // noinspection JSUnresolvedVariable
+    return {
+      pageTitle: "Manage User Groups",
+      // Fetching the current user's ID from the app state.
+      currentUserID: AppState.currentUser.getUserEntityProperty('id'),
+
+      createUserGroupDialog: false,
+      userGroupAlreadyExists: false,
+
+      isSubmitted: false,
+      isSubmitting: false,
+      newUserGroup: {},
+
+      permissions: [],
+      userGroupPermissions: [],
+      userGroups: [],
+
+      deleteDisabled: true,
+      // Key to force component re-rendering
+      isLoading: false,
+      // Stores the list of user groups.
+      componentKey: 0,
+
+      listUpdated: false,
+      selectedUserGroup: null,
+      selectedUserGroupPermissions: [
+        // Available
+        [],
+        // Assigned
+        [],
+      ],
+      selectedUserGroupAssignedCount: 0,
+
+      // Contains any errors received from the server.
+      serverErrors: {},
+    };
+  },
+
+  /**
+   * Set up method.
+   */
+  setup() {
+    // Informing Vue that vuelidate is going to be used.
+    return {v$: useVuelidate()};
+  },
+
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true,
+  },
+
+  /**
+   * Created method.
+   */
+  created() {
+    // Establishing the user groups service.
+    this.userGroupsService = new UserGroupsService();
+    // Establishing the user group permissions service.
+    this.userGroupPermissionsService = new UserGroupPermissionsService();
+    // Establishing the user group permissions service.
+    this.PermissionsService = new PermissionsService();
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+  },
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      newUserGroup: {
+        name: {required},
+      },
+    };
+  },
+  // Methods available in this component.
+  methods: {
+    /**
+     * Create a new User Group with the given name and refresh the picklists.
+     * @param name
+     */
+    createUserGroup(name) {
+      let newName = document.getElementById(name).value;
+      this.userGroupsService.createUserGroup({name: newName}).then((response) => {
+        this.$toast.add({
+          severity: 'success', summary: 'Successfully Created User Group.', detail: response.statusText, life: 10000
+        });
+        this.refreshUserGroups();
+        //Clear the input field
+        document.getElementById('newUserGroup').value = '';
+      }).catch((error) => {
+        this.throwError(error, "User Group name already exists.");
+      });
+    },
+
+    /**
+     * Delete a User Group with the given pickListGroup ID and refresh the picklists.
+     */
+    async deleteUserGroup() {
+      if (!this.selectedUserGroup) {
+        this.$toast.add({
+          severity: 'warn', summary: 'Please select a user group to delete.', life: 3000
+        });
+        return;
+      }
+
+      // noinspection JSUnresolvedVariable
+      if (this.selectedUserGroup.deletable === 1 && this.selectedUserGroup.user_count > 0) {
+        this.$toast.add({
+          severity: 'error',
+          summary: 'The user group cannot be deleted because there are users in the group.',
+          life: 3000
+        });
+        return;
+      }
+
+      this.$confirm.require({
+        target: event.currentTarget,
+        message: 'Are you sure you want to delete this userGroup?',
+        icon: 'pi pi-exclamation-triangle',
+        accept: () => {
+          // Displaying the loading overlay.
+          // This prevents the user from submitting the form more than once.
+          this.isLoading = true;
+
+          this.userGroupsService.deleteUserGroup(this.selectedUserGroup.id).then((response) => {
+            if (response.status >= 200 || response.status < 300) {
+              // Displaying toaster message.
+              this.$toast.add({
+                severity: 'success', summary: 'Success', detail: 'The user group has been deleted.', life: 3000
+              });
+            }
+
+            // The server responded with a successful response.
+            // Filtering out the recently deleted user to update the user interface.
+            this.userGroups = this.userGroups.filter(userGroup => {
+              return userGroup.id !== this.selectedUserGroup.id;
+            });
+
+            this.selectedUserGroup = null;
+          }).catch((error) => {
+            // Displaying the errors to the user via toaster.
+            for (const property in error.error.response.data.messages) {
+              this.$toast.add({
+                severity: 'error', summary: 'Error!', detail:
+                    error.error.response.data.messages[property],
+                life: 3000
+              });
+            }
+          }).finally(() => {
+            // Disabling the loading overlay.
+            this.isLoading = false;
+          });
+        }
+      });
+    },
+    /**
+     * Iterate through in error response and display each in a toast!
+     * @param error axios error response object
+     * @param altMessage Allow the users to optionally alter the Error Title
+     */
+    throwError(error, altMessage = null) {
+      let message = "Error!"
+      if (altMessage !== null) {
+        message = altMessage;
+      }
+      // Displaying the errors to the user via toaster.
+      if (!error.error.response.data.message) {
+        for (const property in error.error.response.data.messages) {
+          this.$toast.add({
+            severity: 'error', summary: message, detail:
+                error.error.response.data.messages[property],
+            life: 10000
+          });
+        }
+      } else {
+        this.$toast.add({
+          severity: 'error', summary: message, detail:
+          error.error.response.data.message,
+          life: 10000
+        });
+      }
+    },
+    /**
+     * Forces components with :key="componentKey" (the picklists) to re-render when called.
+     */
+    forceRerender() {
+      this.componentKey += 1;
+    },
+    /**
+     * Re-queries the user groups model to get the updated user groups after an add or delete.
+     */
+    refreshUserGroups() {
+
+      this.userGroupsService.readUserGroups().then((response) => {
+        this.userGroups = response.data;
+        this.pickListGroups = [];
+        this.userGroups.forEach(group => {
+          this.pickListGroups.push(this.getPicklistByGroupID(group.id));
+        });
+        this.forceRerender();
+      });
+    },
+
+    /**
+     * Resets the custom validators.
+     */
+    resetCustomValidations() {
+      this.userGroupAlreadyExists = false;
+    },
+
+    /**
+     * Shows the new user group dialog.
+     */
+    showNewUserGroupDialog() {
+      this.newUserGroup = {};
+      this.isSubmitted = false;
+      this.isSubmitting = false;
+      this.createUserGroupDialog = true;
+    },
+
+    /**
+     * Hides the new user group dialog.
+     */
+    hideNewUserGroupDialog() {
+      this.createUserGroupDialog = false;
+    },
+
+    /**
+     * Creates the new user group.
+     * @returns {Promise<void>}
+     */
+    async createNewUserGroup() {
+      // Flipping flag to indicate the user has attempted to submit the new user form.
+      this.isSubmitted = true;
+      this.isSubmitting = true;
+      // Telling the Vuelidate that the form is now dirty.
+      this.v$.$touch();
+
+      // Requesting for Vuelidate to validate the form.
+      const isValid = await this.v$.$validate();
+
+      // Is the data in the form invalid?
+      if (!isValid) {
+        this.isSubmitting = false;
+        // The data in the form is not valid.
+        // Returning as there is nothing to do.
+        return;
+      }
+
+      if (this.userGroups.filter((userGroup) => this.newUserGroup.name === userGroup.name).length > 0) {
+        this.userGroupAlreadyExists = true;
+        this.isSubmitting = false;
+        return;
+      }
+
+      this.isLoading = true;
+
+      this.userGroupsService.createUserGroup(this.newUserGroup).then((response) => {
+          this.userGroups.push(response.data);
+
+          // Displaying toaster message.
+          this.$toast.add({
+            severity: 'success', summary: 'Success',
+            detail: 'The user group has been created.',
+            life: 3000
+          });
+          this.createUserGroupDialog = false;
+      }).catch((error) => {
+        // Displaying the errors to the user via toaster.
+        for (const property in error.error.response.data.messages) {
+          this.$toast.add({
+            severity: 'error', summary: 'Error!', detail:
+                error.error.response.data.messages[property],
+            life: 3000
+          });
+        }
+      }).finally(() => {
+        // Re-enabling the form buttons.
+        this.isSubmitting = false;
+        // Disabling the loading overlay.
+        this.isLoading = false;
+      });
+
+    },
+
+    /**
+     * Fetches the user groups data from the server.
+     * @returns {Promise<void>}
+     */
+    async fetchUserGroupData() {
+      await this.userGroupsService.readUserGroups().then((response) => {
+        this.userGroups = response.data;
+      });
+
+      await this.userGroupPermissionsService.readUserGroupPermissions().then((response) => {
+        this.userGroupPermissions = response.data;
+      });
+
+      await this.PermissionsService.readPermissions().then((response) => {
+        this.permissions = response.data;
+      });
+    },
+
+    /**
+     * Handles the event when the user group is selected.
+     * @param userGroup
+     */
+    userGroupSelected(userGroup) {
+      this.listUpdated = true;
+      this.deleteDisabled = true;
+      if (!userGroup) {
+        this.selectedUserGroupPermissions = [[], []];
+        return;
+      }
+
+      // noinspection JSUnresolvedVariable
+      if (userGroup.user_count === 0) {
+        this.deleteDisabled = false;
+      }
+
+      let userGroupPermissionsFiltered = this.userGroupPermissions.filter((permission) => {
+            return permission.user_group_id === userGroup.id;
+          }),
+          assigned = [],
+          available = [];
+
+      userGroupPermissionsFiltered.forEach((userGroupPermission) => {
+        assigned.push(this.permissions.filter((permission) => {
+          return userGroupPermission.permission_id === permission.id;
+        }).pop());
+      });
+
+      this.permissions.forEach((permission) => {
+        if (assigned.filter((assignedPermission) => {
+          return assignedPermission.id === permission.id;
+        }).length === 0) {
+          available.push(permission);
+        }
+      });
+
+      this.selectedUserGroupAssignedCount = assigned.length;
+      this.selectedUserGroupPermissions = [available, assigned];
+    },
+
+  },
+
+  /**
+   * Code placed in this method will be automatically executed upon the component being mounted in the DOM.
+   */
+  async mounted() {
+    await this.fetchUserGroupData();
+  },
+
+  /* Defines the watchers for this component. */
+  watch: {
+    /**
+     * Handles the user group selected event.
+     * @param userGroup
+     */
+    selectedUserGroup(userGroup) {
+      this.userGroupSelected(userGroup);
+    },
+
+    /**
+     * Handles when a user group permission is selected.
+     * @param permissions
+     */
+    selectedUserGroupPermissions(permissions) {
+      if (this.listUpdated) {
+        this.listUpdated = false;
+        return;
+      }
+
+      if (this.selectedUserGroupAssignedCount === permissions[1].length) {
+        return;
+      }
+
+      this.isLoading = true;
+      this.userGroupPermissionsService
+          .updateUserGroupPermission(this.selectedUserGroup.id, {
+            permissions: permissions[1].map((permission) => permission.id)
+          })
+          .then((response) => {
+            if (response.status >= 200 || response.status < 300) {
+              this.fetchUserGroupData().then(() => {
+                this.userGroupSelected(this.selectedUserGroup);
+              });
+
+              // Displaying toaster message.
+              this.$toast.add({
+                severity: 'success', summary: 'Success',
+                detail: 'The user group permissions have been updated.',
+                life: 3000
+              });
+            }
+          }).catch((error) => {
+        // Displaying the errors to the user via toaster.
+        for (const property in error.error.response.data.messages) {
+          this.$toast.add({
+            severity: 'error', summary: 'Error!', detail:
+                error.error.response.data.messages[property],
+            life: 3000
+          });
+        }
+      }).finally(() => {
+        // Disabling the loading overlay.
+        this.isLoading = false;
+      });
+    },
+  }
+}
+</script>
+
+<!-- Add "scoped" attribute to limit CSS to this component only -->
+<style lang="scss" scoped>
+@import "../assets/scss/hr";
+
+h1, h2 {
+  @extend %hr_bottom_1_black;
+  margin-bottom: 5px;
+}
+
+.p-datatable .p-sortable-column:not(.p-highlight):hover {
+  background: #861f41;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+::v-deep(.editable-cells-table td.p-cell-editing) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+::v-deep(.p-picklist-source-controls) {
+  //visibility: hidden;
+  display: none;
+}
+
+::v-deep(.p-picklist-target-controls) {
+  //visibility: hidden;
+  display: none;
+}
+
+</style>

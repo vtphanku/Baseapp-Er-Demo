@@ -1,7 +1,7 @@
 /**
  * Provides the navigation component
  * @author Joseph Pahl phanku@vt.edu
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.1_089_6309035_2022-10-18_08:35:55
  * @todo Add use of the AppStore object. The global state management.
  * @todo Determine protocol for how to handle permissions in this component.
  * @todo Determine overall quick solution for SSO login process.
@@ -27,31 +27,34 @@
         <router-link to="/" v-on:click="closeNavigation">Home</router-link>
       </li>
       <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
-        <router-link to="/manageusers" v-on:click="closeNavigation">Manage Users</router-link>
+        <router-link to="/ManageUsers" v-on:click="closeNavigation">Manage users</router-link>
+      </li>
+      <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
+        <router-link to="/ManageUserGroups" v-on:click="closeNavigation">Manage user groups</router-link>
       </li>
       <li class="nav-item">
-        <router-link to="/datatablebasicexample" v-on:click="closeNavigation">Data Table Basic Example</router-link>
+        <router-link to="/DatatableBasicExample" v-on:click="closeNavigation">Data table basic example</router-link>
       </li>
       <li class="nav-item">
-        <router-link to="/datatabledynamiccolumnsexample" v-on:click="closeNavigation">Data Table Dynamic Columns Example</router-link>
+        <router-link to="/DatatableDynamicColumnsExample" v-on:click="closeNavigation">Data table dynamic columns example</router-link>
       </li>
       <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('user.file.upload')">
-        <router-link to="/FileUpload" v-on:click="closeNavigation">File Upload</router-link>
+        <router-link to="/FileUpload" v-on:click="closeNavigation">File upload</router-link>
       </li>
       <li class="nav-item">
-        <router-link to="/fontawesome" v-on:click="closeNavigation">Font Awesome</router-link>
+        <router-link to="/FontAwesome" v-on:click="closeNavigation">Font awesome</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/wysiwyg" v-on:click="closeNavigation">WYSIWYG</router-link>
       </li>
       <li class="nav-item">
-        <router-link to="/fullcalendar" v-on:click="closeNavigation">Full Calendar</router-link>
+        <router-link to="/fullcalendar" v-on:click="closeNavigation">Full calendar</router-link>
       </li>
     </ul>
   </li>
 
   <!-- Single menu item example -->
-  <li class="nav-item"><div class="link-wrapper"><a href="#" tabindex="-1">Single Menu Item</a></div></li>
+  <li class="nav-item"><div class="link-wrapper"><a href="#" tabindex="-1">Single menu item</a></div></li>
   <li class="nav-item">
     <div class="link-wrapper">
     <router-link to="/" v-on:click="closeNavigation">Home</router-link>
@@ -59,27 +62,32 @@
   </li>
   <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
     <div class="link-wrapper">
-    <router-link to="/manageusers" v-on:click="closeNavigation">Manage Users</router-link>
+    <router-link to="/ManageUsers" v-on:click="closeNavigation">Manage users</router-link>
+    </div>
+  </li>
+  <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
+    <div class="link-wrapper">
+      <router-link to="/ManageUserGroups" v-on:click="closeNavigation">Manage user groups</router-link>
     </div>
   </li>
   <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('user.file.upload')">
     <div class="link-wrapper">
-      <router-link to="/FileUpload" v-on:click="closeNavigation">File Upload</router-link>
+      <router-link to="/FileUpload" v-on:click="closeNavigation">File upload</router-link>
     </div>
   </li>
   <li class="nav-item">
     <div class="link-wrapper">
-    <router-link to="/datatablebasicexample" v-on:click="closeNavigation">Data Table Basic Example</router-link>
+    <router-link to="/DatatableBasicExample" v-on:click="closeNavigation">Data table basic example</router-link>
     </div>
   </li>
   <li class="nav-item">
     <div class="link-wrapper">
-    <router-link to="/datatabledynamiccolumnsexample" v-on:click="closeNavigation">Data Table Dynamic Columns Example</router-link>
+    <router-link to="/DatatableDynamicColumnsExample" v-on:click="closeNavigation">Data table dynamic columns example</router-link>
     </div>
   </li>
   <li class="nav-item">
     <div class="link-wrapper">
-    <router-link to="/fontawesome" v-on:click="closeNavigation">Font Awesome</router-link>
+    <router-link to="/FontAwesome" v-on:click="closeNavigation">Font awesome</router-link>
     </div>
   </li>
   <li class="nav-item">
@@ -89,7 +97,7 @@
   </li>
   <li class="nav-item">
     <div class="link-wrapper">
-      <router-link to="/fullcalendar" v-on:click="closeNavigation">Full Calendar</router-link>
+      <router-link to="/fullcalendar" v-on:click="closeNavigation">Full calendar</router-link>
     </div>
   </li>
 </template>

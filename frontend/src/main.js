@@ -1,7 +1,7 @@
 /**
  * Provides the main entry point for the Vue frontend.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.1_089_6309035_2022-10-18_08:35:55
  */
 
 // Loading Vue
@@ -27,6 +27,7 @@ const currentUserService = new CurrentUserService();
 // Setting the components, via lazy loading, for the various routes within the front end application.
 const MainView = () => Promise.resolve(import('./views/MainView'));
 const ManageUsers = () => Promise.resolve(import('./views/ManageUsers'));
+const ManageUserGroups = () => Promise.resolve(import('./views/ManageUserGroups'));
 const DataTableBasicExample = () => Promise.resolve(import('./views/DataTableBasicExample'));
 const DataTableDynamicColumnsExample = () => Promise.resolve(import('./views/DataTableDynamicColumnsExample'));
 const FileUploadExample = () => Promise.resolve(import('./views/FileUploadExample'));
@@ -35,15 +36,21 @@ const NotFound = () => Promise.resolve(import('./views/system/NotFound'));
 const ServerError = () => Promise.resolve(import('./views/system/ServerError'));
 const WysiwygExample = () => Promise.resolve(import('./views/WysiwygExample'));
 const FullCalendarExample = () => Promise.resolve(import('./views/FullCalendarExample'));
+const BlankVue = () => Promise.resolve(import('./views/BlankVue'));
+
+
+
 
 // Defining the routes to be used for the front end.
 const routes = [
     {path: '/', name: 'Home', component: MainView},
-    {path: '/manageusers', name: 'ManageUsers', component: ManageUsers},
-    {path: '/datatablebasicexample', name: "DatatableBasic", component: DataTableBasicExample},
-    {path: '/datatabledynamiccolumnsexample', name: "DataTableDynamic", component: DataTableDynamicColumnsExample},
+    {path: '/ManageUsers', name: 'ManageUsers', component: ManageUsers},
+    {path: '/ManageUserGroups', name: 'ManageUserGroups', component: ManageUserGroups},
+    {path: '/DatatableBasicExample', name: "DatatableBasic", component: DataTableBasicExample},
+    {path: '/DatatableDynamicColumnsExample', name: "DataTableDynamic", component: DataTableDynamicColumnsExample},
     {path: "/FileUpload", name: "FileUploadExample", component: FileUploadExample},
-    {path: '/fontawesome', name: "FontAwesome", component: FontAwesome},
+    {path: "/BlankVue", name: "BlankVue", component: BlankVue},
+    {path: '/FontAwesome', name: "FontAwesome", component: FontAwesome},
     {path: '/wysiwyg', name: "WysiwygExample", component: WysiwygExample},
     {path: '/fullcalendar', name: "FullCalendarExample", component: FullCalendarExample},
     {path: "/serverError", name: "ServerError", component: ServerError},
