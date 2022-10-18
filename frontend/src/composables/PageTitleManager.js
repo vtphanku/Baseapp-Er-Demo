@@ -1,7 +1,7 @@
 /**
  * Provides code to manage the page title via SPA methods.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.1_092_3bf93c5_2022-10-18_12:27:54
  */
 
 // Importing templating from lodash.
@@ -37,13 +37,11 @@ export default class PageTitleManager {
      * @param pageTitle
      */
     constructor(pageTitle) {
-        console.log('constructor called');
         this.pageTitle = pageTitle;
         this.URL = window.location.href;
         this.siteName = document.querySelector('#site_name').title
 
         onMounted(() => {
-            console.log('on mounted called');
             this.updatePageTitle();
             this.updateBreadCrumb();
             this.updateSroPageTitle();

@@ -1,11 +1,11 @@
 /**
- * Provides the navigation component
- * @author Joseph Pahl phanku@vt.edu
- * @version 1.0.1_089_6309035_2022-10-18_08:35:55
- * @todo Add use of the AppStore object. The global state management.
- * @todo Determine protocol for how to handle permissions in this component.
- * @todo Determine overall quick solution for SSO login process.
- */
+* Provides the navigation component
+* @author Joseph Pahl phanku@vt.edu
+* @version 1.0.1_092_3bf93c5_2022-10-18_12:27:54
+* @todo Add use of the AppStore object. The global state management.
+* @todo Determine protocol for how to handle permissions in this component.
+* @todo Determine overall quick solution for SSO login process.
+*/
 
 <template>
   <!-- Menu item with children example -->
@@ -45,6 +45,9 @@
         <router-link to="/FontAwesome" v-on:click="closeNavigation">Font awesome</router-link>
       </li>
       <li class="nav-item">
+        <router-link to="/StepsExample" v-on:click="closeNavigation">Steps Example</router-link>
+      </li>
+      <li class="nav-item">
         <router-link to="/wysiwyg" v-on:click="closeNavigation">WYSIWYG</router-link>
       </li>
       <li class="nav-item">
@@ -57,12 +60,12 @@
   <li class="nav-item"><div class="link-wrapper"><a href="#" tabindex="-1">Single menu item</a></div></li>
   <li class="nav-item">
     <div class="link-wrapper">
-    <router-link to="/" v-on:click="closeNavigation">Home</router-link>
+      <router-link to="/" v-on:click="closeNavigation">Home</router-link>
     </div>
   </li>
   <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
     <div class="link-wrapper">
-    <router-link to="/ManageUsers" v-on:click="closeNavigation">Manage users</router-link>
+      <router-link to="/ManageUsers" v-on:click="closeNavigation">Manage users</router-link>
     </div>
   </li>
   <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
@@ -77,17 +80,22 @@
   </li>
   <li class="nav-item">
     <div class="link-wrapper">
-    <router-link to="/DatatableBasicExample" v-on:click="closeNavigation">Data table basic example</router-link>
+      <router-link to="/DatatableBasicExample" v-on:click="closeNavigation">Data table basic example</router-link>
     </div>
   </li>
   <li class="nav-item">
     <div class="link-wrapper">
-    <router-link to="/DatatableDynamicColumnsExample" v-on:click="closeNavigation">Data table dynamic columns example</router-link>
+      <router-link to="/DatatableDynamicColumnsExample" v-on:click="closeNavigation">Data table dynamic columns example</router-link>
     </div>
   </li>
   <li class="nav-item">
     <div class="link-wrapper">
-    <router-link to="/FontAwesome" v-on:click="closeNavigation">Font awesome</router-link>
+      <router-link to="/FontAwesome" v-on:click="closeNavigation">Font awesome</router-link>
+    </div>
+  </li>
+  <li class="nav-item">
+    <div class="link-wrapper">
+      <router-link to="/StepsExample" v-on:click="closeNavigation">Steps Example</router-link>
     </div>
   </li>
   <li class="nav-item">
