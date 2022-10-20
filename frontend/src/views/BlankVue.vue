@@ -1,57 +1,69 @@
 /**
-* Provides an example of how to handle forms within Vue.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.1_092_3bf93c5_2022-10-18_12:27:54
+* @version 1.0.1_096_fbacd4d_2022-10-20_14:40:24
 */
 
 <template>
-  <section class="container-fluid">
-    <div class="row">
-      <div class="col-12">
-        <h2>Blank Vue</h2>
-      </div>
+  <div class="row">
+    <div class="col-12">
+      <h2>Blank</h2>
     </div>
-  </section>
+  </div>
+
+  <Dialog v-model:visible="showDialog" header="Search Results" :modal="true">
+
+  </Dialog>
+
+  <Toast position="top-left"/>
 </template>
 
 <script>
-
 // @see https://www.primefaces.org/primevue/tooltip
 import PageTitleManager from "@/composables/PageTitleManager";
+import Toast from "primevue/toast";
+import Dialog from 'primevue/dialog';
 
 export default {
   // Name of the component.
   name: 'BlankVue',
 
-  setup() {
-  },
+  /** Setup **/
+  setup() {},
 
+  /** Created **/
   created() {
     this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
 
-  // Mounting actions.
-  mounted() {
+  /** Mounted **/
+  async mounted() {
+
   },
 
-  // Setting up data points for this component.
+  /** Data **/
   data() {
     return {
-      pageTitle: "Blank Vue",
-      // Determines if the loading overlay is showing.
-      isLoading: false,
+      pageTitle: "Manage trainings",
+      showDialog: false,
     };
   },
 
+  /* Emits */
   emits: {},
-  /*
-   * Registers any Vue directives needed.
-   */
+
+  /* Directives */
   directives: {},
-  // Registering the other components used in this component.
-  components: {},
-  // Methods available in this component.
+
+  /* Components */
+  components: {
+    Toast,
+    Dialog
+  },
+
+  /* Methods */
   methods: {},
+
+  /** Watch **/
   watch: {}
 }
 </script>
@@ -61,13 +73,10 @@ export default {
 
 @import "../assets/scss/hr";
 
-h1 {
+h1, h2 {
   @extend %hr_bottom_1_black;
   margin-bottom: 10px;
 }
 
-.max-width {
-  width: 100%;
-  height: 300px;
-}
 </style>
+
