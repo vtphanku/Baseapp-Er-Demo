@@ -1,6 +1,6 @@
 /**
 * @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.1_097_66f8782_2022-10-21_13:17:47
+* @version 1.0.1_098_2ca01a2_2022-10-21_13:19:33
 */
 
 <template>
@@ -52,7 +52,7 @@ export default {
   props: [],
 
   /* Emits */
-  emits: {},
+  emits: [],
 
   /* Directives */
   directives: {},
