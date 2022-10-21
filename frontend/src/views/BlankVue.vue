@@ -1,6 +1,6 @@
 /**
 * @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.1_096_fbacd4d_2022-10-20_14:40:24
+* @version 1.0.1_097_66f8782_2022-10-21_13:17:47
 */
 
 <template>
@@ -47,6 +47,9 @@ export default {
       showDialog: false,
     };
   },
+
+  /* Props */
+  props: [],
 
   /* Emits */
   emits: {},
