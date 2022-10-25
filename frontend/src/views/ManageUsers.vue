@@ -1,7 +1,7 @@
 /**
 * Provides an example of how to handle forms within Vue.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+* @version 1.0.1_099_8e743e1_2022-10-25_08:00:42
 */
 
 <template>
@@ -21,9 +21,6 @@
                    paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink">
           <template #empty>
             No users found.
-          </template>
-          <template #loading>
-            Loading users. Please wait.
           </template>
           <template #header>
             <div class="table-header flex flex-column md:flex-row justify-content-between flex">
