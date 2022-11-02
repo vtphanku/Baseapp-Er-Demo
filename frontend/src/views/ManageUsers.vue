@@ -1,7 +1,7 @@
 /**
 * Provides an example of how to handle forms within Vue.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.1_099_8e743e1_2022-10-25_08:00:42
+* @version 1.0.1_101_8a756d1_2022-11-02_12:59:52
 */
 
 <template>
@@ -36,7 +36,7 @@
               </span>
             </div>
           </template>
-
+          <Column :rowEditor="true" bodyStyle="text-align:center"></Column>
           <column header="" :sortable="false" class="user_delete_container">
             <template #body="slotProps">
               <button label="Delete" class="p-row-editor-init p-link" type="button" @click="userDeleteConfirm($event)"
@@ -46,7 +46,6 @@
               </button>
             </template>
           </column>
-          <!-- I still question if there is an easier way to leverage vue on this front other than handling column defs. -->
           <Column field="id" header="ID" :sortable="true"></Column>
           <Column field="pid" header="PID" :sortable="true">
             <template #editor="{ data, field }">
@@ -96,14 +95,14 @@
               {{formatProperty(slotProps.data.updated_by)}}
             </template>
           </Column>
-          <Column :rowEditor="true" style="width:10%; min-width:8rem" bodyStyle="text-align:center"></Column>
+
         </DataTable>
       </div>
     </div>
   </section>
 
-  <!-- Sadly I am a fan of the dirty state.  -->
-  <Dialog v-model:visible="createUserDialog" :style="{width: '450px'}" header="New User" :modal="true" class="p-fluid"
+  <Dialog v-model:visible="createUserDialog"  header="New User" :modal="true" class="p-fluid"
+          :breakpoints="dialogBreakpoints"
           @closed="v$.$reset()">
     <div class="p-fluid grid p-3">
       <div class="field col-12">
@@ -161,20 +160,13 @@
 
 <script>
 
-// It needs to be clear to the end devs what packages are being used and why. Better docs needed.
 import UsersService from "@/services/UsersService";
 import UserGroupsService from "@/services/UserGroupsService";
 import {AppState} from "@/state/AppState";
-
-// @see https://vuelidate-next.netlify.app/
 import useVuelidate from '@vuelidate/core';
 import {required, helpers} from '@vuelidate/validators';
-
-// @see https://www.primefaces.org/primevue/#/datatable
-// @see https://www.primefaces.org/primevue/#/datatable/dynamiccolumns
 import DataTable from 'primevue/datatable';
 import {FilterMatchMode} from 'primevue/api';
-
 import Toast from 'primevue/toast';
 import ConfirmPopup from 'primevue/confirmpopup';
 import Column from 'primevue/column';
@@ -182,8 +174,7 @@ import Dropdown from 'primevue/dropdown';
 import Dialog from 'primevue/dialog';
 import InputText from 'primevue/inputtext';
 import {formatCI4Timestamps, formatNA} from "@/composables/CI4Converters";
-
-// Importing the SALoadingOverlay component.
+import PageTitleManager from "@/composables/PageTitleManager";
 
 /**
  * Provides the manage users view.
@@ -215,6 +206,8 @@ export default {
   data() {
     // noinspection JSUnresolvedVariable
     return {
+      pageTitle: "Manage Users",
+      pageTitleManager: null,
       // Variable for holding the rows being edited.
       editingRows: [],
       // Fetching the current user's ID from the app state.
@@ -252,6 +245,12 @@ export default {
       },
       // Determines if the datatable loader is showing.
       dataTableLoading: true,
+      // Denotes the dialog breakpoints.
+      dialogBreakpoints: {
+        '7680px': '50vw',
+        '1920px': '50vw',
+        '768px': '95vw',
+      },
     };
   },
   /**
@@ -276,6 +275,7 @@ export default {
     this.usersService = new UsersService();
     // Establishing the user groups service.
     this.userGroupsService = new UserGroupsService();
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
   /**
    * Provides the validation rules for Vuelidate for the create user form.
