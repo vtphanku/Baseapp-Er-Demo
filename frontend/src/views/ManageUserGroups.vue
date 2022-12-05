@@ -1,13 +1,18 @@
 /**
 * Interface for managing user group permissions.
 * @author Matthew Martin - matthewmartin@vt.edu
-* @version 1.0.1_089_6309035_2022-10-18_08:35:55
+* @version 1.0.1_104_fd8602e_2022-12-05_11:07:27
 */
 
 <template>
   <SALoadingOverlay v-show="isLoading"></SALoadingOverlay>
 
   <section class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <h1>Manage user groups</h1>
+      </div>
+    </div>
     <div class="row">
       <div class="col-12">
         <Card>

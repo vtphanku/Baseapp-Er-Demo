@@ -1,14 +1,14 @@
 /**
 * Provides an example of how to handle forms within Vue.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.1_101_8a756d1_2022-11-02_12:59:52
+* @version 1.0.1_104_fd8602e_2022-12-05_11:07:27
 */
 
 <template>
   <section class="container-fluid">
     <div class="row">
       <div class="col-12">
-        <h1>Manage Users</h1>
+        <h1>Manage users</h1>
       </div>
     </div>
     <div class="row">
