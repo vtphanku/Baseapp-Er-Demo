@@ -1,7 +1,7 @@
 /**
  * Provides code to manage the page title via SPA methods.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 1.0.1_092_3bf93c5_2022-10-18_12:27:54
+ * @version 1.0.1_106_5c7b377_2022-12-07_15:05:42
  */
 
 // Importing templating from lodash.
@@ -27,7 +27,6 @@ const sroTemplate = '<h1 class="sr-only vt-page-title" id="sr_only_page_title"><
  * Handles the page title for the application.
  */
 export default class PageTitleManager {
-
     siteName = '';
     URL = '';
     pageTitle = '';
@@ -46,6 +45,17 @@ export default class PageTitleManager {
             this.updateBreadCrumb();
             this.updateSroPageTitle();
         });
+    }
+
+    /**
+     * Provides a method for updating the page title after the component has been mounted.
+     * @param title The page title.
+     */
+    setPageTitle(title) {
+        this.pageTitle = title;
+        this.updatePageTitle();
+        this.updateBreadCrumb();
+        this.updateSroPageTitle();
     }
 
     /**
