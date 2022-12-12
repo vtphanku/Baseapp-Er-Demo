@@ -12,7 +12,7 @@ use InvalidArgumentException;
 /**
  * Provides a set of functions to validate common parameters.
  * @author Joseph Pahl <phanku@vt.edu>
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.0.1_107_90916ae_2022-12-12_13:41:36
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -90,7 +90,6 @@ trait ParameterValidationTrait
         //ldap will bind anonymously, make sure we have some credentials
         $ldap = ldap_connect($host);
         ldap_set_option($ldap, LDAP_OPT_PROTOCOL_VERSION, 3);
-        ldap_start_tls($ldap);
 
         if (isset($ldap) && $ldap != '')
         {
