@@ -6,4 +6,6 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'Config\\' => array($baseDir . '/../app/Config', $baseDir . '/app/Config'),
+    'App\\' => array($baseDir . '/../app', $baseDir . '/app'),
 );
