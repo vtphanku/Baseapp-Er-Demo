@@ -14,10 +14,10 @@ This description should be replaced by a description
 
 ### Deployment locations
 
-| Environment       | URL |
-|-------------------|-----|
-| Production        | TBD |
-| Staging           | TBD |
+| Environment | URL |
+|-------------|-----|
+| Production  | TBD |
+| Staging     | TBD |
 
 ## Contacts
 
@@ -42,6 +42,7 @@ git submodule update --init --recursive --remote
 ```
 
 Auto version for files.
+
 ```bash
 git config core.hooksPath ./.githooks
 ```
@@ -49,6 +50,7 @@ git config core.hooksPath ./.githooks
 Review the [CIDSAF documentation] for information and usage.
 
 ## Changelog (Updated 2023-1-19)
+
 [Changelog](./Changelog.md)
 
 ## Topics
@@ -100,4 +102,5 @@ Review the [CIDSAF documentation] for information and usage.
 [Tengine]: <https://github.com/vtstudentaffairs/DSA-Tengine>
 
 [CIDSAF]: <https://code.vt.edu/VTStudentAffairs/CIDSAF>
+
 [CIDSAF documentation]: <https://code.vt.edu/VTStudentAffairs/CIDSAF/-/blob/master/README.md>

@@ -3,7 +3,7 @@
         <div class="col-12">Form send example</div>
     </div>
     <form class="row" method="POST" action="<?= site_url('/SendEmail') ?>">
-        <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>" />
+        <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>"/>
         <div class="col-12">
             <div class="row">
                 <div class="col-12">

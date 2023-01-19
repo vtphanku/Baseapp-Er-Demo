@@ -8,4 +8,4 @@
  * @noinspection PhpUndefinedVariableInspection
  */
 ?>
-<link href="<?= $link ?>" rel="stylesheet" />
+<link href="<?= $link ?>" rel="stylesheet"/>

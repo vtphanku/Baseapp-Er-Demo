@@ -47,8 +47,7 @@ trait EnvironmentTrait
     {
         $pid = env('cas.developer.pid', NULL);
 
-        if (empty($pid))
-        {
+        if (empty($pid)) {
             throw new RuntimeException(lang('exception.runtime.developer.pid'), RUNTIME_EXCEPTION);
         }
 

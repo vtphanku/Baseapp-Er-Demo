@@ -23,7 +23,7 @@ use Config\SEO;
 use Config\Services;
 use Config\View;
 
-if (! function_exists('baseView')) {
+if (!function_exists('baseView')) {
     /**
      * Grabs the current RendererInterface-compatible class
      * and tells it to render the specified view. Simply provides
@@ -41,7 +41,7 @@ if (! function_exists('baseView')) {
     }
 }
 
-if (! function_exists('frameWorkView')) {
+if (!function_exists('frameWorkView')) {
     /**
      * Grabs the current RendererInterface-compatible class
      * and tells it to render the specified view. Simply provides
@@ -60,7 +60,7 @@ if (! function_exists('frameWorkView')) {
         $saveData = config(View::class)->saveData;
 
         if (array_key_exists('saveData', $options)) {
-            $saveData = (bool) $options['saveData'];
+            $saveData = (bool)$options['saveData'];
             unset($options['saveData']);
         }
 
@@ -68,7 +68,7 @@ if (! function_exists('frameWorkView')) {
     }
 }
 
-if (! function_exists('accessDenied')) {
+if (!function_exists('accessDenied')) {
     /**
      * Sets the status code and body of the provided response to access denied.
      * @param ResponseInterface $response The response interface.

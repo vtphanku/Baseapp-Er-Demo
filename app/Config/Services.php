@@ -42,7 +42,7 @@ class Services extends BaseService
     //Use with $emailer = service('SAEmail');
     public static function SAEmail($getShared = false)
     {
-        if (! $getShared) {
+        if (!$getShared) {
             /** @noinspection PhpFullyQualifiedNameUsageInspection */
             return new \App\Services\SAEmail();
         }
@@ -54,7 +54,7 @@ class Services extends BaseService
     //Use with $emailer = service('SAEmail');
     public static function FrameWorkView($getShared = false)
     {
-        if (! $getShared) {
+        if (!$getShared) {
             /** @noinspection PhpFullyQualifiedNameUsageInspection */
             return new \App\Services\FrameWorkView();
         }
@@ -81,7 +81,7 @@ class Services extends BaseService
 
         if ($driverName === DatabaseHandler::class) {
             $DBGroup = $config->sessionDBGroup ?? config(Database::class)->defaultGroup;
-            $db      = Database::connect($DBGroup);
+            $db = Database::connect($DBGroup);
 
             $driver = $db->getPlatform();
 

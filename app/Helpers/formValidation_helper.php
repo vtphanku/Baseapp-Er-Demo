@@ -7,7 +7,7 @@
  * @copyright Virginia Tech, All Rights Reserved.
  */
 
-if (! function_exists('isInvalid')) {
+if (!function_exists('isInvalid')) {
     /**
      * @param bool $field
      * @return string

@@ -1,7 +1,9 @@
 <?php
 /**
  * Login
+ * @noinspection PhpMultipleClassDeclarationsInspection
  */
+
 namespace App\Controllers;
 
 use App\Controllers\Abstracted\SAITController;

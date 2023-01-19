@@ -119,6 +119,80 @@ class QRCode
     } // End __construct
 
     /**
+     * Sets the file system location where the generated QR code image should be placed.
+     * @param string $imageWritePath The image write path.
+     * @throws InvalidArgumentException If the image write path is invalid.
+     */
+    public function setImageWritePath(string $imageWritePath = ''): void
+    {
+        if (empty($imageWritePath)) {
+            $this->logMessage('Invalid write path provided for QR code generation.', LOG_LEVEL_CRITICAL);
+            throw new InvalidArgumentException('Invalid write path provided for QR code generation.',
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+
+        $calculatedImagePath = realpath($imageWritePath);
+
+        // Determining if the image write path actually exists.
+        if ($calculatedImagePath === FALSE) {
+            // The image write path does not actually exist.
+            $this->logMessage('The QR code image write path does not exist.', LOG_LEVEL_WARNING);
+            throw new InvalidArgumentException('The QR code image write path does not exist.',
+                RUNTIME_EXCEPTION);
+        }
+
+        $this->imageWritePath = $imageWritePath;
+        $this->calculatedImagePath = $imageWritePath . DIRECTORY_SEPARATOR;
+    } // End generateQRCode
+
+    /**
+     * Sets the logo that should be used within the generated QR code.
+     * @param string $imageLogoFile The logo.
+     * @throws InvalidArgumentException If the specified logo path is invalid.
+     */
+    public function setImageLogoFile(string $imageLogoFile = ''): void
+    {
+        if (empty($imageLogoFile)) {
+            $this->logMessage('Invalid image logo file provided for QR code generation.', LOG_LEVEL_CRITICAL);
+            throw new InvalidArgumentException('Invalid image logo file provided for QR code generation.',
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+
+        $calculatedLogoPath = realpath($imageLogoFile);
+
+        // Determining if the image write path actually exists.
+        if ($calculatedLogoPath === FALSE) {
+            // The image write path does not actually exist.
+            $this->logMessage('The provided logo path is invalid.', LOG_LEVEL_WARNING);
+            throw new InvalidArgumentException('The provided logo path is invalid.',
+                RUNTIME_EXCEPTION);
+        }
+
+        $this->imageLogoFile = $imageLogoFile;
+        $this->calculatedLogoPath = $calculatedLogoPath;
+        $this->setUseImageLogo(TRUE);
+    } // End errorCorrectionLevelFactory
+
+    /**
+     * Determines if the image logo should be used within the generated QR code.
+     * @param bool $useImageLogo Uses the image logo if true.
+     * @throws RuntimeException If the logo file is indicated to be used but no logo path was provided.
+     */
+    public function setUseImageLogo(bool $useImageLogo): void
+    {
+        if ($useImageLogo && empty($this->calculatedLogoPath)) {
+            $this->logMessage('QR code image logo was indicated to be used but no logo path was provided.',
+                LOG_LEVEL_CRITICAL);
+            throw new RuntimeException(
+                'QR code image logo was indicated to be used but no logo path was provided.',
+                RUNTIME_EXCEPTION
+            );
+        }
+
+        $this->useImageLogo = $useImageLogo;
+    } // End setImageWidth
+
+    /**
      * Generates a QR code and returns the file path to the generated file.
      * @param string $data The data to be stored in the generated QR code.
      * @param string $fileName The name of the generated QR code file.
@@ -189,277 +263,7 @@ class QRCode
         }
 
         return $this->calculatedImagePath . $fileName;
-    } // End generateQRCode
-
-    /**
-     * Returns an error correction level object.
-     * @param string $errorCorrectionLevel The error correction level to return.
-     * @return ErrorCorrectionLevelHigh|ErrorCorrectionLevelLow|ErrorCorrectionLevelMedium|ErrorCorrectionLevelQuartile
-     * @throws InvalidArgumentException If an invalid error correction level is provided.
-     */
-    private function errorCorrectionLevelFactory(string $errorCorrectionLevel = '')
-    {
-        switch ($errorCorrectionLevel) {
-            case self::IMAGE_ERROR_CORRECTION_LEVELS[0]:
-                return new ErrorCorrectionLevelHigh();
-
-            case self::IMAGE_ERROR_CORRECTION_LEVELS[1]:
-                return new ErrorCorrectionLevelMedium();
-
-            case self::IMAGE_ERROR_CORRECTION_LEVELS[2]:
-                return new ErrorCorrectionLevelLow();
-
-            case self::IMAGE_ERROR_CORRECTION_LEVELS[3]:
-                return new ErrorCorrectionLevelQuartile();
-
-            default:
-                $this->logMessage("An invalid QR code error correction level was provided.",
-                    LOG_LEVEL_CRITICAL);
-
-                throw new InvalidArgumentException("An invalid QR code error correction level was provided.",
-                    RUNTIME_EXCEPTION);
-        }
-    } // End errorCorrectionLevelFactory
-
-    /**
-     * Sets the width, in pixels, for the generated QR code image.
-     * @param int $imageWidth The image width in pixels.
-     * @throws InvalidArgumentException If the width is invalid.
-     * @noinspection PhpUnused
-     */
-    public function setImageWidth(int $imageWidth): void
-    {
-        if ($imageWidth <= 0) {
-            $this->logMessage('Invalid image width provided.', LOG_LEVEL_CRITICAL);
-            throw new InvalidArgumentException("Invalid image width provided.",
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-
-        $this->imageWidth = $imageWidth;
-    } // End setImageWidth
-
-    /**
-     * Sets the margin, in pixels, for the generated QR code image.
-     * @param int $imageMargin The image margin in pixels.
-     * @throws InvalidArgumentException If the margin is invalid.
-     * @noinspection PhpUnused
-     */
-    public function setImageMargin(int $imageMargin): void
-    {
-        if ($imageMargin <= 0) {
-            $this->logMessage('Invalid image margin provided.', LOG_LEVEL_CRITICAL);
-            throw new InvalidArgumentException("Invalid image margin provided.",
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-
-        $this->imageMargin = $imageMargin;
     } // End setImageMargin
-
-    /**
-     * Sets the encoding of the label.
-     * @param string $encoding The label encoding.
-     * @noinspection PhpUnused
-     */
-    public function setEncoding(string $encoding): void
-    {
-        $this->encoding = $encoding;
-    } // End setEncoding
-
-    /**
-     * Sets the logo that should be used within the generated QR code.
-     * @param string $imageLogoFile The logo.
-     * @throws InvalidArgumentException If the specified logo path is invalid.
-     */
-    public function setImageLogoFile(string $imageLogoFile = ''): void
-    {
-        if (empty($imageLogoFile)) {
-            $this->logMessage('Invalid image logo file provided for QR code generation.', LOG_LEVEL_CRITICAL);
-            throw new InvalidArgumentException('Invalid image logo file provided for QR code generation.',
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-
-        $calculatedLogoPath = realpath($imageLogoFile);
-
-        // Determining if the image write path actually exists.
-        if ($calculatedLogoPath === FALSE) {
-            // The image write path does not actually exist.
-            $this->logMessage('The provided logo path is invalid.', LOG_LEVEL_WARNING);
-            throw new InvalidArgumentException('The provided logo path is invalid.',
-                RUNTIME_EXCEPTION);
-        }
-
-        $this->imageLogoFile = $imageLogoFile;
-        $this->calculatedLogoPath = $calculatedLogoPath;
-        $this->setUseImageLogo(TRUE);
-    } // End setImageLogoFile
-
-    /**
-     * Sets the error correction level that should be used when generating the QR code image.
-     * @param string $errorCorrectionLevel The error correction level.
-     * @throws InvalidArgumentException If the specified error correction level is invalid.
-     * @noinspection PhpUnused
-     */
-    public function setErrorCorrectionLevel(string $errorCorrectionLevel): void
-    {
-        if (!in_array($errorCorrectionLevel, self::IMAGE_ERROR_CORRECTION_LEVELS)) {
-            $this->logMessage('Invalid error correction level was provided.', LOG_LEVEL_CRITICAL);
-            throw new InvalidArgumentException("Invalid error correction level was provided.",
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-
-        $this->errorCorrectionLevel = $errorCorrectionLevel;
-    } // End setErrorCorrectionLevel
-
-    /**
-     * Sets the file system location where the generated QR code image should be placed.
-     * @param string $imageWritePath The image write path.
-     * @throws InvalidArgumentException If the image write path is invalid.
-     */
-    public function setImageWritePath(string $imageWritePath = ''): void
-    {
-        if (empty($imageWritePath)) {
-            $this->logMessage('Invalid write path provided for QR code generation.', LOG_LEVEL_CRITICAL);
-            throw new InvalidArgumentException('Invalid write path provided for QR code generation.',
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-
-        $calculatedImagePath = realpath($imageWritePath);
-
-        // Determining if the image write path actually exists.
-        if ($calculatedImagePath === FALSE) {
-            // The image write path does not actually exist.
-            $this->logMessage('The QR code image write path does not exist.', LOG_LEVEL_WARNING);
-            throw new InvalidArgumentException('The QR code image write path does not exist.',
-                RUNTIME_EXCEPTION);
-        }
-
-        $this->imageWritePath = $imageWritePath;
-        $this->calculatedImagePath = $imageWritePath . DIRECTORY_SEPARATOR;
-    }
-
-    /**
-     * Determines if the image logo should be used within the generated QR code.
-     * @param bool $useImageLogo Uses the image logo if true.
-     * @throws RuntimeException If the logo file is indicated to be used but no logo path was provided.
-     */
-    public function setUseImageLogo(bool $useImageLogo): void
-    {
-        if ($useImageLogo && empty($this->calculatedLogoPath)) {
-            $this->logMessage('QR code image logo was indicated to be used but no logo path was provided.',
-                LOG_LEVEL_CRITICAL);
-            throw new RuntimeException(
-                'QR code image logo was indicated to be used but no logo path was provided.',
-                RUNTIME_EXCEPTION
-            );
-        }
-
-        $this->useImageLogo = $useImageLogo;
-    } // End setUseImageLogo
-
-    /**
-     * Sets the image label to be used in the generated QR code.
-     * @param string $imageLabel The image label.
-     * @throws InvalidArgumentException If an invalid image label is provided.
-     * @noinspection PhpUnused
-     */
-    public function setImageLabel(string $imageLabel = ''): void
-    {
-        if (empty($imageLabel)) {
-            $this->logMessage('Invalid image label provided', LOG_LEVEL_CRITICAL);
-            throw new InvalidArgumentException('Invalid image label provided.',
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-
-        $this->useImageLabel = TRUE;
-        $this->imageLabel = $imageLabel;
-    } // End setImageLabel
-
-    /**
-     * Determines if the image label will be used.
-     * @param bool $useImageLabel The image label will be used if TRUE.
-     * @throws RuntimeException If the image label was indicated to be used but no label was provided.
-     * @noinspection PhpUnused
-     */
-    public function setUseImageLabel(bool $useImageLabel): void
-    {
-        if ($useImageLabel && empty($this->imageLabel)) {
-            $this->logMessage('QR code image label was indicated to be used but no label was provided.',
-                LOG_LEVEL_CRITICAL);
-            throw new RuntimeException(
-                'QR code image label was indicated to be used but no label was provided.',
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-
-        $this->useImageLabel = $useImageLabel;
-    } // End setUseImageLabel
-
-    /**
-     * Sets the width of the image logo in pixels.
-     * @param int $imageLogoWidth The width of the logo in pixels.
-     * @throws InvalidArgumentException If the logo width is invalid.
-     * @noinspection PhpUnused
-     */
-    public function setImageLogoWidth(int $imageLogoWidth): void
-    {
-        if ($imageLogoWidth <= 0) {
-            $this->logMessage("An invalid image logo with was provided.", LOG_LEVEL_CRITICAL);
-            throw new InvalidArgumentException("An invalid image logo width was provided.",
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-        $this->imageLogoWidth = $imageLogoWidth;
-    } // End setImageWritePath
-
-    /**
-     * Sets the color, via RGB, to be used on the image label.
-     * Requirements:
-     *      $red: > 0 && < 256
-     *      $green: > 0 && < 256
-     *      $blue: > 0 && < 256
-     * @param int $red The red value.
-     * @param int $green The green value.
-     * @param int $blue The blue value.
-     * @return void
-     * @throws InvalidArgumentException If the red, green, or blue value is invalid.
-     * @noinspection PhpUnused
-     */
-    public function setLabelColor(int $red = 0, int $green = 0, int $blue = 0)
-    {
-        if (!$this->validateColorLevels($red, $green, $blue)) {
-            $this->logMessage("Invalid color integer provided.", LOG_LEVEL_CRITICAL);
-            throw new InvalidArgumentException("Invalid color integer provided.",
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-
-        $this->imageLabelRedLevel = $red;
-        $this->imageLabelGreenLevel = $green;
-        $this->imageLabelBlueLevel = $blue;
-    } // End setLabelColor
-
-    /**
-     * Sets the foreground image color, via RGB, to be used on the QR code image.
-     * Requirements:
-     *      $red: > 0 && < 256
-     *      $green: > 0 && < 256
-     *      $blue: > 0 && < 256
-     * @param int $red The red value.
-     * @param int $green The green value.
-     * @param int $blue The blue value.
-     * @return void
-     * @throws InvalidArgumentException If the red, green, or blue value is invalid.
-     * @noinspection PhpUnused
-     */
-    public function setForegroundColor(int $red = 0, int $green = 0, int $blue = 0)
-    {
-        if (!$this->validateColorLevels($red, $green, $blue)) {
-            $this->logMessage("Invalid color integer provided.", LOG_LEVEL_CRITICAL);
-            throw new InvalidArgumentException("Invalid color integer provided.",
-                INVALID_ARGUMENT_EXCEPTION);
-        }
-
-        $this->imageForegroundRedLevel = $red;
-        $this->imageForegroundGreenLevel = $green;
-        $this->imageForegroundBlueLevel = $blue;
-    } // End setForegroundColor
 
     /**
      * Sets the foreground image color, via RGB, to be used on the QR code image.
@@ -485,7 +289,7 @@ class QRCode
         $this->imageForegroundRedLevel = $red;
         $this->imageForegroundGreenLevel = $green;
         $this->imageForegroundBlueLevel = $blue;
-    } // End setBackgroundColor
+    } // End setEncoding
 
     /**
      * Returns true if, and only if, the all the specified color values are valid.
@@ -501,6 +305,202 @@ class QRCode
         }
 
         return TRUE;
+    } // End setImageLogoFile
+
+    /**
+     * Sets the foreground image color, via RGB, to be used on the QR code image.
+     * Requirements:
+     *      $red: > 0 && < 256
+     *      $green: > 0 && < 256
+     *      $blue: > 0 && < 256
+     * @param int $red The red value.
+     * @param int $green The green value.
+     * @param int $blue The blue value.
+     * @return void
+     * @throws InvalidArgumentException If the red, green, or blue value is invalid.
+     * @noinspection PhpUnused
+     */
+    public function setForegroundColor(int $red = 0, int $green = 0, int $blue = 0)
+    {
+        if (!$this->validateColorLevels($red, $green, $blue)) {
+            $this->logMessage("Invalid color integer provided.", LOG_LEVEL_CRITICAL);
+            throw new InvalidArgumentException("Invalid color integer provided.",
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+
+        $this->imageForegroundRedLevel = $red;
+        $this->imageForegroundGreenLevel = $green;
+        $this->imageForegroundBlueLevel = $blue;
+    } // End setErrorCorrectionLevel
+
+    /**
+     * Sets the error correction level that should be used when generating the QR code image.
+     * @param string $errorCorrectionLevel The error correction level.
+     * @throws InvalidArgumentException If the specified error correction level is invalid.
+     * @noinspection PhpUnused
+     */
+    public function setErrorCorrectionLevel(string $errorCorrectionLevel): void
+    {
+        if (!in_array($errorCorrectionLevel, self::IMAGE_ERROR_CORRECTION_LEVELS)) {
+            $this->logMessage('Invalid error correction level was provided.', LOG_LEVEL_CRITICAL);
+            throw new InvalidArgumentException("Invalid error correction level was provided.",
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+
+        $this->errorCorrectionLevel = $errorCorrectionLevel;
+    }
+
+    /**
+     * Sets the encoding of the label.
+     * @param string $encoding The label encoding.
+     * @noinspection PhpUnused
+     */
+    public function setEncoding(string $encoding): void
+    {
+        $this->encoding = $encoding;
+    } // End setUseImageLogo
+
+    /**
+     * Returns an error correction level object.
+     * @param string $errorCorrectionLevel The error correction level to return.
+     * @return ErrorCorrectionLevelHigh|ErrorCorrectionLevelLow|ErrorCorrectionLevelMedium|ErrorCorrectionLevelQuartile
+     * @throws InvalidArgumentException If an invalid error correction level is provided.
+     */
+    private function errorCorrectionLevelFactory(string $errorCorrectionLevel = '')
+    {
+        switch($errorCorrectionLevel) {
+            case self::IMAGE_ERROR_CORRECTION_LEVELS[0]:
+                return new ErrorCorrectionLevelHigh();
+
+            case self::IMAGE_ERROR_CORRECTION_LEVELS[1]:
+                return new ErrorCorrectionLevelMedium();
+
+            case self::IMAGE_ERROR_CORRECTION_LEVELS[2]:
+                return new ErrorCorrectionLevelLow();
+
+            case self::IMAGE_ERROR_CORRECTION_LEVELS[3]:
+                return new ErrorCorrectionLevelQuartile();
+
+            default:
+                $this->logMessage("An invalid QR code error correction level was provided.",
+                    LOG_LEVEL_CRITICAL);
+
+                throw new InvalidArgumentException("An invalid QR code error correction level was provided.",
+                    RUNTIME_EXCEPTION);
+        }
+    } // End setImageLabel
+
+    /**
+     * Sets the width, in pixels, for the generated QR code image.
+     * @param int $imageWidth The image width in pixels.
+     * @throws InvalidArgumentException If the width is invalid.
+     * @noinspection PhpUnused
+     */
+    public function setImageWidth(int $imageWidth): void
+    {
+        if ($imageWidth <= 0) {
+            $this->logMessage('Invalid image width provided.', LOG_LEVEL_CRITICAL);
+            throw new InvalidArgumentException("Invalid image width provided.",
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+
+        $this->imageWidth = $imageWidth;
+    } // End setUseImageLabel
+
+    /**
+     * Sets the margin, in pixels, for the generated QR code image.
+     * @param int $imageMargin The image margin in pixels.
+     * @throws InvalidArgumentException If the margin is invalid.
+     * @noinspection PhpUnused
+     */
+    public function setImageMargin(int $imageMargin): void
+    {
+        if ($imageMargin <= 0) {
+            $this->logMessage('Invalid image margin provided.', LOG_LEVEL_CRITICAL);
+            throw new InvalidArgumentException("Invalid image margin provided.",
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+
+        $this->imageMargin = $imageMargin;
+    } // End setImageWritePath
+
+    /**
+     * Sets the image label to be used in the generated QR code.
+     * @param string $imageLabel The image label.
+     * @throws InvalidArgumentException If an invalid image label is provided.
+     * @noinspection PhpUnused
+     */
+    public function setImageLabel(string $imageLabel = ''): void
+    {
+        if (empty($imageLabel)) {
+            $this->logMessage('Invalid image label provided', LOG_LEVEL_CRITICAL);
+            throw new InvalidArgumentException('Invalid image label provided.',
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+
+        $this->useImageLabel = TRUE;
+        $this->imageLabel = $imageLabel;
+    } // End setLabelColor
+
+    /**
+     * Determines if the image label will be used.
+     * @param bool $useImageLabel The image label will be used if TRUE.
+     * @throws RuntimeException If the image label was indicated to be used but no label was provided.
+     * @noinspection PhpUnused
+     */
+    public function setUseImageLabel(bool $useImageLabel): void
+    {
+        if ($useImageLabel && empty($this->imageLabel)) {
+            $this->logMessage('QR code image label was indicated to be used but no label was provided.',
+                LOG_LEVEL_CRITICAL);
+            throw new RuntimeException(
+                'QR code image label was indicated to be used but no label was provided.',
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+
+        $this->useImageLabel = $useImageLabel;
+    } // End setForegroundColor
+
+    /**
+     * Sets the width of the image logo in pixels.
+     * @param int $imageLogoWidth The width of the logo in pixels.
+     * @throws InvalidArgumentException If the logo width is invalid.
+     * @noinspection PhpUnused
+     */
+    public function setImageLogoWidth(int $imageLogoWidth): void
+    {
+        if ($imageLogoWidth <= 0) {
+            $this->logMessage("An invalid image logo with was provided.", LOG_LEVEL_CRITICAL);
+            throw new InvalidArgumentException("An invalid image logo width was provided.",
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+        $this->imageLogoWidth = $imageLogoWidth;
+    } // End setBackgroundColor
+
+    /**
+     * Sets the color, via RGB, to be used on the image label.
+     * Requirements:
+     *      $red: > 0 && < 256
+     *      $green: > 0 && < 256
+     *      $blue: > 0 && < 256
+     * @param int $red The red value.
+     * @param int $green The green value.
+     * @param int $blue The blue value.
+     * @return void
+     * @throws InvalidArgumentException If the red, green, or blue value is invalid.
+     * @noinspection PhpUnused
+     */
+    public function setLabelColor(int $red = 0, int $green = 0, int $blue = 0)
+    {
+        if (!$this->validateColorLevels($red, $green, $blue)) {
+            $this->logMessage("Invalid color integer provided.", LOG_LEVEL_CRITICAL);
+            throw new InvalidArgumentException("Invalid color integer provided.",
+                INVALID_ARGUMENT_EXCEPTION);
+        }
+
+        $this->imageLabelRedLevel = $red;
+        $this->imageLabelGreenLevel = $green;
+        $this->imageLabelBlueLevel = $blue;
     } // End validateColorLevels
 } // End QRCode
 

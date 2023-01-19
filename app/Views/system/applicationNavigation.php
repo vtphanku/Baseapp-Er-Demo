@@ -43,7 +43,7 @@
     <!-- Single menu item example -->
     <li class="nav-item">
         <div class="link-wrapper">
-            <a href="<?= site_url('Logout')?>" tabindex="-1">Logout</a>
+            <a href="<?= site_url('Logout') ?>" tabindex="-1">Logout</a>
         </div>
     </li>
 </ul>

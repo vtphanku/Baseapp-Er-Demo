@@ -44,7 +44,7 @@ class Autoload extends AutoloadConfig
             APPPATH, // For custom app namespace
             ROOTPATH . 'CIDSAF/app/'
         ],
-        'Config'      => [
+        'Config' => [
             APPPATH . 'Config',
             ROOTPATH . 'CIDSAF/app/'
         ],

@@ -32,15 +32,6 @@ class Analytics extends BaseConfig
     private string $measurementID = '';
 
     /**
-     * Returns true if the analytics should be active in the application.
-     * @return bool True if the analytics should be active.
-     */
-    public function isActive(): bool
-    {
-        return $this->is_environment_production() && !empty($this->measurementID);
-    } // End active
-
-    /**
      * Returns the analytics render if the analytics is considered to be active.
      * @return string The analytics render.
      */
@@ -59,5 +50,14 @@ class Analytics extends BaseConfig
         }
 
         return view(self::GOOGLE_ANALYTICS_VIEW, $data);
+    } // End active
+
+    /**
+     * Returns true if the analytics should be active in the application.
+     * @return bool True if the analytics should be active.
+     */
+    public function isActive(): bool
+    {
+        return $this->is_environment_production() && !empty($this->measurementID);
     } // End getAnalyticsRender
 } // End Analytics

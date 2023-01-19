@@ -12,12 +12,12 @@
     </style>
 </head>
 <body>
-<?php foreach ($errors as $error): ?>
+<?php foreach($errors as $error): ?>
     <li><?= esc($error) ?></li>
 <?php endforeach ?>
 <div class="container mt-5">
-    <form method="post" action="<?php echo site_url('FileUpload/upload');?>" enctype="multipart/form-data">
-        <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>" />
+    <form method="post" action="<?php echo site_url('FileUpload/upload'); ?>" enctype="multipart/form-data">
+        <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>"/>
         <div class="form-group">
             <label>Avatar</label>
             <input type="file" name="userfile" class="form-control">
