@@ -1,14 +1,9 @@
 <?php
-/**
- * Provides the view configurations.
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
- * @package App\Config
- * @noinspection PhpMultipleClassDeclarationsInspection
- */
 
 namespace Config;
 
 use CodeIgniter\Config\View as BaseView;
+use CodeIgniter\View\ViewDecoratorInterface;
 
 class View extends BaseView
 {
@@ -47,4 +42,15 @@ class View extends BaseView
      * @var array
      */
     public $plugins = [];
+
+    /**
+     * View Decorators are class methods that will be run in sequence to
+     * have a chance to alter the generated output just prior to caching
+     * the results.
+     *
+     * All classes must implement CodeIgniter\View\ViewDecoratorInterface
+     *
+     * @var class-string<ViewDecoratorInterface>[]
+     */
+    public array $decorators = [];
 }

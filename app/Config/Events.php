@@ -1,11 +1,4 @@
 <?php
-/**
- * Provides the events configuration.
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
- * @package App\Config
- * @noinspection PhpMultipleClassDeclarationsInspection
- * @noinspection DuplicatedCode
- */
 
 namespace Config;
 
@@ -39,9 +32,7 @@ Events::on('pre_system', static function () {
             ob_end_flush();
         }
 
-        ob_start(static function ($buffer) {
-            return $buffer;
-        });
+        ob_start(static fn ($buffer) => $buffer);
     }
 
     /*

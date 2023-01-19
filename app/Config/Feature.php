@@ -1,12 +1,4 @@
 <?php
-/**
- * Provides the features configurations.
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
- * @package App\Config
- * @noinspection PhpMultipleClassDeclarationsInspection
- * @noinspection PhpUnused
- * @noinspection PhpMissingFieldTypeInspection
- */
 
 namespace Config;
 
@@ -18,7 +10,7 @@ use CodeIgniter\Config\BaseConfig;
 class Feature extends BaseConfig
 {
     /**
-     * Enable multiple filters for a route or not
+     * Enable multiple filters for a route or not.
      *
      * If you enable this:
      *   - CodeIgniter\CodeIgniter::handleRequest() uses:
@@ -28,8 +20,11 @@ class Feature extends BaseConfig
      *   - CodeIgniter\Router\Router::handle() uses:
      *     - property $filtersInfo, instead of $filterInfo
      *     - CodeIgniter\Router\RouteCollection::getFiltersForRoute(), instead of getFilterForRoute()
-     *
-     * @var bool
      */
-    public $multipleFilters = false;
+    public bool $multipleFilters = false;
+
+    /**
+     * Use improved new auto routing instead of the default legacy version.
+     */
+    public bool $autoRoutesImproved = false;
 }

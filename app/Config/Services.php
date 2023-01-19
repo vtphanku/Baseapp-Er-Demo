@@ -1,21 +1,16 @@
 <?php
 /**
- * Provides the services configurations.
- * @version 1.0.0_067_7063974_2022-07-18_15:26:26
- * @package App\Config
  * @noinspection PhpMultipleClassDeclarationsInspection
- * @noinspection PhpUnused
  */
 
 namespace Config;
 
 use App\Libraries\CIDSAFSession;
 use CodeIgniter\Config\BaseService;
+use Config\Services as AppServices;
+use CodeIgniter\Session\Handlers\DatabaseHandler;
 use CodeIgniter\Session\Handlers\Database\MySQLiHandler;
 use CodeIgniter\Session\Handlers\Database\PostgreHandler;
-use CodeIgniter\Session\Handlers\DatabaseHandler;
-use CodeIgniter\Session\Session;
-use Config\Services as AppServices;
 
 /**
  * Services Configuration file.
@@ -100,6 +95,7 @@ class Services extends BaseService
         $driver = new $driverName($config, AppServices::request()->getIPAddress());
         $driver->setLogger($logger);
 
+        /** @noinspection PhpParamsInspection */
         $session = new CIDSAFSession($driver, $config);
         $session->setLogger($logger);
 
@@ -107,6 +103,7 @@ class Services extends BaseService
             $session->start();
         }
 
+        /** @noinspection PhpIncompatibleReturnTypeInspection */
         return $session;
     }
 }

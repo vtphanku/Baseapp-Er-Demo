@@ -1,11 +1,4 @@
 <?php
-/**
- * Provides the publisher configurations.
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
- * @package App\Config
- * @noinspection PhpMultipleClassDeclarationsInspection
- * @noinspection PhpUnused
- */
 
 namespace Config;
 
@@ -30,6 +23,6 @@ class Publisher extends BasePublisher
      */
     public $restrictions = [
         ROOTPATH => '*',
-        FCPATH   => '#\.(?css|js|map|htm?|xml|json|webmanifest|tff|eot|woff?|gif|jpe?g|tiff?|png|webp|bmp|ico|svg)$#i',
+        FCPATH   => '#\.(s?css|js|map|html?|xml|json|webmanifest|ttf|eot|woff2?|gif|jpe?g|tiff?|png|webp|bmp|ico|svg)$#i',
     ];
 }

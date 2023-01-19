@@ -1,39 +1,30 @@
 <?php
-/**
- * Provides the filters configurations.
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
- * @package App\Config
- * @noinspection PhpMultipleClassDeclarationsInspection
- * @noinspection PhpMissingFieldTypeInspection
- * @noinspection DuplicatedCode
- */
 
 namespace Config;
 
 use App\Filters\AuthGuardCASAPI;
 use App\Filters\AuthGuardCASAPIPublic;
 use App\Filters\AuthGuardCASPublic;
+use App\Filters\AuthGuardCAS;
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Filters\CSRF;
 use CodeIgniter\Filters\DebugToolbar;
 use CodeIgniter\Filters\Honeypot;
 use CodeIgniter\Filters\InvalidChars;
 use CodeIgniter\Filters\SecureHeaders;
-use App\Filters\AuthGuardCAS;
+
 
 class Filters extends BaseConfig
 {
     /**
      * Configures aliases for Filter classes to
      * make reading things nicer and simpler.
-     *
-     * @var array
      */
-    public $aliases = [
-        'csrf' => CSRF::class,
-        'toolbar' => DebugToolbar::class,
-        'honeypot' => Honeypot::class,
-        'invalidchars' => InvalidChars::class,
+    public array $aliases = [
+        'csrf'          => CSRF::class,
+        'toolbar'       => DebugToolbar::class,
+        'honeypot'      => Honeypot::class,
+        'invalidchars'  => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
         'authGuardCAS' => AuthGuardCAS::class,
         'authGuardCASAPI' => AuthGuardCASAPI::class,
@@ -44,14 +35,12 @@ class Filters extends BaseConfig
     /**
      * List of filter aliases that are always
      * applied before and after every request.
-     *
-     * @var array
      */
-    public $globals = [
+    public array $globals = [
         'before' => [
             // 'honeypot',
-            'csrf',
-            'invalidchars',
+            // 'csrf',
+            // 'invalidchars',
         ],
         'after' => [
 //            'toolbar' => [
@@ -69,11 +58,13 @@ class Filters extends BaseConfig
      * particular HTTP method (GET, POST, etc.).
      *
      * Example:
-     * 'post' => ['csrf', 'throttle']
+     * 'post' => ['foo', 'bar']
      *
-     * @var array
+     * If you use this, you should disable auto-routing because auto-routing
+     * permits any HTTP method to access a controller. Accessing the controller
+     * with a method you don’t expect could bypass the filter.
      */
-    public $methods = [];
+    public array $methods = [];
 
     /**
      * List of filter aliases that should run on any
@@ -81,8 +72,6 @@ class Filters extends BaseConfig
      *
      * Example:
      * 'isLoggedIn' => ['before' => ['account/*', 'profiles/*']]
-     *
-     * @var array
      */
     public $filters = [
         'authGuardCASPublic' => [
