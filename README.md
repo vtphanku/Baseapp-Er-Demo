@@ -48,9 +48,8 @@ git config core.hooksPath ./.githooks
 
 Review the [CIDSAF documentation] for information and usage.
 
-## Google Analytics
-The VRSA application has been assigned the following Google Analytics measurement ID:
-
+## Changelog (Updated 2023-1-19)
+[Changelog](./Changelog.md)
 
 ## Topics
 
