@@ -193,11 +193,8 @@ class App extends BaseConfig
      * @deprecated use Config\Session::$savePath instead.
      * Default: WRITEPATH . 'session'
      *
-     * -------------------------------------------------------------------------
-     * NOTE: Due to how phpCAS works the session save path MUST be set to an empty string.
-     * -------------------------------------------------------------------------
      */
-    public string $sessionSavePath = '';
+    public string $sessionSavePath = WRITEPATH . 'session';
 
     /**
      * --------------------------------------------------------------------------
