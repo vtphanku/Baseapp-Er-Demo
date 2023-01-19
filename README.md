@@ -1,9 +1,9 @@
 BaseApp
 ===================
 
-###### DV: @version 1.0.0.RC1_069_030d1ae_2022-07-20_10:21:51
+###### DV: @version 1.2.0_118_274ed68_2023-01-19_13:07:17
 
-### Version: @tag 1.0.1
+### Version: @tag 1.2.0
 
 #### Author: [Joseph Pahl]
 
@@ -23,9 +23,6 @@ This description should be replaced by a description
 
 - [Joseph Pahl]
 
-## Developers
-
-- [Joseph Pahl]
 
 ## [CIDSAF] Requirement
 
