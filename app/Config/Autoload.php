@@ -42,11 +42,9 @@ class Autoload extends AutoloadConfig
     public $psr4 = [
         APP_NAMESPACE => [
             APPPATH, // For custom app namespace
-            ROOTPATH . 'CIDSAF/app/'
         ],
         'Config' => [
             APPPATH . 'Config',
-            ROOTPATH . 'CIDSAF/app/'
         ],
         'CIDSAFEmailViews' => ROOTPATH . 'CIDSAF/app/Views/email/',
     ];
