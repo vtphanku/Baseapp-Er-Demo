@@ -1,6 +1,6 @@
 /**
 * Provides the manage user component.
-* @version 1.2.0_125_fcc116c_2023-02-13_12:08:40
+* @version 1.2.0_128_bed3b6d_2023-02-13_13:00:42
 */
 
 <template>
@@ -671,7 +671,7 @@ export default {
   async mounted() {
     // Checking to see if the user has the permission to view this route.
     if (!AppState.currentUser.hasPermission('admin.users.manage')) {
-      this.$router.push('/');
+      await this.$router.push('/');
       return;
     }
 

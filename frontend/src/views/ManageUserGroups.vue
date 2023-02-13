@@ -1,7 +1,7 @@
 /**
 * Interface for managing user group permissions.
 * @author Matthew Martin - matthewmartin@vt.edu
-* @version 1.2.0_127_dda3d62_2023-02-13_12:47:33
+* @version 1.2.0_128_bed3b6d_2023-02-13_13:00:42
 */
 
 <template>
@@ -504,6 +504,11 @@ export default {
    * Code placed in this method will be automatically executed upon the component being mounted in the DOM.
    */
   async mounted() {
+    // Checking to see if the user has the permission to view this route.
+    if (!AppState.currentUser.hasPermission('admin.user.group.manage')) {
+      await this.$router.push('/');
+      return;
+    }
     await this.fetchUserGroupData();
   },
 
