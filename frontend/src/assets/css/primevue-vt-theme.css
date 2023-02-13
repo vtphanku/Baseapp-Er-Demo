@@ -5866,6 +5866,18 @@
   border-top: 1px solid #000;
 }
 
+.container-fluid h1.white-divider::after,
+.container-fluid h2.white-divider::after,
+.container-fluid h3.white-divider::after {
+  border-top: 1px solid #fff;
+}
+
+.container-fluid h1.no-divider::after,
+.container-fluid h2.no-divider::after,
+.container-fluid h3.no-divider::after {
+  height: 0px;
+}
+
 .required {
   color: #ff0000;
 }
