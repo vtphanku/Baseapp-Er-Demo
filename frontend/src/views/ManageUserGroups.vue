@@ -1,7 +1,6 @@
 /**
 * Interface for managing user group permissions.
-* @author Matthew Martin - matthewmartin@vt.edu
-* @version 1.2.0_128_bed3b6d_2023-02-13_13:00:42
+* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
 */
 
 <template>
@@ -98,7 +97,7 @@
   </Dialog>
 
   <ConfirmPopup></ConfirmPopup>
-  <Toast/>
+  <Toast position="top-left"/>
 </template>
 
 <script>

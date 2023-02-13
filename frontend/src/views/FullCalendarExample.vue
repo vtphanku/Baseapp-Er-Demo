@@ -1,7 +1,6 @@
 /**
 * Provides an example of using full calendar.
-* @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
 */
 
 <template>
@@ -78,7 +77,7 @@
   </Dialog>
 
   <ConfirmPopup></ConfirmPopup>
-  <Toast/>
+  <Toast position="top-left"/>
 
 </template>
 

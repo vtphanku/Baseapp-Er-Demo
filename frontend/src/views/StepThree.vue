@@ -1,7 +1,6 @@
 /**
 * Provides an example of how to handle forms within Vue.
-* @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.1_092_3bf93c5_2022-10-18_12:27:54
+* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
 */
 
 <template>

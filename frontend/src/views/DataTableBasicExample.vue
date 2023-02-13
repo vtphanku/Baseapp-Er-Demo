@@ -1,7 +1,6 @@
 /**
 * Provides a Datatable basic example.
-* @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
 */
 
 <template>
@@ -58,10 +57,5 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style lang="scss" scoped>
-@import "../assets/scss/hr";
 
-h1 {
-  @extend %hr_bottom_1_black;
-  margin-bottom: 10px;
-}
 </style>
