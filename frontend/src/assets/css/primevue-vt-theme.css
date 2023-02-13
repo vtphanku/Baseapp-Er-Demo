@@ -5875,7 +5875,7 @@
 .container-fluid h1.no-divider::after,
 .container-fluid h2.no-divider::after,
 .container-fluid h3.no-divider::after {
-  height: 0px;
+  display: none;
 }
 
 .required {
