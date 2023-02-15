@@ -5,7 +5,8 @@
     "homepage": "https://code.vt.edu/VTStudentAffairs/baseapp",
     "license": "MIT",
     "require": {
-        "php": "^7.4 || ^8.0"
+        "php": "^7.4 || ^8.0",
+      "ext-mysqli": "*"
     },
     "suggest": {
     },

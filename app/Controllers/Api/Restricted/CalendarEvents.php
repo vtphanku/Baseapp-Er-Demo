@@ -16,7 +16,6 @@ use App\Models\CalendarEvents as CalendarEventsModel;
 use App\Entities\CalendarEvent as CalendarEventEntity;
 use CodeIgniter\Format\JSONFormatter;
 use CodeIgniter\HTTP\RequestInterface;
-use CodeIgniter\HTTP\Response;
 use CodeIgniter\HTTP\ResponseInterface;
 use DateTime;
 use Exception;
@@ -26,8 +25,7 @@ use ReflectionException;
 
 /**
  * Provides the API end point for calendar events.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.0.0_065_2497f47_2022-07-08_15:51:04
+ * @version 1.2.0_134_dc6f77a_2023-02-15_12:13:49
  * @package App\Controllers\Api\Restricted
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -102,9 +100,9 @@ class CalendarEvents extends SAITRestController
      * Returns calendar events that start date is greater, or equal to, start date and less, or equal to, end date.
      * @param string $start The start date.
      * @param string $end The end date.
-     * @return Response The response.
+     * @return ResponseInterface The response.
      */
-    public function readByDateRange(string $start = '', string $end = ''): Response
+    public function readByDateRange(string $start = '', string $end = ''): ResponseInterface
     {
         try {
             $start = new DateTime($start);
@@ -124,11 +122,11 @@ class CalendarEvents extends SAITRestController
             ->where("
                     `deleted_at` IS NULL AND
                     (
-                        (`end` BETWEEN {$start} AND {$end})
+                        (`end` BETWEEN $start AND $end)
                         OR
-                        (`start` BETWEEN {$start} AND {$end})
+                        (`start` BETWEEN $start AND $end)
                         OR
-                        (`start` <= {$start} AND `end` >= {$end})
+                        (`start` <= $start AND `end` >= $end)
                     )
             ")
             ->findAll());
@@ -136,9 +134,9 @@ class CalendarEvents extends SAITRestController
 
     /**
      * Handles API requests for the options of this endpoint.
-     * @return Response The response.
+     * @return ResponseInterface The response.
      */
-    protected function _options(): Response
+    protected function _options(): ResponseInterface
     {
         $this->response->setHeader('Allow', implode(',', $this->methodsAllowed));
         return $this->respondNoContent();
@@ -146,10 +144,10 @@ class CalendarEvents extends SAITRestController
 
     /**
      * Handles API requests to create a new resource in this endpoint.
-     * @return Response The response.
+     * @return ResponseInterface The response.
      * @throws ReflectionException
      */
-    protected function _create(): Response
+    protected function _create(): ResponseInterface
     {
         // Announcing the method called.
         $this->logMessage("Create method called for resource.");
@@ -218,9 +216,9 @@ class CalendarEvents extends SAITRestController
     /**
      * Handles API requests to read this endpoint or a specific resource of this endpoint.
      * @param string $id Optional ID to read the specified resource.
-     * @return Response The response.
+     * @return ResponseInterface The response.
      */
-    protected function _read(string $id = ''): Response
+    protected function _read(string $id = ''): ResponseInterface
     {
         // Announcing the read method call.
         $this->logMessage("Read method accessed.");
@@ -249,10 +247,10 @@ class CalendarEvents extends SAITRestController
 
     /**
      * Handles API requests to update a resource within this endpoint.
-     * @return Response The response.
+     * @return ResponseInterface The response.
      * @throws ReflectionException
      */
-    protected function _update(string $id = ''): Response
+    protected function _update(string $id = ''): ResponseInterface
     {
         // Announcing the method call.
         $this->logMessage("Update method called for id: $id");
@@ -308,10 +306,10 @@ class CalendarEvents extends SAITRestController
     /**
      * Handles API requests to delete a resource within this endpoint.
      * @param string $id The ID of the resource to delete.
-     * @return Response The response.
+     * @return ResponseInterface The response.
      * @throws ReflectionException If the database throws a reflection exception.
      */
-    protected function _delete(string $id = ''): Response
+    protected function _delete(string $id = ''): ResponseInterface
     {
         // Announcing the method call.
         $this->logMessage("Delete method called for id: $id");
