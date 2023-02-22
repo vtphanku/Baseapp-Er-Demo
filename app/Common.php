@@ -3,7 +3,7 @@
  * The goal of this file is to allow developers a location
  * where they can overwrite core procedural functions and
  * replace them with their own. This file is loaded during
- * the bootstrap process and is called during the frameworks
+ * the bootstrap process and is called during the frameworks'
  * execution.
  *
  * This can be looked at as a `master helper` file that is
@@ -12,7 +12,7 @@
  *
  * @see: https://codeigniter4.github.io/CodeIgniter4/
  *
- * @version 1.0.0.RC1_073_d1232a6_2022-07-22_08:15:31
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
  * @package App
  * @noinspection PhpMultipleClassDeclarationsInspection
  */

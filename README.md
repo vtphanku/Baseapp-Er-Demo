@@ -1,11 +1,8 @@
 BaseApp
 ===================
 
-###### DV: @version 1.2.0_118_274ed68_2023-01-19_13:07:17
-
-### Version: @tag 1.2.0
-
-#### Author: [Joseph Pahl]
+###### DV: @version 1.3.0_136_6354218_2023-02-22_13:13:07
+### Version: @tag 1.3.0
 
 ## Description
 
@@ -18,6 +15,8 @@ This description should be replaced by a description
 |-------------|-----|
 | Production  | TBD |
 | Staging     | TBD |
+
+[Changelog](./CHANGELOG.md)
 
 ## Contacts
 
@@ -45,10 +44,6 @@ git config core.hooksPath ./.githooks
 ```
 
 Review the [CIDSAF documentation] for information and usage.
-
-## Changelog (Updated 2023-1-19)
-
-[Changelog](./Changelog.md)
 
 ## Topics
 
@@ -87,17 +82,9 @@ Review the [CIDSAF documentation] for information and usage.
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 
 [Joseph Pahl]: <phanku@vt.edu>
-
 [Erik Wernecke]: <merk@vt.edu>
-
 [Git]: <https://git-scm.com/>
-
 [PHP]: <http://php.net/>
-
 [CodeIgniter]: <https://codeigniter.com/>
-
-[Tengine]: <https://github.com/vtstudentaffairs/DSA-Tengine>
-
 [CIDSAF]: <https://code.vt.edu/VTStudentAffairs/CIDSAF>
-
 [CIDSAF documentation]: <https://code.vt.edu/VTStudentAffairs/CIDSAF/-/blob/master/README.md>

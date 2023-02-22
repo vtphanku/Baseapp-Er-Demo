@@ -1,6 +1,8 @@
 <?php
 /**
+ * Services
  * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
  */
 
 namespace Config;
@@ -24,6 +26,9 @@ use CodeIgniter\Session\Handlers\Database\PostgreHandler;
  * that you might need. An example has been included with the general
  * method format you should use for your service methods. For more examples,
  * see the core Services file at system/Config/Services.php.
+ *
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
  */
 class Services extends BaseService
 {

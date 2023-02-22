@@ -7,15 +7,11 @@ namespace App\Models;
 
 use App\Entities\CalendarEvent;
 use CodeIgniter\Model;
-use DateInterval;
-use DateTime;
-use Exception;
 
 /**
  * Provides the model for the calendar events table.
  * NOTE: This model does not use soft deletes.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
  * @package App\Models
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -26,7 +22,6 @@ class CalendarEvents extends Model
     protected $primaryKey = 'id';
     protected $useAutoIncrement = true;
     protected $insertID = 0;
-//    protected $returnType       = 'array';
     protected $returnType = CalendarEvent::class;
     protected $useSoftDeletes = true;
     protected $protectFields = true;

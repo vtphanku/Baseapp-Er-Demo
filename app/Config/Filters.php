@@ -1,4 +1,8 @@
 <?php
+/**
+ * Filters
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ */
 
 namespace Config;
 
@@ -13,7 +17,12 @@ use CodeIgniter\Filters\Honeypot;
 use CodeIgniter\Filters\InvalidChars;
 use CodeIgniter\Filters\SecureHeaders;
 
-
+/**
+ * Provides the filters configurations.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
+ * @copyright Virginia Tech, All Rights Reserved.
+ */
 class Filters extends BaseConfig
 {
     /**
@@ -73,7 +82,7 @@ class Filters extends BaseConfig
      * Example:
      * 'isLoggedIn' => ['before' => ['account/*', 'profiles/*']]
      */
-    public $filters = [
+    public array $filters = [
         'authGuardCASPublic' => [
             'before' => [
                 '/HomePublic',

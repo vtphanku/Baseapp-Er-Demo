@@ -1,10 +1,20 @@
 <?php
+/**
+ * View
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ */
 
 namespace Config;
 
 use CodeIgniter\Config\View as BaseView;
 use CodeIgniter\View\ViewDecoratorInterface;
 
+/**
+ * Provides the view configurations.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
+ * @copyright Virginia Tech, All Rights Reserved.
+ */
 class View extends BaseView
 {
     /**

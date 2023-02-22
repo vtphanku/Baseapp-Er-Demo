@@ -1,6 +1,7 @@
 <?php
 /**
  * EnvironmentTrait
+ * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpUnused
  */
 
@@ -11,11 +12,9 @@ use RuntimeException;
 /**
  * EnvironmentTrait
  * Provides methods for identifying the environment of the application.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.0.1_107_90916ae_2022-12-12_13:41:36
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
- * @todo Add access keywords to methods.
  */
 trait EnvironmentTrait
 {

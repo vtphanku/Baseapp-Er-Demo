@@ -1,6 +1,9 @@
 <?php
 /**
  * LogTrait
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
+ * @noinspection DuplicatedCode
  */
 
 namespace App\Traits;
@@ -10,8 +13,7 @@ use CodeIgniter\HTTP\RequestInterface;
 
 /**
  * Provides a set of methods for logging the actions of the application.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.0.1_107_90916ae_2022-12-12_13:41:36
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -24,6 +26,7 @@ trait LogTrait
      * Logs the information for a request that was responded with access denied.
      * @param RequestInterface $request The request.
      * @return void
+     * @noinspection PhpPossiblePolymorphicInvocationInspection
      */
     protected function logAccessDenied(RequestInterface $request)
     {
@@ -63,6 +66,7 @@ trait LogTrait
      * Logs the information for a request that was granted access to a controlled resource.
      * @param RequestInterface $request The request.
      * @return void
+     * @noinspection PhpPossiblePolymorphicInvocationInspection
      */
     protected function logAccessGranted(RequestInterface $request)
     {

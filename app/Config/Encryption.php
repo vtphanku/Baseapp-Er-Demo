@@ -1,4 +1,8 @@
 <?php
+/**
+ * Encryption
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ */
 
 namespace Config;
 
@@ -9,6 +13,9 @@ use CodeIgniter\Config\BaseConfig;
  *
  * These are the settings used for encryption, if you don't pass a parameter
  * array to the encrypter for creation/initialization.
+ *
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
  */
 class Encryption extends BaseConfig
 {

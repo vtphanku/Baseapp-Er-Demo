@@ -1,12 +1,10 @@
 <?php
 /**
  * Provides the constants needed for the application.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.0.0_055_157e472_2022-06-16_11:18:04
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  * @noinspection DuplicatedCode
- * @todo Add HTTP response codes.
  */
 
 /*

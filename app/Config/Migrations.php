@@ -1,9 +1,20 @@
 <?php
+/**
+ * Migrations
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
+ */
 
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 
+/**
+ * Provides the migrations configurations.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
+ * @copyright Virginia Tech, All Rights Reserved.
+ */
 class Migrations extends BaseConfig
 {
     /**

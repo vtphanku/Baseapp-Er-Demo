@@ -1,4 +1,10 @@
 <?php
+/**
+ * User Agents
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
+ * @noinspection DuplicatedCode
+ */
 
 namespace Config;
 
@@ -13,6 +19,9 @@ use CodeIgniter\Config\BaseConfig;
  * User Agent Class to help identify browser, platform, robot, and
  * mobile device data. The array keys are used to identify the device
  * and the array values are used to set the actual name of the item.
+ *
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
  */
 class UserAgents extends BaseConfig
 {
@@ -74,7 +83,7 @@ class UserAgents extends BaseConfig
      * -------------------------------------------------------------------
      *
      * The order of this array should NOT be changed. Many browsers return
-     * multiple browser types so we want to identify the subtype first.
+     * multiple browser types, so we want to identify the subtype first.
      *
      * @var array<string, string>
      */

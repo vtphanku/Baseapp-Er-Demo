@@ -1,4 +1,9 @@
 <?php
+/**
+ * Cache
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection DuplicatedCode
+ */
 
 namespace Config;
 
@@ -10,6 +15,12 @@ use CodeIgniter\Cache\Handlers\RedisHandler;
 use CodeIgniter\Cache\Handlers\WincacheHandler;
 use CodeIgniter\Config\BaseConfig;
 
+/**
+ * Provides the cache configurations.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
+ * @copyright Virginia Tech, All Rights Reserved.
+ */
 class Cache extends BaseConfig
 {
     /**

@@ -11,8 +11,7 @@ use CodeIgniter\Config\BaseConfig;
 
 /**
  * Provides the Google Analytics configurations.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.0.0.RC1_069_030d1ae_2022-07-20_10:21:51
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  */

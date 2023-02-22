@@ -1,4 +1,8 @@
 <?php
+/**
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
+ */
 
 namespace Config;
 
@@ -7,6 +11,12 @@ use CodeIgniter\Format\FormatterInterface;
 use CodeIgniter\Format\JSONFormatter;
 use CodeIgniter\Format\XMLFormatter;
 
+/**
+ * Provides the format configurations.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
+ * @copyright Virginia Tech, All Rights Reserved.
+ */
 class Format extends BaseConfig
 {
     /**
@@ -69,6 +79,7 @@ class Format extends BaseConfig
      * @return FormatterInterface
      *
      * @deprecated This is an alias of `\CodeIgniter\Format\Format::getFormatter`. Use that instead.
+     * @noinspection PhpMissingReturnTypeInspection
      */
     public function getFormatter(string $mime)
     {

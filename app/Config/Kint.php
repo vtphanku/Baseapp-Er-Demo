@@ -1,4 +1,10 @@
 <?php
+/**
+ * Kint
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
+ * @noinspection PhpMissingFieldTypeInspection
+ */
 
 namespace Config;
 

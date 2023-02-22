@@ -1,6 +1,7 @@
 <?php
 /**
  * FrameWorkView service
+ * @noinspection PhpMultipleClassDeclarationsInspection
  */
 
 namespace App\Services;
@@ -15,9 +16,7 @@ use CodeIgniter\View\View;
  * Use this service as follows: $emailer = \Config\Services::SAEmail() to get method hinting
  * Alternatively you can call: $emailer = service('SAEmail') but will not show available methods etc.
  * Email configurations are loaded in from the Application Configurations database table.
- *
- * @author Matthew Martin <matthewmartin@vt.edu>
- * @version 1.0.0_067_7063974_2022-07-18_15:26:26
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
  * @package App\Services
  * @copyright Virginia Tech, All Rights Reserved.
  * @property RequestInterface $request The object that represents the current request.
@@ -32,6 +31,7 @@ class FrameWorkView extends View
      */
     public function __construct()
     {
+        /** @noinspection PhpParamsInspection */
         parent::__construct(config('View'));
 
         $this->viewPath = ROOTPATH . 'CIDSAF/app/Views/';

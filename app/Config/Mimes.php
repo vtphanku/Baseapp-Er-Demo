@@ -1,4 +1,8 @@
 <?php
+/**
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
+ */
 
 namespace Config;
 

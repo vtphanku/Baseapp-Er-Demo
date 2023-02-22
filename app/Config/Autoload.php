@@ -1,4 +1,8 @@
 <?php
+/**
+ * Autoload
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ */
 
 namespace Config;
 
@@ -14,6 +18,8 @@ use CodeIgniter\Config\AutoloadConfig;
  *
  * NOTE: If you use an identical key in $psr4 or $classmap, then
  * the values in this file will overwrite the framework's values.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
  */
 class Autoload extends AutoloadConfig
 {

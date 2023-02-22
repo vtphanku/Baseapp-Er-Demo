@@ -1,4 +1,9 @@
 <?php
+/**
+ * Content security policies
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
+ */
 
 namespace Config;
 
@@ -12,6 +17,8 @@ use CodeIgniter\Config\BaseConfig;
  * Suggested reference for explanations:
  *
  * @see https://www.html5rocks.com/en/tutorials/security/content-security-policy/
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
  */
 class ContentSecurityPolicy extends BaseConfig
 {

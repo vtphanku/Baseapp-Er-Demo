@@ -1,9 +1,10 @@
 <?php
 /**
  * QRCode
+ * @noinspection PhpUndefinedClassInspection
+ * @noinspection PhpUndefinedNamespaceInspection
  * @noinspection PhpMultipleClassDeclarationsInspection
  */
-
 namespace App\Libraries;
 
 use App\Traits\LogTrait;
@@ -31,8 +32,7 @@ use RuntimeException;
  * `composer require endroid/qr-code`
  *
  * @see https://github.com/endroid/qr-code
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.0.0_067_7063974_2022-07-18_15:26:26
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
  * @package App\Libraries
  * @copyright Virginia Tech, All Rights Reserved.
  */

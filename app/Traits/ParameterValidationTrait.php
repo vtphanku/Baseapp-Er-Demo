@@ -1,7 +1,9 @@
 <?php
 /**
  * ParameterValidationTrait
+ * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpUnused
+ * @noinspection DuplicatedCode
  */
 
 namespace App\Traits;
@@ -11,8 +13,7 @@ use InvalidArgumentException;
 
 /**
  * Provides a set of functions to validate common parameters.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.0.1_107_90916ae_2022-12-12_13:41:36
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -69,6 +70,7 @@ trait ParameterValidationTrait
         $ldap = ldap_connect($host);
         ldap_set_option($ldap, LDAP_OPT_PROTOCOL_VERSION, 3);
 
+        /** @noinspection PhpConditionAlreadyCheckedInspection */
         if (isset($ldap) && $ldap != '') {
             // search for pid dn
             $result = @ldap_search($ldap, $base_dn, 'uupid=' . $pid, array('dn'));
@@ -161,6 +163,7 @@ trait ParameterValidationTrait
             return FALSE;
         }
 
+        /** @noinspection PhpPointlessBooleanExpressionInConditionInspection */
         if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $date, $parts) == TRUE) {
             if (!$this->is_valid_year($parts[3])
                 || !$this->is_valid_month($parts[1])
@@ -289,6 +292,7 @@ trait ParameterValidationTrait
                 INVALID_ARGUMENT_EXCEPTION);
         }
 
+        /** @noinspection RegExpSimplifiable */
         $number = preg_replace('/[^\d]/', '', $number);
 
         // A US phone number contains only 10 digits.
@@ -314,6 +318,7 @@ trait ParameterValidationTrait
             return FALSE;
         }
 
+        /** @noinspection RegExpSimplifiable */
         $number = preg_replace('/[^\d]/', '', $number);
 
         if (strlen($number) < 10 || strlen($number) > 10) {

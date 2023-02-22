@@ -1,10 +1,21 @@
 <?php
+/**
+ * Application configuration
+ * @noinspection PhpUnused
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ */
 
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Session\Handlers\FileHandler;
 
+/**
+ * Application configuration.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
+ * @copyright Virginia Tech, All Rights Reserved.
+ */
 class App extends BaseConfig
 {
     /**
@@ -12,7 +23,7 @@ class App extends BaseConfig
      * Base Site URL
      * --------------------------------------------------------------------------
      *
-     * URL to your CodeIgniter root. Typically this will be your base URL,
+     * URL to your CodeIgniter root. Typically, this will be your base URL,
      * WITH a trailing slash:
      *
      *    http://example.com/

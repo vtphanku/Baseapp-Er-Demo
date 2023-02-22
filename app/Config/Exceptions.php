@@ -1,4 +1,9 @@
 <?php
+/**
+ * Exceptions
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
+ */
 
 namespace Config;
 
@@ -7,6 +12,9 @@ use Psr\Log\LogLevel;
 
 /**
  * Setup how the exception handler works.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
+ * @copyright Virginia Tech, All Rights Reserved.
  */
 class Exceptions extends BaseConfig
 {

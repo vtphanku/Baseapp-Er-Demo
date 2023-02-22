@@ -1,10 +1,21 @@
 <?php
+/**
+ * Cookie
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ */
 
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 use DateTimeInterface;
 
+/**
+ * Provides the cookie configurations.
+ * These configurations can and often are overridden by the .env file.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
+ * @copyright Virginia Tech, All Rights Reserved.
+ */
 class Cookie extends BaseConfig
 {
     /**

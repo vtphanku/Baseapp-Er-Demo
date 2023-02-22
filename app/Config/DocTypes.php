@@ -1,7 +1,18 @@
 <?php
+/**
+ * DocTypes
+ * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
+ */
 
 namespace Config;
 
+/**
+ * Provides the document type configurations.
+ * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @package App\Config
+ * @copyright Virginia Tech, All Rights Reserved.
+ */
 class DocTypes
 {
     /**
