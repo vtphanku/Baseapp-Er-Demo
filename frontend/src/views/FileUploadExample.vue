@@ -1,7 +1,6 @@
 /**
 * Provides example of file upload and download.
-* @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_004_f8d30cc_2022-05-18_14:25:53
+* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
 */
 
 <template>
@@ -9,7 +8,6 @@
   <div class="container-fluid">
     <div class="row">
       <div class="col-12">
-        <Toast/>
 
         <h1>File Upload Example</h1>
         <FileUpload ref="fileUpload" name="file[]" :customUpload="true" @uploader="uploader"
@@ -83,6 +81,7 @@
   </div>
 
   <ConfirmPopup></ConfirmPopup>
+  <Toast position="top-left"/>
 </template>
 
 <script>

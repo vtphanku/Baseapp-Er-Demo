@@ -1,7 +1,7 @@
 /**
 * Provides the main app view using the Vue-Router.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.0.RC1_077_ae4edd5_2022-08-31_14:30:25
+* @version 1.2.0_126_2cf2519_2023-02-13_12:37:00
 */
 
 <template>
@@ -15,8 +15,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import 'primevue/resources/primevue.min.css';
-@import 'primeflex/primeflex.min.css';
 @import './assets/css/primevue-vt-theme.css';
 @import 'primeicons/primeicons.css';
+@import './assets/css/primevue-application-theme.css';
 </style>

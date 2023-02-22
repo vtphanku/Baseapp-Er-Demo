@@ -13,10 +13,10 @@ use CodeIgniter\HTTP\RedirectResponse;
 /**
  * Provides the login process for the user.
  * Note: The actual CAS login is handled within the filter for this controller.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.0.1_083_998ded0_2022-10-05_08:33:57
+ * @version 1.2.0_134_dc6f77a_2023-02-15_12:13:49
  * @package App\Controllers
  * @copyright Virginia Tech, All Rights Reserved.
+ * @noinspection PhpUnused
  */
 class Login extends SAITController
 {

@@ -1,7 +1,6 @@
 /**
 * Interface for managing user group permissions.
-* @author Matthew Martin - matthewmartin@vt.edu
-* @version 1.0.1_104_fd8602e_2022-12-05_11:07:27
+* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
 */
 
 <template>
@@ -10,14 +9,18 @@
   <section class="container-fluid">
     <div class="row">
       <div class="col-12">
-        <h1>Manage user groups</h1>
+        <h1 class="mt-2">Manage user groups</h1>
       </div>
     </div>
     <div class="row">
       <div class="col-12">
         <Card>
           <template #title>
-            <button @click="showNewUserGroupDialog" class="btn btn-primary">New User Group</button>
+            <button @click="showNewUserGroupDialog"
+                    class="btn btn-primary"
+                    v-if="AppState.currentUser.hasPermissions([ 'admin.user.group.manage', 'admin.user.group.read'])">
+              New User Group
+            </button>
           </template>
           <template #content>
             <div class="row">
@@ -33,7 +36,9 @@
               </div>
               <div class="col-md-8 col-12">
                 <h2>Permissions</h2>
-                <PickList v-model="selectedUserGroupPermissions" dataKey="id">
+                <PickList v-model="selectedUserGroupPermissions"
+                          :class="{'access_denied_update': true}"
+                          dataKey="id">
                   <template #sourceheader>
                     Available
                   </template>
@@ -48,7 +53,11 @@
             </div>
           </template>
           <template #footer>
-            <button @click="deleteUserGroup" class="btn btn-primary" :disabled="deleteDisabled">Delete User Group
+            <button @click="deleteUserGroup"
+                    class="btn btn-primary"
+                    :disabled="deleteDisabled"
+                    v-if="AppState.currentUser.hasPermissions([ 'admin.user.group.manage', 'admin.user.group.delete'])">
+              Delete User Group
             </button>
           </template>
         </Card>
@@ -57,18 +66,26 @@
   </section>
 
   <!-- Sadly I am a fan of the dirty state.  -->
-  <Dialog v-model:visible="createUserGroupDialog" :style="{width: '450px'}" header="New User Group" :modal="true"
-          class="p-fluid" @closed="v$.$reset()">
-    <div class="p-fluid grid p-3">
-      <div class="field col-12">
+  <Dialog v-model:visible="createUserGroupDialog"
+          header="New User Group"
+          :modal="true"
+          class="p-fluid"
+          :breakpoints="dialogBreakpoints"
+          @closed="v$.$reset()">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 field mt-4">
             <span class="p-float-label">
-                <InputText id="newUserGroupName" type="text" v-model.trim="newUserGroup.name"
+                <InputText id="newUserGroupName"
+                           type="text"
+                           v-model.trim="newUserGroup.name"
                            :class="{'p-invalid': isSubmitted && (v$.newUserGroup.name.$error || userGroupAlreadyExists)}"
-                           @blur="resetCustomValidations"/>
+                           @focus="v$.newUserGroup.name.$reset() && resetCustomValidations"/>
                 <label for="newUserGroupName">Name</label>
             </span>
-        <small v-if="userGroupAlreadyExists" class="p-error">The user group already exists. </small>
-        <small class="p-error" v-if="isSubmitted && v$.newUserGroup.name.$error">User group name is required.</small>
+          <small v-if="userGroupAlreadyExists" class="p-error">The user group already exists. </small>
+          <small class="p-error" v-if="isSubmitted && v$.newUserGroup.name.$error">User group name is required.</small>
+        </div>
       </div>
     </div>
     <template #footer>
@@ -80,19 +97,14 @@
   </Dialog>
 
   <ConfirmPopup></ConfirmPopup>
-  <Toast/>
+  <Toast position="top-left"/>
 </template>
 
 <script>
 
 import {AppState} from "@/state/AppState";
-
-// @see https://vuelidate-next.netlify.app/
 import useVuelidate from '@vuelidate/core';
-
 import Toast from 'primevue/toast';
-
-// Importing the SALoadingOverlay component.
 import SALoadingOverlay from "@/components/SALoadingOverlay";
 import PickList from 'primevue/picklist';
 import UserGroupsService from "@/services/UserGroupsService";
@@ -102,7 +114,6 @@ import Card from 'primevue/card';
 import Listbox from 'primevue/listbox';
 import Dialog from 'primevue/dialog';
 import InputText from 'primevue/inputtext';
-
 import ConfirmPopup from 'primevue/confirmpopup';
 import PageTitleManager from "@/composables/PageTitleManager";
 import {required} from "@vuelidate/validators";
@@ -136,6 +147,7 @@ export default {
     // noinspection JSUnresolvedVariable
     return {
       pageTitle: "Manage User Groups",
+      AppState,
       // Fetching the current user's ID from the app state.
       currentUserID: AppState.currentUser.getUserEntityProperty('id'),
 
@@ -168,6 +180,12 @@ export default {
 
       // Contains any errors received from the server.
       serverErrors: {},
+      // Denotes the dialog breakpoints.
+      dialogBreakpoints: {
+        '7680px': '50vw',
+        '1920px': '50vw',
+        '768px': '95vw',
+      },
     };
   },
 
@@ -485,6 +503,11 @@ export default {
    * Code placed in this method will be automatically executed upon the component being mounted in the DOM.
    */
   async mounted() {
+    // Checking to see if the user has the permission to view this route.
+    if (!AppState.currentUser.hasPermission('admin.user.group.manage')) {
+      await this.$router.push('/');
+      return;
+    }
     await this.fetchUserGroupData();
   },
 
@@ -550,13 +573,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style lang="scss" scoped>
-@import "../assets/scss/hr";
-
-h1, h2 {
-  @extend %hr_bottom_1_black;
-  margin-bottom: 5px;
-}
-
 .p-datatable .p-sortable-column:not(.p-highlight):hover {
   background: #861f41;
   color: rgba(255, 255, 255, 0.87);
@@ -577,4 +593,7 @@ h1, h2 {
   display: none;
 }
 
+::v-deep(.p-picklist.access_denied_update .p-picklist-transfer-buttons .p-button) {
+  display: none;
+}
 </style>

@@ -1,6 +1,5 @@
 /**
-* @author Joseph Pahl - phanku@vt.edu
-* @version 1.0.1_098_2ca01a2_2022-10-21_13:19:33
+* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
 */
 
 <template>
@@ -18,7 +17,6 @@
 </template>
 
 <script>
-// @see https://www.primefaces.org/primevue/tooltip
 import PageTitleManager from "@/composables/PageTitleManager";
 import Toast from "primevue/toast";
 import Dialog from 'primevue/dialog';
@@ -73,13 +71,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style lang="scss" scoped>
-
-@import "../assets/scss/hr";
-
-h1, h2 {
-  @extend %hr_bottom_1_black;
-  margin-bottom: 10px;
-}
 
 </style>
 

@@ -1,7 +1,6 @@
 /**
 * Provides an example of how to handle forms within Vue.
-* @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+* @version 1.2.0_130_b210a9a_2023-02-13_13:13:10
 */
 
 <template>
@@ -27,13 +26,35 @@
       <div class="col-12">
         <h3>Custom toolbar</h3>
         <Editor v-model="editorContentCustom" editorStyle="height: 320px">
-          <template #toolbar>
+          <template v-slot:toolbar>
+            <span class="ql-formats">
+                <select class="ql-size">
+                  <option value="small"></option>
+                  <!-- Note a missing, thus falsy value, is used to reset to default -->
+                  <option selected></option>
+                  <option value="large"></option>
+                  <option value="huge"></option>
+                </select>
+            </span>
             <span class="ql-formats">
               <button class="ql-bold" v-tooltip.bottom="'Bold'"></button>
               <button class="ql-italic" v-tooltip.bottom="'Italic'"></button>
               <button class="ql-underline" v-tooltip.bottom="'Underline'"></button>
-              <button class="ql-link" v-tooltip.bottom="'Link'"></button>
-              <button class="ql-image" v-tooltip.bottom="'Image'"></button>
+            </span>
+            <span class="ql-formats">
+              <button class="ql-list" v-tooltip.bottom="'Ordered List'" value="ordered"></button>
+              <button class="ql-list" v-tooltip.bottom="'Unordered List'" value="bullet"></button>
+            </span>
+            <span class="ql-formats">
+              <select class="ql-align" v-tooltip.bottom="'Justify'" style="padding: 0 3px; height: 32px; width: 32px; margin-top: -4px;">
+                  <option defaultValue></option>
+                  <option value="center"></option>
+                  <option value="right"></option>
+                  <option value="justify"></option>
+              </select>
+            </span>
+            <span class="ql-formats">
+                <button class="ql-link" type="button"></button>
             </span>
           </template>
         </Editor>

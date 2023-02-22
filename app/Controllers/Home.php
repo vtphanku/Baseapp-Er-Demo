@@ -13,8 +13,7 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Provides the default controller for the application.
- * @author
- * @version 1.0.0_067_7063974_2022-07-18_15:26:26
+ * @version 1.2.0_134_dc6f77a_2023-02-15_12:13:49
  * @package App\Controllers
  * @copyright Virginia Tech, All Rights Reserved.
  */

@@ -1,7 +1,6 @@
 /**
 * Provides the main interface.
-* @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_010_26a02da_2022-05-19_08:40:56
+* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
 */
 
 <template>

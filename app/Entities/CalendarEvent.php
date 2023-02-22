@@ -9,8 +9,7 @@ use CodeIgniter\Entity\Entity;
 
 /**
  * Provides the calendar event entity
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.2.0_134_dc6f77a_2023-02-15_12:13:49
  * @package App\Entities
  * @copyright Virginia Tech, All Rights Reserved.
  */
