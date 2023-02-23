@@ -1,7 +1,7 @@
 /**
  * Provides the main entry point for the Vue frontend.
  * @author Joseph Pahl - phanku@vt.edu
- * @version 1.0.1_094_84b1435_2022-10-18_15:34:56
+ * @version 1.3.0_138_9bfb524_2023-02-23_08:52:03
  */
 
 // Loading Vue
@@ -18,8 +18,6 @@ import { AppState } from '@/state/AppState';
 // Importing the main front end application and the navigation for the application.
 import App from './App';
 import AppNavigation from "@/views/system/AppNavigation";
-import 'primevue/resources/primevue.min.css';
-import './assets/css/primevue-vt-theme.css';
 
 // Setting up the current user service.
 const currentUserService = new CurrentUserService();
