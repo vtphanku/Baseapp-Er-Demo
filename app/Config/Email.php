@@ -11,14 +11,17 @@ use CodeIgniter\Config\BaseConfig;
 
 /**
  * Provides the email configurations.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_147_b284a58_2023-03-08_08:10:48
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  */
 class Email extends BaseConfig
 {
-    public string $fromEmail = 'sait@vt.edu';
+    /** @var string The email from address. */
+    public string $fromEmail = 'NoReply@vt.edu';
+    /** @var string The name. */
     public string $fromName = 'Student Affairs IT';
+    /** @var string The recipients. */
     public string $recipients;
 
     /**
