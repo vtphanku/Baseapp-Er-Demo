@@ -1,5 +1,5 @@
 /**
-* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
+* @version 1.3.0_151_fa028d8_2023-04-11_14:44:05
 */
 
 <template>
@@ -47,7 +47,7 @@ export default {
   },
 
   /* Props */
-  props: [],
+  props: {},
 
   /* Emits */
   emits: [],
