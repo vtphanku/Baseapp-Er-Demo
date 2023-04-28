@@ -2,6 +2,7 @@
 /**
  * @noinspection PhpUndefinedVariableInspection
  */
+
 ?>
 <!DOCTYPE html>
 <html lang="">

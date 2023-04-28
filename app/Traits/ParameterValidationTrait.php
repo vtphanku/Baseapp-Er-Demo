@@ -13,7 +13,7 @@ use InvalidArgumentException;
 
 /**
  * Provides a set of functions to validate common parameters.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_157_cfdfa55_2023-04-28_15:44:46
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -24,7 +24,7 @@ trait ParameterValidationTrait
 
     /**
      * Returns true if, and only if, the specified ID is an integer above 1.
-     * @param string|int $id The specified ID.
+     * @param  string|int  $id  The specified ID.
      * @return bool True if the specified ID is an integer above 1.
      */
     protected function is_valid_id($id = ''): bool
@@ -34,17 +34,17 @@ trait ParameterValidationTrait
 
     /**
      * Returns true if, and only if, the specified parameter is a non-empty array.
-     * @param mixed $array The parameter to check.
+     * @param  mixed  $array  The parameter to check.
      * @return bool True if the specified parameter is a non-empty array.
      */
-    protected function is_valid_array($array = NULL): bool
+    protected function is_valid_array($array = null): bool
     {
         return (is_array($array) && !empty($array));
     } // End is_valid_string
 
     /**
      * Returns true if, and only if, the specified PID is a valid VT PID.
-     * @param string $pid The PID to validate.
+     * @param  string  $pid  The PID to validate.
      * @return bool True if the specified PID is a valid VT PID.
      * @noinspection PhpComposerExtensionStubsInspection
      */
@@ -56,10 +56,10 @@ trait ParameterValidationTrait
         }
 
         if (!$this->is_valid_string($pid)) {
-            return FALSE;
+            return false;
         }
 
-        $is_valid = FALSE;
+        $is_valid = false;
 
         //Information needed by the auth process.  Do not edit this unless
         //  directed to.
@@ -73,12 +73,12 @@ trait ParameterValidationTrait
         /** @noinspection PhpConditionAlreadyCheckedInspection */
         if (isset($ldap) && $ldap != '') {
             // search for pid dn
-            $result = @ldap_search($ldap, $base_dn, 'uupid=' . $pid, array('dn'));
+            $result = @ldap_search($ldap, $base_dn, 'uupid='.$pid, array('dn'));
             if ($result['count'] !== 0) {
                 $entries = ldap_get_entries($ldap, $result);
                 if (isset($entries['0']['dn'])) {
                     // bind as this user
-                    $is_valid = TRUE;
+                    $is_valid = true;
                 }
             }
         }
@@ -88,17 +88,17 @@ trait ParameterValidationTrait
 
     /**
      * Returns true if, and only if, the specified parameter is a non-empty string.
-     * @param mixed $string The string to validate.
+     * @param  mixed  $string  The string to validate.
      * @return bool True if the specified parameter is a non-empty string.
      */
-    protected function is_valid_string($string = NULL): bool
+    protected function is_valid_string($string = null): bool
     {
         return (is_string($string) && !empty($string));
     } // End is_valid_array
 
     /**
      * Returns true if, and only if, the specified email address is properly formatted.
-     * @param string $email The email address to validate.
+     * @param  string  $email  The email address to validate.
      * @return bool Returns TRUE if the email is valid.
      */
     protected function is_valid_email(string $email = ''): bool
@@ -110,7 +110,7 @@ trait ParameterValidationTrait
      * Returns true if, and only if, the specified string is a valid MySQL date time string.
      * Expected date time format:
      *      Y-m-d H:i:s
-     * @param string $date_time The date time string to test.
+     * @param  string  $date_time  The date time string to test.
      * @return bool True if the specified string is a valid MySQL date time string.
      * @noinspection PhpUnused
      */
@@ -127,13 +127,13 @@ trait ParameterValidationTrait
      *  Y-m-d
      *
      * @see https://www.php.net/manual/en/datetime.format.php
-     * @param string $date The date
+     * @param  string  $date  The date
      * @return bool True if valid
      */
     protected function is_valid_mysql_date(string $date = ''): bool
     {
         return isset($date) && !empty($date)
-            && DateTime::createFromFormat('Y-m-d', $date) != FALSE;
+            && DateTime::createFromFormat('Y-m-d', $date) != false;
     } // End is_valid_year
 
     /**
@@ -142,39 +142,39 @@ trait ParameterValidationTrait
      *  H:i:s
      *
      * @see https://www.php.net/manual/en/datetime.format.php
-     * @param string $time
+     * @param  string  $time
      * @return bool
      */
     protected function is_valid_mysql_time(string $time = ''): bool
     {
         return isset($time) && !empty($time)
-            && DateTime::createFromFormat('H:i:s', $time) != FALSE;
+            && DateTime::createFromFormat('H:i:s', $time) != false;
     } // End is_valid_month
 
     /**
      * Returns true if, and only if, the specified US date is valid.
-     * @param string $date The US date.
+     * @param  string  $date  The US date.
      * @return bool True if the specified date is valid.
      * @noinspection PhpUnused
      */
     protected function is_valid_us_date(string $date = ''): bool
     {
         if (!$this->is_valid_string($date)) {
-            return FALSE;
+            return false;
         }
 
         /** @noinspection PhpPointlessBooleanExpressionInConditionInspection */
-        if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $date, $parts) == TRUE) {
+        if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $date, $parts) == true) {
             if (!$this->is_valid_year($parts[3])
                 || !$this->is_valid_month($parts[1])
                 || !$this->is_valid_day($parts[2])) {
-                return FALSE;
+                return false;
             }
 
-            return TRUE;
+            return true;
         }
 
-        return FALSE;
+        return false;
     } // End is_valid_day
 
     /**
@@ -184,13 +184,13 @@ trait ParameterValidationTrait
      *    - `year` is a valid int.
      *  - `year` contains 4 digits.
      *
-     * @param string|int $year The year.
+     * @param  string|int  $year  The year.
      * @return bool True if the specified year is a valid year.
      */
     protected function is_valid_year($year = 0): bool
     {
         if (!$this->is_valid_int($year)) {
-            return FALSE;
+            return false;
         }
 
         // The year is not valid if it does not have 4 digits.
@@ -199,10 +199,10 @@ trait ParameterValidationTrait
 
     /**
      * Returns true if, and only if, the specified parameter is an integer.
-     * @param mixed $int The parameter to check.
+     * @param  mixed  $int  The parameter to check.
      * @return bool True if the specified parameter is a valid integer.
      */
-    protected function is_valid_int($int = NULL): bool
+    protected function is_valid_int($int = null): bool
     {
         return (intval($int) == $int);
     } // End is_valid_mysql_time
@@ -214,13 +214,13 @@ trait ParameterValidationTrait
      *    - `month` is a valid int.
      *    - `month` <= 12 and >= 1
      *
-     * @param string|int $month The month.
+     * @param  string|int  $month  The month.
      * @return bool True if the specified month is a valid month.
      */
     protected function is_valid_month($month = 0): bool
     {
         if (!$this->is_valid_int($month)) {
-            return FALSE;
+            return false;
         }
 
         $month = intval($month);
@@ -235,13 +235,13 @@ trait ParameterValidationTrait
      *    - `day` is a valid int.
      *    - `day` >= 1 and <= 31
      *
-     * @param string|int $day The day.
+     * @param  string|int  $day  The day.
      * @return bool True if the specified day is a valid day of the month.
      */
     protected function is_valid_day($day = 0): bool
     {
         if (!$this->is_valid_int($day)) {
-            return FALSE;
+            return false;
         }
 
         return ($day >= 1 && $day <= 31);
@@ -249,18 +249,17 @@ trait ParameterValidationTrait
 
     /**
      * Returns the imperial date converted into ISO format.
-     * @param string $date The imperial date to convert.
-     * @param bool $leading_zeros Determines if there are leading zeros in the date.
-     * @param string $delimiter The delimiter used between date parts.
+     * @param  string  $date  The imperial date to convert.
+     * @param  bool  $leading_zeros  Determines if there are leading zeros in the date.
+     * @param  string  $delimiter  The delimiter used between date parts.
      * @return string The converted date or FALSE.
      * @throws InvalidArgumentException If the date is invalid.
      */
     protected function convert_imperial_date_to_ISO(
         string $date = '',
-        bool   $leading_zeros = TRUE,
+        bool $leading_zeros = true,
         string $delimiter = '/'
-    ): string
-    {
+    ): string {
         $format = 'n_d_Y';
 
         if (!$leading_zeros) {
@@ -272,8 +271,10 @@ trait ParameterValidationTrait
         $date = DateTime::createFromFormat($format, $date);
 
         if (!$date) {
-            throw new InvalidArgumentException(lang('exception.invalid.data'),
-                INVALID_ARGUMENT_EXCEPTION);
+            throw new InvalidArgumentException(
+                lang('exception.invalid.data'),
+                INVALID_ARGUMENT_EXCEPTION
+            );
         }
 
         return $date->format('Y-m-d');
@@ -281,15 +282,17 @@ trait ParameterValidationTrait
 
     /**
      * Returns the provided valid US phone number formatted as wanted by the application.
-     * @param string $number The valid US phone number to be formatted.
+     * @param  string  $number  The valid US phone number to be formatted.
      * @return string The formatted US phone number.
      * @throws InvalidArgumentException If the specified number is not a valid US phone number.
      */
     protected function format_US_phone_number(string $number = ''): string
     {
         if (!$this->is_valid_US_phone_number($number)) {
-            throw new InvalidArgumentException(lang('exception.invalid.data'),
-                INVALID_ARGUMENT_EXCEPTION);
+            throw new InvalidArgumentException(
+                lang('exception.invalid.data'),
+                INVALID_ARGUMENT_EXCEPTION
+            );
         }
 
         /** @noinspection RegExpSimplifiable */
@@ -297,40 +300,42 @@ trait ParameterValidationTrait
 
         // A US phone number contains only 10 digits.
         if (strlen($number) < 10 || strlen($number) > 10) {
-            throw new InvalidArgumentException(lang('exception.invalid.data'),
-                INVALID_ARGUMENT_EXCEPTION);
+            throw new InvalidArgumentException(
+                lang('exception.invalid.data'),
+                INVALID_ARGUMENT_EXCEPTION
+            );
         }
 
         $area = substr($number, 0, 3);
         $part1 = substr($number, 3, 3);
         $part2 = substr($number, 6);
-        return '(' . $area . ') ' . $part1 . '-' . $part2;
+        return '('.$area.') '.$part1.'-'.$part2;
     } // End is_valid_US_phone_number
 
     /**
      * Returns true if, and only if, the specified number is a valid US phone number.
-     * @param string $number The phone number to validate.
+     * @param  string  $number  The phone number to validate.
      * @return bool Returns true if the specified number is a valid US phone number.
      */
     protected function is_valid_US_phone_number(string $number = ''): bool
     {
         if (!$this->is_valid_string($number)) {
-            return FALSE;
+            return false;
         }
 
         /** @noinspection RegExpSimplifiable */
         $number = preg_replace('/[^\d]/', '', $number);
 
         if (strlen($number) < 10 || strlen($number) > 10) {
-            return FALSE;
+            return false;
         }
 
-        return TRUE;
+        return true;
     } // End format_US_phone_number
 
     /**
      * Returns TRUE if, and only if, the specified Hokie ID is valid.
-     * @param int $hokie_id The Hokie ID to validate.
+     * @param  int  $hokie_id  The Hokie ID to validate.
      * @return bool True if the specified Hokie ID is valid.
      */
     protected function is_valid_hokie_id(int $hokie_id = 0): bool
@@ -341,23 +346,27 @@ trait ParameterValidationTrait
 
     /**
      * Returns TRUE if, and only if, the specified zipcode is valid.
-     * @param string $zipcode The zipcode to validate.
+     * @param  string  $zipcode  The zipcode to validate.
      * @return bool True if the specified zip is valid.
      * @noinspection PhpUnused
      */
     protected function is_valid_zipcode(string $zipcode = '0'): bool
     {
-        $valid = FALSE;
+        $valid = false;
         $zip = preg_replace("/\s/", "", $zipcode);
         // 5 - regular zipcode
         // 9 - zip+4, no dash
         // 10 - zip+4 w/dash
         if (strlen($zip) == 5) {
             $valid = preg_match("/\A\d{5}\Z/", $zip);
-        } else if (strlen($zip) == 9) {
-            $valid = preg_match("/\A\d{9}\Z/", $zip);
-        } else if (strlen($zip) == 10) {
-            $valid = preg_match("/\A\d{5}-\d{4}\Z/", $zip);
+        } else {
+            if (strlen($zip) == 9) {
+                $valid = preg_match("/\A\d{9}\Z/", $zip);
+            } else {
+                if (strlen($zip) == 10) {
+                    $valid = preg_match("/\A\d{5}-\d{4}\Z/", $zip);
+                }
+            }
         }
 
         return $valid;

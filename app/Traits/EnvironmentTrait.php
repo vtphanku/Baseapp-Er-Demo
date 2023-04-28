@@ -12,7 +12,7 @@ use RuntimeException;
 /**
  * EnvironmentTrait
  * Provides methods for identifying the environment of the application.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_157_cfdfa55_2023-04-28_15:44:46
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -33,7 +33,7 @@ trait EnvironmentTrait
      */
     function is_running_locally(): bool
     {
-        return strpos(env('app.baseURL', ""), 'localhost') !== FALSE;
+        return strpos(env('app.baseURL', ""), 'localhost') !== false;
     } // End _is_running_locally
 
     /**
@@ -44,7 +44,7 @@ trait EnvironmentTrait
      */
     function fetch_developer_pid(): string
     {
-        $pid = env('cas.developer.pid', NULL);
+        $pid = env('cas.developer.pid', null);
 
         if (empty($pid)) {
             throw new RuntimeException(lang('exception.runtime.developer.pid'), RUNTIME_EXCEPTION);

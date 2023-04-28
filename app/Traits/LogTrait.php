@@ -13,7 +13,7 @@ use CodeIgniter\HTTP\RequestInterface;
 
 /**
  * Provides a set of methods for logging the actions of the application.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_157_cfdfa55_2023-04-28_15:44:46
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -24,14 +24,15 @@ trait LogTrait
 
     /**
      * Logs the information for a request that was responded with access denied.
-     * @param RequestInterface $request The request.
+     * @param  RequestInterface  $request  The request.
      * @return void
      * @noinspection PhpPossiblePolymorphicInvocationInspection
      */
     protected function logAccessDenied(RequestInterface $request)
     {
-        $this->logMessage('Access Denied: '
-            . print_r([
+        $this->logMessage(
+            'Access Denied: '
+            .print_r([
                 'IP' => $request->getIPAddress(),
                 'path' => $request->getPath(),
                 'method' => strtoupper($request->getMethod()),
@@ -39,7 +40,9 @@ trait LogTrait
                 'userAgent' => $request->getUserAgent()->getAgentString(),
                 'PID' => empty($request->currentUser->pid) ? 'No PID' : $request->currentUser->pid,
                 'user_group_id' => $request->currentUser->userEntity->user_group_id ?? 'No user group',
-            ], TRUE), LOG_LEVEL_WARNING);
+            ], true),
+            LOG_LEVEL_WARNING
+        );
     } // End _log_message
 
     /**
@@ -47,9 +50,9 @@ trait LogTrait
      * Note: The PHPStorm IDE will indicate that there are already log level constants defined but CI4 is not following
      * the denoted standards of log levels. Use the log levels defined in the application constants.
      *
-     * @param string $message The message to log.
-     * @param int $level The log level.
-     * @param array $exception Optional exception to log.
+     * @param  string  $message  The message to log.
+     * @param  int  $level  The log level.
+     * @param  array  $exception  Optional exception to log.
      * @throws InvalidArgumentException If the message is invalid.
      * @todo Determine if there is a way to add the IP address of the origin of the request to the logger.
      */
@@ -59,23 +62,25 @@ trait LogTrait
             throw new InvalidArgumentException(lang('exception.invalid.data'), INVALID_ARGUMENT_EXCEPTION);
         }
 
-        log_message($level, '[' . __CLASS__ . "] $message", $exception);
+        log_message($level, '['.__CLASS__."] $message", $exception);
     } // End logAccessDenied
 
     /**
      * Logs the information for a request that was granted access to a controlled resource.
-     * @param RequestInterface $request The request.
+     * @param  RequestInterface  $request  The request.
      * @return void
      * @noinspection PhpPossiblePolymorphicInvocationInspection
      */
     protected function logAccessGranted(RequestInterface $request)
     {
-        $this->logMessage('Access Granted: '
-            . print_r([
+        $this->logMessage(
+            'Access Granted: '
+            .print_r([
                 'path' => $request->getPath(),
                 'PID' => empty($request->currentUser->pid) ? 'No PID' : $request->currentUser->pid,
                 'user_group_id' => $request->currentUser->userEntity->user_group_id ?? 'No user group',
-            ], TRUE));
+            ], true)
+        );
     } // End logAccessGranted
 
 } // End application_log
