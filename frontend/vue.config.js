@@ -3,7 +3,7 @@
 /**
  * Configuration file for SPA based application.
  * @author Joseph Pahl <phanku@vt.edu>
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+ * @version 1.3.0_155_b4565f1_2023-04-28_15:40:20
  * @package App\Frontend
  * @copyright Virginia Tech, All Rights Reserved.
  * @noinspection DuplicatedCode
@@ -11,6 +11,7 @@
  */
 
 const { defineConfig } = require('@vue/cli-service');
+require('handlebars-loader');
 // Loading Node path resolver
 const path = require('path');
 // Loading the CI4 ENV file.
@@ -20,5 +21,12 @@ module.exports = defineConfig({
   productionSourceMap: process.env['CI_ENVIRONMENT'] !== 'production',
   transpileDependencies: true,
   outputDir: path.resolve(__dirname, "../public/dist"),
-  publicPath: process.env["app.baseURL"] + 'dist/'
+  publicPath: process.env["app.baseURL"] + 'dist/',
+  configureWebpack : {
+    module: {
+      rules: [
+        {test: /\.handlebars$/, loader: "handlebars-loader"}
+      ]
+    }
+  }
 });

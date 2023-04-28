@@ -1,8 +1,8 @@
 <?php
 /**
- * Content security policies
- * @noinspection PhpMultipleClassDeclarationsInspection
+ * Content Security Policy
  * @noinspection PhpUnused
+ * @noinspection PhpMissingFieldTypeInspection
  */
 
 namespace Config;
@@ -17,37 +17,44 @@ use CodeIgniter\Config\BaseConfig;
  * Suggested reference for explanations:
  *
  * @see https://www.html5rocks.com/en/tutorials/security/content-security-policy/
- * @version 1.3.0_153_2486d75_2023-04-28_08:23:38
+ *
+ * @version 1.3.0_155_b4565f1_2023-04-28_15:40:20
  * @package App\Config
  */
 class ContentSecurityPolicy extends BaseConfig
 {
-    // -------------------------------------------------------------------------
+    //-------------------------------------------------------------------------
     // Broadbrush CSP management
-    // -------------------------------------------------------------------------
+    //-------------------------------------------------------------------------
 
     /**
      * Default CSP report context
+     *
+     * @var bool
      */
-    public bool $reportOnly = true;
+    public $reportOnly = true;
 
     /**
      * Specifies a URL where a browser will send reports
      * when a content security policy is violated.
+     *
+     * @var string|null
      */
-    public ?string $reportURI = null;
+    public $reportURI;
 
     /**
      * Instructs user agents to rewrite URL schemes, changing
      * HTTP to HTTPS. This directive is for websites with
      * large numbers of old URLs that need to be rewritten.
+     *
+     * @var bool
      */
-    public bool $upgradeInsecureRequests = false;
+    public $upgradeInsecureRequests = false;
 
-    // -------------------------------------------------------------------------
+    //-------------------------------------------------------------------------
     // Sources allowed
     // Note: once you set a policy to 'none', it cannot be further restricted
-    // -------------------------------------------------------------------------
+    //-------------------------------------------------------------------------
 
     /**
      * Will default to self if not overridden
@@ -61,7 +68,10 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var string|string[]
      */
-    public $scriptSrc = 'self';
+    public $scriptSrc = [
+        'self',
+        'https://www.assets.cms.vt.edu/',
+    ];
 
     /**
      * Lists allowed stylesheets' URLs.
@@ -75,7 +85,11 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var string|string[]
      */
-    public $imageSrc = 'self';
+    public $imageSrc = [
+        'self',
+        'https://www.assets.cms.vt.edu/',
+        'https://assets.cms.vt.edu/',
+    ];
 
     /**
      * Restricts the URLs that can appear in a page's `<base>` element.
@@ -106,7 +120,10 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var string|string[]
      */
-    public $fontSrc;
+    public $fontSrc = [
+        'self',
+        'https://www.assets.cms.vt.edu',
+    ];
 
     /**
      * Lists valid endpoints for submission from `<form>` tags.
@@ -167,16 +184,6 @@ class ContentSecurityPolicy extends BaseConfig
     public $sandbox;
 
     /**
-     * Nonce tag for style
-     */
-    public string $styleNonceTag = '{csp-style-nonce}';
-
-    /**
-     * Nonce tag for script
-     */
-    public string $scriptNonceTag = '{csp-script-nonce}';
-
-    /**
      * Replace nonce tag automatically
      *
      * This feature was disabled for security reasons.
@@ -184,5 +191,5 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var bool Determines if auto nonce is enabled.
      */
-    public bool $autoNonce = true;
+    public $autoNonce = false;
 }

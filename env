@@ -25,8 +25,6 @@
 # If you have trouble with `.`, you could also use `_`.
 # app.baseURL = ''
 
-# app.forceGlobalSecureRequests = false
-# app.CSPEnabled = false
 
 #--------------------------------------------------------------------
 # DATABASE
@@ -52,6 +50,12 @@
 # CONTENT SECURITY POLICY
 #--------------------------------------------------------------------
 
+# app.forceGlobalSecureRequests = false
+
+# Determines if the content security policy should be enabled.
+# This will break applications if not handled properly.
+# app.CSPEnabled = false
+
 # contentsecuritypolicy.reportOnly = false
 # contentsecuritypolicy.defaultSrc = 'none'
 # contentsecuritypolicy.scriptSrc = 'self'
@@ -70,9 +74,13 @@
 # contentsecuritypolicy.reportURI = null
 # contentsecuritypolicy.sandbox = false
 # contentsecuritypolicy.upgradeInsecureRequests = false
+
+# !! Note !! The auto nonce feature is not to be used.
+# This feature has been deemed as a possible security risk.
+# @see https://codeigniter.com/user_guide/outgoing/response.html#content-security-policy
+# contentsecuritypolicy.autoNonce = false
 # contentsecuritypolicy.styleNonceTag = '{csp-style-nonce}'
 # contentsecuritypolicy.scriptNonceTag = '{csp-script-nonce}'
-# contentsecuritypolicy.autoNonce = true
 
 #--------------------------------------------------------------------
 # COOKIE
