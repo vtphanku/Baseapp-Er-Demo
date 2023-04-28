@@ -1,8 +1,8 @@
 /**
  * Provides the main entry point for the Vue frontend.
- * @author Joseph Pahl - phanku@vt.edu
- * @version 1.3.0_138_9bfb524_2023-02-23_08:52:03
+ * @version 1.3.0_154_2c97bbc_2023-04-28_08:30:03
  */
+import Introduction from "@/composables/Introduction";
 
 // Loading Vue
 const Vue = require('vue');
@@ -105,3 +105,4 @@ currentUserService.readCurrentUser().then((response) => {
     Router.push('/serverError').then(initializeApp);
 });
 
+new Introduction();
