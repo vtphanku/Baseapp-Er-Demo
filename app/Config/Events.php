@@ -1,7 +1,7 @@
 <?php
 /**
  * Events configurations
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -28,13 +28,13 @@ use CodeIgniter\Exceptions\FrameworkException;
  *      Events::on('create', [$myInstance, 'myMethod']);
  */
 
-Events::on('pre_system', static function() {
+Events::on('pre_system', static function () {
     if (ENVIRONMENT !== 'testing') {
         if (ini_get('zlib.output_compression')) {
             throw FrameworkException::forEnabledZlibOutputCompression();
         }
 
-        while(ob_get_level() > 0) {
+        while (ob_get_level() > 0) {
             ob_end_flush();
         }
 

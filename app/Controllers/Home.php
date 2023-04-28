@@ -13,7 +13,7 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Provides the default controller for the application.
- * @version 1.2.0_134_dc6f77a_2023-02-15_12:13:49
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Controllers
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -21,9 +21,9 @@ class Home extends SAITController
 {
     /**
      * Init Controller method.
-     * @param RequestInterface $request The incoming request.
-     * @param ResponseInterface $response The provided response object.
-     * @param LoggerInterface $logger The logger interface.
+     * @param  RequestInterface  $request  The incoming request.
+     * @param  ResponseInterface  $response  The provided response object.
+     * @param  LoggerInterface  $logger  The logger interface.
      * @return void
      */
     public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
@@ -38,7 +38,6 @@ class Home extends SAITController
      */
     public function index()
     {
-
         /*
          * Section below shows how to check for the current user to have permission to this method in this controller.
          */

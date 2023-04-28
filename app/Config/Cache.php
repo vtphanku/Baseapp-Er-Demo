@@ -17,7 +17,7 @@ use CodeIgniter\Config\BaseConfig;
 
 /**
  * Provides the cache configurations.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -54,7 +54,7 @@ class Cache extends BaseConfig
      *
      * @deprecated Use the driver-specific variant under $file
      */
-    public string $storePath = WRITEPATH . 'cache/';
+    public string $storePath = WRITEPATH.'cache/';
 
     /**
      * --------------------------------------------------------------------------
@@ -120,7 +120,7 @@ class Cache extends BaseConfig
      * @var array<string, int|string|null>
      */
     public array $file = [
-        'storePath' => WRITEPATH . 'cache/',
+        'storePath' => WRITEPATH.'cache/',
         'mode' => 0640,
     ];
 

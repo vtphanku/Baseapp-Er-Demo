@@ -502,7 +502,7 @@ class Mimes
     /**
      * Attempts to determine the best file extension for a given mime type.
      *
-     * @param string|null $proposedExtension - default extension (in case there is more than one with the same mime type)
+     * @param  string|null  $proposedExtension  - default extension (in case there is more than one with the same mime type)
      *
      * @return string|null The extension determined, or null if unable to match.
      */
@@ -523,7 +523,7 @@ class Mimes
 
         // Reverse check the mime type list if no extension was proposed.
         // This search is order sensitive!
-        foreach(static::$mimes as $ext => $types) {
+        foreach (static::$mimes as $ext => $types) {
             if (in_array($type, (array)$types, true)) {
                 return $ext;
             }

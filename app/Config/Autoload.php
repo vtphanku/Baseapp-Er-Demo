@@ -18,7 +18,7 @@ use CodeIgniter\Config\AutoloadConfig;
  *
  * NOTE: If you use an identical key in $psr4 or $classmap, then
  * the values in this file will overwrite the framework's values.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Config
  */
 class Autoload extends AutoloadConfig
@@ -50,9 +50,9 @@ class Autoload extends AutoloadConfig
             APPPATH, // For custom app namespace
         ],
         'Config' => [
-            APPPATH . 'Config',
+            APPPATH.'Config',
         ],
-        'CIDSAFEmailViews' => ROOTPATH . 'CIDSAF/app/Views/email/',
+        'CIDSAFEmailViews' => ROOTPATH.'CIDSAF/app/Views/email/',
     ];
 
     /**

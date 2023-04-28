@@ -18,7 +18,7 @@ namespace Config;
  *
  * All paths are relative to the project's root folder.
  *
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Config
  */
 class Paths
@@ -31,7 +31,7 @@ class Paths
      * This must contain the name of your "system" folder. Include
      * the path if the folder is not in the same directory as this file.
      */
-    public string $systemDirectory = __DIR__ . '/../../CIDSAF/vendor/codeigniter4/framework/system';
+    public string $systemDirectory = __DIR__.'/../../CIDSAF/vendor/codeigniter4/framework/system';
 
     /**
      * ---------------------------------------------------------------
@@ -45,7 +45,7 @@ class Paths
      *
      * @see http://codeigniter.com/user_guide/general/managing_apps.html
      */
-    public string $appDirectory = __DIR__ . '/..';
+    public string $appDirectory = __DIR__.'/..';
 
     /**
      * ---------------------------------------------------------------
@@ -58,7 +58,7 @@ class Paths
      * for maximum security, keeping it out of the app and/or
      * system directories.
      */
-    public string $writableDirectory = __DIR__ . '/../../writable';
+    public string $writableDirectory = __DIR__.'/../../writable';
 
     /**
      * ---------------------------------------------------------------
@@ -67,7 +67,7 @@ class Paths
      *
      * This variable must contain the name of your "tests" directory.
      */
-    public string $testsDirectory = __DIR__ . '/../../tests';
+    public string $testsDirectory = __DIR__.'/../../tests';
 
     /**
      * ---------------------------------------------------------------
@@ -79,5 +79,5 @@ class Paths
      * default, this is in `app/Views`. This value
      * is used when no value is provided to `Services::renderer()`.
      */
-    public string $viewDirectory = __DIR__ . '/../Views';
+    public string $viewDirectory = __DIR__.'/../Views';
 }

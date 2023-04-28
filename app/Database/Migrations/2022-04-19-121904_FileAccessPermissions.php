@@ -13,7 +13,7 @@ use CodeIgniter\Database\Migration;
 
 /**
  * Defines the file access permissions table.
- * @version 1.2.0_134_dc6f77a_2023-02-15_12:13:49
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Database\Migrations
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -23,7 +23,8 @@ class FileAccessPermissions extends Migration
     {
         $this->db->disableForeignKeyChecks();
 
-        $this->db->query("
+        $this->db->query(
+            "
             CREATE TABLE IF NOT EXISTS `file_upload_access_permissions` (
               `file_uploads_id` INT(10) UNSIGNED NOT NULL,
               `permissions_id` INT(10) UNSIGNED NOT NULL,
@@ -41,7 +42,8 @@ class FileAccessPermissions extends Migration
                 ON DELETE NO ACTION
                 ON UPDATE NO ACTION)
             ENGINE = InnoDB
-        ");
+        "
+        );
 
         $this->db->enableForeignKeyChecks();
     }

@@ -2,6 +2,7 @@
 /**
  * Content Security Policy
  * @noinspection PhpUnused
+ * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpMissingFieldTypeInspection
  */
 
@@ -18,7 +19,7 @@ use CodeIgniter\Config\BaseConfig;
  *
  * @see https://www.html5rocks.com/en/tutorials/security/content-security-policy/
  *
- * @version 1.3.0_155_b4565f1_2023-04-28_15:40:20
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Config
  */
 class ContentSecurityPolicy extends BaseConfig

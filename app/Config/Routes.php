@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the routes configurations.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  * @noinspection PhpMultipleClassDeclarationsInspection
@@ -53,6 +53,6 @@ $routes->get('/', 'HomeVue::index');
  * You will have access to the $routes object within that file without
  * needing to reload it.
  */
-if (is_file(APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php')) {
-    require APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php';
+if (is_file(APPPATH.'Config/'.ENVIRONMENT.'/Routes.php')) {
+    require APPPATH.'Config/'.ENVIRONMENT.'/Routes.php';
 }

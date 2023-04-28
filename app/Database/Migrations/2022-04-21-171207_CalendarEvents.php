@@ -12,7 +12,7 @@ use CodeIgniter\Database\Migration;
 
 /**
  * Defines the file access permissions table.
- * @version 1.2.0_134_dc6f77a_2023-02-15_12:13:49
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Database\Migrations
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -22,7 +22,8 @@ class CalendarEvents extends Migration
     {
         $this->db->disableForeignKeyChecks();
 
-        $this->db->query("
+        $this->db->query(
+            "
             CREATE TABLE IF NOT EXISTS `calendar_events` (
               `id` INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'The ID of the calendar event.',
               `title` VARCHAR(255) NOT NULL COMMENT 'The title of the event.',
@@ -37,7 +38,8 @@ class CalendarEvents extends Migration
               PRIMARY KEY (`id`))
             ENGINE = InnoDB
             COMMENT = 'Contains the events to be displayed on a calendar.'
-        ");
+        "
+        );
 
         $this->db->enableForeignKeyChecks();
     }

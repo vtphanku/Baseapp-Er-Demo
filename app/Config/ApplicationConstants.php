@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the constants needed for the application.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  * @noinspection DuplicatedCode
@@ -15,8 +15,8 @@
  | Constants to be used inside SAIT environments
  |
  */
-defined('SAIT_LOGO') || define('SAIT_LOGO', ROOTPATH . 'CIDSAF/public/fwa/image/VT-DSA-Logo.jpg');
-defined('IS_BASE_APP') || define('IS_BASE_APP', TRUE);
+defined('SAIT_LOGO') || define('SAIT_LOGO', ROOTPATH.'CIDSAF/public/fwa/image/VT-DSA-Logo.jpg');
+defined('IS_BASE_APP') || define('IS_BASE_APP', true);
 
 /*
 |-----------------------------------------------------------------------------------------------------------------------
@@ -97,7 +97,7 @@ defined('HTTP_METHOD_OPTIONS') || define('HTTP_METHOD_OPTIONS', 'OPTIONS');
 |-----------------------------------------------------------------------------------------------------------------------
 */
 
-defined('FILE_UPLOAD_PATH') || define('FILE_UPLOAD_PATH', WRITEPATH . 'uploads/');
+defined('FILE_UPLOAD_PATH') || define('FILE_UPLOAD_PATH', WRITEPATH.'uploads/');
 
 /*
 |-----------------------------------------------------------------------------------------------------------------------

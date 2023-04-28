@@ -12,7 +12,7 @@ use CodeIgniter\Session\Handlers\FileHandler;
 
 /**
  * Provides the session configurations.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -67,7 +67,7 @@ class Session extends BaseConfig
      *
      * IMPORTANT: You are REQUIRED to set a valid save path!
      */
-    public string $savePath = WRITEPATH . 'session';
+    public string $savePath = WRITEPATH.'session';
 
     /**
      * --------------------------------------------------------------------------

@@ -26,7 +26,7 @@ use CodeIgniter\Debug\Toolbar\Collectors\Views;
  * NOT be displayed under production environments, and will only display if
  * `CI_DEBUG` is true, since if it's not, there's not much to display anyway.
  *
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Config
  */
 class Toolbar extends BaseConfig
@@ -81,7 +81,7 @@ class Toolbar extends BaseConfig
      * The full path to the views that are used by the toolbar.
      * This MUST have a trailing slash.
      */
-    public string $viewsPath = SYSTEMPATH . 'Debug/Toolbar/Views/';
+    public string $viewsPath = SYSTEMPATH.'Debug/Toolbar/Views/';
 
     /**
      * --------------------------------------------------------------------------

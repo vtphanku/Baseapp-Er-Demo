@@ -25,7 +25,7 @@ use ReflectionException;
 
 /**
  * Provides the API end point for calendar events.
- * @version 1.2.0_134_dc6f77a_2023-02-15_12:13:49
+ * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
  * @package App\Controllers\Api\Restricted
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -75,9 +75,9 @@ class CalendarEvents extends SAITRestController
 
     /**
      * Controller Initializer
-     * @param RequestInterface $request The request object.
-     * @param ResponseInterface $response The response object.
-     * @param LoggerInterface $logger The application logger.
+     * @param  RequestInterface  $request  The request object.
+     * @param  ResponseInterface  $response  The response object.
+     * @param  LoggerInterface  $logger  The application logger.
      * @return void
      * @noinspection PhpMultipleClassDeclarationsInspection
      */
@@ -98,8 +98,8 @@ class CalendarEvents extends SAITRestController
 
     /**
      * Returns calendar events that start date is greater, or equal to, start date and less, or equal to, end date.
-     * @param string $start The start date.
-     * @param string $end The end date.
+     * @param  string  $start  The start date.
+     * @param  string  $end  The end date.
      * @return ResponseInterface The response.
      */
     public function readByDateRange(string $start = '', string $end = ''): ResponseInterface
@@ -107,7 +107,7 @@ class CalendarEvents extends SAITRestController
         try {
             $start = new DateTime($start);
             $end = new DateTime($end);
-        } catch(Exception $e) {
+        } catch (Exception $e) {
             return $this->failValidationErrors(lang('api.error.validation.read'));
         }
 
@@ -118,8 +118,10 @@ class CalendarEvents extends SAITRestController
         $start = $this->calendarEventsModel->db->escape($start->format('Y-m-d'));
         $end = $this->calendarEventsModel->db->escape($end->format('Y-m-d'));
 
-        return $this->respond($this->calendarEventsModel
-            ->where("
+        return $this->respond(
+            $this->calendarEventsModel
+                ->where(
+                    "
                     `deleted_at` IS NULL AND
                     (
                         (`end` BETWEEN $start AND $end)
@@ -128,8 +130,10 @@ class CalendarEvents extends SAITRestController
                         OR
                         (`start` <= $start AND `end` >= $end)
                     )
-            ")
-            ->findAll());
+            "
+                )
+                ->findAll()
+        );
     } // End _options
 
     /**
@@ -176,7 +180,7 @@ class CalendarEvents extends SAITRestController
                 $this->logMessage(
                     "A database error occurred while saving the resource entity.",
                     LOG_LEVEL_ERROR,
-                    ['error' => print_r($errors, TRUE)]
+                    ['error' => print_r($errors, true)]
                 );
 
                 // Creating the user failed for some reason.
@@ -187,7 +191,7 @@ class CalendarEvents extends SAITRestController
             // Announcing the user creation.
             $this->logMessage("Resource created successfully.");
             $calendarEntity = $this->calendarEventsModel->find($this->calendarEventsModel->getInsertID());
-        } catch(mysqli_sql_exception $e) {
+        } catch (mysqli_sql_exception $e) {
             // A database exception has been caught.
             // Logging the message.
             $this->logMessage(
@@ -215,7 +219,7 @@ class CalendarEvents extends SAITRestController
 
     /**
      * Handles API requests to read this endpoint or a specific resource of this endpoint.
-     * @param string $id Optional ID to read the specified resource.
+     * @param  string  $id  Optional ID to read the specified resource.
      * @return ResponseInterface The response.
      */
     protected function _read(string $id = ''): ResponseInterface
@@ -226,7 +230,7 @@ class CalendarEvents extends SAITRestController
         // Was an ID provided?
         if (!empty($id)) {
             // An ID was provided.
-            $this->logMessage("ID given: " . $id);
+            $this->logMessage("ID given: ".$id);
 
             $calendarEventEntity = $this->calendarEventsModel->find($id);
 
@@ -256,7 +260,8 @@ class CalendarEvents extends SAITRestController
         $this->logMessage("Update method called for id: $id");
 
         if (!$this->is_valid_id($id)) {
-            $this->logMessage(lang('api.error.invalid.id'),
+            $this->logMessage(
+                lang('api.error.invalid.id'),
                 LOG_LEVEL_ERROR,
                 ['id' => $id]
             );
@@ -269,7 +274,8 @@ class CalendarEvents extends SAITRestController
         // Validating the provided ID from the front end.
         if (empty($calendarEntity)) {
             // Announcing that there is no resource.
-            $this->logMessage(lang('api.error.no.resource'),
+            $this->logMessage(
+                lang('api.error.no.resource'),
                 LOG_LEVEL_ERROR,
                 ['id' => $id]
             );
@@ -290,7 +296,8 @@ class CalendarEvents extends SAITRestController
         // Saving the user entity.
         if (!$this->calendarEventsModel->save($calendarEntity)) {
             // The model refused to update the user record.
-            $this->logMessage('A database error occurred while updating a resource.',
+            $this->logMessage(
+                'A database error occurred while updating a resource.',
                 LOG_LEVEL_ERROR,
                 ['id' => $id, 'data' => $calendarEntity]
             );
@@ -305,7 +312,7 @@ class CalendarEvents extends SAITRestController
 
     /**
      * Handles API requests to delete a resource within this endpoint.
-     * @param string $id The ID of the resource to delete.
+     * @param  string  $id  The ID of the resource to delete.
      * @return ResponseInterface The response.
      * @throws ReflectionException If the database throws a reflection exception.
      */
@@ -335,7 +342,8 @@ class CalendarEvents extends SAITRestController
 
         if (!$this->calendarEventsModel->delete($id)) {
             // The model refused to update the user record.
-            $this->logMessage('A database error occurred while deleting a resource.',
+            $this->logMessage(
+                'A database error occurred while deleting a resource.',
                 LOG_LEVEL_ERROR,
                 ['id' => $id]
             );
