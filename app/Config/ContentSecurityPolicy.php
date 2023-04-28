@@ -17,7 +17,7 @@ use CodeIgniter\Config\BaseConfig;
  * Suggested reference for explanations:
  *
  * @see https://www.html5rocks.com/en/tutorials/security/content-security-policy/
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_153_2486d75_2023-04-28_08:23:38
  * @package App\Config
  */
 class ContentSecurityPolicy extends BaseConfig
@@ -29,7 +29,7 @@ class ContentSecurityPolicy extends BaseConfig
     /**
      * Default CSP report context
      */
-    public bool $reportOnly = false;
+    public bool $reportOnly = true;
 
     /**
      * Specifies a URL where a browser will send reports
@@ -178,6 +178,11 @@ class ContentSecurityPolicy extends BaseConfig
 
     /**
      * Replace nonce tag automatically
+     *
+     * This feature was disabled for security reasons.
+     * @see https://codeigniter.com/user_guide/outgoing/response.html#content-security-policy
+     *
+     * @var bool Determines if auto nonce is enabled.
      */
     public bool $autoNonce = true;
 }
