@@ -246,11 +246,6 @@ if [ -f "$READ_ME_FILE" ] ; then
 
 fi
 
-if type -p auto-changelog > /dev/null; then
-    auto-changelog
-    git add CHANGELOG.md
-fi
-
 # Re-add the files via git because we just changed them.
 git diff --name-only --cached --diff-filter=AMCR | while IFS= read -r n; do git add "$n"; done
 
