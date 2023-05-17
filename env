@@ -25,7 +25,6 @@
 # If you have trouble with `.`, you could also use `_`.
 # app.baseURL = ''
 
-
 #--------------------------------------------------------------------
 # DATABASE
 #--------------------------------------------------------------------
@@ -49,8 +48,6 @@
 #--------------------------------------------------------------------
 # CONTENT SECURITY POLICY
 #--------------------------------------------------------------------
-
-# app.forceGlobalSecureRequests = false
 
 # Determines if the content security policy should be enabled.
 # This will break applications if not handled properly.

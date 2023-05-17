@@ -1,7 +1,6 @@
 <?php
 /**
  * View
- * @noinspection PhpMultipleClassDeclarationsInspection
  */
 
 namespace Config;
@@ -10,10 +9,10 @@ use CodeIgniter\Config\View as BaseView;
 use CodeIgniter\View\ViewDecoratorInterface;
 
 /**
- * Provides the view configurations.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * Provides the configurations for the views.
+ *
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
  */
 class View extends BaseView
 {

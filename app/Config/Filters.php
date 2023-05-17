@@ -1,15 +1,15 @@
 <?php
 /**
  * Filters
- * @noinspection PhpMultipleClassDeclarationsInspection
  */
 
 namespace Config;
 
+use App\Filters\AuthGuardCAS;
 use App\Filters\AuthGuardCASAPI;
 use App\Filters\AuthGuardCASAPIPublic;
 use App\Filters\AuthGuardCASPublic;
-use App\Filters\AuthGuardCAS;
+use App\Filters\AuthGuardCLI;
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Filters\CSRF;
 use CodeIgniter\Filters\DebugToolbar;
@@ -18,10 +18,9 @@ use CodeIgniter\Filters\InvalidChars;
 use CodeIgniter\Filters\SecureHeaders;
 
 /**
- * Provides the filters configurations.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * Provides the configurations for controller filters.
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
  */
 class Filters extends BaseConfig
 {
@@ -30,15 +29,16 @@ class Filters extends BaseConfig
      * make reading things nicer and simpler.
      */
     public array $aliases = [
-        'csrf' => CSRF::class,
-        'toolbar' => DebugToolbar::class,
-        'honeypot' => Honeypot::class,
-        'invalidchars' => InvalidChars::class,
+        'csrf'          => CSRF::class,
+        'toolbar'       => DebugToolbar::class,
+        'honeypot'      => Honeypot::class,
+        'invalidchars'  => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
         'authGuardCAS' => AuthGuardCAS::class,
         'authGuardCASAPI' => AuthGuardCASAPI::class,
         'authGuardCASPublic' => AuthGuardCASPublic::class,
         'authGuardCASAPIPublic' => AuthGuardCASAPIPublic::class,
+        'authGuardCLI' => AuthGuardCLI::class,
     ];
 
     /**
@@ -48,15 +48,11 @@ class Filters extends BaseConfig
     public array $globals = [
         'before' => [
             // 'honeypot',
-            // 'csrf',
-            // 'invalidchars',
+             'csrf',
+             'invalidchars',
         ],
         'after' => [
-//            'toolbar' => [
-//                'except' => [
-//                    '/api/*',
-//                ]
-//            ],
+            // 'toolbar',
             // 'honeypot',
             'secureheaders',
         ],
@@ -112,11 +108,14 @@ class Filters extends BaseConfig
         ],
         'authGuardCASAPI' => [
             'before' => [
-                '/Api/Restricted/*',
+                '/Api/Restricted/*/*',
             ],
             'after' => [
-                '/Api/Restricted/*'
+                '/Api/Restricted/*/*'
             ],
         ],
+        'authGuardCLI' => [
+            'before' => '/Cli/*/*'
+        ]
     ];
 }

@@ -1,8 +1,8 @@
 <?php
 /**
- * Application configuration
+ * App
  * @noinspection PhpUnused
- * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpMissingFieldTypeInspection
  */
 
 namespace Config;
@@ -11,8 +11,9 @@ use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Session\Handlers\FileHandler;
 
 /**
- * Application configuration.
- * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
+ * Provides the default application configuration.
+ * Note: Settings in this file can/will be overwritten by the `.env` file if present.
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -27,13 +28,8 @@ class App extends BaseConfig
      * WITH a trailing slash:
      *
      *    http://example.com/
-     *
-     * If this is not set then CodeIgniter will try guess the protocol, domain
-     * and path to your installation. However, you should always configure this
-     * explicitly and never rely on auto-guessing, especially in production
-     * environments.
      */
-    public string $baseURL = '';
+    public string $baseURL = 'http://localhost:8080/';
 
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
@@ -58,6 +54,7 @@ class App extends BaseConfig
      * something else. If you are using mod_rewrite to remove the page set this
      * variable so that it is blank.
      */
+    // public string $indexPage = 'index.php';
     public string $indexPage = '';
 
     /**
@@ -121,7 +118,10 @@ class App extends BaseConfig
      *
      * The default timezone that will be used in your application to display
      * dates with the date helper, and can be retrieved through app_timezone()
+     *
+     * @see https://www.php.net/manual/en/timezones.php for list of timezones supported by PHP.
      */
+    // public string $appTimezone = 'UTC';
     public string $appTimezone = 'America/New_York';
 
     /**
@@ -202,10 +202,13 @@ class App extends BaseConfig
      * IMPORTANT: You are REQUIRED to set a valid save path!
      *
      * @deprecated use Config\Session::$savePath instead.
-     * Default: WRITEPATH . 'session'
      *
+     * !! ---------------------------------------------------------------------!!
+     * NOTE: Due to how phpCAS works the session save path MUST be set to null.
+     * !! ---------------------------------------------------------------------!!
      */
-    public string $sessionSavePath = WRITEPATH.'session';
+    // public string $sessionSavePath = WRITEPATH . 'session';
+    public $sessionSavePath = null;
 
     /**
      * --------------------------------------------------------------------------
@@ -422,7 +425,7 @@ class App extends BaseConfig
      *
      * @deprecated Use `Config\Security` $redirect property instead of using this property.
      */
-    public bool $CSRFRedirect = false;
+    public bool $CSRFRedirect = true;
 
     /**
      * --------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 <?php
 /**
  * Encryption
- * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpUnused
  */
 
 namespace Config;
@@ -14,7 +14,7 @@ use CodeIgniter\Config\BaseConfig;
  * These are the settings used for encryption, if you don't pass a parameter
  * array to the encrypter for creation/initialization.
  *
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
  */
 class Encryption extends BaseConfig
@@ -87,4 +87,13 @@ class Encryption extends BaseConfig
      * Set to 'authentication' for CI3 Encryption compatibility.
      */
     public string $authKeyInfo = '';
+
+    /**
+     * Cipher to use.
+     * This setting is only used by OpenSSLHandler.
+     *
+     * Set to 'AES-128-CBC' to decrypt encrypted data that encrypted
+     * by CI3 Encryption default configuration.
+     */
+    public string $cipher = 'AES-256-CTR';
 }

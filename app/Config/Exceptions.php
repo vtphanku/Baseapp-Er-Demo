@@ -1,8 +1,8 @@
 <?php
 /**
  * Exceptions
- * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpUnused
+ * @noinspection PhpMultipleClassDeclarationsInspection
  */
 
 namespace Config;
@@ -12,9 +12,8 @@ use Psr\Log\LogLevel;
 
 /**
  * Setup how the exception handler works.
- * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
  */
 class Exceptions extends BaseConfig
 {
@@ -47,7 +46,7 @@ class Exceptions extends BaseConfig
      *
      * Default: APPPATH.'Views/errors'
      */
-    public string $errorViewPath = APPPATH.'Views/errors';
+    public string $errorViewPath = APPPATH . 'Views/errors';
 
     /**
      * --------------------------------------------------------------------------
