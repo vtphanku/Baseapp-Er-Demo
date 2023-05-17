@@ -1,10 +1,12 @@
 <?php
 /**
- * Provides the routes configurations.
- * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
+ * Defines the controller routes in the application.
+ * Note: The default controller is defined in this file.
+ *
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
  * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection DuplicatedCode
  */
 
 namespace Config;
@@ -19,7 +21,6 @@ $routes = Services::routes();
  */
 $routes->setDefaultNamespace('App\Controllers');
 $routes->setDefaultController('HomeVue');
-//$routes->setDefaultController('Home');
 $routes->setDefaultMethod('index');
 $routes->setTranslateURIDashes(false);
 $routes->set404Override();
@@ -37,9 +38,8 @@ $routes->setAutoRoute(true);
 
 // We get a performance increase by specifying the default
 // route since we don't have to scan directories.
-//$routes->get('/', 'HomeVue::index');
 $routes->get('/', 'HomeVue::index');
-//$routes->get('/mail', 'SendMail::index');
+
 /*
  * --------------------------------------------------------------------
  * Additional Routing
@@ -53,6 +53,6 @@ $routes->get('/', 'HomeVue::index');
  * You will have access to the $routes object within that file without
  * needing to reload it.
  */
-if (is_file(APPPATH.'Config/'.ENVIRONMENT.'/Routes.php')) {
-    require APPPATH.'Config/'.ENVIRONMENT.'/Routes.php';
+if (is_file(APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php')) {
+    require APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php';
 }

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Provides the booting settings for development mode.
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
+ * @package App\Boot
+ */
 
 /*
  |--------------------------------------------------------------------------

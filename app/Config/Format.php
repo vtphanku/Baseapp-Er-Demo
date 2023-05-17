@@ -1,6 +1,6 @@
 <?php
 /**
- * @noinspection PhpMultipleClassDeclarationsInspection
+ * Format
  * @noinspection PhpUnused
  */
 
@@ -10,12 +10,12 @@ use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Format\FormatterInterface;
 use CodeIgniter\Format\JSONFormatter;
 use CodeIgniter\Format\XMLFormatter;
+use Config\Services;
 
 /**
- * Provides the format configurations.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * Defines the available response formats available to controllers.
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
  */
 class Format extends BaseConfig
 {
@@ -53,8 +53,8 @@ class Format extends BaseConfig
      */
     public array $formatters = [
         'application/json' => JSONFormatter::class,
-        'application/xml' => XMLFormatter::class,
-        'text/xml' => XMLFormatter::class,
+        'application/xml'  => XMLFormatter::class,
+        'text/xml'         => XMLFormatter::class,
     ];
 
     /**
@@ -69,8 +69,8 @@ class Format extends BaseConfig
      */
     public array $formatterOptions = [
         'application/json' => JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES,
-        'application/xml' => 0,
-        'text/xml' => 0,
+        'application/xml'  => 0,
+        'text/xml'         => 0,
     ];
 
     /**

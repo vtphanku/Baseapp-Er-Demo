@@ -1,7 +1,6 @@
 <?php
 /**
  * Toolbar
- * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpUnused
  */
 
@@ -26,7 +25,7 @@ use CodeIgniter\Debug\Toolbar\Collectors\Views;
  * NOT be displayed under production environments, and will only display if
  * `CI_DEBUG` is true, since if it's not, there's not much to display anyway.
  *
- * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
  */
 class Toolbar extends BaseConfig
@@ -81,15 +80,15 @@ class Toolbar extends BaseConfig
      * The full path to the views that are used by the toolbar.
      * This MUST have a trailing slash.
      */
-    public string $viewsPath = SYSTEMPATH.'Debug/Toolbar/Views/';
+    public string $viewsPath = SYSTEMPATH . 'Debug/Toolbar/Views/';
 
     /**
      * --------------------------------------------------------------------------
      * Max Queries
      * --------------------------------------------------------------------------
      *
-     * If the Database Collector is enabled, it will log every query that the
-     * system generates, so they can be displayed on the toolbar's timeline
+     * If the Database Collector is enabled, it will log every query that
+     * the system generates, so they can be displayed on the toolbar's timeline
      * and in the query log. This can lead to memory issues in some instances
      * with hundreds of queries.
      *

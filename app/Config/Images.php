@@ -1,7 +1,6 @@
 <?php
 /**
  * Images
- * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpUnused
  */
 
@@ -11,12 +10,6 @@ use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Images\Handlers\GDHandler;
 use CodeIgniter\Images\Handlers\ImageMagickHandler;
 
-/**
- * Provides the images configurations.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
- * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
- */
 class Images extends BaseConfig
 {
     /**
@@ -36,7 +29,7 @@ class Images extends BaseConfig
      * @var array<string, string>
      */
     public array $handlers = [
-        'gd' => GDHandler::class,
+        'gd'      => GDHandler::class,
         'imagick' => ImageMagickHandler::class,
     ];
 }

@@ -1,7 +1,6 @@
 <?php
 /**
  * Email
- * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpUnused
  */
 
@@ -11,9 +10,8 @@ use CodeIgniter\Config\BaseConfig;
 
 /**
  * Provides the email configurations.
- * @version 1.3.0_147_b284a58_2023-03-08_08:10:48
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
  */
 class Email extends BaseConfig
 {
@@ -27,7 +25,7 @@ class Email extends BaseConfig
     /**
      * The "user agent"
      */
-    public string $userAgent = 'CIDSAF';
+    public string $userAgent = 'CodeIgniter';
 
     /**
      * The mail sending protocol: mail, sendmail, smtp
@@ -42,17 +40,17 @@ class Email extends BaseConfig
     /**
      * SMTP Server Address
      */
-    public string $SMTPHost;
+    public string $SMTPHost = '';
 
     /**
      * SMTP Username
      */
-    public string $SMTPUser;
+    public string $SMTPUser = '';
 
     /**
      * SMTP Password
      */
-    public string $SMTPPass;
+    public string $SMTPPass = '';
 
     /**
      * SMTP Port

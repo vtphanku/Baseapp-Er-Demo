@@ -1,9 +1,9 @@
 <?php
 /**
- * Events configurations
- * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
+ * Provides event handlers.
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
+ * @noinspection DuplicatedCode
  */
 
 namespace Config;
@@ -38,7 +38,7 @@ Events::on('pre_system', static function () {
             ob_end_flush();
         }
 
-        ob_start(static fn($buffer) => $buffer);
+        ob_start(static fn ($buffer) => $buffer);
     }
 
     /*
@@ -47,7 +47,7 @@ Events::on('pre_system', static function () {
      * --------------------------------------------------------------------
      * If you delete, they will no longer be collected.
      */
-    if (CI_DEBUG && !is_cli()) {
+    if (CI_DEBUG && ! is_cli()) {
         Events::on('DBQuery', 'CodeIgniter\Debug\Toolbar\Collectors\Database::collect');
         Services::toolbar()->respond();
     }

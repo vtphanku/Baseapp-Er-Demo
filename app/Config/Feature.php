@@ -1,8 +1,7 @@
 <?php
 /**
- * Feature
+ * Features
  * @noinspection PhpUnused
- * @noinspection PhpMultipleClassDeclarationsInspection
  */
 
 namespace Config;
@@ -11,7 +10,7 @@ use CodeIgniter\Config\BaseConfig;
 
 /**
  * Enable/disable backward compatibility breaking features.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
  * @package App\Config
  */
 class Feature extends BaseConfig

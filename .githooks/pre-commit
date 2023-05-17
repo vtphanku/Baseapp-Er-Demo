@@ -248,10 +248,12 @@ fi
 
 if type -p auto-changelog > /dev/null; then
     auto-changelog
+    git add CHANGELOG.md
 fi
 
 # Re-add the files via git because we just changed them.
 git diff --name-only --cached --diff-filter=AMCR | while IFS= read -r n; do git add "$n"; done
+git commit --no-verify -m "Chore: Updated version numbers in application files."
 
 # Send exit code of zero to let other systems know the version changes have been completed.
 exit 0
