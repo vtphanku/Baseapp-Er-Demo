@@ -10,6 +10,7 @@ use App\Filters\AuthGuardCASAPI;
 use App\Filters\AuthGuardCASAPIPublic;
 use App\Filters\AuthGuardCASPublic;
 use App\Filters\AuthGuardCLI;
+use App\Filters\AuthGuardPublic;
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Filters\CSRF;
 use CodeIgniter\Filters\DebugToolbar;
@@ -19,7 +20,7 @@ use CodeIgniter\Filters\SecureHeaders;
 
 /**
  * Provides the configurations for controller filters.
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
+ * @version 1.4.0_168_acc2f83_2023-05-18_08:16:26
  * @package App\Config
  */
 class Filters extends BaseConfig
@@ -39,6 +40,7 @@ class Filters extends BaseConfig
         'authGuardCASPublic' => AuthGuardCASPublic::class,
         'authGuardCASAPIPublic' => AuthGuardCASAPIPublic::class,
         'authGuardCLI' => AuthGuardCLI::class,
+        'authGuardPublic' => AuthGuardPublic::class,
     ];
 
     /**
