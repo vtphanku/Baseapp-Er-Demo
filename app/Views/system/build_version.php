@@ -2,7 +2,7 @@
 /**
  * Provides the active build number of the application to the front end.
  * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.4.0_168_acc2f83_2023-05-18_08:16:26
+ * @version 1.4.1_170_8644f52_2023-06-02_13:47:51
  * @copyright Virginia Tech
  * @package App\Views
  */
@@ -11,7 +11,7 @@
 $charlist = '@' . 'version';
 
 $build_version_parts = explode('_', ltrim(trim('
-    @version 1.4.0_168_acc2f83_2023-05-18_08:16:26
+    @version 1.4.1_170_8644f52_2023-06-02_13:47:51
 '), $charlist));
 
 unset($build_version_parts[4], $build_version_parts[3]);
