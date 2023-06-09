@@ -223,28 +223,36 @@ log "Building Vue Front End: $SCRIPT_VERSION_CLEAN" "$SYSTEM"
 log "---------------------------------------------------------------------------" "$SYSTEM"
 log "" "$SYSTEM"
 
-log "Checking to see if node modules have already been installed." $INFO
+log "Updating NPX browsers list." $INFO
 
-if [ ! -d "$VUE_FRONTEND_NODE_MODULES_URI" ]; then
-  log "Node modules are missing." $INFO
-  log "Executing NPM install." $INFO
+(
+  if ! cd "$VUE_FRONTEND_URI"; then
+    log "CD failed." "$ERROR"
+    end_processing 1
+  fi
 
-  (
-    if ! cd "$VUE_FRONTEND_URI"; then
-      log "CD failed." "$ERROR"
-      end_processing 1
-    fi
+  if npx update-browserslist-db@latest --update-db; then
+    log "Updating browser list executed successfully." "$DEBUG"
+  else
+    log "Updating browser list failed." "$ERROR"
+    end_processing 1
+  fi
+)
 
-    if npm install; then
-      log "Node modules installed successfully." "$DEBUG"
-    else
-      log "Node modules installation failed." "$ERROR"
-      end_processing 1
-    fi
-  )
-else
-  log "Node modules are present." $INFO
-fi
+log "Executing NPM install." $INFO
+(
+  if ! cd "$VUE_FRONTEND_URI"; then
+    log "CD failed." "$ERROR"
+    end_processing 1
+  fi
+
+  if npm install; then
+    log "Node modules installed successfully." "$DEBUG"
+  else
+    log "Node modules installation failed." "$ERROR"
+    end_processing 1
+  fi
+)
 
 log "Executing NPM run build." $INFO
 
