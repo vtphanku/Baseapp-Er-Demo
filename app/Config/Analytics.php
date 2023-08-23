@@ -12,7 +12,7 @@ use CodeIgniter\Config\BaseConfig;
 
 /**
  * Provides the Google Analytics configurations.
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
+ * @version 1.5.0_179_19a8408_2023-08-23_14:58:43
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -34,6 +34,7 @@ class Analytics extends BaseConfig
     /**
      * Returns the analytics render if the analytics is considered to be active.
      * @return string The analytics render.
+     * @noinspection DuplicatedCode
      */
     public function getAnalyticsRender(): string
     {
@@ -42,7 +43,9 @@ class Analytics extends BaseConfig
         }
 
         $data = [
-            'measurementID' => $this->measurementID
+            'measurementID' => $this->measurementID,
+            'cookieDomain' => $_ENV['cookie.domain'],
+            'cookiePath' => $_ENV['cookie.path']
         ];
 
         if (function_exists('frameWorkView')) {
@@ -50,7 +53,7 @@ class Analytics extends BaseConfig
         }
 
         return view(self::GOOGLE_ANALYTICS_VIEW, $data);
-    } // End active
+    } // End getAnalyticsRender
 
     /**
      * Returns true if the analytics should be active in the application.
@@ -58,6 +61,10 @@ class Analytics extends BaseConfig
      */
     public function isActive(): bool
     {
-        return $this->is_environment_production() && !empty($this->measurementID);
-    } // End getAnalyticsRender
+        return $this->is_environment_production()
+            && !$this->is_running_locally()
+            && !empty($this->measurementID)
+            && isset($_ENV['cookie.domain'])
+            && isset($_ENV['cookie.path']);
+    } // End isActive
 } // End Analytics
