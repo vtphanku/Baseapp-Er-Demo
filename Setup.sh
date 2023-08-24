@@ -10,7 +10,7 @@
 # The version number below is automatically updated by the commit methods.
 # Do not change the formatting.
 SCRIPT_VERSION="
-@version 0.0.0.A_068_5ab63a5_2022-04-11_13:02:42
+@version 1.5.0_180_3893369_2023-08-24_09:30:41
 "
 
 # Removing white spaces.
@@ -839,20 +839,11 @@ function install_node_modules() {
 function build_front_end() {
   log "Executing building the front end." "$INFO"
 
-  (
-    if ! cd ./frontend; then
-      log "CD failed." "$ERROR"
-      end_processing 1
-    fi
-
-    if npm run build; then
-      log "Front end built successfully." "$DEBUG"
-    else
-      log "Front end build failed." "$ERROR"
-      end_processing 1
-    fi
-  )
-
+  if ! ./Build.sh; then
+    log "Front end build failed." "$ERROR"
+    end_processing 1
+  fi
+  
   log "Front end built." "$INFO"
 }
 
