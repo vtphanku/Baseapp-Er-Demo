@@ -9,7 +9,7 @@ use CodeIgniter\Config\BaseConfig;
 
 /**
  * Defines the commands available to the SPARK command for generating files.
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
+ * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
  * @package App\Config
  */
 class Generators extends BaseConfig
@@ -34,16 +34,16 @@ class Generators extends BaseConfig
      * @var array<string, string>
      */
     public array $views = [
-        'make:cell'         => 'CodeIgniter\Commands\Generators\Views\cell.tpl.php',
-        'make:command'      => 'CodeIgniter\Commands\Generators\Views\command.tpl.php',
-        'make:config'       => 'CodeIgniter\Commands\Generators\Views\config.tpl.php',
-        'make:controller'   => 'CodeIgniter\Commands\Generators\Views\controller.tpl.php',
-        'make:entity'       => 'CodeIgniter\Commands\Generators\Views\entity.tpl.php',
-        'make:filter'       => 'CodeIgniter\Commands\Generators\Views\filter.tpl.php',
-        'make:migration'    => 'CodeIgniter\Commands\Generators\Views\migration.tpl.php',
-        'make:model'        => 'CodeIgniter\Commands\Generators\Views\model.tpl.php',
-        'make:seeder'       => 'CodeIgniter\Commands\Generators\Views\seeder.tpl.php',
-        'make:validation'   => 'CodeIgniter\Commands\Generators\Views\validation.tpl.php',
+        'make:cell' => 'CodeIgniter\Commands\Generators\Views\cell.tpl.php',
+        'make:command' => 'CodeIgniter\Commands\Generators\Views\command.tpl.php',
+        'make:config' => 'CodeIgniter\Commands\Generators\Views\config.tpl.php',
+        'make:controller' => 'CodeIgniter\Commands\Generators\Views\controller.tpl.php',
+        'make:entity' => 'CodeIgniter\Commands\Generators\Views\entity.tpl.php',
+        'make:filter' => 'CodeIgniter\Commands\Generators\Views\filter.tpl.php',
+        'make:migration' => 'CodeIgniter\Commands\Generators\Views\migration.tpl.php',
+        'make:model' => 'CodeIgniter\Commands\Generators\Views\model.tpl.php',
+        'make:seeder' => 'CodeIgniter\Commands\Generators\Views\seeder.tpl.php',
+        'make:validation' => 'CodeIgniter\Commands\Generators\Views\validation.tpl.php',
         'session:migration' => 'CodeIgniter\Commands\Generators\Views\migration.tpl.php',
     ];
 }

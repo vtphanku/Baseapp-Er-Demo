@@ -14,8 +14,6 @@ use CodeIgniter\Session\Handlers\Database\MySQLiHandler;
 use CodeIgniter\Session\Handlers\Database\PostgreHandler;
 use CodeIgniter\Session\Handlers\DatabaseHandler;
 use CodeIgniter\Session\Session;
-use Config\App;
-use Config\Database;
 use Config\Services as AppServices;
 use Config\Session as SessionConfig;
 
@@ -32,7 +30,7 @@ use Config\Session as SessionConfig;
  * method format you should use for your service methods. For more examples,
  * see the core Services file at system/Config/Services.php.
  *
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
+ * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
  * @package App\Config
  */
 class Services extends BaseService
@@ -50,7 +48,7 @@ class Services extends BaseService
 
     /**
      * Provides the framework view for when CIDSAF is used as a submodule.
-     * @param bool $getShared Determines if this method will return a shared or new instance.
+     * @param  bool  $getShared  Determines if this method will return a shared or new instance.
      * @return FrameWorkView|object
      * @noinspection PhpUnused
      */
@@ -72,7 +70,7 @@ class Services extends BaseService
      * This service extends the mailing services, adds in templating and dsa logo by default.
      * Use with $emailer = service('SAEmail');
      *
-     * @param bool $getShared Determines if this method will return a shared or new instance.
+     * @param  bool  $getShared  Determines if this method will return a shared or new instance.
      * @return \App\Services\SAEmail|object
      * @noinspection PhpUnused
      */
@@ -110,7 +108,7 @@ class Services extends BaseService
 
         if ($driverName === DatabaseHandler::class) {
             $DBGroup = $sessionConfig->DBGroup ?? $config->sessionDBGroup ?? config(Database::class)->defaultGroup;
-            $db      = Database::connect($DBGroup);
+            $db = Database::connect($DBGroup);
 
             $driver = $db->getPlatform();
 
