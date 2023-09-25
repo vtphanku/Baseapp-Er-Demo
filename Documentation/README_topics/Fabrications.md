@@ -48,38 +48,50 @@ Guidelines:
 
 #### How to configure a fabrication file
 
-- In the fabrication file, you will find 2 methods
+- In the fabrication file, you will find 3 important methods
   - run : Inserts dummy data into the respective table.
   - fake : Creates a single row of dummy data
+  - pre_fabrication_processing : Fetches foreign keys, custom data generation if required (example : restaurant names), etc.
 - You may not need to modify the run method further as its only purpose is to call `fake()` and insert that record into the table
   - You can change the number of records to insert by setting `$numberOfRecordsToGenerate` 
 - You must implement `fake()` as it is empty by default
   - This method returns an array of pairs(columnName => value)
   - We are utilising faker to create dummy values ([Codeigniter4 - Generating fake data](https://codeigniter4.github.io/userguide/testing/fabricator.html))
   - There are cases such as foreign keys where we can not randomly generate fake/dummy data (see example below)
-- ```
-  public function fake(&$faker): array 
-  {
-        $unitsModel = new Units();
-        $unitIds = $unitsModel->findColumn('id');
-        $announcementsTypesModel = new AnnouncementTypes();
-        $typesIds = $announcementsTypesModel->findColumn('id');
-        return [
-            'title' => $faker->title,
-            'start' => date('Y-m-d', $faker->dateTimeBetween('now', '+5 days', null)->getTimestamp()),
-            'end' => $faker->date,
-            'unit_id' => $faker->randomElement($unitIds),
-            'announcement_type_id' => $faker->randomElement($typesIds),
-            'created_at' => $faker->dateTime,
-            'created_by' => $faker->word,
-            'updated_at' => $faker->dateTime,
-            'updated_by' => $faker->word,
-            'deleted_at' => $faker->dateTime,
-            'deleted_by' => $faker->word,
-        ];
-    }
-  ```
+    - ```
+  
+      public function pre_fabrication_processing() {
+            // Foreign Keys
+        
+            $unitsModel = new Units();
+            $this->unitIds = $unitsModel->findColumn('id');
+  
+            $announcementsTypesModel = new AnnouncementTypes();
+            $this->typesIds = $announcementsTypesModel->findColumn('id');
+      
+            $this->restaurants = array('restaurant1', 'restaurant2')
 
+            return;
+        }
+  
+  
+      public function fake(&$faker): array 
+      {
+        
+            return [
+                'restaurant' => $faker->randomElement($this->restaurants),
+                'start' => date('Y-m-d', $faker->dateTimeBetween('now', '+5 days', null)->getTimestamp()),
+                'end' => $faker->date(),
+                'unit_id' => $faker->randomElement($this->unitIds),
+                'announcement_type_id' => $faker->randomElement($this->typesIds),
+                'created_by' => $faker->word(),
+            ];
+        }
+      ```
+- You may want to implement `pre_fabrication_processing()`
+  - For better code quality, keep data preprocessing in this function
+  - Examples could be fetching foreign keys, create custom data items, performing operations on data
+  
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 
 [Shantanu Deore]: <shantanud@vt.edu>
