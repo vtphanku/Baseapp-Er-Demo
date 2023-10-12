@@ -72,6 +72,7 @@ Review the [CIDSAF documentation] for information and usage.
 - [Application/Framework structure](./Documentation/README_topics/Application_framework_structure.md)
 - [Dot Environment files](./Documentation/README_topics/Dot_env_files.md)
 - [Running database migrations](./Documentation/README_topics/Running_databse_migrations.md)
+- [Creating/Running Fabrications](./Documentation/README_topics/Fabrications.md)
 - [How to handle flash messages in non-SPA](./Documentation/README_topics/Handle_flash_messages_non_spa.md)
 - [Quickpay usage](./Documentation/README_topics/Quickpay_useage.md)
 - [How to send email](./Documentation/README_topics/Send_email_service.md)
