@@ -1,34 +1,31 @@
 <?php
 /**
- * Calendar events
+ * Example model
  */
 
 namespace App\Models;
 
-use App\Entities\CalendarEvent;
+use App\Entities\ExampleEntity;
 use CodeIgniter\Model;
 
 /**
- * Provides the model for the calendar events table.
+ * Example model
  * NOTE: This model does not use soft deletes.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.5.0_176_0320989_2023-07-20_09:03:34
  * @package App\Models
  * @copyright Virginia Tech, All Rights Reserved.
  */
-class CalendarEvents extends Model
+class ExampleModel extends Model
 {
     protected $DBGroup = 'default';
-    protected $table = 'calendar_events';
+    protected $table = 'sample_model';
     protected $primaryKey = 'id';
     protected $useAutoIncrement = true;
     protected $insertID = 0;
-    protected $returnType = CalendarEvent::class;
+    protected $returnType = ExampleEntity::class;
     protected $useSoftDeletes = true;
     protected $protectFields = true;
     protected $allowedFields = [
-        'title',
-        'start',
-        'end',
         'created_by',
         'updated_by',
         'deleted_by'
@@ -44,10 +41,11 @@ class CalendarEvents extends Model
     // Validation
     // @see https://codeigniter.com/user_guide/libraries/validation.html#available-rules
     protected $validationRules = [
-        'title' => 'required',
-        'start' => 'required|valid_date[]',
-        'end' => 'required|valid_date[]',
+        'created_by' => 'required',
+        'updated_by' => 'permit_empty',
+        'deleted_by' => 'permit_empty',
     ];
+
     protected $validationMessages = [];
     protected $skipValidation = false;
     protected $cleanValidationRules = true;

@@ -20,7 +20,7 @@ use CodeIgniter\Filters\SecureHeaders;
 
 /**
  * Provides the configurations for controller filters.
- * @version 1.4.0_168_acc2f83_2023-05-18_08:16:26
+ * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
  * @package App\Config
  */
 class Filters extends BaseConfig
@@ -30,10 +30,10 @@ class Filters extends BaseConfig
      * make reading things nicer and simpler.
      */
     public array $aliases = [
-        'csrf'          => CSRF::class,
-        'toolbar'       => DebugToolbar::class,
-        'honeypot'      => Honeypot::class,
-        'invalidchars'  => InvalidChars::class,
+        'csrf' => CSRF::class,
+        'toolbar' => DebugToolbar::class,
+        'honeypot' => Honeypot::class,
+        'invalidchars' => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
         'authGuardCAS' => AuthGuardCAS::class,
         'authGuardCASAPI' => AuthGuardCASAPI::class,
@@ -50,8 +50,8 @@ class Filters extends BaseConfig
     public array $globals = [
         'before' => [
             // 'honeypot',
-             'csrf',
-             'invalidchars',
+            'csrf',
+            'invalidchars',
         ],
         'after' => [
             // 'toolbar',

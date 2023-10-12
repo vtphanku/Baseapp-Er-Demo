@@ -3,7 +3,7 @@
  * Defines the controller routes in the application.
  * Note: The default controller is defined in this file.
  *
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
+ * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
  * @package App\Config
  * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection DuplicatedCode
@@ -53,6 +53,6 @@ $routes->get('/', 'HomeVue::index');
  * You will have access to the $routes object within that file without
  * needing to reload it.
  */
-if (is_file(APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php')) {
-    require APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php';
+if (is_file(APPPATH.'Config/'.ENVIRONMENT.'/Routes.php')) {
+    require APPPATH.'Config/'.ENVIRONMENT.'/Routes.php';
 }

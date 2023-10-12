@@ -1,6 +1,6 @@
 <?php
 /**
- * Calendar Event Entity
+ * Sample entity
  */
 
 namespace App\Entities;
@@ -8,12 +8,12 @@ namespace App\Entities;
 use CodeIgniter\Entity\Entity;
 
 /**
- * Provides the calendar event entity
- * @version 1.2.0_134_dc6f77a_2023-02-15_12:13:49
+ * Example entity
+ * @version 1.5.0_176_0320989_2023-07-20_09:03:34
  * @package App\Entities
  * @copyright Virginia Tech, All Rights Reserved.
  */
-class CalendarEvent extends Entity
+class ExampleEntity extends Entity
 {
     protected $datamap = [];
     protected $dates = ['created_at', 'updated_at', 'deleted_at'];

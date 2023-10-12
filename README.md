@@ -1,8 +1,8 @@
 BaseApp
 ===================
 
-###### DV: @version 1.4.0_169_ae8ca71_2023-05-24_09:41:45
-### Version: @tag 1.4.1
+###### DV: @version 1.5.0_178_34d235c_2023-08-10_10:43:29
+### Version: @tag 1.5.2
 
 ## Description
 
@@ -76,6 +76,7 @@ Review the [CIDSAF documentation] for information and usage.
 - [How to handle flash messages in non-SPA](./Documentation/README_topics/Handle_flash_messages_non_spa.md)
 - [Quickpay usage](./Documentation/README_topics/Quickpay_useage.md)
 - [How to send email](./Documentation/README_topics/Send_email_service.md)
+- [How to update the CAS CA server cert file](https://code.vt.edu/VTStudentAffairs/CIDSAF/-/blob/master/Documentation/README_topics/How_to_update_the_CAS_CA_server_cert_file.md)
 
 ### VUE JS
 

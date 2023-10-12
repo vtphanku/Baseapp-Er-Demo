@@ -12,7 +12,7 @@ use Psr\Log\LogLevel;
 
 /**
  * Setup how the exception handler works.
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
+ * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
  * @package App\Config
  */
 class Exceptions extends BaseConfig
@@ -46,7 +46,7 @@ class Exceptions extends BaseConfig
      *
      * Default: APPPATH.'Views/errors'
      */
-    public string $errorViewPath = APPPATH . 'Views/errors';
+    public string $errorViewPath = APPPATH.'Views/errors';
 
     /**
      * --------------------------------------------------------------------------

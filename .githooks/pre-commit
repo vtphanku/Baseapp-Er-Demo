@@ -10,7 +10,7 @@ set -e
 #-----------------------------------------------------------------------------------------------------------------------
 
 # The file extensions in which to update `@since` and `@version`.
-UPDATE_FILE_EXTENSIONS=( "php" "css" "js" "scss" "html" "md" "hbs", "sh", "vue" )
+UPDATE_FILE_EXTENSIONS=( "php" "css" "js" "scss" "html" "md" "hbs" "sh" "vue" )
 
 # File that should always be updated with the latest version number regardless if that file has changed.
 APPLICATION_VERSION_FILE="./app/views/system/build_version.php"
@@ -122,11 +122,11 @@ CURRENT_DATE_TIME=$(date '+%Y-%m-%d_%H:%M:%S')
 
 # Fetching all of the tags from the remote.
 # This is done so if a new tag number has been applied in the remote.
-RESULT=`git fetch --all --tags`
+RESULT=$(git fetch --all --tags)
 
-# Fetch the lastest revision hash ID.
+# Fetch the latest revision hash ID.
 # @see https://git-scm.com/docs/git-rev-parse
-COMMIT=`git rev-parse HEAD`
+COMMIT=$(git rev-parse HEAD)
 
 # Identify if there is a tag associated with the current revision hash.
 # @see https://git-scm.com/docs/git-describe
