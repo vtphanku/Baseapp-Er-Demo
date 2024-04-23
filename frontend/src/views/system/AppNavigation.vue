@@ -1,7 +1,7 @@
 /**
 * Provides the navigation component
 * @author Joseph Pahl phanku@vt.edu
-* @version 1.0.1_094_84b1435_2022-10-18_15:34:56
+* @version 1.5.2_193_74a2082_2024-04-23_15:54:07
 * @todo Add use of the AppStore object. The global state management.
 * @todo Determine protocol for how to handle permissions in this component.
 * @todo Determine overall quick solution for SSO login process.
@@ -35,6 +35,9 @@
       <li class="nav-item">
         <router-link to="/DatatableBasicExample" v-on:click="closeNavigation">Data table basic example</router-link>
       </li>
+      <li class="nav-item">
+              <router-link to="/FileUploadExample" v-on:click="closeNavigation">File upload</router-link>
+            </li>
       <li class="nav-item">
         <router-link to="/DatatableDynamicColumnsExample" v-on:click="closeNavigation">Data table dynamic columns example</router-link>
       </li>

@@ -1,6 +1,6 @@
 /**
  * Provides the main entry point for the Vue frontend.
- * @version 1.3.0_154_2c97bbc_2023-04-28_08:30:03
+ * @version 1.5.2_193_74a2082_2024-04-23_15:54:07
  */
 import Introduction from "@/composables/Introduction";
 
@@ -49,7 +49,7 @@ const routes = [
     {path: '/StepsExample/:step?', name: 'StepsExample', component: StepsExample},
     {path: '/DatatableBasicExample', name: "DatatableBasic", component: DataTableBasicExample},
     {path: '/DatatableDynamicColumnsExample', name: "DataTableDynamic", component: DataTableDynamicColumnsExample},
-    {path: "/FileUpload", name: "FileUploadExample", component: FileUploadExample},
+    {path: "/FileUploadExample", name: "FileUploadExample", component: FileUploadExample},
     {path: "/BlankVue", name: "BlankVue", component: BlankVue},
     {path: "/TimelineExample", name: "TimelineExample", component: TimelineExample},
     {path: '/FontAwesome', name: "FontAwesome", component: FontAwesome},

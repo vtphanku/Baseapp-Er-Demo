@@ -1,7 +1,7 @@
 /**
 * Provides the loading overlay for the entire application.
 * @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
+* @version 1.5.2_193_74a2082_2024-04-23_15:54:07
 */
 
 <template>
@@ -17,7 +17,7 @@
 <script>
 // @see https://www.npmjs.com/package/vue-loading-overlay
 import Loading from 'vue-loading-overlay';
-import 'vue-loading-overlay/dist/vue-loading.css';
+import 'vue-loading-overlay/dist/css/index.css';
 
 /**
  * Provides the manage users view.
