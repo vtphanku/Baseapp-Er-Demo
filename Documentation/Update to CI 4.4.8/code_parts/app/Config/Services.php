@@ -1,85 +1,86 @@
-/**
- * Provides the framework view for when CIDSAF is used as a submodule.
- * @param  bool  $getShared  Determines if this method will return a shared or new instance.
- * @return FrameWorkView|object
- * @noinspection PhpUnused
- */
-public static function FrameWorkView(bool $getShared = false)
-{
-    if (!$getShared) {
-        return new FrameWorkView();
-    }
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Place the following imports into the `/app/Config/Services.php` file.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    return static::getSharedInstance('FrameWorkView');
-} // End FrameWorkView
+use App\Libraries\CIDSAFSession;
+use App\Services\FrameWorkView;
+use CodeIgniter\Session\Handlers\Database\MySQLiHandler;
+use CodeIgniter\Session\Handlers\Database\PostgreHandler;
+use CodeIgniter\Session\Handlers\DatabaseHandler;
+use Config\Services as AppServices;
+use Config\Session as SessionConfig;
 
-//
-/** @noinspection PhpFullyQualifiedNameUsageInspection */
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Place code below within the `/app/Config/Services.php` file in the Services class.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 /**
- * Provides the SAEmail service.
- *
- * This service extends the mailing services, adds in templating and dsa logo by default.
- * Use with $emailer = service('SAEmail');
- *
- * @param  bool  $getShared  Determines if this method will return a shared or new instance.
- * @return \App\Services\SAEmail|object
- * @noinspection PhpUnused
- */
+* Provides the SAEmail service.
+*
+* This service extends the mailing services, adds in templating and dsa logo by default.
+* Use with $emailer = service('SAEmail');
+*
+* @param bool $getShared Determines if this method will return a shared or new instance.
+* @return \App\Services\SAEmail|object
+* @noinspection PhpUnused
+*/
 public static function SAEmail(bool $getShared = false)
 {
-    if (!$getShared) {
-        return new \App\Services\SAEmail();
-    }
+if (!$getShared) {
+return new \App\Services\SAEmail();
+}
 
-    return static::getSharedInstance('SAEmail');
+return static::getSharedInstance('SAEmail');
 } // End SAEmail
 
 /**
- * Return the session manager.
- * @param  App|null  $config
- * @param  bool  $getShared
- * @return Session|CIDSAFSession|object
- * @noinspection PhpDeprecationInspection
- */
-public static function session(?App $config = null, bool $getShared = true)
+* Return the session manager.
+*
+* @return Session
+*/
+public static function session(?SessionConfig $config = null, bool $getShared = true)
 {
-    if ($getShared) {
-        return static::getSharedInstance('session', $config);
-    }
+if ($getShared) {
+return static::getSharedInstance('session', $config);
+}
 
-    $config ??= config('App');
-    assert($config instanceof App);
+$config ??= config(SessionConfig::class);
 
-    $logger = AppServices::logger();
+$logger = AppServices::logger();
 
-    /** @var SessionConfig|null $sessionConfig */
-    $sessionConfig = config('Session');
+$driverName = $config->driver;
 
-    $driverName = $sessionConfig->driver ?? $config->sessionDriver;
+if ($driverName === DatabaseHandler::class) {
+$DBGroup = $config->DBGroup ?? config(Database::class)->defaultGroup;
+$db = Database::connect($DBGroup);
 
-    if ($driverName === DatabaseHandler::class) {
-        $DBGroup = $sessionConfig->DBGroup ?? $config->sessionDBGroup ?? config(Database::class)->defaultGroup;
-        $db = Database::connect($DBGroup);
+$driver = $db->getPlatform();
 
-        $driver = $db->getPlatform();
+if ($driver === 'MySQLi') {
+$driverName = MySQLiHandler::class;
+} elseif ($driver === 'Postgre') {
+$driverName = PostgreHandler::class;
+}
+}
 
-        if ($driver === 'MySQLi') {
-            $driverName = MySQLiHandler::class;
-        } elseif ($driver === 'Postgre') {
-            $driverName = PostgreHandler::class;
-        }
-    }
+$driver = new $driverName($config, AppServices::request()->getIPAddress());
+$driver->setLogger($logger);
 
-    $driver = new $driverName($config, AppServices::request()->getIPAddress());
-    $driver->setLogger($logger);
+// $session = new Session($driver, $config);
+// $session->setLogger($logger);
 
-    $session = new CIDSAFSession($driver, $config);
-    $session->setLogger($logger);
+$session = new CIDSAFSession($driver, $config);
+$session->setLogger($logger);
 
-    if (session_status() === PHP_SESSION_NONE) {
-        $session->start();
-    }
+if (session_status() === PHP_SESSION_NONE) {
+// PHP Session emits the headers according to `session.cache_limiter`.
+// See https://www.php.net/manual/en/function.session-cache-limiter.php.
+// The headers are not managed by CI's Response class.
+// So, we remove CI's default Cache-Control header.
+AppServices::response()->removeHeader('Cache-Control');
 
-    return $session;
-} // End session
+$session->start();
+}
+
+return $session;
+}

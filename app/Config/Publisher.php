@@ -1,7 +1,4 @@
 <?php
-/**
- * Publisher
- */
 
 namespace Config;
 
@@ -12,10 +9,6 @@ use CodeIgniter\Config\Publisher as BasePublisher;
  *
  * Defines basic security restrictions for the Publisher class
  * to prevent abuse by injecting malicious files into a project.
- *
- * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
- * @package App\Config
- * @noinspection PhpUnused
  */
 class Publisher extends BasePublisher
 {
@@ -26,10 +19,10 @@ class Publisher extends BasePublisher
      * result in a PublisherException. Files that do no fit the
      * pattern will cause copy/merge to fail.
      *
-     * @var array<string,string>
+     * @var array<string, string>
      */
     public $restrictions = [
         ROOTPATH => '*',
-        FCPATH => '#\.(s?css|js|map|html?|xml|json|webmanifest|ttf|eot|woff2?|gif|jpe?g|tiff?|png|webp|bmp|ico|svg)$#i',
+        FCPATH   => '#\.(s?css|js|map|html?|xml|json|webmanifest|ttf|eot|woff2?|gif|jpe?g|tiff?|png|webp|bmp|ico|svg)$#i',
     ];
 }

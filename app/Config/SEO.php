@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the SEO configurations for the application.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.5.2_194_522564f_2024-04-24_11:58:18
  * @package App\Config
  * @noinspection PhpMultipleClassDeclarationsInspection
  * @noinspection PhpUnused
@@ -13,17 +13,17 @@ use CodeIgniter\Config\BaseConfig;
 
 /**
  * Provides the configurations for the application's SEO.
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 1.5.2_194_522564f_2024-04-24_11:58:18
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  */
 class SEO extends BaseConfig
 {
     /** @var string The name of the site/application. */
-    public string $siteName = "CIDSAF";
+    public string $siteName = "Baseapp";
 
     /** @var string The SEO keywords for the application. */
-    public string $keywords = "CIDSAF,Student Affairs,Virginia Tech";
+    public string $keywords = "Baseapp,Student Affairs,Virginia Tech";
 
     /** @var string The SEO description. */
     public string $description = "The Division of Student Affairs' mission is to promote students learning, life skills, and personal growth through a

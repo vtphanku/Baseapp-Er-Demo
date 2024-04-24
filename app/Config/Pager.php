@@ -1,19 +1,9 @@
 <?php
-/**
- * Pager
- * @noinspection PhpUnused
- */
 
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 
-/**
- * Provides the pager configuration.
- * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
- * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
- */
 class Pager extends BaseConfig
 {
     /**
@@ -31,9 +21,9 @@ class Pager extends BaseConfig
      * @var array<string, string>
      */
     public array $templates = [
-        'default_full' => 'CodeIgniter\Pager\Views\default_full',
+        'default_full'   => 'CodeIgniter\Pager\Views\default_full',
         'default_simple' => 'CodeIgniter\Pager\Views\default_simple',
-        'default_head' => 'CodeIgniter\Pager\Views\default_head',
+        'default_head'   => 'CodeIgniter\Pager\Views\default_head',
     ];
 
     /**

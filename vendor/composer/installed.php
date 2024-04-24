@@ -3,7 +3,7 @@
         'name' => 'sait/baseapp',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '74a2082fb61a23c8dbfddc4c0495972be61305fc',
+        'reference' => '522564fd26e3319794e0a096505d3bc62e587bc8',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'sait/baseapp' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '74a2082fb61a23c8dbfddc4c0495972be61305fc',
+            'reference' => '522564fd26e3319794e0a096505d3bc62e587bc8',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

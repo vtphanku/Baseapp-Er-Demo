@@ -1,238 +1,27 @@
-/**
-* Provides the manage user component.
-* @version 1.2.0_128_bed3b6d_2023-02-13_13:00:42
-*/
-
-<template>
-  <SALoadingOverlay v-show="isLoading"></SALoadingOverlay>
-
-  <section class="container-fluid">
-    <div class="row">
-      <div class="col-12">
-        <h1 class="mt-2">Manage users</h1>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12">
-        <DataTable
-            ref="dt"
-            :value="users"
-            responsiveLayout="scroll"
-            dataKey="id"
-            :paginator="true"
-            :rows="25"
-            editMode="row"
-            class="editable-cells-table"
-            showGridlines
-            v-model:editingRows="editingRows"
-            @row-edit-save="onRowEditSave"
-            v-model:filters="dataTablesFilters"
-            :loading="dataTableLoading"
-            stripedRows
-            sortField="id"
-            :sortOrder="1"
-            paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink">
-          <template #empty>
-            No users found.
-          </template>
-          <template #header>
-            <div class="table-header">
-              <div class="row">
-                <div class="col-auto"
-                     v-if="AppState.currentUser.hasPermissions([ 'admin.users.manage', 'admin.user.create'])">
-                  <div class="mb-2">
-                    <div class="col-auto ml-auto">
-                      <button id="new_user" class="btn btn-primary" @click="showNewUserDialog">
-                        <i class="pi pi-plus"></i> New user
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-auto ml-auto">
-                  <span class="p-input-icon-left">
-                    <i class="pi pi-search"/>
-                    <InputText v-model="dataTablesFilters['global'].value" placeholder="Keyword Search"/>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </template>
-          <Column
-              :rowEditor="true"
-              style="text-align: center;"
-              bodyStyle="text-align:center"
-              v-if="AppState.currentUser.hasPermission('admin.user.update')"
-          ></Column>
-          <Column field="last_name" header="Last Name" :sortable="true">
-            <template #editor="{ data, field }">
-              <InputText v-model="data[field]"/>
-            </template>
-          </Column>
-          <Column field="first_name" header="First Name" :sortable="true">
-            <template #editor="{ data, field }">
-              <InputText v-model="data[field]"/>
-            </template>
-          </Column>
-          <Column field="pid" header="PID" :sortable="true">
-            <template #editor="{ data, field }">
-              <InputText v-model="data[field]"/>
-            </template>
-          </Column>
-          <Column field="user_group_id" header="User Group" :sortable="true">
-            <template #body="slotProps">
-              {{ getUserGroupName(slotProps.data.user_group_id) }}
-            </template>
-            <template #editor="{ data, field }">
-              <Dropdown v-model="data[field]" :options="userGroups" optionLabel="name" optionValue="id"></Dropdown>
-            </template>
-          </Column>
-          <Column field="enabled" header="Enabled" :sortable="true">
-            <template #body="slotProps">
-              <SelectButton :data-id="slotProps.data.id"
-                            :data-previous-state="slotProps.data.enabled"
-                            @change="enableDisableUser($event)"
-                            v-model="slotProps.data.enabled"
-                            :options="labelEnabledOptions"
-                            optionLabel="label"
-                            class="enableDisableButton"
-                            optionValue="value"
-                            v-if="AppState.currentUser.hasPermission('admin.user.update')"/>
-              <div v-else>
-                {{ parseInt(slotProps.data.enabled) ? 'Enabled' : 'Disabled' }}
-              </div>
-            </template>
-          </Column>
-          <Column field="last_login" header="Last Login" :sortable="true">
-            <!--suppress JSUnresolvedVariable -->
-            <template #body="slotProps">
-              {{ formatProperty(slotProps.data.last_login) }}
-            </template>
-          </Column>
-          <Column field="created_at" header="Created" :sortable="true">
-            <!--suppress JSUnresolvedVariable -->
-            <template #body="slotProps">
-              {{ formatTimeStamp(slotProps.data.created_at) }} ({{ slotProps.data.created_by }})
-            </template>
-          </Column>
-          <Column field="updated_at" header="Updated" :sortable="true">
-            <!--suppress JSUnresolvedVariable -->
-            <template #body="slotProps">
-              {{ formatTimeStamp(slotProps.data.updated_at) }} ({{ formatProperty(slotProps.data.updated_by) }})
-            </template>
-          </Column>
-          <Column
-              header=""
-              :sortable="false"
-              class="user_delete_container"
-              v-if="AppState.currentUser.hasPermissions([ 'admin.users.manage', 'admin.user.delete'])">
-            <template #body="slotProps">
-              <button label="Delete" class="p-row-editor-init p-link" type="button" @click="userDeleteConfirm($event)"
-                      :data-id="slotProps.data.id"
-                      v-if="currentUserID !== slotProps.data.id">
-                <i class="pi pi-trash"></i>
-              </button>
-            </template>
-          </Column>
-        </DataTable>
-      </div>
-    </div>
-  </section>
-
-  <Dialog
-      v-model:visible="createUserDialog"
-      header="New User"
-      :modal="true"
-      @closed="v$.$reset()"
-      :breakpoints="dialogBreakpoints"
-  >
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-12 col-md-6 field mt-4">
-          <span class="p-float-label">
-              <InputText id="newUserPid"
-                         type="text"
-                         v-model.trim="newUser.pid"
-                         :class="{'p-invalid': isSubmitted && (v$.newUser.pid.$error || userAlreadyExists)}"
-                         @focus="v$.newUser.pid.$reset() && this.resetCustomValidations"/>
-              <label for="newUserPid">PID</label>
-          </span>
-          <small v-if="userAlreadyExists" class="p-error">The user already exists.</small>
-          <small v-if="isInvalidPid" class="p-error">The PID is invalid.</small>
-          <div v-if="isSubmitted && v$.newUser.pid.$error">
-            <div v-for="error in v$.newUser.pid.$errors" :key="error">
-              <small class="p-error">{{ error.$message }}</small>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 field mt-4">
-            <span class="p-float-label">
-                <InputText id="newUserFirstName"
-                           type="text"
-                           v-model.trim="newUser.first_name"
-                           :class="{'p-invalid': isSubmitted && v$.newUser.first_name.$error}"
-                           @focus="v$.newUser.first_name.$reset()"
-                />
-                <label for="newUserFirstName">First name</label>
-            </span>
-          <small class="p-error" v-if="isSubmitted && v$.newUser.first_name.$error">First name is required.</small>
-        </div>
-        <div class="col-12 col-md-6 field mt-4">
-            <span class="p-float-label">
-                <InputText id="newUserLastName"
-                           type="text"
-                           v-model.trim="newUser.last_name"
-                           :class="{'p-invalid': isSubmitted && v$.newUser.last_name.$error}"
-                           @focus="v$.newUser.last_name.$reset()"
-                />
-                <label for="newUserLastName">Last name</label>
-            </span>
-          <small class="p-error" v-if="isSubmitted && v$.newUser.last_name.$error">Last name is required.</small>
-        </div>
-        <div class="col-12 col-md-6 field mt-4">
-            <span class="p-float-label">
-                <Dropdown id="newUserUserGroup"
-                          v-model="newUser.user_group_selected"
-                          :options="userGroups"
-                          optionLabel="name"
-                          :class="{'p-invalid': isSubmitted && v$.newUser.user_group_selected.$error}"
-                          @focus="v$.newUser.user_group_selected.$reset()" />
-                <label for="newUserUserGroup" class="mb-3">User Group</label>
-            </span>
-          <small class="p-error" v-if="isSubmitted && v$.newUser.user_group_selected.$error">Please select a user
-            group.</small>
-        </div>
-      </div>
-    </div>
-    <template #footer>
-      <button class="pi pi-times btn btn-primary" @click="hideNewUserDialog" :disabled="isSubmitting"> Cancel</button>
-      <button class="pi pi-check btn btn-primary" @click="createNewUser" :disabled="isSubmitting"> Save</button>
-    </template>
-  </Dialog>
-
-  <ConfirmPopup></ConfirmPopup>
-  <Toast position="top-left"/>
-</template>
+// Provides the manage user component.
+// @version 1.5.2_194_522564f_2024-04-24_11:58:18
 
 <script>
-
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
-import UsersService from "@/services/UsersService";
-import UserGroupsService from "@/services/UserGroupsService";
-import {AppState} from "@/state/AppState";
-import useVuelidate from '@vuelidate/core';
-import {required, helpers} from '@vuelidate/validators';
-import DataTable from 'primevue/datatable';
-import {FilterMatchMode} from 'primevue/api';
-import Toast from 'primevue/toast';
-import ConfirmPopup from 'primevue/confirmpopup';
-import Column from 'primevue/column';
-import Dropdown from 'primevue/dropdown';
-import Dialog from 'primevue/dialog';
-import InputText from 'primevue/inputtext';
-import {formatCI4Timestamps, formatNA} from "@/composables/CI4Converters";
-import SALoadingOverlay from "@/components/SALoadingOverlay";
-import PageTitleManager from "@/composables/PageTitleManager";
-import SelectButton from 'primevue/selectbutton';
+import UsersService from '@/services/UsersService'
+import UserGroupsService from '@/services/UserGroupsService'
+import { AppState } from '@/state/AppState'
+import useVuelidate from '@vuelidate/core'
+import { required, helpers } from '@vuelidate/validators'
+import DataTable from 'primevue/datatable'
+import { FilterMatchMode } from 'primevue/api'
+import Toast from 'primevue/toast'
+import ConfirmPopup from 'primevue/confirmpopup'
+import Column from 'primevue/column'
+import Dropdown from 'primevue/dropdown'
+import PVDialog from 'primevue/dialog'
+import InputText from 'primevue/inputtext'
+import { formatCI4Timestamps, formatNA } from '@/composables/CI4Converters'
+import SALoadingOverlay from '@/components/SALoadingOverlay.vue'
+import PageTitleManager from '@/composables/PageTitleManager'
+import SelectButton from 'primevue/selectbutton'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
 
 /**
  * Provides the manage users view.
@@ -257,18 +46,20 @@ export default {
     Column,
     ConfirmPopup,
     Toast,
-    Dialog,
+    PVDialog,
     Dropdown,
     InputText,
     SelectButton,
-    SALoadingOverlay
+    SALoadingOverlay,
+    IconField,
+    InputIcon
   },
 
   // Setting up data points for this component.
   data() {
     // noinspection JSUnresolvedVariable
     return {
-      pageTitle: "Manage Users",
+      pageTitle: 'Manage Users',
       AppState,
       // Variable for holding the rows being edited.
       editingRows: [],
@@ -283,8 +74,8 @@ export default {
       // Contains any errors received from the server.
       serverErrors: {},
       labelEnabledOptions: [
-        {label: 'Enabled', value: '1'},
-        {label: 'Disabled', value: '0'}
+        { label: 'Enabled', value: '1' },
+        { label: 'Disabled', value: '0' }
       ],
       // New user object for when user creates new user.
       newUser: {
@@ -293,7 +84,7 @@ export default {
         last_name: '',
         user_group_id: null,
         // Stores the reference to the user group selected in the interface.
-        user_group_selected: null,
+        user_group_selected: null
       },
       // Determines if the form has been submitted.
       isSubmitted: false,
@@ -307,7 +98,7 @@ export default {
       createUserDialog: false,
       // Contains the datatables filters.
       dataTablesFilters: {
-        'global': {value: null, matchMode: FilterMatchMode.CONTAINS},
+        global: { value: null, matchMode: FilterMatchMode.CONTAINS }
       },
       // Determines if the datatable loader is showing.
       dataTableLoading: true,
@@ -315,9 +106,9 @@ export default {
       dialogBreakpoints: {
         '7680px': '50vw',
         '1920px': '75vw',
-        '768px': '95vw',
-      },
-    };
+        '768px': '95vw'
+      }
+    }
   },
 
   /**
@@ -325,13 +116,13 @@ export default {
    */
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return {v$: useVuelidate()};
+    return { v$: useVuelidate() }
   },
 
   // Configurations for Vuelidate.
   // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
   validationConfig: {
-    $autoDirty: true,
+    $autoDirty: true
     // $lazy: true
   },
 
@@ -340,10 +131,10 @@ export default {
    */
   created() {
     // Establishing the users service.
-    this.usersService = new UsersService();
+    this.usersService = new UsersService()
     // Establishing the user groups service.
-    this.userGroupsService = new UserGroupsService();
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.userGroupsService = new UserGroupsService()
+    this.pageTitleManager = new PageTitleManager(this.pageTitle)
   },
 
   /**
@@ -355,13 +146,13 @@ export default {
     return {
       newUser: {
         pid: {
-          required: helpers.withMessage('PID is required.', required),
+          required: helpers.withMessage('PID is required.', required)
         },
-        first_name: {required},
-        last_name: {required},
-        user_group_selected: {required}
-      },
-    };
+        first_name: { required },
+        last_name: { required },
+        user_group_selected: { required }
+      }
+    }
   },
 
   // Methods available in this component.
@@ -372,51 +163,58 @@ export default {
      */
     enableDisableUser(event) {
       let target = event.event.target.closest('.p-selectbutton'),
-          id = target.getAttribute('data-id'),
-          previousState = target.getAttribute('data-previous-state'),
-          state = event.value;
+        id = target.getAttribute('data-id'),
+        previousState = target.getAttribute('data-previous-state'),
+        state = event.value
 
       // There is nothing to do if the previous state is the same as the user selected state.
-      if (previousState === state) return;
+      if (previousState === state) return
 
       let payload = {
         id: id,
-        enabled: state,
-      };
+        enabled: state
+      }
 
-      this.dataTableLoading = true;
+      this.dataTableLoading = true
 
       // Processing the request to create a new user.
-      this.usersService.update(id, payload).then((response) => {
-        let updatedUser = response.data;
+      this.usersService
+        .update(id, payload)
+        .then((response) => {
+          let updatedUser = response.data
 
-        // Removing the current user from the list of users.
-        this.users = this.users.filter((user) => {
-          // noinspection JSUnresolvedVariable
-          return user.id !== updatedUser.id;
-        });
+          // Removing the current user from the list of users.
+          this.users = this.users.filter((user) => {
+            // noinspection JSUnresolvedVariable
+            return user.id !== updatedUser.id
+          })
 
-        // Adding the update user record back into the users array.
-        this.users.push(updatedUser);
+          // Adding the update user record back into the users array.
+          this.users.push(updatedUser)
 
-        // Showing the toaster message.
-        this.$toast.add({
-          severity: 'success', summary: 'Success', detail: 'The user has been updated.', life: 3000
-        });
-
-      }).catch((error) => {
-        // Displaying the errors to the user via toaster.
-        for (const property in error.error.response.data.messages) {
+          // Showing the toaster message.
           this.$toast.add({
-            severity: 'error', summary: 'Error!', detail:
-                error.error.response.data.messages[property],
+            severity: 'success',
+            summary: 'Success',
+            detail: 'The user has been updated.',
             life: 3000
-          });
-        }
-      }).finally(() => {
-        // Hiding the loading overlay.
-        this.dataTableLoading = false;
-      });
+          })
+        })
+        .catch((error) => {
+          // Displaying the errors to the user via toaster.
+          for (const property in error.error.response.data.messages) {
+            this.$toast.add({
+              severity: 'error',
+              summary: 'Error!',
+              detail: error.error.response.data.messages[property],
+              life: 3000
+            })
+          }
+        })
+        .finally(() => {
+          // Hiding the loading overlay.
+          this.dataTableLoading = false
+        })
     },
 
     /**
@@ -430,47 +228,55 @@ export default {
         last_name: event.newData.last_name,
         pid: event.newData.pid,
         user_group_id: event.newData.user_group_id
-      };
+      }
 
       // Activating the loading overlay.
-      this.isLoading = true;
+      this.isLoading = true
 
       // Processing the request to create a new user.
-      this.usersService.update(event.data.id, payload).then((response) => {
-        let updatedUser = response.data;
+      this.usersService
+        .update(event.data.id, payload)
+        .then((response) => {
+          let updatedUser = response.data
 
-        // Removing the current user from the list of users.
-        this.users = this.users.filter((user) => {
-          // noinspection JSUnresolvedVariable
-          return user.id !== updatedUser.id;
-        });
+          // Removing the current user from the list of users.
+          this.users = this.users.filter((user) => {
+            // noinspection JSUnresolvedVariable
+            return user.id !== updatedUser.id
+          })
 
-        // Adding the update user record back into the users array.
-        this.users.push(updatedUser);
+          // Adding the update user record back into the users array.
+          this.users.push(updatedUser)
 
-        // Showing the toaster message.
-        this.$toast.add({
-          severity: 'success', summary: 'Success', detail: 'The user has been updated.', life: 3000
-        });
-      }).catch((error) => {
-        // Displaying the errors to the user via toaster.
-        for (const property in error.error.response.data.messages) {
-          // The server should only respond with an error message on the PID if the PID is invalid.
-          if (property === 'pid') {
-            // Activating the error message on the field.
-            this.isInvalidPid = true;
-          }
-
+          // Showing the toaster message.
           this.$toast.add({
-            severity: 'error', summary: 'Error!', detail:
-                error.error.response.data.messages[property],
+            severity: 'success',
+            summary: 'Success',
+            detail: 'The user has been updated.',
             life: 3000
-          });
-        }
-      }).finally(() => {
-        // Hiding the loading overlay.
-        this.isLoading = false;
-      });
+          })
+        })
+        .catch((error) => {
+          // Displaying the errors to the user via toaster.
+          for (const property in error.error.response.data.messages) {
+            // The server should only respond with an error message on the PID if the PID is invalid.
+            if (property === 'pid') {
+              // Activating the error message on the field.
+              this.isInvalidPid = true
+            }
+
+            this.$toast.add({
+              severity: 'error',
+              summary: 'Error!',
+              detail: error.error.response.data.messages[property],
+              life: 3000
+            })
+          }
+        })
+        .finally(() => {
+          // Hiding the loading overlay.
+          this.isLoading = false
+        })
     },
 
     /**
@@ -478,9 +284,8 @@ export default {
      */
     resetCustomValidations() {
       // Resetting the custom error messages.
-      this.isInvalidPid = false;
-      this.userAlreadyExists = false;
-
+      this.isInvalidPid = false
+      this.userAlreadyExists = false
     },
 
     /**
@@ -489,10 +294,10 @@ export default {
      * @returns {boolean} True if the specified PID is not in the users list.
      */
     isUniquePid(pid) {
-      if (!pid || pid === '') return true;
+      if (!pid || pid === '') return true
       return !this.users.some((user) => {
         return user.pid === pid
-      });
+      })
     },
 
     /**
@@ -500,12 +305,12 @@ export default {
      */
     showNewUserDialog() {
       // Resetting the new user object to prevent data leak.
-      this.newUser = {};
+      this.newUser = {}
       // Setting the isSubmitted flag to false.
-      this.isSubmitted = false;
-      this.isSubmitting = false;
+      this.isSubmitted = false
+      this.isSubmitting = false
       // Showing the create user dialog.
-      this.createUserDialog = true;
+      this.createUserDialog = true
     },
 
     /**
@@ -513,67 +318,74 @@ export default {
      */
     async createNewUser() {
       // Flipping flag to indicate the user has attempted to submit the new user form.
-      this.isSubmitted = true;
-      this.isSubmitting = true;
+      this.isSubmitted = true
+      this.isSubmitting = true
       // Telling the Vuelidate that the form is now dirty.
-      this.v$.$touch();
+      this.v$.$touch()
 
       // Requesting for Vuelidate to validate the form.
-      const isValid = await this.v$.$validate();
+      const isValid = await this.v$.$validate()
 
       // Is the data in the form invalid?
       if (!isValid) {
-        this.isSubmitting = false;
+        this.isSubmitting = false
         // The data in the form is not valid.
         // Returning as there is nothing to do.
-        return;
+        return
       }
 
       // Checking to see if the provided PID is unique.
       if (!this.isUniquePid(this.newUser.pid)) {
-        this.userAlreadyExists = true;
-        this.isSubmitting = false;
-        return;
+        this.userAlreadyExists = true
+        this.isSubmitting = false
+        return
       }
 
       // Displaying the loading overlay.
       // This prevents the user from submitting the form more than once.
-      this.isLoading = true;
+      this.isLoading = true
 
       // Pulling the ID number out of the object from the dropdown data.
-      this.newUser.user_group_id = this.newUser.user_group_selected.id;
+      this.newUser.user_group_id = this.newUser.user_group_selected.id
 
       // Processing the request to create a new user.
-      this.usersService.create(this.newUser).then((response) => {
-        // Hiding the create user dialog.
-        this.createUserDialog = false;
-        this.users.push(response.data);
-        this.$toast.add({
-          severity: 'success', summary: 'Success', detail: 'The user has been created.', life: 3000
-        });
-      }).catch((error) => {
-
-        // Displaying the errors to the user via toaster.
-        for (const property in error.error.response.data.messages) {
-          // The server should only respond with an error message on the PID if the PID is invalid.
-          if (property === 'pid') {
-            // Activating the error message on the field.
-            this.isInvalidPid = true;
-          }
-
+      this.usersService
+        .create(this.newUser)
+        .then((response) => {
+          // Hiding the create user dialog.
+          this.createUserDialog = false
+          this.users.push(response.data)
           this.$toast.add({
-            severity: 'error', summary: 'Error!', detail:
-                error.error.response.data.messages[property],
+            severity: 'success',
+            summary: 'Success',
+            detail: 'The user has been created.',
             life: 3000
-          });
+          })
+        })
+        .catch((error) => {
+          // Displaying the errors to the user via toaster.
+          for (const property in error.error.response.data.messages) {
+            // The server should only respond with an error message on the PID if the PID is invalid.
+            if (property === 'pid') {
+              // Activating the error message on the field.
+              this.isInvalidPid = true
+            }
 
-          // Re-enabling the form buttons.
-          this.isSubmitting = false;
-        }
-      }).finally(() => {
-        // Hiding the loading overlay.
-        this.isLoading = false;
-      });
+            this.$toast.add({
+              severity: 'error',
+              summary: 'Error!',
+              detail: error.error.response.data.messages[property],
+              life: 3000
+            })
+
+            // Re-enabling the form buttons.
+            this.isSubmitting = false
+          }
+        })
+        .finally(() => {
+          // Hiding the loading overlay.
+          this.isLoading = false
+        })
     },
 
     /**
@@ -581,7 +393,7 @@ export default {
      */
     hideNewUserDialog() {
       // Hiding the create user dialog.
-      this.createUserDialog = false;
+      this.createUserDialog = false
     },
 
     /**
@@ -590,7 +402,7 @@ export default {
      */
     async userDeleteConfirm(event) {
       // Setting a temporary constant to reference the user ID upon confirmation.
-      const id = event.currentTarget.getAttribute('data-id');
+      const id = event.currentTarget.getAttribute('data-id')
       this.$confirm.require({
         target: event.currentTarget,
         message: 'Are you sure you want to delete this user?',
@@ -598,36 +410,41 @@ export default {
         accept: () => {
           // Displaying the loading overlay.
           // This prevents the user from submitting the form more than once.
-          this.isLoading = true;
+          this.isLoading = true
 
           // Executing the delete request to the server.
-          this.usersService.delete(id).then(() => {
+          this.usersService
+            .delete(id)
+            .then(() => {
+              // The server responded with a successful response.
+              // Filtering out the recently deleted user to update the user interface.
+              this.users = this.users.filter((user) => {
+                return user.id !== id
+              })
 
-            // The server responded with a successful response.
-            // Filtering out the recently deleted user to update the user interface.
-            this.users = this.users.filter(user => {
-              return user.id !== id
-            });
-
-            // Displaying toaster message.
-            this.$toast.add({
-              severity: 'success', summary: 'Success', detail: 'The user has been deleted.', life: 3000
-            });
-          }).catch((error) => {
-
-            // Displaying the errors to the user via toaster.
-            for (const property in error.error.response.data.messages) {
+              // Displaying toaster message.
               this.$toast.add({
-                severity: 'error', summary: 'Error!', detail:
-                    error.error.response.data.messages[property],
+                severity: 'success',
+                summary: 'Success',
+                detail: 'The user has been deleted.',
                 life: 3000
-              });
-            }
-
-          }).finally(() => {
-            // Disabling the loading overlay.
-            this.isLoading = false;
-          });
+              })
+            })
+            .catch((error) => {
+              // Displaying the errors to the user via toaster.
+              for (const property in error.error.response.data.messages) {
+                this.$toast.add({
+                  severity: 'error',
+                  summary: 'Error!',
+                  detail: error.error.response.data.messages[property],
+                  life: 3000
+                })
+              }
+            })
+            .finally(() => {
+              // Disabling the loading overlay.
+              this.isLoading = false
+            })
         }
       })
     },
@@ -643,7 +460,7 @@ export default {
       }
       return this.userGroups.filter((userGroup) => {
         return userGroup.id === userGroupId
-      })[0]['name'];
+      })[0]['name']
     },
 
     /**
@@ -652,7 +469,7 @@ export default {
      * @returns {string} The human-readable timestamp.
      */
     formatTimeStamp(timestamp) {
-      return formatCI4Timestamps(timestamp);
+      return formatCI4Timestamps(timestamp)
     },
 
     /**
@@ -661,8 +478,8 @@ export default {
      * @returns {string} The human-readable property.
      */
     formatProperty(property) {
-      return formatNA(property);
-    },
+      return formatNA(property)
+    }
   },
 
   /**
@@ -671,8 +488,8 @@ export default {
   async mounted() {
     // Checking to see if the user has the permission to view this route.
     if (!AppState.currentUser.hasPermission('admin.users.manage')) {
-      await this.$router.push('/');
-      return;
+      await this.$router.push('/')
+      return
     }
 
     Promise.all([
@@ -680,16 +497,265 @@ export default {
       this.usersService.readUsers().then((response) => {
         this.users = response.data
       }),
-      this.userGroupsService.readUserGroups().then((response) => this.userGroups = response.data)
+      this.userGroupsService.readUserGroups().then((response) => (this.userGroups = response.data))
     ]).then(() => {
       // Disabling the datatables loading spinner.
-      this.dataTableLoading = false;
+      this.dataTableLoading = false
     })
   }
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
-<style lang="scss" scoped>
+<template>
+  <SALoadingOverlay v-show="isLoading"></SALoadingOverlay>
 
+  <section class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <h1 class="mt-2">Manage users</h1>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <DataTable
+          ref="dt"
+          :value="users"
+          responsiveLayout="scroll"
+          dataKey="id"
+          :paginator="true"
+          :rows="25"
+          editMode="row"
+          class="editable-cells-table"
+          showGridlines
+          v-model:editingRows="editingRows"
+          @row-edit-save="onRowEditSave"
+          v-model:filters="dataTablesFilters"
+          :loading="dataTableLoading"
+          stripedRows
+          sortField="id"
+          :sortOrder="1"
+          paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
+        >
+          <template #empty> No users found. </template>
+          <template #header>
+            <div class="table-header">
+              <div class="row">
+                <div
+                  class="col-auto"
+                  v-if="
+                    AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.create'])
+                  "
+                >
+                  <div class="mb-2">
+                    <div class="col-auto ml-auto">
+                      <button id="new_user" class="btn btn-primary" @click="showNewUserDialog">
+                        <i class="pi pi-plus"></i> New user
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-auto ml-auto">
+                  <IconField iconPosition="left">
+                    <InputIcon class="pi pi-search"> </InputIcon>
+                    <InputText
+                      v-model="dataTablesFilters['global'].value"
+                      placeholder="Keyword Search"
+                    />
+                  </IconField>
+                </div>
+              </div>
+            </div>
+          </template>
+          <Column
+            :rowEditor="true"
+            style="text-align: center"
+            bodyStyle="text-align:center"
+            v-if="AppState.currentUser.hasPermission('admin.user.update')"
+          ></Column>
+          <Column field="last_name" header="Last Name" :sortable="true">
+            <template #editor="{ data, field }">
+              <InputText v-model="data[field]" />
+            </template>
+          </Column>
+          <Column field="first_name" header="First Name" :sortable="true">
+            <template #editor="{ data, field }">
+              <InputText v-model="data[field]" />
+            </template>
+          </Column>
+          <Column field="pid" header="PID" :sortable="true">
+            <template #editor="{ data, field }">
+              <InputText v-model="data[field]" />
+            </template>
+          </Column>
+          <Column field="user_group_id" header="User Group" :sortable="true">
+            <template #body="slotProps">
+              {{ getUserGroupName(slotProps.data.user_group_id) }}
+            </template>
+            <template #editor="{ data, field }">
+              <Dropdown
+                v-model="data[field]"
+                :options="userGroups"
+                optionLabel="name"
+                optionValue="id"
+              ></Dropdown>
+            </template>
+          </Column>
+          <Column field="enabled" header="Enabled" :sortable="true">
+            <template #body="slotProps">
+              <SelectButton
+                :data-id="slotProps.data.id"
+                :data-previous-state="slotProps.data.enabled"
+                @change="enableDisableUser($event)"
+                v-model="slotProps.data.enabled"
+                :options="labelEnabledOptions"
+                optionLabel="label"
+                class="enableDisableButton"
+                optionValue="value"
+                v-if="AppState.currentUser.hasPermission('admin.user.update')"
+              />
+              <div v-else>
+                {{ parseInt(slotProps.data.enabled) ? 'Enabled' : 'Disabled' }}
+              </div>
+            </template>
+          </Column>
+          <Column field="last_login" header="Last Login" :sortable="true">
+            <!--suppress JSUnresolvedVariable -->
+            <template #body="slotProps">
+              {{ formatProperty(slotProps.data.last_login) }}
+            </template>
+          </Column>
+          <Column field="created_at" header="Created" :sortable="true">
+            <!--suppress JSUnresolvedVariable -->
+            <template #body="slotProps">
+              {{ formatTimeStamp(slotProps.data.created_at) }} ({{ slotProps.data.created_by }})
+            </template>
+          </Column>
+          <Column field="updated_at" header="Updated" :sortable="true">
+            <!--suppress JSUnresolvedVariable -->
+            <template #body="slotProps">
+              {{ formatTimeStamp(slotProps.data.updated_at) }} ({{
+                formatProperty(slotProps.data.updated_by)
+              }})
+            </template>
+          </Column>
+          <Column
+            header=""
+            :sortable="false"
+            class="user_delete_container"
+            v-if="AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.delete'])"
+          >
+            <template #body="slotProps">
+              <button
+                label="Delete"
+                class="p-row-editor-init p-link"
+                type="button"
+                @click="userDeleteConfirm($event)"
+                :data-id="slotProps.data.id"
+                v-if="currentUserID !== slotProps.data.id"
+              >
+                <i class="pi pi-trash"></i>
+              </button>
+            </template>
+          </Column>
+        </DataTable>
+      </div>
+    </div>
+  </section>
+
+  <PVDialog
+    v-model:visible="createUserDialog"
+    header="New User"
+    :modal="true"
+    @closed="v$.$reset()"
+    :breakpoints="dialogBreakpoints"
+  >
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 col-md-6 field mt-4">
+          <span class="p-float-label">
+            <InputText
+              id="newUserPid"
+              type="text"
+              v-model.trim="newUser.pid"
+              :class="{ 'p-invalid': isSubmitted && (v$.newUser.pid.$error || userAlreadyExists) }"
+              @focus="v$.newUser.pid.$reset() && this.resetCustomValidations"
+            />
+            <label for="newUserPid">PID</label>
+          </span>
+          <small v-if="userAlreadyExists" class="p-error">The user already exists.</small>
+          <small v-if="isInvalidPid" class="p-error">The PID is invalid.</small>
+          <div v-if="isSubmitted && v$.newUser.pid.$error">
+            <div v-for="error in v$.newUser.pid.$errors" :key="error">
+              <small class="p-error">{{ error.$message }}</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 field mt-4">
+          <span class="p-float-label">
+            <InputText
+              id="newUserFirstName"
+              type="text"
+              v-model.trim="newUser.first_name"
+              :class="{ 'p-invalid': isSubmitted && v$.newUser.first_name.$error }"
+              @focus="v$.newUser.first_name.$reset()"
+            />
+            <label for="newUserFirstName">First name</label>
+          </span>
+          <small class="p-error" v-if="isSubmitted && v$.newUser.first_name.$error"
+            >First name is required.</small
+          >
+        </div>
+        <div class="col-12 col-md-6 field mt-4">
+          <span class="p-float-label">
+            <InputText
+              id="newUserLastName"
+              type="text"
+              v-model.trim="newUser.last_name"
+              :class="{ 'p-invalid': isSubmitted && v$.newUser.last_name.$error }"
+              @focus="v$.newUser.last_name.$reset()"
+            />
+            <label for="newUserLastName">Last name</label>
+          </span>
+          <small class="p-error" v-if="isSubmitted && v$.newUser.last_name.$error"
+            >Last name is required.</small
+          >
+        </div>
+        <div class="col-12 col-md-6 field mt-4">
+          <span class="p-float-label">
+            <Dropdown
+              id="newUserUserGroup"
+              v-model="newUser.user_group_selected"
+              :options="userGroups"
+              optionLabel="name"
+              :class="{ 'p-invalid': isSubmitted && v$.newUser.user_group_selected.$error }"
+              @focus="v$.newUser.user_group_selected.$reset()"
+            />
+            <label for="newUserUserGroup" class="mb-3">User Group</label>
+          </span>
+          <small class="p-error" v-if="isSubmitted && v$.newUser.user_group_selected.$error"
+            >Please select a user group.</small
+          >
+        </div>
+      </div>
+    </div>
+    <template #footer>
+      <button
+        class="pi pi-times btn btn-primary"
+        @click="hideNewUserDialog"
+        :disabled="isSubmitting"
+      >
+        Cancel
+      </button>
+      <button class="pi pi-check btn btn-primary" @click="createNewUser" :disabled="isSubmitting">
+        Save
+      </button>
+    </template>
+  </PVDialog>
+
+  <ConfirmPopup></ConfirmPopup>
+  <Toast position="top-left" />
+</template>
+
+<!-- Add "scoped" attribute to limit CSS to this component only -->
+<style scoped>
 </style>

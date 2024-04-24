@@ -1,8 +1,4 @@
 <?php
-/**
- * Session
- * @noinspection PhpUnused
- */
 
 namespace Config;
 
@@ -10,12 +6,6 @@ use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Session\Handlers\BaseHandler;
 use CodeIgniter\Session\Handlers\FileHandler;
 
-/**
- * Provides the session configurations.
- * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
- * @package App\Config
- * @copyright Virginia Tech, All Rights Reserved.
- */
 class Session extends BaseConfig
 {
     /**
@@ -29,7 +19,7 @@ class Session extends BaseConfig
      * - `CodeIgniter\Session\Handlers\MemcachedHandler`
      * - `CodeIgniter\Session\Handlers\RedisHandler`
      *
-     * @phpstan-var class-string<BaseHandler>
+     * @var class-string<BaseHandler>
      */
     public string $driver = FileHandler::class;
 
@@ -67,7 +57,7 @@ class Session extends BaseConfig
      *
      * IMPORTANT: You are REQUIRED to set a valid save path!
      */
-    public string $savePath = WRITEPATH.'session';
+    public string $savePath = WRITEPATH . 'session';
 
     /**
      * --------------------------------------------------------------------------

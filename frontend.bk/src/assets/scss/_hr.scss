@@ -1,0 +1,45 @@
+/**
+ * HR partials
+ * @author Joseph Pahl <phanku@vt.edu>
+ * @version 1.5.2_194_522564f_2024-04-24_11:58:18
+ * @since
+ * @copyright Virginia Tech
+ */
+
+@import "variables";
+
+@mixin hr($color, $thickness) {
+  content: '';
+  display: block;
+  width: 100%;
+  height: $thickness;
+  border-top: $thickness solid $color;
+}
+
+%bs_border_top {
+  border-top: 1px solid $hokie_black !important;
+}
+
+%bs_border_right {
+  border-right: 1px solid $hokie_black !important;
+}
+
+%bs_border_left {
+  border-left: 1px solid $hokie_black !important;
+}
+
+%bs_border_right {
+  border-right: 1px solid $hokie_black !important;
+}
+
+%hr_top_1_black {
+  &::before {
+    @include hr($hokie_black, 1px);
+  }
+}
+
+%hr_bottom_1_black {
+  &::after {
+    @include hr($hokie_black, 1px);
+  }
+}

@@ -1,7 +1,5 @@
-/**
-* Provides the main interface.
-* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
-*/
+// Provides the main view for the application.
+// @version 1.5.2_194_522564f_2024-04-24_11:58:18
 
 <template>
   <div class="container-fluid">
@@ -27,7 +25,6 @@
 </template>
 
 <script>
-
 import PageTitleManager from "@/composables/PageTitleManager";
 
 export default {
@@ -38,7 +35,7 @@ export default {
 
   data() {
     return {
-      pageTitle: "Home"
+      pageTitle: 'Home',
     }
   },
   created() {
@@ -50,13 +47,5 @@ export default {
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style lang="scss" scoped>
-
-@import "../assets/scss/hr";
-
-h1 {
-  @extend %hr_bottom_1_black;
-  margin-bottom: 10px;
-}
-
+<style scoped>
 </style>

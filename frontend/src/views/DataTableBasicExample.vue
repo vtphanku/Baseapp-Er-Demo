@@ -1,7 +1,36 @@
-/**
-* Provides a Datatable basic example.
-* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
-*/
+// Provides a Datatable basic example.
+// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+
+<script>
+// @see https://www.primefaces.org/primevue/#/datatable
+import DataTable from 'primevue/datatable';
+import Column from 'primevue/column';
+import UserGroupsService from '@/services/UserGroupsService';
+
+export default {
+  name: 'DataTableBasicExample',
+  userGroupsService: null,
+  components: { DataTable, Column },
+  created() {
+    this.userGroupsService = new UserGroupsService();
+  },
+  mounted() {
+    this.userGroupsService.readUserGroups().then((response) => {
+      this.userGroups = response.data;
+    });
+  },
+  props: {},
+  data() {
+    return {
+      pageTitle: 'Data Table Basic',
+      userGroups: [],
+      options: {}
+    }
+  },
+  computed: {},
+  methods: {}
+}
+</script>
 
 <template>
   <div class="container-fluid">
@@ -23,39 +52,5 @@
   </div>
 </template>
 
-<script>
-// @see https://www.primefaces.org/primevue/#/datatable
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
-import UserGroupsService from "@/services/UserGroupsService";
-
-export default {
-  name: 'DataTableBasicExample',
-  userGroupsService: null,
-  components: { DataTable, Column },
-  created() {
-    this.userGroupsService = new UserGroupsService();
-  },
-  mounted() {
-    this.userGroupsService.readUserGroups().then((response) => {
-      this.userGroups = response.data;
-    });
-  },
-  props: {},
-  data() {
-    return {
-      pageTitle: "Data Table Basic",
-      userGroups: [],
-      options: {},
-    }
-  },
-  computed: {},
-  methods: {
-  }
-};
-</script>
-
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style lang="scss" scoped>
-
-</style>
+<style scoped></style>

@@ -1,19 +1,9 @@
 <?php
-/**
- * Security
- * @noinspection PhpUnused
- */
 
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 
-/**
- * Defines the default security configurations for the application.
- *
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
- * @package App\Config
- */
 class Security extends BaseConfig
 {
     /**
@@ -90,7 +80,7 @@ class Security extends BaseConfig
      *
      * Redirect to previous page with error on failure.
      */
-    public bool $redirect = true;
+    public bool $redirect = false;
 
     /**
      * --------------------------------------------------------------------------

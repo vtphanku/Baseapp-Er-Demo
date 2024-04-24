@@ -3,12 +3,13 @@ Updating to CI 4.4.8
 
 1) Delete `/vendor` directory.
 2) Delete `/composer.lock` file.
+3) Run `composer install` in root of project. 
 3) Update the `CIDSAF` submodule.
 
 ```php
 git submodule update --init --recursive --remote
 ```
-
+4) Replace `/spark` with a copy of `/CIDSAF/spark`.
 4) Copy `/CIDSAF/public/index.php` to `/public/index.php`.
 5) Update `/public/index.php` file.
    1. Add code from `/Documentation/Update to CI 4.4.8/code_parts/public/index.php`.
@@ -64,7 +65,7 @@ git submodule update --init --recursive --remote
 
       - Replace `$fontSrc` property with the following code.
       ```php
-         public $fontSrc = [
+      public $fontSrc = [
         'self',
         'https://www.assets.cms.vt.edu',
       ];
@@ -135,10 +136,12 @@ git submodule update --init --recursive --remote
        - Set `$autoRoute` property to `true`.
    15. Update `Services.php` file.
        - Add the code from `Documentation/Update to CI 4.4.8/code_parts/app/Config/Services.php` to the bottom of file.
-       - Ensure the correct imports are added to the `Services.php` file.
-   16. 
-
-5) Add code from `/Documentation/Update to CI 4.4.8/code_parts/public/index.php`.
-   1. Add the code below the `new CodeIgniter\Config\DotEnv(ROOTPATH))->load()` statement. ~line 45.
-   2. The code should be before the `\\ Define ENVIRONMENT`.
-6) 
+       - Ensure the correct imports are added to the `Services.php` file. 
+7) Update frontend directory to switch to Vite.
+   1. Rename the frontend directory to frontend.bk. 
+   2. Copy `/CIDSAF/frontend` to `/frontend`.
+   3. Add any dependencies added to `/frontend.bk/package.json` file that is missing from `/frontend/package.json`.
+   4. Copy any missing components, composables, services, and views to `/frontend/` that is present in `/frontend.bk/`.
+   5. Move all routes from `/frontend.bk/main.js` to `/frontend/router/index.js`.
+   6. Correct the pathing to the views in the `/frontend/router/index.js` file. 
+8) 

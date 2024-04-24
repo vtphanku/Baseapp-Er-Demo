@@ -1,0 +1,443 @@
+:root {
+    --border-white: #fff;
+}
+
+/* White borders */
+.p-inputtext {
+    border-color: var(--border-white);
+}
+
+.p-inputtext:enabled {
+    border-color: var(--border-white);
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+    border: 1px solid var(--border-white);
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+    border: 1px solid var(--border-white);
+}
+
+.p-paginator .p-paginator-first,
+.p-paginator .p-paginator-prev,
+.p-paginator .p-paginator-next,
+.p-paginator .p-paginator-last {
+    border: 1px solid var(--border-white);
+}
+
+/* HR */
+
+.container-fluid h1::after,
+.container-fluid h2::after,
+.container-fluid h3::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 1px;
+    border-top: 1px solid #000;
+}
+
+.container-fluid h1.white-divider::after,
+.container-fluid h2.white-divider::after,
+.container-fluid h3.white-divider::after {
+    border-top: 1px solid #fff;
+}
+
+.container-fluid h1.no-divider::after,
+.container-fluid h2.no-divider::after,
+.container-fluid h3.no-divider::after {
+    display: none;
+}
+
+/* Required fields */
+
+.required {
+    color: #ff0000;
+}
+
+.p-selectbutton .p-button,
+textarea {
+    background: #20262e;
+}
+
+textarea,
+.p-component.p-inputnumber,
+.p-component.p-calendar,
+.p-component.p-inputtext,
+.p-component.p-dropdown {
+    width: 100%;
+}
+
+.p-inputnumber.p-invalid.p-component > .p-inputtext,
+textarea.p-invalid,
+.p-dropdown.p-invalid,
+.p-dropdown.p-invalid.p-component,
+.p-editor-container.p-invalid,
+.p-inputtext.p-invalid.p-component {
+    border-color: #ff0000;
+    border-style: dashed solid;
+    border-width: 3px;
+}
+
+.p-error {
+    background: #861f41;
+    padding: 5px;
+    color: #fff;
+    width: 100%;
+    min-width: 100%;
+}
+
+.p-selectbutton .p-button .p-button-icon-left,
+.p-selectbutton .p-button .p-button-icon-right {
+    color: #fff;
+}
+
+.p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover {
+    background: #fff;
+    color: #c64600;
+    border-color: #c64600;
+}
+
+.p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover .p-button-icon-left,
+.p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover .p-button-icon-right {
+    color: #fff;
+}
+
+.p-selectbutton .p-button.p-highlight {
+    background-color: #c64600;
+    border-color: #c64600;
+    color: #fff;
+}
+
+.p-selectbutton .p-button.p-highlight .p-button-icon-left,
+.p-selectbutton .p-button.p-highlight .p-button-icon-right {
+    color: #fff;
+}
+
+.p-selectbutton .p-button.p-highlight:hover {
+    background: #fff;
+    color: #c64600;
+    border-color: #c64600;
+}
+
+.p-selectbutton .p-button.p-highlight:hover .p-button-icon-left,
+.p-selectbutton .p-button.p-highlight:hover .p-button-icon-right {
+    color: #fff;
+}
+
+.p-selectbutton.p-invalid > .p-button {
+    border-color: #f19ea6;
+}
+
+.p-panelmenu .p-panelmenu-header:not(.p-highlight):not(.p-disabled):hover .p-panelmenu-header-content {
+    background: #861f41;
+    border-color: #591629;
+    color: #fff;
+}
+
+.p-panelmenu .p-panelmenu-header:not(.p-disabled).p-highlight .p-panelmenu-header-content {
+    background: #861f41;
+    border-color: #591629;
+    color: #fff;
+}
+
+.p-panelmenu .p-panelmenu-header:not(.p-disabled).p-highlight:hover .p-panelmenu-header-content {
+    background: #861f41;
+    border-color: #591629;
+    color: #fff;
+}
+
+.app_container {
+    margin-top: 10px;
+}
+
+.float_label_white_background.p-float-label > .p-multiselect .p-multiselect-label,
+.float_label_white_background.p-float-label > label,
+.float_label_white_background.p-float-label .p-inputgroup > label {
+    color: #fff;
+}
+
+.float_label_white_background.p-float-label textarea:focus ~ label,
+.float_label_white_background.p-float-label textarea.p-filled ~ label,
+.float_label_white_background.p-float-label .p-inputwrapper-filled ~ label,
+.float_label_white_background.p-float-label input.p-filled ~ label,
+.float_label_white_background.p-float-label .p-inputwrapper-focus ~ label,
+.float_label_white_background.p-float-label input:focus ~ label {
+    color: #000;
+    font-size: 18px;
+}
+
+.p-progress-spinner.white_only .p-progress-spinner-circle {
+    stroke-dasharray: 89, 200;
+    stroke-dashoffset: 0;
+    stroke: #721c24;
+    animation: p-progress-spinner-dash 1.5s ease-in-out infinite,
+    p-progress-spinner-color-white 6s ease-in-out infinite;
+    stroke-linecap: round;
+}
+
+@keyframes p-progress-spinner-color-white {
+    100%,
+    0% {
+        stroke: #fff;
+    }
+    40% {
+        stroke: #fff;
+    }
+    66% {
+        stroke: #fff;
+    }
+    80%,
+    90% {
+        stroke: #fff;
+    }
+}
+
+.p-accordion .p-accordion-content,
+.p-accordion .p-accordion-header .p-accordion-header-link,
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link,
+.p-datatable .p-datatable-tbody > tr > td,
+.p-datatable .p-datatable-thead > tr > th {
+    border: 1px solid #fff;
+}
+
+.p-datatable .p-sortable-column.p-highlight:hover {
+    background: #861f41;
+    color: #8dd0ff;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+    background: #2a323d;
+    color: hsla(0, 0%, 100%, 0.87);
+    transition: box-shadow 0.15s;
+}
+
+.p-datatable .p-sortable-column:not(.p-highlight):hover {
+    background: #861f41;
+    color: hsla(0, 0%, 100%, 0.87);
+}
+
+.p-datatable .p-datatable-loading-overlay {
+    color: #fff;
+}
+
+.p-datatable .p-datatable-loading-icon {
+    font-size: 10rem;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+    background: #2a323d;
+    color: #fff;
+    transition: box-shadow 0.15s;
+}
+
+.p-card.card-white-background {
+    background: #fff;
+}
+
+.p-divider.divider-white-background.p-divider-horizontal:before {
+    border-top: 1px solid #000;
+}
+
+.p-divider.divider-white-background .p-divider-content {
+    background-color: #fff;
+    color: #000;
+}
+
+.p-divider.divider-dark-background.p-divider-horizontal:before {
+    border-top: 1px solid #fff;
+}
+
+.p-divider.divider-dark-background .p-divider-content {
+    background-color: transparent;
+    color: #000;
+}
+
+.p-dialog.white-lines .p-dialog-header {
+    border-bottom: 1px solid #3f4b5b;
+    background: #2a323d;
+    color: hsla(0, 0%, 100%, 0.87);
+    padding: 1rem;
+    border-top-right-radius: 4px;
+    border-top-left-radius: 4px;
+}
+
+.p-dialog.white-content .p-dialog-content .container-fluid {
+    color: #fff;
+}
+
+.p-picklist .p-picklist-list-wrapper,
+.p-picklist .p-picklist-header {
+    border: 1px solid #fff;
+}
+
+.p-listbox {
+    border: 1px solid #fff;
+}
+
+.p-datatable.p-datatable-striped .p-datatable-tbody > tr:nth-child(2n) {
+    background: #182238;
+}
+
+.p-fileupload button.p-button,
+.p-button.p-fileupload-choose {
+    color: #fff;
+    background-color: #c64600;
+    border-color: #c64600;
+}
+
+.p-fileupload .p-fileupload-content {
+    border: 1px solid #fff;
+    border-left: 0;
+    border-right: 0;
+}
+
+.btn-primary:hover,
+.p-fileupload-choose:not(.p-disabled):hover {
+    background: #fff;
+    color: #000;
+    border-color: #c64600;
+}
+
+.p-paginator {
+    background: #2a323d;
+    color: #8dd0ff;
+    border: solid #fff;
+    border-width: 0;
+    padding: 0.75rem;
+    border-radius: 4px;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page,
+.p-paginator .p-paginator-first,
+.p-paginator .p-paginator-last,
+.p-paginator .p-paginator-next,
+.p-paginator .p-paginator-prev {
+    background-color: transparent;
+    border: 1px solid #fff;
+    color: #8dd0ff;
+    min-width: 2.357rem;
+    height: 2.357rem;
+    margin: 0 0 0 -1px;
+    transition: box-shadow 0.15s;
+    border-radius: 0;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page:not(.p-highlight):hover,
+.p-paginator .p-paginator-first:not(.p-disabled):not(.p-highlight):hover,
+.p-paginator .p-paginator-last:not(.p-disabled):not(.p-highlight):hover,
+.p-paginator .p-paginator-next:not(.p-disabled):not(.p-highlight):hover,
+.p-paginator .p-paginator-prev:not(.p-disabled):not(.p-highlight):hover {
+    background: #fff;
+    color: #c64600;
+    border-color: #c64600;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+    background: #861f41;
+    color: #ffffffde;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight:hover {
+    background: #fff;
+    color: #c64600;
+    border-color: #c64600;
+}
+
+.p-datatable-header .datatable_search {
+    border: 1px solid #fff;
+}
+
+.p-accordion .p-accordion-header:not(.p-highlight):not(.p-disabled):hover .p-accordion-header-link,
+.p-accordion .p-accordion-tab:not(:first-child) .p-accordion-header:not(.p-highlight):not(.p-disabled):hover .p-accordion-header-link,
+.p-accordion .p-accordion-tab:not(:first-child) .p-accordion-header:not(.p-disabled).p-highlight:hover .p-accordion-header-link,
+.p-accordion .p-accordion-tab:not(:first-child) .p-accordion-header:not(.p-highlight):not(.p-disabled):hover .p-accordion-header-link,
+.p-accordion .p-accordion-tab:not(:first-child) .p-accordion-header:not(.p-disabled).p-highlight:hover .p-accordion-header-link,
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight:hover .p-accordion-header-link {
+    border-color: #3f4b5b;
+    background: #861f41;
+    color: #fff;
+}
+
+.p-overlaypanel.white_border {
+    border: 1px solid #fff;
+}
+
+.p-overlaypanel.white_border:before {
+    border-bottom-color: #fff;
+}
+
+.p-datatable.p-datatable-hoverable-rows .p-datatable-tbody > tr:not(.p-highlight):hover {
+    background: rgba(0, 0, 0, 1);
+    color: rgba(255, 255, 255, 1);
+}
+
+.p-picklist .p-picklist-buttons .p-button {
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+}
+
+.p-tabview-nav .p-tabview-header.p-highlight {
+    background: #2a323d;
+    color: #fff;
+}
+
+.p-tabview-nav .p-tabview-header a {
+    color: #fff;
+    background: #2a323d;
+}
+
+.p-tabview-nav .p-tabview-header.p-highlight a {
+    color: #000;
+    background: #fff;
+}
+
+.p-tabview-nav .p-tabview-header:hover,
+.p-tabview-nav .p-tabview-header.p-highlight:hover {
+    background: #861f41;
+}
+
+.p-tabview-nav .p-tabview-header:hover a {
+    color: #fff;
+    background: #861f41;
+}
+
+.p-datatable .p-selectable-row.p-highlight td {
+    background: #fff;
+    color: #000;
+    border-color: #000;
+}
+
+.p-skeleton.skeleton-maroon {
+    border-color: rgba(134, 31, 65, 0.5);
+}
+
+.p-skeleton.skeleton-maroon:after {
+    background: linear-gradient(90deg, #fff0, #861f415a, #fff0);
+}
+
+.container-fluid h1.white_hr:after, .container-fluid h2.white_hr:after, .container-fluid h3.white_hr:after {
+    border-top: 1px solid #fff;
+}
+
+.max_width {
+    width: 100%;
+}
+
+.min_height_50 {
+    min-height: 50px;
+}
+
+/* Calendar */
+.p-datepicker .p-datepicker-calendar thead tr th {
+    text-align: center;
+}
+
+#application_info {
+    flex-shrink: 0;
+}
+
+#app {
+    margin-top: 1rem;
+}
