@@ -1,26 +1,14 @@
 <?php
-/**
- * Email
- * @noinspection PhpUnused
- */
 
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 
-/**
- * Provides the email configurations.
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
- * @package App\Config
- */
 class Email extends BaseConfig
 {
-    /** @var string The email from address. */
-    public string $fromEmail = 'NoReply@vt.edu';
-    /** @var string The name. */
-    public string $fromName = 'Student Affairs IT';
-    /** @var string The recipients. */
-    public string $recipients;
+    public string $fromEmail  = 'NoReply@vt.edu';
+    public string $fromName   = 'Student Affairs IT';
+    public string $recipients = '';
 
     /**
      * The "user agent"
@@ -38,7 +26,7 @@ class Email extends BaseConfig
     public string $mailPath = '/usr/sbin/sendmail';
 
     /**
-     * SMTP Server Address
+     * SMTP Server Hostname
      */
     public string $SMTPHost = '';
 
@@ -68,7 +56,11 @@ class Email extends BaseConfig
     public bool $SMTPKeepAlive = false;
 
     /**
-     * SMTP Encryption. Either tls or ssl
+     * SMTP Encryption.
+     *
+     * @var string '', 'tls' or 'ssl'. 'tls' will issue a STARTTLS command
+     *             to the server. 'ssl' means implicit SSL. Connection on port
+     *             465 should set this to ''.
      */
     public string $SMTPCrypto = 'tls';
 

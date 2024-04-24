@@ -1,55 +1,29 @@
-/**
- * Provides the routes for the SPA on the front end.
- * @author Joseph Pahl - phanku@vt.edu
- * @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
- */
+// Provides the routing for the front end of the application.
+// @version 1.5.2_194_522564f_2024-04-24_11:58:18
 
-const VueRouter = require('vue-router');
+import {createRouter, createWebHashHistory} from 'vue-router'
 
-const MainView = () => Promise.resolve(import('../views/MainView'));
-const ManageUsers = () => Promise.resolve(import('../views/ManageUsers'));
-const DataTableBasicExample = () => Promise.resolve(import('../views/DataTableBasicExample'));
-const DataTableDynamicColumnsExample = () => Promise.resolve(import('../views/DataTableDynamicColumnsExample'));
-const FontAwesome = () => Promise.resolve(import('../views/FontAwesome'));
-const NotFound = () => Promise.resolve(import('../views/NotFound'));
+// Setting the components, via lazy loading, for the various routes within the front end application.
+const MainView = () => Promise.resolve(import('../views/MainView.vue'))
+const ManageUsers = () => Promise.resolve(import('../views/ManageUsers.vue'))
+const ManageUserGroups = () => Promise.resolve(import('../views/ManageUserGroups.vue'))
+const NotFound = () => Promise.resolve(import('../views/system/NotFound.vue'))
+const ServerError = () => Promise.resolve(import('../views/system/ServerError.vue'))
+const FileUploadExample = () => Promise.resolve(import('../views/FileUploadExample.vue'))
+const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
-const routes = [
-    {
-        path: '/',
-        // name: 'MainView',
-        component: MainView,
-    },
-    {
-        path: '/manageusers',
-        // name: 'ManageUsers',
-        component: ManageUsers,
-    },
-    {
-        path: '/datatablebasicexample',
-        // name: "DatatablesBasic",
-        component: DataTableBasicExample
-    },
-    {
-        path: '/datatabledynamiccolumnsexample',
-        // name: "DataTableDynamic",
-        component: DataTableDynamicColumnsExample
-    },
-    {
-        path: '/fontawesome',
-        // name: 'Fontawesome',
-        component: FontAwesome
-    },
-    // Catch all for displaying 404 for a route not defined.
-    {
-        path: "/:pathMatch(.*)*",
-        // name: "NotFound",
-        component: NotFound
-    }
-]
-
-const router = VueRouter.createRouter({
-    history: VueRouter.createWebHashHistory(),
-    routes
+const router = createRouter({
+    history: createWebHashHistory(import.meta.env.BASE_URL),
+    routes: [
+        {path: '/', name: 'Home', component: MainView},
+        {path: '/ManageUsers', name: 'ManageUsers', component: ManageUsers},
+        {path: '/ManageUserGroups', name: 'ManageUserGroups', component: ManageUserGroups},
+        {path: '/FileUpload', name: 'FileUploadExample', component: FileUploadExample},
+        {path: "/BlankVue", name: "BlankVue", component: BlankVue},
+        {path: '/serverError', name: 'ServerError', component: ServerError},
+        // // Catch all for displaying 404 for a route not defined.
+        {path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound}
+    ]
 })
 
 export default router

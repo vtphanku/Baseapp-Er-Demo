@@ -1,14 +1,12 @@
 <?php
-/**
- * Kint
- * @noinspection PhpMissingFieldTypeInspection
- * @noinspection PhpUnused
- */
 
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
+use Kint\Parser\ConstructablePluginInterface;
 use Kint\Renderer\AbstractRenderer;
+use Kint\Renderer\Rich\TabPluginInterface;
+use Kint\Renderer\Rich\ValuePluginInterface;
 
 /**
  * --------------------------------------------------------------------------
@@ -19,9 +17,6 @@ use Kint\Renderer\AbstractRenderer;
  * that you can set to customize how Kint works for you.
  *
  * @see https://kint-php.github.io/kint/ for details on these settings.
- *
- * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
- * @package App\Config
  */
 class Kint extends BaseConfig
 {
@@ -31,10 +26,14 @@ class Kint extends BaseConfig
     |--------------------------------------------------------------------------
     */
 
+    /**
+     * @var list<class-string<ConstructablePluginInterface>|ConstructablePluginInterface>|null
+     */
     public $plugins;
-    public int $maxDepth = 6;
+
+    public int $maxDepth           = 6;
     public bool $displayCalledFrom = true;
-    public bool $expanded = false;
+    public bool $expanded          = false;
 
     /*
     |--------------------------------------------------------------------------
@@ -42,9 +41,17 @@ class Kint extends BaseConfig
     |--------------------------------------------------------------------------
     */
     public string $richTheme = 'aante-light.css';
-    public bool $richFolder = false;
-    public int $richSort = AbstractRenderer::SORT_FULL;
+    public bool $richFolder  = false;
+    public int $richSort     = AbstractRenderer::SORT_FULL;
+
+    /**
+     * @var array<string, class-string<ValuePluginInterface>>|null
+     */
     public $richObjectPlugins;
+
+    /**
+     * @var array<string, class-string<TabPluginInterface>>|null
+     */
     public $richTabPlugins;
 
     /*
@@ -52,8 +59,8 @@ class Kint extends BaseConfig
     | CLI Settings
     |--------------------------------------------------------------------------
     */
-    public bool $cliColors = true;
-    public bool $cliForceUTF8 = false;
+    public bool $cliColors      = true;
+    public bool $cliForceUTF8   = false;
     public bool $cliDetectWidth = true;
-    public int $cliMinWidth = 40;
+    public int $cliMinWidth     = 40;
 }

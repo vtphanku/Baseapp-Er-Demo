@@ -1,7 +1,59 @@
-/**
-* Provides an example of how to handle forms within Vue.
-* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
-*/
+// Provides an example of how to handle forms within Vue.
+// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+
+<script>
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { faTrashCan, faPenToSquare, faCalendar } from '@fortawesome/free-regular-svg-icons'
+import {
+  faChrome,
+  faFirefox,
+  faEdge,
+  faAndroid,
+  faFacebook,
+  faSnapchat,
+  faTwitter,
+  faInstagram
+} from '@fortawesome/free-brands-svg-icons'
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+
+library.add(
+  faTrashCan,
+  faPenToSquare,
+  faCalendar,
+  faChrome,
+  faFirefox,
+  faEdge,
+  faAndroid,
+  faFacebook,
+  faSnapchat,
+  faTwitter,
+  faInstagram,
+  faMagnifyingGlass
+)
+
+export default {
+  // Name of the component.
+  name: 'FontAwesome',
+  usersService: null,
+  confirm: null,
+  toast: null,
+  // Registering the other components used in this component.
+  components: {
+    FontAwesomeIcon
+  },
+  // Setting up data points for this component.
+  data() {
+    return {}
+  },
+  setup() {},
+  created() {},
+  // Methods available in this component.
+  methods: {},
+  // Mounting actions.
+  mounted() {}
+}
+</script>
 
 <template>
   <section class="container-fluid">
@@ -55,70 +107,6 @@
   </section>
 </template>
 
-<script>
-import {library} from "@fortawesome/fontawesome-svg-core";
-import {faTrashCan, faPenToSquare, faCalendar} from "@fortawesome/free-regular-svg-icons";
-import {
-  faChrome,
-  faFirefox,
-  faEdge,
-  faAndroid,
-  faFacebook,
-  faSnapchat,
-  faTwitter,
-  faInstagram,
-} from "@fortawesome/free-brands-svg-icons";
-import {faMagnifyingGlass} from "@fortawesome/free-solid-svg-icons";
-import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
-
-library.add(
-    faTrashCan,
-    faPenToSquare,
-    faCalendar,
-    faChrome,
-    faFirefox,
-    faEdge,
-    faAndroid,
-    faFacebook,
-    faSnapchat,
-    faTwitter,
-    faInstagram,
-    faMagnifyingGlass
-);
-
-export default {
-  // Name of the component.
-  name: 'FontAwesome',
-  usersService: null,
-  confirm: null,
-  toast: null,
-  // Registering the other components used in this component.
-  components: {
-    FontAwesomeIcon,
-  },
-  // Setting up data points for this component.
-  data() {
-    return {
-    };
-  },
-  setup() {
-  },
-  created() {
-  },
-  // Methods available in this component.
-  methods: {},
-  // Mounting actions.
-  mounted() {
-  }
-}
-</script>
-
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style lang="scss" scoped>
-@import "../assets/scss/hr";
-
-h1 {
-  @extend %hr_bottom_1_black;
-  margin-bottom: 10px;
-}
+<style scoped>
 </style>

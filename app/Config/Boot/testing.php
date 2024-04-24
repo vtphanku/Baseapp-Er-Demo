@@ -1,10 +1,10 @@
 <?php
-/**
- * Provides the booting settings for testing mode.
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
- * @package App\Boot
- */
 
+/*
+ * The environment testing is reserved for PHPUnit testing. It has special
+ * conditions built into the framework at various places to assist with that.
+ * You can’t use it for your development.
+ */
 
 /*
  |--------------------------------------------------------------------------
@@ -14,7 +14,7 @@
  | make sure they don't make it to production. And save us hours of
  | painful debugging.
  */
-error_reporting(-1);
+error_reporting(E_ALL);
 ini_set('display_errors', '1');
 
 /*

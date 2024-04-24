@@ -1,7 +1,6 @@
 <?php
 /**
- * Services
- * @noinspection DuplicatedCode
+ * Defines the services configurations.
  * @noinspection PhpMultipleClassDeclarationsInspection
  */
 
@@ -29,9 +28,6 @@ use Config\Session as SessionConfig;
  * that you might need. An example has been included with the general
  * method format you should use for your service methods. For more examples,
  * see the core Services file at system/Config/Services.php.
- *
- * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
- * @package App\Config
  */
 class Services extends BaseService
 {
@@ -48,7 +44,7 @@ class Services extends BaseService
 
     /**
      * Provides the framework view for when CIDSAF is used as a submodule.
-     * @param  bool  $getShared  Determines if this method will return a shared or new instance.
+     * @param bool $getShared Determines if this method will return a shared or new instance.
      * @return FrameWorkView|object
      * @noinspection PhpUnused
      */
@@ -61,16 +57,13 @@ class Services extends BaseService
         return static::getSharedInstance('FrameWorkView');
     } // End FrameWorkView
 
-    //
-    /** @noinspection PhpFullyQualifiedNameUsageInspection */
-
     /**
      * Provides the SAEmail service.
      *
      * This service extends the mailing services, adds in templating and dsa logo by default.
      * Use with $emailer = service('SAEmail');
      *
-     * @param  bool  $getShared  Determines if this method will return a shared or new instance.
+     * @param bool $getShared Determines if this method will return a shared or new instance.
      * @return \App\Services\SAEmail|object
      * @noinspection PhpUnused
      */
@@ -85,29 +78,23 @@ class Services extends BaseService
 
     /**
      * Return the session manager.
-     * @param  App|null  $config
-     * @param  bool  $getShared
-     * @return Session|CIDSAFSession|object
-     * @noinspection PhpDeprecationInspection
+     *
+     * @return Session
      */
-    public static function session(?App $config = null, bool $getShared = true)
+    public static function session(?SessionConfig $config = null, bool $getShared = true)
     {
         if ($getShared) {
             return static::getSharedInstance('session', $config);
         }
 
-        $config ??= config('App');
-        assert($config instanceof App);
+        $config ??= config(SessionConfig::class);
 
         $logger = AppServices::logger();
 
-        /** @var SessionConfig|null $sessionConfig */
-        $sessionConfig = config('Session');
-
-        $driverName = $sessionConfig->driver ?? $config->sessionDriver;
+        $driverName = $config->driver;
 
         if ($driverName === DatabaseHandler::class) {
-            $DBGroup = $sessionConfig->DBGroup ?? $config->sessionDBGroup ?? config(Database::class)->defaultGroup;
+            $DBGroup = $config->DBGroup ?? config(Database::class)->defaultGroup;
             $db = Database::connect($DBGroup);
 
             $driver = $db->getPlatform();
@@ -122,13 +109,22 @@ class Services extends BaseService
         $driver = new $driverName($config, AppServices::request()->getIPAddress());
         $driver->setLogger($logger);
 
+        // $session = new Session($driver, $config);
+        // $session->setLogger($logger);
+
         $session = new CIDSAFSession($driver, $config);
         $session->setLogger($logger);
 
         if (session_status() === PHP_SESSION_NONE) {
+            // PHP Session emits the headers according to `session.cache_limiter`.
+            // See https://www.php.net/manual/en/function.session-cache-limiter.php.
+            // The headers are not managed by CI's Response class.
+            // So, we remove CI's default Cache-Control header.
+            AppServices::response()->removeHeader('Cache-Control');
+
             $session->start();
         }
 
         return $session;
-    } // End session
+    }
 }

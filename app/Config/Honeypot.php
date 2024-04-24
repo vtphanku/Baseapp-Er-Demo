@@ -1,19 +1,9 @@
 <?php
-/**
- * Honeypot
- * @noinspection PhpMissingFieldTypeInspection
- * @noinspection PhpUnused
- */
 
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 
-/**
- * Defines the Honeypot configurations.
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
- * @package App\Config
- */
 class Honeypot extends BaseConfig
 {
     /**

@@ -9,11 +9,12 @@ namespace App\Controllers;
 use App\Controllers\Abstracted\SAITController;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
+use Config\Services;
 use Psr\Log\LoggerInterface;
 
 /**
  * Provides the default controller for the application.
- * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
+ * @version 1.5.2_193_74a2082_2024-04-23_15:54:07
  * @package App\Controllers
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -70,6 +71,17 @@ class Home extends SAITController
 //            $this->logAccessDenied($this->request);
 //            return accessDenied($this->response);
 //        }
+
+        $recipient = ['phanku@vt.edu'];
+        $content = "hello world";
+        $emailer = Services::SAEmail();
+        $emailer->quickSend(
+            $recipient,
+            "test",
+            $content
+        );
+
+        die('done');
 
         // Logging the access granted to the user.
         $this->logAccessGranted($this->request);

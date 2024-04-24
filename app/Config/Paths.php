@@ -1,11 +1,5 @@
 <?php
 
-/**
- * Paths
- * @noinspection PhpMissingFieldTypeInspection
- * @noinspection PhpUnused
- */
-
 namespace Config;
 
 /**
@@ -14,13 +8,15 @@ namespace Config;
  * Holds the paths that are used by the system to
  * locate the main directories, app, system, etc.
  *
- * Modifying these allow you to restructure your application,
+ * Modifying these allows you to restructure your application,
  * share a system folder between multiple applications, and more.
  *
  * All paths are relative to the project's root folder.
  *
- * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
- * @package App\Config
+ * NOTE: This class is required prior to Autoloader instantiation,
+ *       and does not extend BaseConfig.
+ *
+ * @immutable
  */
 class Paths
 {
@@ -32,6 +28,7 @@ class Paths
      * This must contain the name of your "system" folder. Include
      * the path if the folder is not in the same directory as this file.
      */
+    // public string $systemDirectory = __DIR__ . '/../../system';
     public $systemDirectory = __DIR__.'/../../CIDSAF/vendor/codeigniter4/framework/system';
 
     /**
@@ -46,7 +43,7 @@ class Paths
      *
      * @see http://codeigniter.com/user_guide/general/managing_apps.html
      */
-    public string $appDirectory = __DIR__.'/..';
+    public string $appDirectory = __DIR__ . '/..';
 
     /**
      * ---------------------------------------------------------------
@@ -59,7 +56,7 @@ class Paths
      * for maximum security, keeping it out of the app and/or
      * system directories.
      */
-    public string $writableDirectory = __DIR__.'/../../writable';
+    public string $writableDirectory = __DIR__ . '/../../writable';
 
     /**
      * ---------------------------------------------------------------
@@ -68,7 +65,7 @@ class Paths
      *
      * This variable must contain the name of your "tests" directory.
      */
-    public string $testsDirectory = __DIR__.'/../../tests';
+    public string $testsDirectory = __DIR__ . '/../../tests';
 
     /**
      * ---------------------------------------------------------------
@@ -77,8 +74,8 @@ class Paths
      *
      * This variable must contain the name of the directory that
      * contains the view files used by your application. By
-     * default, this is in `app/Views`. This value
+     * default this is in `app/Views`. This value
      * is used when no value is provided to `Services::renderer()`.
      */
-    public string $viewDirectory = __DIR__.'/../Views';
+    public string $viewDirectory = __DIR__ . '/../Views';
 }

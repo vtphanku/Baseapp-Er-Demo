@@ -1,8 +1,4 @@
 <?php
-/**
- * Format
- * @noinspection PhpUnused
- */
 
 namespace Config;
 
@@ -11,11 +7,6 @@ use CodeIgniter\Format\FormatterInterface;
 use CodeIgniter\Format\JSONFormatter;
 use CodeIgniter\Format\XMLFormatter;
 
-/**
- * Defines the available response formats available to controllers.
- * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
- * @package App\Config
- */
 class Format extends BaseConfig
 {
     /**
@@ -31,7 +22,7 @@ class Format extends BaseConfig
      * These formats are only checked when the data passed to the respond()
      * method is an array.
      *
-     * @var string[]
+     * @var list<string>
      */
     public array $supportedResponseFormats = [
         'application/json',
@@ -52,8 +43,8 @@ class Format extends BaseConfig
      */
     public array $formatters = [
         'application/json' => JSONFormatter::class,
-        'application/xml' => XMLFormatter::class,
-        'text/xml' => XMLFormatter::class,
+        'application/xml'  => XMLFormatter::class,
+        'text/xml'         => XMLFormatter::class,
     ];
 
     /**
@@ -68,8 +59,8 @@ class Format extends BaseConfig
      */
     public array $formatterOptions = [
         'application/json' => JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES,
-        'application/xml' => 0,
-        'text/xml' => 0,
+        'application/xml'  => 0,
+        'text/xml'         => 0,
     ];
 
     /**
@@ -78,7 +69,6 @@ class Format extends BaseConfig
      * @return FormatterInterface
      *
      * @deprecated This is an alias of `\CodeIgniter\Format\Format::getFormatter`. Use that instead.
-     * @noinspection PhpMissingReturnTypeInspection
      */
     public function getFormatter(string $mime)
     {

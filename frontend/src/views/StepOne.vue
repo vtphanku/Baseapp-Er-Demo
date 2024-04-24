@@ -1,7 +1,51 @@
-/**
-* Provides an example of how to handle forms within Vue.
-* @version 1.2.0_133_aed364f_2023-02-13_15:25:20
-*/
+// Provides an example of how to handle forms within Vue.
+// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+
+<script>
+// @see https://www.primefaces.org/primevue/tooltip
+import PageTitleManager from '@/composables/PageTitleManager'
+
+export default {
+  // Name of the component.
+  name: 'StepOne',
+
+  emits: ['nextPage', 'previousPage'],
+
+  // Registering the other components used in this component.
+  components: {},
+
+  /*
+   * Registers any Vue directives needed.
+   */
+  directives: {},
+
+  setup() {},
+
+  created() {
+    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+  },
+
+  // Mounting actions.
+  mounted() {},
+
+  // Setting up data points for this component.
+  data() {
+    return {
+      pageTitle: 'Step One',
+      // Determines if the loading overlay is showing.
+      isLoading: false
+    }
+  },
+
+  // Methods available in this component.
+  methods: {
+    nextPage() {
+      this.$emit('nextPage')
+    }
+  },
+  watch: {}
+}
+</script>
 
 <template>
   <section class="container-fluid">
@@ -18,70 +62,8 @@
   </section>
 </template>
 
-<script>
-
-// @see https://www.primefaces.org/primevue/tooltip
-import PageTitleManager from "@/composables/PageTitleManager";
-
-export default {
-  // Name of the component.
-  name: 'StepOne',
-
-  emits: [
-      'nextPage',
-      'previousPage'
-  ],
-
-  // Registering the other components used in this component.
-  components: {
-  },
-
-  /*
-   * Registers any Vue directives needed.
-   */
-  directives: {
-  },
-
-  setup() {
-  },
-
-  created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
-  },
-
-  // Mounting actions.
-  mounted() {
-  },
-
-  // Setting up data points for this component.
-  data() {
-    return {
-      pageTitle: "Step One",
-      // Determines if the loading overlay is showing.
-      isLoading: false,
-    };
-  },
-
-  // Methods available in this component.
-  methods: {
-    nextPage() {
-      this.$emit('nextPage');
-    },
-  },
-  watch: {}
-}
-</script>
-
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style lang="scss" scoped>
-
-@import "../assets/scss/hr";
-
-h1 {
-  @extend %hr_bottom_1_black;
-  margin-bottom: 10px;
-}
-
+<style scoped>
 .max-width {
   width: 100%;
   height: 300px;
