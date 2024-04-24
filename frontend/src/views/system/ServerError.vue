@@ -1,8 +1,5 @@
-/**
-* Provides the component that will be displayed when the server throws a 500.
-* @author Joseph Pahl - phanku@vt.edu
-* @version 0.0.0.A_001_5737dfa_2022-05-13_14:54:56
-*/
+// Provides the component that will be displayed when the server throws a 500.
+// @version 1.5.2_194_522564f_2024-04-24_11:58:18
 
 <template>
   <div class="container-fluid">
@@ -19,19 +16,19 @@
         </p>
       </div>
       <div class="col-4">
-        <Image src="assets/HokieBird.gif" alt="Hokie Bird"/>
+        <PVImage src="assets/HokieBird.gif" alt="Hokie Bird"/>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import Image from 'primevue/image';
+import PVImage from 'primevue/image';
 
 export default {
   name: 'ServerError',
   components: {
-    Image
+    PVImage
   }
 }
 </script>

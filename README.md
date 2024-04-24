@@ -1,8 +1,8 @@
 BaseApp
 ===================
 
-###### DV: @version 1.5.0_178_34d235c_2023-08-10_10:43:29
-### Version: @tag 1.5.2
+###### DV: @version 1.7.0_197_0a0b069_2024-04-24_12:08:58
+### Version: @tag 1.7.0
 
 ## Description
 
@@ -51,6 +51,10 @@ Review the [CIDSAF documentation] for information and usage.
 
 - [How to start a new project using Baseapp](./Documentation/README_topics/Starting_new_project_using_baseapp.md)
 
+### Updating to CI 4.4.8
+
+- [Updating to CI 4.4.8.md](Documentation/Update%20to%20CI%204.4.8/Updating%20to%20CI%204.4.8.md)
+ 
 ### Command line tools
 
 - [Composer command line set up for SAIT dev workstations](./Documentation/README_topics/Composer_command_set_VT_workstations.md)
@@ -84,8 +88,6 @@ Review the [CIDSAF documentation] for information and usage.
 
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 
-[Joseph Pahl]: <phanku@vt.edu>
-[Erik Wernecke]: <merk@vt.edu>
 [Git]: <https://git-scm.com/>
 [PHP]: <http://php.net/>
 [CodeIgniter]: <https://codeigniter.com/>

@@ -1,0 +1,123 @@
+<?php
+/**
+ * Filters
+ */
+
+namespace Config;
+
+use App\Filters\AuthGuardCAS;
+use App\Filters\AuthGuardCASAPI;
+use App\Filters\AuthGuardCASAPIPublic;
+use App\Filters\AuthGuardCASPublic;
+use App\Filters\AuthGuardCLI;
+use App\Filters\AuthGuardPublic;
+use CodeIgniter\Config\BaseConfig;
+use CodeIgniter\Filters\CSRF;
+use CodeIgniter\Filters\DebugToolbar;
+use CodeIgniter\Filters\Honeypot;
+use CodeIgniter\Filters\InvalidChars;
+use CodeIgniter\Filters\SecureHeaders;
+
+/**
+ * Provides the configurations for controller filters.
+ * @version 1.5.2_185_4492f0f_2023-08-24_11:16:35
+ * @package App\Config
+ */
+class Filters extends BaseConfig
+{
+    /**
+     * Configures aliases for Filter classes to
+     * make reading things nicer and simpler.
+     */
+    public array $aliases = [
+        'csrf' => CSRF::class,
+        'toolbar' => DebugToolbar::class,
+        'honeypot' => Honeypot::class,
+        'invalidchars' => InvalidChars::class,
+        'secureheaders' => SecureHeaders::class,
+        'authGuardCAS' => AuthGuardCAS::class,
+        'authGuardCASAPI' => AuthGuardCASAPI::class,
+        'authGuardCASPublic' => AuthGuardCASPublic::class,
+        'authGuardCASAPIPublic' => AuthGuardCASAPIPublic::class,
+        'authGuardCLI' => AuthGuardCLI::class,
+        'authGuardPublic' => AuthGuardPublic::class,
+    ];
+
+    /**
+     * List of filter aliases that are always
+     * applied before and after every request.
+     */
+    public array $globals = [
+        'before' => [
+            // 'honeypot',
+            'csrf',
+            'invalidchars',
+        ],
+        'after' => [
+            // 'toolbar',
+            // 'honeypot',
+            'secureheaders',
+        ],
+    ];
+
+    /**
+     * List of filter aliases that works on a
+     * particular HTTP method (GET, POST, etc.).
+     *
+     * Example:
+     * 'post' => ['foo', 'bar']
+     *
+     * If you use this, you should disable auto-routing because auto-routing
+     * permits any HTTP method to access a controller. Accessing the controller
+     * with a method you don’t expect could bypass the filter.
+     */
+    public array $methods = [];
+
+    /**
+     * List of filter aliases that should run on any
+     * before or after URI patterns.
+     *
+     * Example:
+     * 'isLoggedIn' => ['before' => ['account/*', 'profiles/*']]
+     */
+    public array $filters = [
+        'authGuardCASPublic' => [
+            'before' => [
+                '/HomePublic',
+            ],
+        ],
+        'authGuardCAS' => [
+            'before' => [
+                '/',
+                '/HomeVue',
+                '/HomeCas',
+                '/HomePermissions',
+            ],
+            'after' => [
+                '/',
+                '/HomeCas',
+                '/HomePermissions',
+                '/HomeVue',
+            ]
+        ],
+        'authGuardCASAPIPublic' => [
+            'before' => [
+                '/Api/NonRestricted/*',
+            ],
+            'after' => [
+                '/Api/NonRestricted/*'
+            ],
+        ],
+        'authGuardCASAPI' => [
+            'before' => [
+                '/Api/Restricted/*/*',
+            ],
+            'after' => [
+                '/Api/Restricted/*/*'
+            ],
+        ],
+        'authGuardCLI' => [
+            'before' => '/Cli/*/*'
+        ]
+    ];
+}

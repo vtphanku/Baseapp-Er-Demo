@@ -1,18 +1,10 @@
 <?php
-/**
- * Cookies
- */
 
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 use DateTimeInterface;
 
-/**
- * Provides the cookie configurations.
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
- * @package App\Config
- */
 class Cookie extends BaseConfig
 {
     /**
@@ -92,6 +84,8 @@ class Cookie extends BaseConfig
      * Defaults to `Lax` for compatibility with modern browsers. Setting `''`
      * (empty string) means default SameSite attribute set by browsers (`Lax`)
      * will be set on cookies. If set to `None`, `$secure` must also be set.
+     *
+     * @phpstan-var 'None'|'Lax'|'Strict'|''
      */
     public string $samesite = 'Lax';
 

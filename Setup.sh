@@ -10,7 +10,7 @@
 # The version number below is automatically updated by the commit methods.
 # Do not change the formatting.
 SCRIPT_VERSION="
-@version 1.5.0_180_3893369_2023-08-24_09:30:41
+@version 1.5.2_194_522564f_2024-04-24_11:58:18
 "
 
 # Removing white spaces.
@@ -722,10 +722,24 @@ function process_env_file() {
     end_processing 1
   fi
 
-  if exe_sed "# logger.threshold = 4" "logger.threshold = $APPLICATION_LOG_LEVEL" "$ENV_FILE"; then
-    log "logger.threshold set in $ENV_FILE." "$DEBUG"
+  if exe_sed "# security.tokenName = 'csrf_token_name'" "security.tokenName = 'csrf_$DATABASE_USER'" "$ENV_FILE"; then
+      log "security.tokenName set in $ENV_FILE." "$DEBUG"
+    else
+      log "security.tokenName set failed in $ENV_FILE." "$ERROR"
+      end_processing 1
+  fi
+
+  if exe_sed "# security.tokenName = 'csrf_token_name'" "security.tokenName = 'csrf_$DATABASE_USER'" "$ENV_FILE"; then
+        log "security.tokenName set in $ENV_FILE." "$DEBUG"
+      else
+        log "security.tokenName set failed in $ENV_FILE." "$ERROR"
+        end_processing 1
+    fi
+
+  if exe_sed "# security.cookieName = 'csrf_cookie_name'" "security.cookieName = 'csrf_$DATABASE_USER'" "$ENV_FILE"; then
+    log "security.cookieName set in $ENV_FILE." "$DEBUG"
   else
-    log "logger.threshold set failed in $ENV_FILE." "$ERROR"
+    log "security.cookieName set failed in $ENV_FILE." "$ERROR"
     end_processing 1
   fi
 

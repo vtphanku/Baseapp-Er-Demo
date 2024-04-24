@@ -1,25 +1,10 @@
-/**
-* @version 1.3.0_151_fa028d8_2023-04-11_14:44:05
-*/
-
-<template>
-  <div class="row">
-    <div class="col-12">
-      <h2>Blank</h2>
-    </div>
-  </div>
-
-  <Dialog v-model:visible="showDialog" header="Search Results" :modal="true">
-
-  </Dialog>
-
-  <Toast position="top-left"/>
-</template>
+// Provides the blank component view.
+// @version 1.5.2_194_522564f_2024-04-24_11:58:18
 
 <script>
-import PageTitleManager from "@/composables/PageTitleManager";
-import Toast from "primevue/toast";
-import Dialog from 'primevue/dialog';
+import PageTitleManager from '@/composables/PageTitleManager';
+import Toast from 'primevue/toast';
+import PVDialog from 'primevue/dialog';
 
 export default {
   // Name of the component.
@@ -34,16 +19,14 @@ export default {
   },
 
   /** Mounted **/
-  async mounted() {
-
-  },
+  async mounted() {},
 
   /** Data **/
   data() {
     return {
-      pageTitle: "Manage trainings",
-      showDialog: false,
-    };
+      pageTitle: 'Blank',
+      showDialog: false
+    }
   },
 
   /* Props */
@@ -58,7 +41,7 @@ export default {
   /* Components */
   components: {
     Toast,
-    Dialog
+    PVDialog
   },
 
   /* Methods */
@@ -69,8 +52,20 @@ export default {
 }
 </script>
 
+<template>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12 mt-2">
+        <h2>Blank</h2>
+      </div>
+    </div>
+  </div>
+
+  <PVDialog v-model:visible="showDialog" header="Search Results" :modal="true"> </PVDialog>
+
+  <Toast position="top-left" />
+</template>
+
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style lang="scss" scoped>
-
+<style scoped>
 </style>
-

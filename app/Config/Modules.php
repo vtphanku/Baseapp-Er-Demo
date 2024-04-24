@@ -1,20 +1,16 @@
 <?php
-/**
- * Modules
- * @noinspection PhpUnused
- * @noinspection PhpMissingFieldTypeInspection
- */
 
 namespace Config;
 
 use CodeIgniter\Modules\Modules as BaseModules;
 
 /**
- * Provides the modules configurations.
+ * Modules Configuration.
  *
- * @see https://codeigniter.com/user_guide/general/modules.html
- * @version 1.3.0_159_6828b77_2023-05-17_16:42:39
- * @package App\Config
+ * NOTE: This class is required prior to Autoloader instantiation,
+ *       and does not extend BaseConfig.
+ *
+ * @immutable
  */
 class Modules extends BaseModules
 {
@@ -62,7 +58,7 @@ class Modules extends BaseModules
      *       ],
      *   ]
      *
-     * @var array
+     * @var array{only?: list<string>, exclude?: list<string>}
      */
     public $composerPackages = [];
 
@@ -76,7 +72,7 @@ class Modules extends BaseModules
      *
      * If it is not listed, only the base application elements will be used.
      *
-     * @var string[]
+     * @var list<string>
      */
     public $aliases = [
         'events',
