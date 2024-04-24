@@ -1,8 +1,8 @@
 BaseApp
 ===================
 
-###### DV: @version 1.5.2_193_74a2082_2024-04-23_15:54:07
-### Version: @tag 1.5.2
+###### DV: @version 1.7.0_197_0a0b069_2024-04-24_12:08:58
+### Version: @tag 1.7.0
 
 ## Description
 
@@ -88,8 +88,6 @@ Review the [CIDSAF documentation] for information and usage.
 
 [//]: # (http://stackoverflow.com/questions/4823468/store-comments-in-markdown-syntax)
 
-[Joseph Pahl]: <phanku@vt.edu>
-[Erik Wernecke]: <merk@vt.edu>
 [Git]: <https://git-scm.com/>
 [PHP]: <http://php.net/>
 [CodeIgniter]: <https://codeigniter.com/>
