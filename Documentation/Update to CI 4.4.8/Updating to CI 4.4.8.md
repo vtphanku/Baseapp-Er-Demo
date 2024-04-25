@@ -24,7 +24,7 @@ git submodule update --init --recursive --remote
       - `ApplicationConstants.php`
       - `SEO.php`
    4. Update the `$appTimezone` in `/app/Config/App.php` file.
-      - Set the timezone to `American/New_York`.
+      - Set the timezone to `America/New_York`.
    5. Update `$psr4` property in `/app/Config/Autoload.php` file.
       - Add the index below into the `$psr4` property.
       
