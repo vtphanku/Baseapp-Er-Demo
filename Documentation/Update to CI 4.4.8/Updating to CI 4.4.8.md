@@ -10,6 +10,7 @@ Updating to CI 4.4.8
 git submodule update --init --recursive --remote
 ```
 4) Replace `/spark` with a copy of `/CIDSAF/spark`.
+5) Replace all files located in `/app/Views/errors` from `/CIDSAF/app/Views/errors/`.
 4) Copy `/CIDSAF/public/index.php` to `/public/index.php`.
 5) Update `/public/index.php` file.
    1. Add code from `/Documentation/Update to CI 4.4.8/code_parts/public/index.php`.

@@ -134,7 +134,7 @@ class App extends BaseConfig
      *      supported by PHP.
      */
     // public string $appTimezone = 'UTC';
-    public string $appTimezone = 'American/New_York';
+    public string $appTimezone = 'America/New_York';
 
     /**
      * --------------------------------------------------------------------------

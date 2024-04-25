@@ -14,7 +14,7 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Provides the default controller for the application.
- * @version 1.5.2_193_74a2082_2024-04-23_15:54:07
+ * @version 1.7.1_201_fd3b708_2024-04-25_08:50:03
  * @package App\Controllers
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -71,17 +71,6 @@ class Home extends SAITController
 //            $this->logAccessDenied($this->request);
 //            return accessDenied($this->response);
 //        }
-
-        $recipient = ['phanku@vt.edu'];
-        $content = "hello world";
-        $emailer = Services::SAEmail();
-        $emailer->quickSend(
-            $recipient,
-            "test",
-            $content
-        );
-
-        die('done');
 
         // Logging the access granted to the user.
         $this->logAccessGranted($this->request);
