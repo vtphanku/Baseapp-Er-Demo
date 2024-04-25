@@ -1,4 +1,3 @@
 [submodule "CIDSAF"]
 	path = CIDSAF
 	url = git@code.vt.edu:VTStudentAffairs/CIDSAF.git
-	branch = development

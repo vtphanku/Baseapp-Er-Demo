@@ -2,7 +2,7 @@ BaseApp
 ===================
 
 ###### DV: @version 1.7.0_197_0a0b069_2024-04-24_12:08:58
-### Version: @tag 1.7.0
+### Version: @tag 1.7.1
 
 ## Description
 

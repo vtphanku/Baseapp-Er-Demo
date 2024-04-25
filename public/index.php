@@ -43,9 +43,9 @@ require rtrim($paths->systemDirectory, '\\/ ') . DIRECTORY_SEPARATOR . 'bootstra
 require_once SYSTEMPATH . 'Config/DotEnv.php';
 (new CodeIgniter\Config\DotEnv(ROOTPATH))->load();
 
-if (file_exists(ROOTPATH . 'CIDSAF/vendor/autoload.php')) {
-    require_once (ROOTPATH . 'CIDSAF/vendor/autoload.php');
-}
+//if (file_exists(ROOTPATH . 'CIDSAF/vendor/autoload.php')) {
+//    require_once (ROOTPATH . 'CIDSAF/vendor/autoload.php');
+//}
 
 // Define ENVIRONMENT
 if (! defined('ENVIRONMENT')) {

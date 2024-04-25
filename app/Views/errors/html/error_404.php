@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>404 Page Not Found</title>
+    <title><?= lang('Errors.pageNotFound') ?></title>
 
     <style>
         div.logo {
@@ -26,7 +26,7 @@
 
         h1 {
             font-weight: lighter;
-            letter-spacing: 0.8;
+            letter-spacing: normal;
             font-size: 3rem;
             margin-top: 0;
             margin-bottom: 0;
@@ -78,17 +78,14 @@
 </head>
 <body>
 <div class="wrap">
-    <h1>404 - File Not Found</h1>
+    <h1>404</h1>
 
     <p>
-        <?php
-        if (!empty($message) && $message !== '(null)') : ?>
+        <?php if (ENVIRONMENT !== 'production') : ?>
             <?= nl2br(esc($message)) ?>
-        <?php
-        else : ?>
-            Sorry! Cannot seem to find the page you were looking for.
-        <?php
-        endif ?>
+        <?php else : ?>
+            <?= lang('Errors.sorryCannotFind') ?>
+        <?php endif; ?>
     </p>
 </div>
 </body>

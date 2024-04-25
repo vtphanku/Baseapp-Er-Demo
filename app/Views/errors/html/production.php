@@ -1,12 +1,25 @@
-<?php
-/**
- * Provides the main error page.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.3.0_157_cfdfa55_2023-04-28_15:44:46
- * @package App\Views\html
- * @copyright Virginia Tech, All Rights Reserved.
- */
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
 
-print baseView([
-    'content' => file_get_contents(__DIR__.DIRECTORY_SEPARATOR.'production_error_message.php')
-]);
+    <title><?= lang('Errors.whoops') ?></title>
+
+    <style>
+        <?= preg_replace('#[\r\n\t ]+#', ' ', file_get_contents(__DIR__ . DIRECTORY_SEPARATOR . 'debug.css')) ?>
+    </style>
+</head>
+<body>
+
+<div class="container text-center">
+
+    <h1 class="headline"><?= lang('Errors.whoops') ?></h1>
+
+    <p class="lead"><?= lang('Errors.weHitASnag') ?></p>
+
+</div>
+
+</body>
+
+</html>
