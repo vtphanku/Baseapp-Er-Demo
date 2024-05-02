@@ -15,6 +15,21 @@ Place code below within the `/app/Config/Services.php` file in the Services clas
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 /**
+* Provides the framework view for when CIDSAF is used as a submodule.
+* @param bool $getShared Determines if this method will return a shared or new instance.
+* @return FrameWorkView|object
+* @noinspection PhpUnused
+*/
+public static function FrameWorkView(bool $getShared = false)
+{
+if (!$getShared) {
+return new FrameWorkView();
+}
+
+return static::getSharedInstance('FrameWorkView');
+} // End FrameWorkView
+
+/**
 * Provides the SAEmail service.
 *
 * This service extends the mailing services, adds in templating and dsa logo by default.
