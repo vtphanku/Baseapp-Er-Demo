@@ -1,5 +1,5 @@
 // Provides the component for a dropdown component
-// * @version 1.7.1_205_12ed5b1_2024-05-14_15:39:11
+// * @version 1.7.1_206_f7d385a_2024-05-16_15:45:58
 
 <script>
 
@@ -53,7 +53,8 @@ export default {
   },
 
   /* Mounted */
-  mounted() {},
+  mounted() {
+  },
 
   /* Data */
   data() {
@@ -69,22 +70,10 @@ export default {
   /* Props */
   props: {
     modelValue: null,
-    selectOptions: {
-      type: Array,
-      required: true,
-    },
-    selectOptionLabel: {
-      type: [String, Function],
-      default: 'label',
-    },
-    selectOptionValue: {
-      type: [String, Function],
-      default: 'value',
-    },
-    selectOptionKey: {
-      type: String,
-      default: 'id'
-    },
+    selectOptions: {type: Array, required: true},
+    selectOptionLabel: {type: [String, Function], default: 'label'},
+    selectOptionValue: {type: [String, Function], default: 'value'},
+    selectOptionKey: {type: String, default: 'id'},
     fieldID: String,
     label: String,
     hasError: Boolean,
@@ -93,10 +82,8 @@ export default {
     // Defines if the float label will turn dark when the element has focus.
     onWhiteBackground: Boolean,
     // Determines if the control will take the full width of the container.
-    maxWidth: {
-      type: Boolean,
-      default: true
-    }
+    maxWidth: {type: Boolean, default: true},
+    pt: {type: Object, default: null},
   },
 
   /* Emits */
@@ -141,7 +128,9 @@ export default {
               :optionLabel="selectOptionLabel"
               :optionValue="selectOptionValue"
               @focus="this.isError = false; this.$emit('update:isError')"
-              @update:modelValue="this.$emit('update:modelValue', $event)"/>
+              @update:modelValue="this.$emit('update:modelValue', $event)"
+              :pt="pt"
+    />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>

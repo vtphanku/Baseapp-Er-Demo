@@ -1,33 +1,32 @@
-// Provides a input field for alpha numerical.
-// * @version 1.7.1_205_12ed5b1_2024-05-14_15:39:11
+// Provides a input field for yes no select
+// * @version 1.7.1_206_f7d385a_2024-05-16_15:45:58
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
-import FloatLabel from 'primevue/floatlabel';
-import InputText from "primevue/inputtext";
+import SASelectButton from "@/components/SASelectButton.vue";
 
 /*
 Usage:
 
 -- On dark background
-<SATextInput v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAYesNoSelect v-model="this.newEmployee.preferred_name"
+              :disabled="this.pageLoading"
+              :hasError="this.v$.newEmployee.preferred_name.$error"
+              label="Preferred name"
+              @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 
 -- On white background
-<SATextInput v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :onWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAYesNoSelect v-model="this.newEmployee.preferred_name"
+              :disabled="this.pageLoading"
+              :hasError="this.v$.newEmployee.preferred_name.$error"
+              :onWhiteBackground="true"
+              label="Preferred name"
+              @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 */
 
 export default {
   // Name of the component.
-  name: 'SATextInput',
+  name: 'SAYesNoSelect',
 
   /** Setup **/
   setup() {
@@ -50,16 +49,37 @@ export default {
   data() {
     return {
       theFieldID: '',
-      theLabel: 'Text Label',
+      theLabel: 'Select an option',
       theValue: '',
       isError: false,
-      theErrorMessage: "Phone number is required.",
+      theErrorMessage: "Please select an option.",
     }
   },
 
   /* Props */
   props: {
-    modelValue: String,
+    modelValue: null,
+    selectOptions: {
+      type: Array,
+      default() {
+        return [
+          {id: 1, label: 'Yes', value: '1'},
+          {id: 2, label: 'No', value: '0'},
+        ]
+      }
+    },
+    selectOptionLabel: {
+      type: [String, Function],
+      default: 'label',
+    },
+    selectOptionValue: {
+      type: [String, Function],
+      default: 'value',
+    },
+    selectOptionKey: {
+      type: String,
+      default: 'id'
+    },
     hasError: Boolean,
     errorMessage: String,
     disabled: Boolean,
@@ -85,8 +105,7 @@ export default {
 
   /* Components */
   components: {
-    FloatLabel,
-    InputText,
+    SASelectButton,
   },
 
   /* Methods */
@@ -106,31 +125,22 @@ export default {
 </script>
 
 <template>
-  <FloatLabel :class="{'float_label_white_background': onWhiteBackground}">
-    <InputText :id="theFieldID"
-               v-model="theValue"
-               :class="{'p-invalid': isError, 'max_width': maxWidth}"
-               :disabled="disabled"
-               @focus="this.isError = false; this.$emit('update:isError')"
-               @blur="this.$emit('update:modelValue', $event.target.value)"
-    />
-    <label :for="theFieldID">{{ theLabel }}</label>
-  </FloatLabel>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+  <SASelectButton :id="theFieldID"
+                  v-model="theValue"
+                  :maxWidth="maxWidth"
+                  :hasError="isError"
+                  :dataKey="selectOptionKey"
+                  :disabled="disabled"
+                  :selectOptions="selectOptions"
+                  :optionLabel="selectOptionLabel"
+                  :optionValue="selectOptionValue"
+                  :options="selectOptions"
+                  @focus="this.isError = false; this.$emit('update:isError')"
+                  @update:modelValue="this.$emit('update:modelValue', $event)"/>
 </template>
 
 <style scoped>
 .max_width {
   width: 100%;
-}
-
-.p-float-label>label {
-  color: #fff;
-}
-
-.float_label_white_background.p-float-label input.p-filled~label,
-.float_label_white_background.p-float-label input:focus~label {
-  color: #000;
-  font-size: 12px;
 }
 </style>
