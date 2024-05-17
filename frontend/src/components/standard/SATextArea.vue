@@ -1,10 +1,10 @@
 // Provides a text area web control
-// * @version 1.7.1_206_f7d385a_2024-05-16_15:45:58
+// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
 import FloatLabel from 'primevue/floatlabel';
-import Textarea from "primevue/textarea";
+import PVTextarea from "primevue/textarea";
 
 /*
 Usage:
@@ -59,15 +59,13 @@ export default {
 
   /* Props */
   props: {
-    cols: {
-      type: Number,
-      default: 30
-    },
-    rows: {
-      type: Number,
-      default: 5
-    },
-    modelValue: String,
+    modelValue: {types: [null | String], default: null},
+    autoResize: Boolean,
+    pt: {types: [null | Object], default: null},
+    ptOptions: {types: [null | Object], default: null},
+    cols: {type: Number, default: 30},
+    rows: {type: Number, default: 5},
+
     hasError: Boolean,
     errorMessage: String,
     disabled: Boolean,
@@ -76,10 +74,7 @@ export default {
     // Defines if the float label will turn dark when the element has focus.
     onWhiteBackground: Boolean,
     // Determines if the control will take the full width of the container.
-    maxWidth: {
-      type: Boolean,
-      default: true
-    }
+    maxWidth: {type: Boolean, default: true}
   },
 
   /* Emits */
@@ -94,7 +89,7 @@ export default {
   /* Components */
   components: {
     FloatLabel,
-    Textarea,
+    PVTextarea,
   },
 
   /* Methods */
@@ -115,14 +110,16 @@ export default {
 
 <template>
   <FloatLabel :class="{'float_label_white_background': onWhiteBackground}">
-    <Textarea v-model.trim="theValue"
-              :class="{'p-invalid': isError, 'max_width': maxWidth}"
-              :cols="cols"
-              :disabled="disabled"
-              :rows="rows"
-              @blur="this.$emit('update:modelValue', $event.target.value)"
-              @focus="this.isError = false; this.$emit('update:isError')"
-    />
+    <PVTextarea v-model.trim="theValue"
+                :class="{'p-invalid': isError, 'max_width': maxWidth}"
+                :cols="cols"
+                :disabled="disabled"
+                :invalid="isError"
+                :pt="pt"
+                :ptOptions="ptOptions"
+                :rows="rows"
+                @blur="this.$emit('update:modelValue', $event.target.value)"
+                @focus="this.isError = false; this.$emit('update:isError')"/>
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>

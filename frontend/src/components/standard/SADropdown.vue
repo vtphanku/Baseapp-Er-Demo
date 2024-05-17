@@ -1,5 +1,5 @@
 // Provides the component for a dropdown component
-// * @version 1.7.1_206_f7d385a_2024-05-16_15:45:58
+// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
 
 <script>
 
@@ -12,27 +12,27 @@ import FloatLabel from "primevue/floatlabel";
 Usage:
 
 -- On dark background
-<SADropdown v-model="this.newEmployee.hiring_category_id"
+<SADropdown v-model="this.state"
             :selectOptions="this.USStates"
-            selectOptionLabel="label"
-            selectOptionValue="id"
-            selectOptionKey="id"
-            label="Employee state"
-            :hasError="this.v$.newEmployee.hiring_category_id.$error"
+            optionLabel="label"
+            optionValue="id"
+            dataKey="id"
+            label="State"
+            :hasError="this.v$.state.$error"
             :disabled="this.pageLoading"
-            @update:isError="this.v$.newEmployee.hiring_category_id.$reset()"/>
+            @update:isError="this.v$.state.$reset()"/>
 
 -- On white background
-<SADropdown v-model="this.newEmployee.hiring_category_id"
+<SADropdown v-model="this.state"
             :selectOptions="this.USStates"
-            selectOptionLabel="label"
-            selectOptionValue="id"
-            selectOptionKey="id"
-            label="Employee state"
-            :hasError="this.v$.newEmployee.hiring_category_id.$error"
+            optionLabel="label"
+            optionValue="id"
+            dataKey="id"
+            label="State"
+            :hasError="this.v$.state.$error"
             :disabled="this.pageLoading"
             :onWhiteBackground="true"
-            @update:isError="this.v$.newEmployee.hiring_category_id.$reset()"/>
+            @update:isError="this.v$.state.$reset()"/>
 */
 
 export default {
@@ -70,20 +70,33 @@ export default {
   /* Props */
   props: {
     modelValue: null,
-    selectOptions: {type: Array, required: true},
-    selectOptionLabel: {type: [String, Function], default: 'label'},
-    selectOptionValue: {type: [String, Function], default: 'value'},
-    selectOptionKey: {type: String, default: 'id'},
+    options: {type: Array, required: true},
+    optionLabel: {types: [String, Function], default: 'label'},
+    optionValue: {types: [String, Function], default: 'value'},
+    optionDisabled: {types: [String, Function], default: null},
+    optionGroupLabel: {types: [String, Function], default: null},
+    optionGroupChildren: {types: [String, Function], default: null},
+    scrollHeight: {type: String, default: '200px'},
+    filter: Boolean,
+    filterPlaceholder: {type: String, default: null},
+    filterMatchMode: {types: ['endsWith' | 'startsWidth' | 'contains'], default: 'contains'},
+    filterFields: {type: Array, default: null},
+    disabled: Boolean,
+    dataKey: {type: String, default: 'id'},
+    showClear: Boolean,
+    resetFilterOnHide: Boolean,
+    resetFilterOnClear: Boolean,
+    pt: {types: [null | Object], default: null},
+    ptOptions: {types: [null | Object], default: null},
+
     fieldID: String,
     label: String,
     hasError: Boolean,
     errorMessage: String,
-    disabled: Boolean,
     // Defines if the float label will turn dark when the element has focus.
     onWhiteBackground: Boolean,
     // Determines if the control will take the full width of the container.
     maxWidth: {type: Boolean, default: true},
-    pt: {type: Object, default: null},
   },
 
   /* Emits */
@@ -121,15 +134,28 @@ export default {
   <FloatLabel :class="{'float_label_white_background': onWhiteBackground}">
     <Dropdown :id="theFieldID"
               v-model="theValue"
-              :class="{'p-invalid': isError, 'max_width': maxWidth}"
+              :options="options"
+              :optionLabel="optionLabel"
+              :optionValue="optionValue"
+              :optionDisabled="optionDisabled"
+              :optionGroupLabel="optionGroupLabel"
+              :optionGroupChildren="optionGroupChildren"
+              :scrollHeight="scrollHeight"
+              :filter="filter"
+              :filterPlaceholder="filterPlaceholder"
+              :filterMatchMode="filterMatchMode"
+              :filterFields="filterFields"
               :disabled="disabled"
-              :options="selectOptions"
-              :dataKey="selectOptionKey"
-              :optionLabel="selectOptionLabel"
-              :optionValue="selectOptionValue"
+              :dataKey="dataKey"
+              :showClear="showClear"
+              :resetFilterOnHide="resetFilterOnHide"
+              :resetFilterOnClear="resetFilterOnClear"
+              :pt="pt"
+              :ptOptions="ptOptions"
+              :invalid="isError"
+              :class="{'p-invalid': isError, 'max_width': maxWidth}"
               @focus="this.isError = false; this.$emit('update:isError')"
               @update:modelValue="this.$emit('update:modelValue', $event)"
-              :pt="pt"
     />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>

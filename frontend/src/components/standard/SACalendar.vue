@@ -1,28 +1,28 @@
 // Provides a calendar web control
-// * @version 1.7.1_206_f7d385a_2024-05-16_15:45:58
+// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
 import FloatLabel from 'primevue/floatlabel';
-import Textarea from "primevue/textarea";
+import Calendar from "primevue/calendar";
 
 /*
 Usage:
 
 -- On dark background
-<SATextArea v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SACalendar v-model="this.date"
+            :hasError="this.v$.date.$error"
+            :disabled="this.dateDisabled"
+            label="Date"
+            @update:isError="this.v$.date.$reset()"/>
 
 -- On white background
-<SATextArea v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :onWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SACalendar v-model="this.date"
+            :hasError="this.v$.date.$error"
+            :disabled="this.dateDisabled"
+            label="Date"
+            :onWhiteBackground="true"
+            @update:isError="this.v$.date.$reset()"/>
 */
 
 export default {
@@ -36,6 +36,7 @@ export default {
   /** Created **/
   created() {
     this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    this.theInputID = getUID();
     if (this.label !== undefined) this.theLabel = this.label;
     if (this.errorMessage) this.theErrorMessage = this.errorMessage;
     if (this.modelValue) this.theValue = this.modelValue;
@@ -50,27 +51,37 @@ export default {
   data() {
     return {
       theFieldID: '',
+      theInputID: '',
       theLabel: 'The label',
       theValue: '',
       isError: false,
-      theErrorMessage: "Please provide the requested information.",
+      theErrorMessage: "Please select a date.",
     }
   },
 
   /* Props */
   props: {
+    modelValue: {types: [null | Date | Array], default: null},
+    selectionMode: {types: ['multiple' | 'range' | 'single'], default: 'single'},
     dateFormat: {type: String, default: 'yy-mm-dd'},
-    selectionMode: {type: String, default: 'single'},
+    inline: Boolean,
+    showOtherMonths: {type: Boolean, default: true},
+    iconDisplay: {types: ['input' | 'button'], default: 'button'},
+    breakpoint: {type: String, default: '769px'},
     numberOfMonths: {type: Number, default: 1},
-    minDate: {type: [null, Date], default: null},
-    maxDate: {type: [null, Date], default: null},
-    disabledDays: {type: [null, Array], default: null,},
-
+    minDate: {types: [null, Date], default: null},
+    maxDate: {types: [null, Date], default: null},
+    disabledDates: {types: [null, Array], default: null},
+    disabledDays: {types: [null, Array], default: null},
     showTime: Boolean,
     timeOnly: Boolean,
-    hourFormat: {type: String, default: '24'},
-    inline: Boolean,
-    modelValue: String,
+    hourFormat: {types: ['12' | '14' | undefined], default: '24'},
+    stepHour: {type: Number, default: 1},
+    stepMinute: {type: Number, default: 1},
+    manualInput: {type: Boolean, default: true},
+    readOnly: Boolean,
+    pt: {types: [null | Object], default: null},
+    ptOptions: {types: [null | Object], default: null},
     hasError: Boolean,
     errorMessage: String,
     disabled: Boolean,
@@ -94,7 +105,7 @@ export default {
   /* Components */
   components: {
     FloatLabel,
-    Textarea,
+    Calendar,
   },
 
   /* Methods */
@@ -114,27 +125,37 @@ export default {
 </script>
 
 <template>
-
-
-  <Calendar id="DOE"
-            v-model="newEmployee.date_of_employment"
-            :class="{'p-invalid': v$.newEmployee.pid.$error, 'max_width': true}"
-            :dateFormat="dateFormat"
-            :disabled="loading"
-            @focus="v$.newEmployee.pid.$reset();"
-  />
-
-
   <FloatLabel :class="{'float_label_white_background': onWhiteBackground}">
-    <Textarea v-model.trim="theValue"
-              :class="{'p-invalid': isError, 'max_width': maxWidth}"
-              :cols="cols"
+    <Calendar :id="theFieldID"
+              :inputId="theInputID"
+              v-model="theValue"
+              :invalid="isError"
+              :breakpoint="breakpoint"
+              :inputClass="{'p-invalid': isError, 'max_width': maxWidth}"
+              :dateFormat="dateFormat"
               :disabled="disabled"
-              :rows="rows"
-              @blur="this.$emit('update:modelValue', $event.target.value)"
-              @focus="this.isError = false; this.$emit('update:isError')"
-    />
-    <label :for="theFieldID">{{ theLabel }}</label>
+              :disabledDates="disabledDates"
+              :disabledDays="disabledDays"
+              :hourFormat="hourFormat"
+              :iconDisplay="iconDisplay"
+              :inline="inline"
+              :manualInput="manualInput"
+              :maxDate="maxDate"
+              :minDate="minDate"
+              :modelValue="modelValue"
+              :numberOfMonths="numberOfMonths"
+              :readOnly="readOnly"
+              :selectionMode="selectionMode"
+              :showOtherMonths="showOtherMonths"
+              :showTime="showTime"
+              :stepHour="stepHour"
+              :stepMinute="stepMinute"
+              :timeOnly="timeOnly"
+              :pt="pt"
+              :ptOptions="ptOptions"
+              @update:modelValue="this.$emit('update:modelValue', $event)"
+              @focus="this.isError = false; this.$emit('update:isError')"/>
+    <label :for="theInputID">{{ theLabel }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>

@@ -1,5 +1,5 @@
 // Provides a input field for accepting US phone numbers.
-// * @version 1.7.1_206_f7d385a_2024-05-16_15:45:58
+// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -60,19 +60,24 @@ export default {
 
   /* Props */
   props: {
+    modelValue: {types: [null | String], default: null},
+    slotChar: {type: String, default: '_'},
+    mask: {types: [null | String], default: null},
+    autoClear: {type: Boolean, default: true},
+    unmask: Boolean,
+    readonly: Boolean,
+    pt: {types: [null | Object], default: null},
+    ptOptions: {types: [null | Object], default: null},
+
     hasError: Boolean,
     errorMessage: String,
-    modelValue: String,
     disabled: Boolean,
     fieldID: String,
     label: String,
     // Defines if the float label will turn dark when the element has focus.
     onWhiteBackground: Boolean,
     // Determines if the control will take the full width of the container.
-    maxWidth: {
-      type: Boolean,
-      default: true
-    }
+    maxWidth: {type: Boolean, default: true}
   },
 
   /* Emits */
@@ -112,11 +117,13 @@ export default {
                v-model="theValue"
                :class="{'p-invalid': isError, 'max_width': maxWidth}"
                :disabled="disabled"
+               :invalid="isError"
                :mask="phoneMask"
+               :pt="pt"
+               :ptOptions="ptOptions"
                :unmask="true"
-               @focus="this.isError = false; this.$emit('update:isError')"
                @blur="this.$emit('update:modelValue', $event.target.value)"
-    />
+               @focus="this.isError = false; this.$emit('update:isError')"/>
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
@@ -127,12 +134,12 @@ export default {
   width: 100%;
 }
 
-.p-float-label>label {
+.p-float-label > label {
   color: #fff;
 }
 
-.float_label_white_background.p-float-label input.p-filled~label,
-.float_label_white_background.p-float-label input:focus~label {
+.float_label_white_background.p-float-label input.p-filled ~ label,
+.float_label_white_background.p-float-label input:focus ~ label {
   color: #000;
   font-size: 12px;
 }

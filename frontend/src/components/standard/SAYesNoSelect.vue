@@ -1,5 +1,5 @@
 // Provides a input field for yes no select
-// * @version 1.7.1_206_f7d385a_2024-05-16_15:45:58
+// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -59,27 +59,17 @@ export default {
   /* Props */
   props: {
     modelValue: null,
-    selectOptions: {
+    options: {
       type: Array,
       default() {
-        return [
-          {id: 1, label: 'Yes', value: '1'},
-          {id: 2, label: 'No', value: '0'},
-        ]
+        return [{id: 1, label: 'Yes', value: '1'}, {id: 2, label: 'No', value: '0'}]
       }
     },
-    selectOptionLabel: {
-      type: [String, Function],
-      default: 'label',
-    },
-    selectOptionValue: {
-      type: [String, Function],
-      default: 'value',
-    },
-    selectOptionKey: {
-      type: String,
-      default: 'id'
-    },
+    optionLabel: {type: [String, Function], default: 'label'},
+    optionValue: {type: [String, Function], default: 'value'},
+    dataKey: {type: String, default: 'id'},
+    pt: {types: [null | Object], default: null},
+    ptOptions: {types: [null | Object], default: null},
     hasError: Boolean,
     errorMessage: String,
     disabled: Boolean,
@@ -88,10 +78,7 @@ export default {
     // Defines if the float label will turn dark when the element has focus.
     onWhiteBackground: Boolean,
     // Determines if the control will take the full width of the container.
-    maxWidth: {
-      type: Boolean,
-      default: true
-    }
+    maxWidth: {type: Boolean, default: true}
   },
 
   /* Emits */
@@ -129,18 +116,17 @@ export default {
                   v-model="theValue"
                   :maxWidth="maxWidth"
                   :hasError="isError"
-                  :dataKey="selectOptionKey"
+                  :dataKey="dataKey"
                   :disabled="disabled"
-                  :selectOptions="selectOptions"
-                  :optionLabel="selectOptionLabel"
-                  :optionValue="selectOptionValue"
-                  :options="selectOptions"
+                  :selectOptions="options"
+                  :optionLabel="optionLabel"
+                  :optionValue="optionValue"
+                  :options="options"
+                  :pt="pt"
+                  :ptOptions="ptOptions"
                   @focus="this.isError = false; this.$emit('update:isError')"
                   @update:modelValue="this.$emit('update:modelValue', $event)"/>
 </template>
 
 <style scoped>
-.max_width {
-  width: 100%;
-}
 </style>
