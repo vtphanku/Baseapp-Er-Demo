@@ -1,5 +1,5 @@
 // Provides the component for selecting a US State.
-// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
+// * @version 1.7.1_208_e884e69_2024-05-17_15:32:34
 
 <script>
 
@@ -68,8 +68,8 @@ export default {
     hasError: Boolean,
     errorMessage: String,
     disabled: Boolean,
-    pt: {types: [null | Object], default: null},
-    ptOptions: {types: [null | Object], default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
     // Defines if the float label will turn dark when the element has focus.
     onWhiteBackground: Boolean,
     // Determines if the control will take the full width of the container.

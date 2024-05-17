@@ -1,5 +1,5 @@
 // Provides the component for a dropdown component
-// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
+// * @version 1.7.1_208_e884e69_2024-05-17_15:32:34
 
 <script>
 
@@ -71,24 +71,23 @@ export default {
   props: {
     modelValue: null,
     options: {type: Array, required: true},
-    optionLabel: {types: [String, Function], default: 'label'},
-    optionValue: {types: [String, Function], default: 'value'},
-    optionDisabled: {types: [String, Function], default: null},
-    optionGroupLabel: {types: [String, Function], default: null},
-    optionGroupChildren: {types: [String, Function], default: null},
+    optionLabel: {type: [String, Function], default: 'label'},
+    optionValue: {type: [String, Function], default: 'value'},
+    optionDisabled: {type: [String, Function], default: null},
+    optionGroupLabel: {type: [String, Function], default: null},
+    optionGroupChildren: {type: [String, Function], default: null},
     scrollHeight: {type: String, default: '200px'},
     filter: Boolean,
     filterPlaceholder: {type: String, default: null},
-    filterMatchMode: {types: ['endsWith' | 'startsWidth' | 'contains'], default: 'contains'},
+    filterMatchMode: {type: String, default: 'contains'},
     filterFields: {type: Array, default: null},
     disabled: Boolean,
     dataKey: {type: String, default: 'id'},
     showClear: Boolean,
     resetFilterOnHide: Boolean,
     resetFilterOnClear: Boolean,
-    pt: {types: [null | Object], default: null},
-    ptOptions: {types: [null | Object], default: null},
-
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
     fieldID: String,
     label: String,
     hasError: Boolean,

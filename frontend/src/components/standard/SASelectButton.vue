@@ -1,5 +1,5 @@
 // Provides a input field for alpha numerical.
-// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
+// * @version 1.7.1_208_e884e69_2024-05-17_15:32:34
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -69,16 +69,15 @@ export default {
   props: {
     modelValue: null,
     options: {type: Array, required: true},
-    optionLabel: {types: [String, Function], default: 'label'},
-    optionValue: {types: [String, Function], default: 'value'},
-    optionDisabled: {types: [String, Function], default: null},
+    optionLabel: {type: [String, Function], default: 'label'},
+    optionValue: {type: [String, Function], default: 'value'},
+    optionDisabled: {type: [String, Function], default: null},
     multiple: Boolean,
     disabled: Boolean,
     dataKey: {type: String, default: 'id'},
     allowEmpty: Boolean,
-    pt: {types: [null | Object], default: null},
-    ptOptions: {types: [null | Object], default: null},
-
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
     hasError: Boolean,
     errorMessage: String,
     fieldID: String,
@@ -123,17 +122,18 @@ export default {
   <label :for="theFieldID" :class="{'label_white_background': onWhiteBackground}">{{ theLabel }}</label>
   <SelectButton :id="theFieldID"
                 v-model="theValue"
-                :options="options"
+                :allowEmpty="allowEmpty"
+                :class="{'p-invalid': isError, 'max_width': maxWidth}"
+                :dataKey="dataKey"
+                :disabled="disabled"
+                :invalid="isError"
+                :multiple="multiple"
+                :optionDisabled="optionDisabled"
                 :optionLabel="optionLabel"
                 :optionValue="optionValue"
-                :optionDisabled="optionDisabled"
-                :multiple="multiple"
-                :disabled="disabled"
-                :dataKey="dataKey"
-                :allowEmpty="allowEmpty"
+                :options="options"
                 :pt="pt"
                 :ptOptions="ptOptions"
-                :class="{'p-invalid': isError, 'max_width': maxWidth}"
                 @focus="this.isError = false; this.$emit('update:isError')"
                 @update:modelValue="this.$emit('update:modelValue', $event)"
   />

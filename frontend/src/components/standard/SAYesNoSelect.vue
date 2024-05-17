@@ -1,5 +1,5 @@
 // Provides a input field for yes no select
-// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
+// * @version 1.7.1_208_e884e69_2024-05-17_15:32:34
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -68,8 +68,8 @@ export default {
     optionLabel: {type: [String, Function], default: 'label'},
     optionValue: {type: [String, Function], default: 'value'},
     dataKey: {type: String, default: 'id'},
-    pt: {types: [null | Object], default: null},
-    ptOptions: {types: [null | Object], default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
     hasError: Boolean,
     errorMessage: String,
     disabled: Boolean,

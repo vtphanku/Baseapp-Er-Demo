@@ -1,5 +1,5 @@
 // Provides a input field for alpha numerical.
-// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
+// * @version 1.7.1_208_e884e69_2024-05-17_15:32:34
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -59,11 +59,10 @@ export default {
 
   /* Props */
   props: {
-    modelValue: {types: [null | String], default: null},
-    size: {types: [null | 'small' | 'large'], default: null},
-    pt: {types: [null | Object], default: null},
-    ptOptions: {types: [null | Object], default: null},
-
+    modelValue: {type: [null, String], default: null},
+    size: {type: null, default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
     hasError: Boolean,
     errorMessage: String,
     disabled: Boolean,

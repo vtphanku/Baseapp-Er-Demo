@@ -1,5 +1,5 @@
 // Provides a calendar web control
-// * @version 1.7.1_207_4b0c951_2024-05-17_14:46:12
+// * @version 1.7.1_208_e884e69_2024-05-17_15:32:34
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -61,27 +61,27 @@ export default {
 
   /* Props */
   props: {
-    modelValue: {types: [null | Date | Array], default: null},
-    selectionMode: {types: ['multiple' | 'range' | 'single'], default: 'single'},
+    modelValue: {type: [null, Date, Array], default: null},
+    selectionMode: {type: String, default: 'single'},
     dateFormat: {type: String, default: 'yy-mm-dd'},
     inline: Boolean,
     showOtherMonths: {type: Boolean, default: true},
-    iconDisplay: {types: ['input' | 'button'], default: 'button'},
+    iconDisplay: {type: null, default: 'button'},
     breakpoint: {type: String, default: '769px'},
     numberOfMonths: {type: Number, default: 1},
-    minDate: {types: [null, Date], default: null},
-    maxDate: {types: [null, Date], default: null},
-    disabledDates: {types: [null, Array], default: null},
-    disabledDays: {types: [null, Array], default: null},
+    minDate: {type: [null, Date], default: null},
+    maxDate: {type: [null, Date], default: null},
+    disabledDates: {type: [null, Array], default: null},
+    disabledDays: {type: [null, Array], default: null},
     showTime: Boolean,
     timeOnly: Boolean,
-    hourFormat: {types: ['12' | '14' | undefined], default: '24'},
+    hourFormat: {type: null, default: '24'},
     stepHour: {type: Number, default: 1},
     stepMinute: {type: Number, default: 1},
     manualInput: {type: Boolean, default: true},
     readOnly: Boolean,
-    pt: {types: [null | Object], default: null},
-    ptOptions: {types: [null | Object], default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
     hasError: Boolean,
     errorMessage: String,
     disabled: Boolean,
@@ -127,11 +127,8 @@ export default {
 <template>
   <FloatLabel :class="{'float_label_white_background': onWhiteBackground}">
     <Calendar :id="theFieldID"
-              :inputId="theInputID"
               v-model="theValue"
-              :invalid="isError"
               :breakpoint="breakpoint"
-              :inputClass="{'p-invalid': isError, 'max_width': maxWidth}"
               :dateFormat="dateFormat"
               :disabled="disabled"
               :disabledDates="disabledDates"
@@ -139,11 +136,16 @@ export default {
               :hourFormat="hourFormat"
               :iconDisplay="iconDisplay"
               :inline="inline"
+              :inputClass="{'p-invalid': isError, 'max_width': maxWidth}"
+              :inputId="theInputID"
+              :invalid="isError"
               :manualInput="manualInput"
               :maxDate="maxDate"
               :minDate="minDate"
               :modelValue="modelValue"
               :numberOfMonths="numberOfMonths"
+              :pt="pt"
+              :ptOptions="ptOptions"
               :readOnly="readOnly"
               :selectionMode="selectionMode"
               :showOtherMonths="showOtherMonths"
@@ -151,10 +153,8 @@ export default {
               :stepHour="stepHour"
               :stepMinute="stepMinute"
               :timeOnly="timeOnly"
-              :pt="pt"
-              :ptOptions="ptOptions"
-              @update:modelValue="this.$emit('update:modelValue', $event)"
-              @focus="this.isError = false; this.$emit('update:isError')"/>
+              @focus="this.isError = false; this.$emit('update:isError')"
+              @update:modelValue="this.$emit('update:modelValue', $event)"/>
     <label :for="theInputID">{{ theLabel }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
