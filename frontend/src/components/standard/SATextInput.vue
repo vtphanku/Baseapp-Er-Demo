@@ -1,5 +1,5 @@
 // Provides a input field for alpha numerical.
-// * @version 1.7.1_208_e884e69_2024-05-17_15:32:34
+// * @version 1.7.1_209_cec6e40_2024-05-21_15:42:30
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -53,7 +53,7 @@ export default {
       theLabel: 'Text Label',
       theValue: '',
       isError: false,
-      theErrorMessage: "Phone number is required.",
+      theErrorMessage: "required",
     }
   },
 

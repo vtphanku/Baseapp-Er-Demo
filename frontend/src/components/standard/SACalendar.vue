@@ -1,5 +1,5 @@
 // Provides a calendar web control
-// * @version 1.7.1_208_e884e69_2024-05-17_15:32:34
+// * @version 1.7.1_209_cec6e40_2024-05-21_15:42:30
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -62,7 +62,7 @@ export default {
   /* Props */
   props: {
     modelValue: {type: [null, Date, Array], default: null},
-    selectionMode: {type: String, default: 'single'},
+    selectionMode: {type: null, default: 'single'},
     dateFormat: {type: String, default: 'yy-mm-dd'},
     inline: Boolean,
     showOtherMonths: {type: Boolean, default: true},
@@ -161,10 +161,6 @@ export default {
 </template>
 
 <style scoped>
-.max_width {
-  width: 100%;
-}
-
 .p-float-label > label {
   color: #fff;
 }
