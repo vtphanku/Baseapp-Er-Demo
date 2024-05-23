@@ -53,7 +53,7 @@ Review the [CIDSAF documentation] for information and usage.
 
 ### Updating to CI 4.4.8
 
-- [Updating to CI 4.4.8.md](Documentation/Update%20to%20CI%204.4.8/Updating%20to%20CI%204.4.8.md)
+- [Updating to CI 4.4.8.md](Documentation/Update_to_CI_448/Updating_to_CI_448.md)
  
 ### Command line tools
 
