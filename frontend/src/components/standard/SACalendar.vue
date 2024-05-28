@@ -1,5 +1,5 @@
 // Provides a calendar web control
-// * @version 0.1.0_209_2bd2f31_2024-05-21_15:41:55
+// * @version 0.1.0_211_97fa11f_2024-05-23_15:59:59
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -116,6 +116,14 @@ export default {
 
   /** Watch **/
   watch: {
+    /**
+     * Watches for updates to the model value prop.
+     * @param newValue The new value.
+     */
+    modelValue(newValue) {
+      this.theValue = newValue;
+    },
+
     /**
      * Watches for the changes in the has error prop.
      * @param newVal

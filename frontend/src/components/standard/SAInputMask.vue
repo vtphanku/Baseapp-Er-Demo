@@ -1,5 +1,5 @@
 // Provides a input mask field.
-// * @version 1.7.1_209_cec6e40_2024-05-21_15:42:30
+// * @version 0.1.0_209_2bd2f31_2024-05-21_15:41:55
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -102,6 +102,14 @@ export default {
 
   /** Watch **/
   watch: {
+    /**
+     * Watches for updates to the model value prop.
+     * @param newValue The new value.
+     */
+    modelValue(newValue) {
+      this.theValue = newValue;
+    },
+    
     /**
      * Watches for the changes in the has error prop.
      * @param newVal

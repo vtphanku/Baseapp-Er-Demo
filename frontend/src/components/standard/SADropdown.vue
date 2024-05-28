@@ -1,5 +1,5 @@
 // Provides the component for a dropdown component
-// * @version 1.7.1_209_cec6e40_2024-05-21_15:42:30
+// * @version 0.1.0_208_47b9b00_2024-05-17_15:33:04
 
 <script>
 
@@ -118,6 +118,14 @@ export default {
 
   /* Watch */
   watch: {
+    /**
+     * Watches for updates to the model value prop.
+     * @param newValue The new value.
+     */
+    modelValue(newValue) {
+      this.theValue = newValue;
+    },
+
     /**
      * Watches for changes in the `hasError` prop.
      * @param newValue
