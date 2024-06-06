@@ -1,5 +1,5 @@
 // Provides a input field for alpha numerical.
-// * @version 1.7.1_209_cec6e40_2024-05-21_15:42:30
+// * @version 1.7.1_214_b94d19e_2024-06-06_13:03:39
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -107,6 +107,14 @@ export default {
 
   /** Watch **/
   watch: {
+    /**
+     * Watches for updates to the model value prop.
+     * @param newValue The new value.
+     */
+    modelValue(newValue) {
+      this.theValue = newValue;
+    },
+    
     /**
      * Watches for the changes in the has error prop.
      * @param newVal
