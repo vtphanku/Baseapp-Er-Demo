@@ -13,7 +13,7 @@ use InvalidArgumentException;
 
 /**
  * Provides a set of functions to validate common parameters.
- * @version 1.3.0_157_cfdfa55_2023-04-28_15:44:46
+ * @version 1.7.1_217_2624bb1_2024-06-06_13:08:01
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -44,7 +44,7 @@ trait ParameterValidationTrait
 
     /**
      * Returns true if, and only if, the specified PID is a valid VT PID.
-     * @param  string  $pid  The PID to validate.
+     * @param string $pid The PID to validate.
      * @return bool True if the specified PID is a valid VT PID.
      * @noinspection PhpComposerExtensionStubsInspection
      */
@@ -55,36 +55,75 @@ trait ParameterValidationTrait
             return $this->is_valid_string($pid);
         }
 
+        // Is the application running in a local development environment using a self-signed cert?
+        if (!function_exists('ldap_connect')) {
+            return $this->is_valid_string($pid);
+        }
+
         if (!$this->is_valid_string($pid)) {
             return false;
         }
-
-        $is_valid = false;
 
         //Information needed by the auth process.  Do not edit this unless
         //  directed to.
         $host = 'ldaps://login.directory.vt.edu';
         $base_dn = 'ou=people,dc=vt,dc=edu';
 
-        //ldap will bind anonymously, make sure we have some credentials
+        // Returns an LDAP\Connection instance when the provided LDAP URI seems plausible. It's a syntactic check of
+        // the provided parameter but the server(s) will not be contacted! If the syntactic check fails it returns
+        // false. ldap_connect() will otherwise return an LDAP\Connection instance as it does not actually connect
+        // but just initializes the connecting parameters. The actual connect happens with the next calls to ldap_*
+        // functions, usually with ldap_bind().
+        // Source: https://www.php.net/manual/en/function.ldap-connect.php
         $ldap = ldap_connect($host);
+
+        // This function call will trigger the server to connect to the LDAP server.
         ldap_set_option($ldap, LDAP_OPT_PROTOCOL_VERSION, 3);
 
-        /** @noinspection PhpConditionAlreadyCheckedInspection */
-        if (isset($ldap) && $ldap != '') {
-            // search for pid dn
-            $result = @ldap_search($ldap, $base_dn, 'uupid='.$pid, array('dn'));
-            if ($result['count'] !== 0) {
-                $entries = ldap_get_entries($ldap, $result);
-                if (isset($entries['0']['dn'])) {
-                    // bind as this user
-                    $is_valid = true;
-                }
-            }
+        // for PHP 8.0 and higher, ldap_search returns an LDAP\Result instance now; previously, a resource was returned.
+        // therefore, we need to check the PHP version to handle the search result accordingly.
+        // ldap_start_tls is now deprecated, hence removed.
+
+        if (!$ldap) {
+            $this->logMessage("LDAP connection failed.", LOG_LEVEL_EMERGENCY);
+            return false;
         }
 
-        return $is_valid;
-    } // End is_valid_int
+        // Fetching the results of searching for the specified PID.
+        $result = @ldap_search($ldap, $base_dn, 'uupid=' . $pid, array('dn'));
+
+        // Did the LDAP search fail?
+        // The LDAP search method will return a false if the search fails.
+        // Source: https://www.php.net/manual/en/function.ldap-search.php
+        if (!$result) {
+            // The LDAP search failed.
+            $this->logMessage("LDAP search for $pid failed.", LOG_LEVEL_EMERGENCY);
+            return false;
+        }
+
+        // Fetching the entries for the person from LDAP.
+        // The LDAP get entries method will return a false if the entries fetch fails.
+        // Source: https://www.php.net/manual/en/function.ldap-get-entries.php
+        $entries = ldap_get_entries($ldap, $result);
+
+        // Did the LDAP get entries fail?
+        if (!$entries) {
+            // The LDAP get entries failed.
+            $this->logMessage("LDAP fetch for entries for $pid failed.", LOG_LEVEL_EMERGENCY);
+            return false;
+        }
+
+        // Did the LDAP get entries method call return any records?
+        // The LDAP entries should be an array with an index of `count` that is always present.
+        // The LDAP entries will return a count of zero when it cannot find entries for the PID specified.
+        if ($entries['count'] === 0) {
+            $this->logMessage("No LDAP entries found for $pid.", LOG_LEVEL_INFO);
+            return false;
+        }
+
+        // Returning true as the PID should be a valid PID.
+        return true;
+    } // End is_valid_pid
 
     /**
      * Returns true if, and only if, the specified parameter is a non-empty string.
