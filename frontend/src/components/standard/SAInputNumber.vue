@@ -1,5 +1,5 @@
 // Provides a input field for numbers
-// * @version 1.7.1_214_b94d19e_2024-06-06_13:03:39
+// * @version 1.7.1_221_32a8164_2024-07-25_10:27:46
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -10,19 +10,23 @@ import InputNumber from 'primevue/inputnumber';
 Usage:
 
 -- On dark background
-<SATextInput v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAInputNumber v-model="this.attendance.gcInputFileIDColumn"
+               :disabled="this.loading"
+               :hasError="this.v$.attendance.gcInputFileIDColumn.$error"
+               errorMessage="Please provide a column number."
+               :useGrouping="false"
+               label="What column number is the Hokie ID represented in the file?"
+               @update:isError="this.v$.attendance.gcInputFileIDColumn.$reset();"/>
 
 -- On white background
-<SATextInput v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :onWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAInputNumber v-model="this.attendance.gcInputFileIDColumn"
+               :disabled="this.loading"
+               :hasError="this.v$.attendance.gcInputFileIDColumn.$error"
+               errorMessage="Please provide a column number."
+               :useGrouping="false"
+               label="What column number is the Hokie ID represented in the file?"
+               :onWhiteBackground="true"
+               @update:isError="this.v$.attendance.gcInputFileIDColumn.$reset();"/>
 */
 
 export default {
@@ -53,6 +57,7 @@ export default {
       theFieldID: '',
       theLabel: 'Text Label',
       theValue: '',
+      theInputID: null,
       isError: false,
       theErrorMessage: "Phone number is required.",
     }
@@ -73,7 +78,7 @@ export default {
     },
     prefix: {type: [null, String], default: null},
     suffix: {type: [null, String], default: null},
-    currency: {type: [null, String], default: null},
+    currency: {type: [null, String], default: 'USD'},
     currencyDisplay: {type: String, default: 'symbol'},
     useGrouping: {type: Boolean, default: true},
     minFractionDigits: {type: [null, Number], default: null},
@@ -150,6 +155,7 @@ export default {
                  :fieldID="fieldID"
                  :format="format"
                  :hasError="hasError"
+                 :invalid="isError"
                  :incrementButtonClass="incrementButtonClass"
                  :inputClass="inputClass"
                  :inputId="theInputID"
