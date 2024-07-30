@@ -1,5 +1,5 @@
 // Provides the services needed for communicating with the user groups API endpoint.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.2_223_a7b7e4e_2024-07-30_14:22:28
 
 // Imports
 import AjaxService from '@/services/AjaxService'
@@ -22,9 +22,6 @@ export default class FileUploadService extends AjaxService {
     // Calling the constructor of the parent class.
     super()
 
-    // Setting the required headers for transporting a file upload via AJAX.
-    axios.defaults.headers.common['Content-Type'] = 'multipart/form-data'
-
     // Calculating the full URL for the API end point.
     this.calculatedURL = this.prependAppBaseUrl(uri)
   }
@@ -37,6 +34,16 @@ export default class FileUploadService extends AjaxService {
    * @returns {Promise<AxiosResponse<*>>}
    */
   async create(payload, config) {
+    // Setting the required headers for transporting a file upload via AJAX.
+    // Merge existing config with the new header, ensuring existing headers are not overwritten
+    config = {
+      ...config,
+      headers: {
+        ...axios.defaults.headers,  // Spread existing headers first
+        'Content-Type': 'multipart/form-data'  // Then overwrite 'Content-Type'
+      }
+    };
+
     return this.send(this.calculatedURL, AjaxService.POST, payload, config)
   }
 
