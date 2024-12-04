@@ -1,5 +1,5 @@
 // Provides the manage user component.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.1_228_b7d90a1_2024-12-04_16:33:12
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -9,7 +9,7 @@ import { AppState } from '@/state/AppState'
 import useVuelidate from '@vuelidate/core'
 import { required, helpers } from '@vuelidate/validators'
 import DataTable from 'primevue/datatable'
-import { FilterMatchMode } from 'primevue/api'
+import { FilterMatchMode } from '@primevue/core/api'
 import Toast from 'primevue/toast'
 import ConfirmPopup from 'primevue/confirmpopup'
 import Column from 'primevue/column'
@@ -647,7 +647,8 @@ export default {
             <template #body="slotProps">
               <button
                 label="Delete"
-                class="p-row-editor-init p-link"
+                class="p-row-editor-init"
+                variant="link"
                 type="button"
                 @click="userDeleteConfirm($event)"
                 :data-id="slotProps.data.id"
