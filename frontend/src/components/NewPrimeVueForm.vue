@@ -1,5 +1,5 @@
 // Provides the blank component view.
-// @version 1.7.1_229_c0bd96a_2024-12-05_14:21:32
+// @version 1.7.1_230_e9ed665_2024-12-05_14:36:09
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js';
@@ -86,50 +86,51 @@ export default {
 </script>
 
 <template>
-  <div class="row">
-    <div class="col">
-      <Fluid class="card flex justify-center">
-        <PVForm :initialValues="this.initialValues"
-                class="flex flex-col gap-4 w-full sm:w-60"
-                @submit="onFormSubmit">
-          <div class="flex flex-col gap-1">
-            <FloatLabel>
-              <InputText fluid
-                         name="username"
-                         placeholder="Username"
-                         type="text"/>
-              <label for="username">Username</label>
-            </FloatLabel>
-            <Message v-if="this.initialValues.username?.invalid"
-                     severity="error"
-                     size="small"
-                     variant="simple">
-              {{ this.initialValues.username.error.message }}
-            </Message>
-          </div>
-          <div class="flex flex-col gap-1">
-            <Password :feedback="false"
-                      fluid name="password"
-                      placeholder="Password"
-                      toggleMask/>
-            <Message v-if="this.initialValues.password?.invalid"
-                     severity="error"
-                     size="small"
-                     variant="simple">
-              <ul class="my-0 px-4 flex flex-col gap-1">
-                <li v-for="(error, index) of this.initialValues.password.errors"
-                    :key="index">{{ error.message }}
-                </li>
-              </ul>
-            </Message>
-          </div>
-          <PVButton label="Submit"
-                    severity="secondary"
-                    type="submit"/>
-        </PVForm>
-      </Fluid>
-    </div>
-  </div>
+  <Fluid class="card flex justify-center p-4">
+    <PVForm :initialValues="this.initialValues"
+            class="flex flex-col w-full sm:w-60"
+            @submit="onFormSubmit">
+      <div class="flex flex-col">
+        <FloatLabel>
+          <InputText fluid
+                     name="username"
+                     placeholder="Username"
+                     type="text"/>
+          <label for="username">Username</label>
+        </FloatLabel>
+        <Message v-if="this.initialValues.username?.invalid"
+                 severity="error"
+                 size="small"
+                 variant="simple">
+          {{ this.initialValues.username.error.message }}
+        </Message>
+      </div>
+      <br>
+      <div class="flex flex-col">
+        <FloatLabel>
+          <Password :feedback="false"
+                    fluid name="password"
+                    placeholder="Password"
+                    toggleMask/>
+          <label for="password">Password</label>
+        </FloatLabel>
+        <Message v-if="this.initialValues.password?.invalid"
+                 severity="error"
+                 size="small"
+                 variant="simple">
+          <ul class="my-0 px-4 flex flex-col">
+            <li v-for="(error, index) of this.initialValues.password.errors"
+                :key="index">{{ error.message }}
+            </li>
+          </ul>
+        </Message>
+      </div>
+      <br>
+      <PVButton label="Submit"
+                severity="secondary"
+                type="submit"/>
+    </PVForm>
+  </Fluid>
   <Toast position="top-left"/>
 </template>
 
