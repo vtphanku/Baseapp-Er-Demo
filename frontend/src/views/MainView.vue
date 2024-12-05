@@ -1,36 +1,47 @@
 // Provides the main view for the application.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.1_229_c0bd96a_2024-12-05_14:21:32
 
 <template>
-  <div class="container-fluid">
-    <div class="row">
-      <div class="col">
-        <h1>Home</h1>
-      </div>
+  <div class="row">
+    <div class="col">
+      <h1>{{ pageTitle }}</h1>
     </div>
-    <div class="row">
-      <div class="col-12">
-        <h2>Welcome to CIDSAF 2.0.0</h2>
-      </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <h2>Example Components</h2>
     </div>
-    <div class="row">
-      <div class="col-12">
-        <p>
-          This project contains the base framework that should be used within SAIT development. <br>
-          This project contains examples for both SPA and NON-SPA examples.
-        </p>
-      </div>
+  </div>
+  <div class="row">
+    <div class="col-12 col-md-6 px-0">
+      <SAITForm/>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 col-md-6">
+      <NewPrimeVueForm/>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <SAITDataTable/>
     </div>
   </div>
 </template>
 
 <script>
 import PageTitleManager from "@/composables/PageTitleManager";
+import SAITForm from "@/components/SAITForm.vue";
+import NewPrimeVueForm from "@/components/NewPrimeVueForm.vue";
+import SAITDataTable from "@/components/SAITDataTable.vue";
 
 export default {
   name: 'MainView',
 
   components: {
+    SAITDataTable,
+    SAITForm,
+    NewPrimeVueForm
   },
 
   data() {

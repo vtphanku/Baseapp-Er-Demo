@@ -1,5 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
-    --border-white: #fff;
+    --p-primary-50: var(--vt-maroon-9t);
+    --p-primary-100: var(--vt-maroon-7t);
+    --p-primary-200: var(--vt-maroon-5t);
+    --p-primary-300:var(--vt-maroon-3t);
+    --p-primary-400: var(--vt-maroon-1t);
+    --p-primary-500: var(--vt-maroon);
+    --p-primary-600: var(--vt-maroon-1s);
+    --p-primary-700: var(--vt-maroon-3s);
+    --p-primary-800: var(--vt-maroon-5s);
+    --p-primary-900: var(--vt-maroon-7s);
+    --p-primary-950: var(--vt-maroon-9s);
+    --p-surface-0: #ffffff;
+    --p-surface-50: #fafafa;
+    --p-surface-100: #f4f4f5;
+    --p-surface-200: #e4e4e7;
+    --p-surface-300: #d4d4d8;
+    --p-surface-400: #a1a1aa;
+    --p-surface-500: #71717a;
+    --p-surface-600: #52525b;
+    --p-surface-700: #3f3f46;
+    --p-surface-800: #27272a;
+    --p-surface-900: #18181b;
+    --p-surface-950: #09090b;
+    /* Overriding PrimeVue color's with our own */
+    --p-content-border-radius: 6px;
+    --p-inputtext-focus-border-color: var(--p-primary-500);
+    --p-inputtext-focus-ring-width: 4px;
+    --p-form-field-focus-ring-width: 4px;
+    --color-text: var(--vt-c-text-light-1);
+}
+
+/* Overriding PrimeVue color's with our own */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --p-inputtext-focus-border-color: var(--p-primary-500);
+        --p-inputtext-focus-ring-width: 4px;
+        --p-form-field-focus-ring-width: 4px;
+    }
 }
 
 /* White borders */
@@ -441,3 +482,5 @@ textarea.p-invalid,
 #app {
     margin-top: 1rem;
 }
+
+

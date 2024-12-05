@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.1_229_c0bd96a_2024-12-05_14:21:32
 
 <script>
 export default {
@@ -12,9 +12,6 @@ export default {
 </template>
 
 <style>
-@import 'primevue/resources/primevue.min.css';
-@import 'primevue/resources/themes/bootstrap4-dark-blue/theme.css';
 @import 'primeicons/primeicons.css';
-@import './assets/css/primevue-vt-theme.css';
 @import './assets/css/application-theme.css';
 </style>

@@ -1,5 +1,5 @@
 // Main JS file for the front end.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.1_229_c0bd96a_2024-12-05_14:21:32
 
 import Introduction from '@/composables/Introduction'
 import { createApp } from 'vue'
@@ -11,11 +11,22 @@ import ConfirmationService from 'primevue/confirmationservice'
 import ToastService from 'primevue/toastservice'
 import AppNavigation from '@/views/system/AppNavigation.vue'
 import CurrentUserService from '@/services/CurrentUserService.js'
+import Material from '@primevue/themes/material'
+import "@/assets/main.css";
 
-// Main application.
+// Main application..
 const MainApp = createApp(App)
 
-MainApp.use(PrimeVue)
+MainApp.use(PrimeVue, {
+    theme: {
+        preset: Material,
+        options: {
+            prefix: 'p',
+            darkModeSelector: 'system',
+            cssLayer: true,
+        }
+    },
+});
 MainApp.use(router)
 MainApp.use(ConfirmationService)
 MainApp.use(ToastService)
