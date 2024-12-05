@@ -1,9 +1,10 @@
-@import './base.css';
+@import "./base.css";
+@import "./css/primevue-vt-theme.css";
 
 #app {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1rem 0;
   font-weight: normal;
 }
 
@@ -24,12 +25,13 @@ a,
 @media (min-width: 1024px) {
   body {
     display: flex;
-    place-items: center;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   #app {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     padding: 0 2rem;
   }
 }
