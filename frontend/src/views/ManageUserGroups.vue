@@ -1,5 +1,5 @@
 // Interface for managing user group permissions.
-// @version 1.7.2_246_01cd75e_2025-02-03_14:08:46
+// @version 1.7.2_250_27481db_2025-02-03_16:47:34
 
 <script>
 import { AppState } from '@/state/AppState'
@@ -589,7 +589,7 @@ export default {
         </Card>
       </div>
     </div>
-  </section>
+  </Fluid>
 
   <!-- Sadly I am a fan of the dirty state.  -->
   <PVDialog
@@ -598,7 +598,7 @@ export default {
     :modal="true"
     class="p-fluid"
     :breakpoints="dialogBreakpoints"
-    @closed="v$.$reset()"
+    @closed="v$.$reset()">
     <Fluid>
       <div class="row">
         <div class="col-12 field mt-4">
@@ -622,7 +622,7 @@ export default {
           >
         </div>
       </div>
-    </div>
+    </Fluid>
     <template #footer>
       <button
         class="pi pi-times btn btn-primary"

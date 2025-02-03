@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.2_250_27481db_2025-02-03_16:47:34
 
 <template>
   <!-- Menu item with children example -->
@@ -28,6 +28,9 @@
       </li>
       <li class="nav-item">
         <router-link to="/datatablebasicexample" v-on:click="closeNavigation">Data Table Basic Example</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/datatableadvancedexample" v-on:click="closeNavigation">Data Table Advanced Example</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/datatabledynamiccolumnsexample" v-on:click="closeNavigation">Data Table Dynamic Columns Example</router-link>

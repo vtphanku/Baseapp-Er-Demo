@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.2_250_27481db_2025-02-03_16:47:34
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -7,6 +7,9 @@ import {createRouter, createWebHashHistory} from 'vue-router'
 const MainView = () => Promise.resolve(import('../views/MainView.vue'))
 const ManageUsers = () => Promise.resolve(import('../views/ManageUsers.vue'))
 const ManageUserGroups = () => Promise.resolve(import('../views/ManageUserGroups.vue'))
+const DataTableAdvancedExample = () => Promise.resolve(import('../views/DataTableAdvancedExample.vue'))
+const DataTableBasicExample = () => Promise.resolve(import('../views/DataTableBasicExample.vue'))
+const DataTableDynamicColumnsExample = () => Promise.resolve(import('../views/DataTableDynamicColumnsExample.vue'))
 const NotFound = () => Promise.resolve(import('../views/system/NotFound.vue'))
 const ServerError = () => Promise.resolve(import('../views/system/ServerError.vue'))
 const FileUploadExample = () => Promise.resolve(import('../views/FileUploadExample.vue'))
@@ -18,6 +21,10 @@ const router = createRouter({
         {path: '/', name: 'Home', component: MainView},
         {path: '/ManageUsers', name: 'ManageUsers', component: ManageUsers},
         {path: '/ManageUserGroups', name: 'ManageUserGroups', component: ManageUserGroups},
+        {path: '/DataTableBasicExample', name: 'DataTableBasicExample', component: DataTableBasicExample},
+        {path: '/DataTableDynamicColumnsExample', name: 'DataTableAdvancedExample', component: DataTableAdvancedExample},
+        {path: '/DataTableDynamicColumnsExample', name: 'DataTableDynamicColumnsExample', component: DataTableDynamicColumnsExample},
+
         {path: '/FileUpload', name: 'FileUploadExample', component: FileUploadExample},
         {path: "/BlankVue", name: "BlankVue", component: BlankVue},
         {path: '/serverError', name: 'ServerError', component: ServerError},
