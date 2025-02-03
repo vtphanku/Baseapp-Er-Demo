@@ -1,0 +1,19 @@
+/**
+ * Variables for OTRS
+ * @version 1.7.2_245_c22b6fa_2025-02-03_14:02:44
+ * @since 3.0.0_216_ef2d2f9_2019-05-01_15:56:02
+ * @copyright Virginia Tech
+ * @package OTRS\SCSS\Global\Variables
+ */
+:root {
+    --hokie_black: #000;
+    --hokie_white: #fff;
+    --hokie_orange: #c64600;
+    --hokie_maroon: #861f41;
+    --hokie_grey: #6d6a75;
+    --hokie_disabled: #e9ecef;
+    --hokie_pink: #ce0058;
+    --hokie_teal: #436d7a;
+    --hokie_turquoise: #2cd5c4;
+    --hokie_blue: #003c71;
+}

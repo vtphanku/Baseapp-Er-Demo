@@ -1,9 +1,10 @@
 // Main JS file for the front end.
-// @version 1.7.1_229_c0bd96a_2024-12-05_14:21:32
+// @version 1.7.2_245_c22b6fa_2025-02-03_14:02:44
 
 import Introduction from '@/composables/Introduction'
 import { createApp } from 'vue'
 import PrimeVue from 'primevue/config'
+import DialogService from 'primevue/dialogservice';
 import { AppState } from '@/state/AppState'
 import App from './App.vue'
 import router from './router'
@@ -11,27 +12,23 @@ import ConfirmationService from 'primevue/confirmationservice'
 import ToastService from 'primevue/toastservice'
 import AppNavigation from '@/views/system/AppNavigation.vue'
 import CurrentUserService from '@/services/CurrentUserService.js'
-import Material from '@primevue/themes/material'
-import "@/assets/main.css";
+import { SAIT_VT_Preset } from './vt-theme.js'
 
-// Main application..
+// Main application.
 const MainApp = createApp(App)
 
 MainApp.use(PrimeVue, {
-    theme: {
-        preset: Material,
-        options: {
-            prefix: 'p',
-            darkModeSelector: 'system',
-            cssLayer: true,
-        }
-    },
-});
+  theme: {
+    preset: SAIT_VT_Preset,
+  }
+})
 MainApp.use(router)
 MainApp.use(ConfirmationService)
 MainApp.use(ToastService)
+MainApp.use(DialogService);
 
 // Navigation application.
+// noinspection DuplicatedCode
 const NavApp = createApp(AppNavigation)
 NavApp.use(router)
 
