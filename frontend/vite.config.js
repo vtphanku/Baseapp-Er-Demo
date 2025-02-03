@@ -3,7 +3,6 @@ import {defineConfig, loadEnv} from 'vite'
 import vue from '@vitejs/plugin-vue'
 import hbs from 'rollup-plugin-hbs';
 import {obfuscator} from 'rollup-obfuscator';
-import autoprefixer from 'autoprefixer';
 
 // https://vitejs.dev/config/
 export default defineConfig(({mode}) => {
@@ -16,20 +15,13 @@ export default defineConfig(({mode}) => {
         // root: "../public/dist/",
         base: env['app.baseURL'] + "/dist/",
         envDir: fileURLToPath(new URL('../', import.meta.url)),
-        css: {
-            postcss: {
-                plugins: [
-                    autoprefixer,
-                ],
-            },
-        },
-
         // Build options
         build: {
             outDir: "../public/dist",
             // This property being empty is correct.
             assetsDir: "",
             emptyOutDir: true,
+            //minify: 'terser',
         },
 
         define: {
