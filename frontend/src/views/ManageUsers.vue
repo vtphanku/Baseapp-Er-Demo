@@ -1,5 +1,5 @@
 // Provides the manage user component.
-// @version 1.7.1_228_b7d90a1_2024-12-04_16:33:12
+// @version 1.7.2_246_01cd75e_2025-02-03_14:08:46
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -13,7 +13,7 @@ import { FilterMatchMode } from '@primevue/core/api'
 import Toast from 'primevue/toast'
 import ConfirmPopup from 'primevue/confirmpopup'
 import Column from 'primevue/column'
-import Dropdown from 'primevue/dropdown'
+import PVSelect from 'primevue/select'
 import PVDialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import { formatCI4Timestamps, formatNA } from '@/composables/CI4Converters'
@@ -22,6 +22,10 @@ import PageTitleManager from '@/composables/PageTitleManager'
 import SelectButton from 'primevue/selectbutton'
 import IconField from 'primevue/iconfield'
 import InputIcon from 'primevue/inputicon'
+import FloatLabel from "primevue/floatlabel";
+import Message from "primevue/message";
+import Popover from "primevue/popover";
+import Fluid from "primevue/fluid";
 
 /**
  * Provides the manage users view.
@@ -47,12 +51,16 @@ export default {
     ConfirmPopup,
     Toast,
     PVDialog,
-    Dropdown,
+    PVSelect,
     InputText,
     SelectButton,
     SALoadingOverlay,
     IconField,
-    InputIcon
+    InputIcon,
+    FloatLabel,
+    Message,
+    Popover,
+    Fluid
   },
 
   // Setting up data points for this component.
@@ -61,8 +69,18 @@ export default {
     return {
       pageTitle: 'Manage Users',
       AppState,
+      displayReEnableWarning: false,
       // Variable for holding the rows being edited.
       editingRows: [],
+      // Stores the auto user management configurations.
+      autoUserManagementConfigurations: {
+        autoUserManagement: false,
+        processNoLoginAccounts: false,
+        processLastLoginAccounts: false,
+        reEnabledGracePeriod: "",
+        noLoginDateInterval: "",
+        lastLoginDateInterval: ""
+      },
       // Fetching the current user's ID from the app state.
       currentUserID: AppState.currentUser.getUserEntityProperty('id'),
       // Stores the collected form data.
@@ -157,6 +175,26 @@ export default {
 
   // Methods available in this component.
   methods: {
+
+    autoDisableInfoToggle(event) {
+      this.$refs.disabled_account_info.toggle(event)
+    },
+
+    /**
+     * Fetches the auto user management configurations from the server.
+     * @returns {Promise<void>}
+     */
+    async readAutoUserManagementConfigurations() {
+      // Processing the request to create a new user.
+      this.usersService.readAutoUserManagementConfigs()
+          .then((response) => {
+            this.autoUserManagementConfigurations = response.data;
+          }).catch((error) => {
+            this.toastError(error);
+          }
+      );
+    },
+
     /**
      * Handles the event to enable or disable a user account.
      * @param event The event.
@@ -165,10 +203,14 @@ export default {
       let target = event.event.target.closest('.p-selectbutton'),
         id = target.getAttribute('data-id'),
         previousState = target.getAttribute('data-previous-state'),
-        state = event.value
+          updatedBy = target.getAttribute('data-updated_by'),
+          state = event.value;
 
       // There is nothing to do if the previous state is the same as the user selected state.
       if (previousState === state) return
+      if (state && updatedBy === 'auto_disable') {
+        this.displayReEnableWarning = true;
+      }
 
       let payload = {
         id: id,
@@ -488,11 +530,13 @@ export default {
   async mounted() {
     // Checking to see if the user has the permission to view this route.
     if (!AppState.currentUser.hasPermission('admin.users.manage')) {
+      // noinspection JSUnresolvedReference
       await this.$router.push('/')
       return
     }
 
     Promise.all([
+      this.readAutoUserManagementConfigurations(),
       // Fetching the current users for the data table.
       this.usersService.readUsers().then((response) => {
         this.users = response.data
@@ -507,12 +551,24 @@ export default {
 </script>
 
 <template>
-  <SALoadingOverlay v-show="isLoading"></SALoadingOverlay>
-
-  <section class="container-fluid">
+  <SALoadingOverlay v-show="isLoading"/>
+  <Fluid>
     <div class="row">
       <div class="col-12">
         <h1 class="mt-2">Manage users</h1>
+        <Message :closable="false" severity="info" icon="pi pi-info-circle">
+          The user of a disabled account will not be able to login to the application.
+        </Message>
+        <Message v-if="displayReEnableWarning"
+                 ref="re_enable_warning"
+                 :life="5000"
+                 :sticky="false"
+                 class="message_black_border"
+                 severity="success">
+          A user account will be automatically disabled if the user does not login within
+          {{ this.autoUserManagementConfigurations.reEnabledGracePeriod }} after the account being
+          re-enabled after being automatically disabled.
+        </Message>
       </div>
     </div>
     <div class="row">
@@ -592,12 +648,10 @@ export default {
               {{ getUserGroupName(slotProps.data.user_group_id) }}
             </template>
             <template #editor="{ data, field }">
-              <Dropdown
-                v-model="data[field]"
-                :options="userGroups"
-                optionLabel="name"
-                optionValue="id"
-              ></Dropdown>
+              <PVSelect v-model="data[field]"
+                        :options="userGroups"
+                        optionLabel="name"
+                        optionValue="id"/>
             </template>
           </Column>
           <Column field="enabled" header="Enabled" :sortable="true">
@@ -661,28 +715,24 @@ export default {
         </DataTable>
       </div>
     </div>
-  </section>
+  </Fluid>
 
-  <PVDialog
-    v-model:visible="createUserDialog"
-    header="New User"
-    :modal="true"
-    @closed="v$.$reset()"
-    :breakpoints="dialogBreakpoints"
-  >
-    <div class="container-fluid">
+  <PVDialog v-model:visible="createUserDialog"
+            :breakpoints="dialogBreakpoints"
+            :modal="true"
+            header="New User"
+            @closed="v$.$reset()">
+    <Fluid>
       <div class="row">
         <div class="col-12 col-md-6 field mt-4">
-          <span class="p-float-label">
-            <InputText
-              id="newUserPid"
-              type="text"
-              v-model.trim="newUser.pid"
-              :class="{ 'p-invalid': isSubmitted && (v$.newUser.pid.$error || userAlreadyExists) }"
-              @focus="v$.newUser.pid.$reset() && this.resetCustomValidations"
-            />
+          <FloatLabel>
+            <InputText id="newUserPid"
+                       v-model.trim="newUser.pid"
+                       :class="{ 'p-invalid': isSubmitted && (v$.newUser.pid.$error || userAlreadyExists) }"
+                       type="text"
+                       @focus="v$.newUser.pid.$reset() && this.resetCustomValidations"/>
             <label for="newUserPid">PID</label>
-          </span>
+          </FloatLabel>
           <small v-if="userAlreadyExists" class="p-error">The user already exists.</small>
           <small v-if="isInvalidPid" class="p-error">The PID is invalid.</small>
           <div v-if="isSubmitted && v$.newUser.pid.$error">
@@ -722,7 +772,7 @@ export default {
           >
         </div>
         <div class="col-12 col-md-6 field mt-4">
-          <span class="p-float-label">
+          <FloatLabel>
             <Dropdown
               id="newUserUserGroup"
               v-model="newUser.user_group_selected"
@@ -732,13 +782,13 @@ export default {
               @focus="v$.newUser.user_group_selected.$reset()"
             />
             <label for="newUserUserGroup" class="mb-3">User Group</label>
-          </span>
+          </FloatLabel>
           <small class="p-error" v-if="isSubmitted && v$.newUser.user_group_selected.$error"
             >Please select a user group.</small
-          >
+          </small>
         </div>
       </div>
-    </div>
+    </Fluid>
     <template #footer>
       <button
         class="pi pi-times btn btn-primary"
@@ -754,9 +804,32 @@ export default {
   </PVDialog>
 
   <ConfirmPopup></ConfirmPopup>
-  <Toast position="top-left" />
+  <Popover ref="disabled_account_info">
+    <Message :closable="false" severity="info">
+      <ul id="auto_user_management_rules">
+        <li v-if="this.autoUserManagementConfigurations.processNoLoginAccounts">
+          A user account will be automatically disabled if created and the user does not login
+          within {{ this.autoUserManagementConfigurations.noLoginDateInterval }}.
+        </li>
+        <li v-if="this.autoUserManagementConfigurations.processLastLoginAccounts">
+          A user account will be automatically disabled if the user does not login
+          within {{ this.autoUserManagementConfigurations.lastLoginDateInterval }}.
+        </li>
+      </ul>
+    </Message>
+  </Popover>
+  <Toast position="top-left"/>
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
+#auto_user_management_rules {
+  list-style: disc;
+  padding: 0 0 1rem 2rem;
+}
+
+.message_black_border {
+  border: 1px solid #000;
+  color: #000;
+}
 </style>

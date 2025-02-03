@@ -1,10 +1,10 @@
 // Provides a calendar web control
-// * @version 0.1.0_211_97fa11f_2024-05-23_15:59:59
+// * @version 1.7.2_246_01cd75e_2025-02-03_14:08:46
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
 import FloatLabel from 'primevue/floatlabel';
-import Calendar from "primevue/calendar";
+import DatePicker from "primevue/datepicker";
 import Tooltip from "primevue/tooltip";
 
 /*
@@ -137,7 +137,7 @@ export default {
 
 <template>
   <FloatLabel :class="{'float_label_white_background': onWhiteBackground}">
-    <Calendar v-tooltip="'Click on the month or year for quick change.'"
+    <DatePicker v-tooltip="'Click on the month or year for quick change.'"
         :id="theFieldID"
               v-model="theValue"
               :breakpoint="breakpoint"

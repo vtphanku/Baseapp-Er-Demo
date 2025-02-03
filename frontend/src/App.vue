@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 1.7.1_229_c0bd96a_2024-12-05_14:21:32
+// @version 1.7.2_246_01cd75e_2025-02-03_14:08:46
 
 <script>
 export default {
@@ -13,5 +13,11 @@ export default {
 
 <style>
 @import 'primeicons/primeicons.css';
+@import './assets/css/primevue-vt-theme.css';
 @import './assets/css/application-theme.css';
+@import './assets/css/root-design-tokens.css';
+
+textarea {
+  min-height: 250px;
+}
 </style>

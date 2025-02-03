@@ -1,5 +1,5 @@
 // Interface for managing user group permissions.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.2_246_01cd75e_2025-02-03_14:08:46
 
 <script>
 import { AppState } from '@/state/AppState'
@@ -16,7 +16,8 @@ import PVDialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import ConfirmPopup from 'primevue/confirmpopup'
 import PageTitleManager from '@/composables/PageTitleManager'
-import { required } from '@vuelidate/validators'
+import {required} from '@vuelidate/validators'
+import Fluid from 'primevue/fluid';
 
 /**
  * Provides the manage users view.
@@ -40,7 +41,8 @@ export default {
     Card,
     Listbox,
     PVDialog,
-    InputText
+    InputText,
+    Fluid
   },
   // Setting up data points for this component.
   data() {
@@ -184,6 +186,7 @@ export default {
         return
       }
 
+      // noinspection JSDeprecatedSymbols
       this.$confirm.require({
         target: event.currentTarget,
         message: 'Are you sure you want to delete this userGroup?',
@@ -275,6 +278,7 @@ export default {
         this.userGroups = response.data
         this.pickListGroups = []
         this.userGroups.forEach((group) => {
+          // noinspection JSUnresolvedReference
           this.pickListGroups.push(this.getPicklistByGroupID(group.id))
         })
         this.forceRerender()
@@ -513,9 +517,8 @@ export default {
 </script>
 
 <template>
-  <SALoadingOverlay v-show="isLoading"></SALoadingOverlay>
-
-  <section class="container-fluid">
+  <SALoadingOverlay v-show="isLoading"/>
+  <Fluid>
     <div class="row">
       <div class="col-12">
         <h1 class="mt-2">Manage user groups</h1>
@@ -544,6 +547,7 @@ export default {
                 <h2 class="white_hr">User Group</h2>
                 <Listbox v-model="selectedUserGroup" :options="userGroups" optionLabel="name">
                   <template #option="slotProps">
+                    <!--suppress JSUnresolvedReference -->
                     <div v-if="slotProps.option.name">
                       {{ slotProps.option.name }} ({{ slotProps.option.user_count }})
                     </div>
@@ -595,8 +599,7 @@ export default {
     class="p-fluid"
     :breakpoints="dialogBreakpoints"
     @closed="v$.$reset()"
-  >
-    <div class="container-fluid">
+    <Fluid>
       <div class="row">
         <div class="col-12 field mt-4">
           <span class="p-float-label">
@@ -644,6 +647,7 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
+/*noinspection CssUnusedSymbol*/
 .p-datatable .p-sortable-column:not(.p-highlight):hover {
   background: #861f41;
   color: rgba(255, 255, 255, 0.87);
