@@ -337,7 +337,14 @@
 }
 
 .p-inputtext {
-     /*border: 1px solid var(--vt-white);*/
+    border: none!important;
+    padding: 0.5rem .75rem;
+}
+.p-card-content .p-inputtext,
+.p-card-content .p-inputtext:focus,
+.p-card-content .p-inputtext:focus-within {
+    outline-color: var(--vt-white)!important;
+    outline-offset: 3px;
 }
 
 /*
@@ -402,6 +409,7 @@ input[type="radio"]:checked + .p-radiobutton-box {
 .p-inputtext {
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
+    line-height: 2;
 }
 
 /* Show outline over the inputtext when it is not disabled and has focus */
@@ -478,7 +486,7 @@ button:focus {
     --p-inputtext-padding-x: 0.75rem;
     --p-inputtext-padding-y: 0.5rem;
     --p-inputtext-shadow: none;
-    /*--p-inputtext-transition-duration*/
+    --p-inputtext-transition-duration: 0.15s;
     /* styles for dropdown */
     --p-select-background: #20262e;
     --p-select-border-color: var(--vt-white);
@@ -511,6 +519,10 @@ button:focus {
     border: 1px solid var(--primary);
     background: #20262e;
     margin: 0.4em;
+}
+.p-selectbutton .p-togglebutton {
+    /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
+    border: none;
 }
 .p-selectbutton .p-togglebutton:focus-within {
     outline: 2px dashed var(--vt-burntOrangeWeb-9s);
@@ -545,7 +557,7 @@ button:focus {
 }
 .p-message .p-message-text {
     font-size: 1rem;
-    font-weight: 600!important;
+    font-weight: 500!important;
 }
 
 /* For different background color of alternate rows in a DataTable*/
@@ -617,4 +629,13 @@ button:focus {
 }
 .p-floatlabel:has(textarea.p-filled) label {
     top: -1.5rem;
+}
+.p-datatable-header .p-inputtext:enabled:focus {
+    outline-color: var(--vt-white)!important;
+}
+.p-datatable-table {
+    border-collapse: collapse!important;
+}
+.p-datatable .p-datatable-tbody>tr>td {
+    border: 1px solid var(--vt-white)!important;
 }
