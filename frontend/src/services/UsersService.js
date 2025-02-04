@@ -1,5 +1,5 @@
 // Provides the services needed for communicating with the users API endpoint.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.2_254_bc39d75_2025-02-04_16:14:18
 
 // Imports
 import AjaxService from '@/services/AjaxService'
@@ -56,6 +56,18 @@ export default class UsersService extends AjaxService {
     let customURI = 'Api/Restricted/Users/ReadByPid/'
     return this.send(this.prependAppBaseUrl(customURI + pid), AjaxService.GET, null)
   }
+
+  // noinspection JSValidateJSDoc
+  /**
+   * Executes an AJAX call to fetch the auto user management configs.
+   * @returns {Promise<AxiosResponse<*>>}
+   */
+  async readAutoUserManagementConfigs() {
+    // Note: The URLs on linux servers are case-sensitive.
+    let customURI = 'Api/Restricted/Users/ReadAutoUserManagementConfigs/'
+    return this.send(this.prependAppBaseUrl(customURI), AjaxService.GET, null)
+  }
+
 
   // noinspection JSValidateJSDoc
   /**
