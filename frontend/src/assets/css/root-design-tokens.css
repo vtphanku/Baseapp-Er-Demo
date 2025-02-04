@@ -298,7 +298,7 @@
     --p-datatable-header-cell-selected-background:var(--vt-maroon);/*datatable.header.cell.selected.background,--p-datatable-header-cell-selected-background,Selected background of header cell*/
     --p-datatable-header-cell-selected-color:#8dd0ff;/*datatable.header.cell.selected.color,--p-datatable-header-cell-selected-color,Selected color of header cell*/
     --p-datatable-header-color:#fff9;/*datatable.header.color,--p-datatable-header-color,Color of header*/
-    --p-datatable-header-padding:1rem;/*datatable.header.padding,--p-datatable-header-padding,Padding of header*/
+    --p-datatable-header-padding:1rem 2rem;/*datatable.header.padding,--p-datatable-header-padding,Padding of header*/
     /*--p-datatable-loading-icon-size:;*//*datatable.loading.icon.size,--p-datatable-loading-icon-size,Size of loading icon*/
     /*--p-datatable-paginator-bottom-border-color:;*//*datatable.paginator.bottom.border.color,--p-datatable-paginator-bottom-border-color,Border color of paginator bottom*/
     /*--p-datatable-paginator-bottom-border-width:;*//*datatable.paginator.bottom.border.width,--p-datatable-paginator-bottom-border-width,Border width of paginator bottom*/
@@ -306,8 +306,8 @@
     /*--p-datatable-paginator-top-border-width:;*//*datatable.paginator.top.border.width,--p-datatable-paginator-top-border-width,Border width of paginator top*/
     /*--p-datatable-resize-indicator-color:;*//*datatable.resize.indicator.color,--p-datatable-resize-indicator-color,Color of resize indicator*/
     /*--p-datatable-resize-indicator-width:;*//*datatable.resize.indicator.width,--p-datatable-resize-indicator-width,Width of resize indicator*/
-    /*--p-datatable-row-background:;*//*datatable.row.background,--p-datatable-row-background,Background of row*/
-    /*--p-datatable-row-color:;*//*datatable.row.color,--p-datatable-row-color,Color of row*/
+    --p-datatable-row-background:#2a323d;/*datatable.row.background,--p-datatable-row-background,Background of row*/
+    --p-datatable-row-color:#fff;/*datatable.row.color,--p-datatable-row-color,Color of row*/
     /*--p-datatable-row-focus-ring-color:;*//*datatable.row.focus.ring.color,--p-datatable-row-focus-ring-color,Focus ring color of row*/
     /*--p-datatable-row-focus-ring-offset:;*//*datatable.row.focus.ring.offset,--p-datatable-row-focus-ring-offset,Focus ring offset of row*/
     /*--p-datatable-row-focus-ring-shadow:;*//*datatable.row.focus.ring.shadow,--p-datatable-row-focus-ring-shadow,Focus ring shadow of row*/

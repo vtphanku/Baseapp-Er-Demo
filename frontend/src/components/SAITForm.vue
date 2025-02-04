@@ -1,5 +1,5 @@
 // Provides the blank component view. 
-// @version 1.7.2_251_61fd9c1_2025-02-04_11:45:11
+// @version 1.7.2_253_36667e1_2025-02-04_16:12:35
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js';
@@ -7,6 +7,7 @@ import Toast from 'primevue/toast';
 import InputText from 'primevue/inputtext';
 import Fluid from 'primevue/fluid';
 import FloatLabel from "primevue/floatlabel";
+import Card from 'primevue/card';
 
 export default {
   // Name of the component.
@@ -50,6 +51,7 @@ export default {
     Fluid,
     InputText,
     FloatLabel,
+    Card
   },
 
   /* Methods */
@@ -62,20 +64,22 @@ export default {
 </script>
 
 <template>
-  <div class="card p-2 p-md-4 py-5 flex justify-center">
-    <div class="row">
-      <div class="col">
-    <Fluid>
-      <FloatLabel>
-        <InputText id="email" 
-        v-model="email" 
-        placeholder="" />
-        <label for="email">Email</label>
-      </FloatLabel>
-    </Fluid>
-  </div>
-    </div>
-  </div>
+  <Card class="p-2 p-md-4 py-5 flex justify-center">
+    <template #content>
+      <div class="row">
+        <div class="col">
+          <Fluid>
+            <FloatLabel>
+              <InputText id="email"
+                         v-model="email"
+                         placeholder="" />
+              <label for="email">Email</label>
+            </FloatLabel>
+          </Fluid>
+        </div>
+      </div>
+    </template>
+  </Card>
   <Toast position="top-left"/>
 </template>
 

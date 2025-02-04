@@ -1,5 +1,5 @@
 // Provides the manage user component.
-// @version 1.7.2_246_01cd75e_2025-02-03_14:08:46
+// @version 1.7.2_253_36667e1_2025-02-04_16:12:35
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -784,7 +784,7 @@ export default {
             <label for="newUserUserGroup" class="mb-3">User Group</label>
           </FloatLabel>
           <small class="p-error" v-if="isSubmitted && v$.newUser.user_group_selected.$error"
-            >Please select a user group.</small
+            >Please select a user group.
           </small>
         </div>
       </div>
