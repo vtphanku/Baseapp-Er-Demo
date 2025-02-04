@@ -1,5 +1,5 @@
-// Provides the blank component view.
-// @version 1.7.1_229_c0bd96a_2024-12-05_14:21:32
+// Provides the blank component view. 
+// @version 1.7.2_251_61fd9c1_2025-02-04_11:45:11
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js';
@@ -65,15 +65,15 @@ export default {
   <div class="card p-2 p-md-4 py-5 flex justify-center">
     <div class="row">
       <div class="col">
-        <Fluid>
-          <FloatLabel>
-            <InputText id="email"
-                       v-model="email"
-                       placeholder="Email"/>
-            <label for="email">Email</label>
-          </FloatLabel>
-        </Fluid>
-      </div>
+    <Fluid>
+      <FloatLabel>
+        <InputText id="email" 
+        v-model="email" 
+        placeholder="" />
+        <label for="email">Email</label>
+      </FloatLabel>
+    </Fluid>
+  </div>
     </div>
   </div>
   <Toast position="top-left"/>
