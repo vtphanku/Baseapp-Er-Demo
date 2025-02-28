@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 1.7.2_253_36667e1_2025-02-04_16:12:35
+// @version 1.7.2_255_4277cce_2025-02-28_13:46:03
 
 <template>
   <div class="row">
@@ -18,7 +18,7 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-12">
+    <div class="col-12 col-md-6">
       <SAITForm/>
     </div>
   </div>
@@ -29,7 +29,7 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-12">
+    <div class="col-12 col-md-6">
       <NewPrimeVueForm/>
     </div>
   </div>

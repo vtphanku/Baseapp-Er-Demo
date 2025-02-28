@@ -1,4 +1,4 @@
-// Provides the blank component view. // @version 1.7.2_253_36667e1_2025-02-04_16:12:35
+// Provides the blank component view. // @version 1.7.2_255_4277cce_2025-02-28_13:46:03
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
@@ -11,6 +11,7 @@ import PVButton from 'primevue/button'
 import FloatLabel from 'primevue/floatlabel'
 import { Form as PVForm } from '@primevue/forms'
 import Card from 'primevue/card'
+import Checkbox from 'primevue/checkbox'
 // import { zodResolver } from '@primevue/forms/resolvers/zod';
 // import { z } from 'zod';
 
@@ -37,7 +38,8 @@ export default {
       initialValues: {
         username: '',
         password: ''
-      }
+      },
+      read: false
     }
   },
 
@@ -52,6 +54,7 @@ export default {
 
   /* Components */
   components: {
+    Checkbox,
     Card,
     Toast,
     Fluid,
@@ -66,6 +69,11 @@ export default {
   /* Methods */
   methods: {
     onFormSubmit(e) {
+      if(e.errors) {
+        console.log(e.errors)
+        this.$toast.add({ severity: 'error', summary: 'Form is invalid.', life: 3000 })
+        return;
+      }
       // e.originalEvent: Represents the native form submit event.
       // e.valid: A boolean that indicates whether the form is valid or not.
       // e.states: Contains the current state of each form field, including validity status.
@@ -87,49 +95,60 @@ export default {
 <template>
   <Card class="p-2 p-md-4 py-5 flex justify-center">
     <template #content>
-    <Fluid>
-      <PVForm
-        :initialValues="this.initialValues"
-        class="flex flex-col w-full sm:w-60"
-        @submit="onFormSubmit"
-      >
-        <div class="flex flex-col">
-          <FloatLabel>
-            <InputText fluid name="username" type="text" />
-            <label for="username">Username</label>
-          </FloatLabel>
-          <Message
-            v-if="this.initialValues.username?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-          >
-            {{ this.initialValues.username.error.message }}
-          </Message>
-        </div>
-        <br />
-        <div class="flex flex-col">
-          <FloatLabel>
-            <Password :feedback="false" fluid name="password" toggleMask />
-            <label for="password">Password</label>
-          </FloatLabel>
-          <Message
-            v-if="this.initialValues.password?.invalid"
-            severity="error"
-            size="small"
-            variant="simple"
-          >
-            <ul class="my-0 px-4 flex flex-col">
-              <li v-for="(error, index) of this.initialValues.password.errors" :key="index">
-                {{ error.message }}
-              </li>
-            </ul>
-          </Message>
-        </div>
-        <br />
-        <PVButton label="Submit" severity="secondary" type="submit" />
-      </PVForm>
-    </Fluid>
+      <Fluid>
+        <PVForm
+          :initialValues="this.initialValues"
+          class="flex flex-col w-full sm:w-60"
+          @submit="onFormSubmit"
+        >
+          <div class="flex flex-col">
+            <FloatLabel>
+              <InputText fluid name="username" type="text" />
+              <label for="username">Username</label>
+            </FloatLabel>
+            <Message
+              v-if="this.initialValues.username?.invalid"
+              severity="error"
+              size="small"
+              variant="simple"
+            >
+              {{ this.initialValues.username.error.message }}
+            </Message>
+          </div>
+          <br />
+          <div class="flex flex-col">
+            <FloatLabel>
+              <Password :feedback="false"
+                        fluid
+                        name="password"
+                        toggleMask />
+              <label for="password">Password</label>
+            </FloatLabel>
+            <Message
+              v-if="this.initialValues.password?.invalid"
+              severity="error"
+              size="small"
+              variant="simple"
+            >
+              <ul class="my-0 px-4 flex flex-col">
+                <li v-for="(error, index) of this.initialValues.password.errors" :key="index">
+                  {{ error.message }}
+                </li>
+              </ul>
+            </Message>
+          </div>
+          <div class="row">
+            <div class="col mt-4">
+              <div class="d-flex align-items-center" style="gap: 1rem">
+                <Checkbox v-model="read" binary inputId="readOrNot2" />
+                <label for="readOrNot2" class="mb-0"> I have read it. </label>
+              </div>
+            </div>
+          </div>
+          <br />
+          <PVButton label="Submit" severity="secondary" type="submit" />
+        </PVForm>
+      </Fluid>
     </template>
   </Card>
 

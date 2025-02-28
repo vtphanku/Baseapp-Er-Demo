@@ -23,9 +23,9 @@
     /*--p-button-danger-hover-background:;*//*button.danger.hover.background,--p-button-danger-hover-background,Danger hover background of root*/
     /*--p-button-danger-hover-border-color:;*//*button.danger.hover.border.color,--p-button-danger-hover-border-color,Danger hover border color of root*/
     /*--p-button-danger-hover-color:;*//*button.danger.hover.color,--p-button-danger-hover-color,Danger hover color of root*/
-    /*--p-button-focus-ring-offset:;*//*button.focus.ring.offset,--p-button-focus-ring-offset,Focus ring offset of root*/
-    /*--p-button-focus-ring-style:;*//*button.focus.ring.style,--p-button-focus-ring-style,Focus ring style of root*/
-    /*--p-button-focus-ring-width:;*//*button.focus.ring.width,--p-button-focus-ring-width,Focus ring width of root*/
+    --p-button-focus-ring-offset:3px;/*button.focus.ring.offset,--p-button-focus-ring-offset,Focus ring offset of root*/
+    --p-button-focus-ring-style:dashed;/*button.focus.ring.style,--p-button-focus-ring-style,Focus ring style of root*/
+    --p-button-focus-ring-width:2px;/*button.focus.ring.width,--p-button-focus-ring-width,Focus ring width of root*/
     --p-button-gap:0.5rem;/*button.gap,--p-button-gap,Gap of root*/
     /*--p-button-help-active-background:;*//*button.help.active.background,--p-button-help-active-background,Help active background of root*/
     /*--p-button-help-active-border-color:;*//*button.help.active.border.color,--p-button-help-active-border-color,Help active border color of root*/
@@ -114,8 +114,8 @@
     --p-button-secondary-background:var(--secondary);/*button.secondary.background,--p-button-secondary-background,Secondary background of root*/
     --p-button-secondary-border-color:var(--secondary);/*button.secondary.border.color,--p-button-secondary-border-color,Secondary border color of root*/
     --p-button-secondary-color:var(--vt-white);/*button.secondary.color,--p-button-secondary-color,Secondary color of root*/
-    /*--p-button-secondary-focus-ring-color:;*//*button.secondary.focus.ring.color,--p-button-secondary-focus-ring-color,Secondary focus ring color of root*/
-    /*--p-button-secondary-focus-ring-shadow:;*//*button.secondary.focus.ring.shadow,--p-button-secondary-focus-ring-shadow,Secondary focus ring shadow of root*/
+    --p-button-secondary-focus-ring-color:#fff;/*button.secondary.focus.ring.color,--p-button-secondary-focus-ring-color,Secondary focus ring color of root*/
+    --p-button-secondary-focus-ring-shadow:0 0 0 0 rgba(152, 65, 94, 0.5);/*button.secondary.focus.ring.shadow,--p-button-secondary-focus-ring-shadow,Secondary focus ring shadow of root*/
     --p-button-secondary-hover-background:var(--vt-white);/*button.secondary.hover.background,--p-button-secondary-hover-background,Secondary hover background of root*/
     --p-button-secondary-hover-border-color:var(--primary);/*button.secondary.hover.border.color,--p-button-secondary-hover-border-color,Secondary hover border color of root*/
     --p-button-secondary-hover-color:var(--primary);/*button.secondary.hover.color,--p-button-secondary-hover-color,Secondary hover color of root*/
@@ -201,9 +201,9 @@
     /*--p-checkbox-focus-ring-width:;*//*checkbox.focus.ring.width,--p-checkbox-focus-ring-width,Focus ring width of root*/
     --p-checkbox-height:20px;/*checkbox.height,--p-checkbox-height,Height of root*/
     /*--p-checkbox-hover-border-color:#1dadff;*//*checkbox.hover.border.color,--p-checkbox-hover-border-color,Hover border color of root*/
-    /*--p-checkbox-icon-checked-color:;*//*checkbox.icon.checked.color,--p-checkbox-icon-checked-color,Checked color of icon*/
-    /*--p-checkbox-icon-checked-hover-color:;*//*checkbox.icon.checked.hover.color,--p-checkbox-icon-checked-hover-color,Checked hover color of icon*/
-    /*--p-checkbox-icon-color:;*//*checkbox.icon.color,--p-checkbox-icon-color,Color of icon*/
+    --p-checkbox-icon-checked-color:#151515;/*checkbox.icon.checked.color,--p-checkbox-icon-checked-color,Checked color of icon*/
+    --p-checkbox-icon-checked-hover-color:#151515;/*checkbox.icon.checked.hover.color,--p-checkbox-icon-checked-hover-color,Checked hover color of icon*/
+    --p-checkbox-icon-color:#151515;/*checkbox.icon.color,--p-checkbox-icon-color,Color of icon*/
     /*--p-checkbox-icon-disabled-color:;*//*checkbox.icon.disabled.color,--p-checkbox-icon-disabled-color,Disabled color of icon*/
     /*--p-checkbox-icon-lg-size:;*//*checkbox.icon.lg.size,--p-checkbox-icon-lg-size,Lg size of icon*/
     /*--p-checkbox-icon-size:;*//*checkbox.icon.size,--p-checkbox-icon-size,Size of icon*/
