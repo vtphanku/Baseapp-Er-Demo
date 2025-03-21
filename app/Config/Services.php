@@ -7,6 +7,7 @@
 namespace Config;
 
 use App\Libraries\CIDSAFSession;
+use App\Services\SAAutoUserManagement;
 use App\Services\FrameWorkView;
 use CodeIgniter\Config\BaseService;
 use CodeIgniter\Session\Handlers\Database\MySQLiHandler;
@@ -48,7 +49,7 @@ class Services extends BaseService
      * @return FrameWorkView|object
      * @noinspection PhpUnused
      */
-    public static function FrameWorkView(bool $getShared = false)
+    public static function FrameWorkView(bool $getShared = true)
     {
         if (!$getShared) {
             return new FrameWorkView();
@@ -56,6 +57,28 @@ class Services extends BaseService
 
         return static::getSharedInstance('FrameWorkView');
     } // End FrameWorkView
+
+    /**
+     * Provides the SAAutoUserManagement service.
+     *
+     * This service is used to manage user accounts automatically.
+     * Use with $autoManager = service('SAAutoUserManagement');
+     *
+     * @param bool $getShared Determines if this method will return a shared or new instance.
+     * @return SAAutoUserManagement|object
+     * @noinspection PhpUnused
+     */
+    public static function SAUserAutoManagement(bool $getShared = false)
+    {
+        if (!$getShared) {
+            return new SAAutoUserManagement();
+        }
+
+        return static::getSharedInstance('SAAutoUserManagement');
+    } // End FrameWorkView
+
+    //
+    /** @noinspection PhpFullyQualifiedNameUsageInspection */
 
     /**
      * Provides the SAEmail service.
@@ -80,6 +103,8 @@ class Services extends BaseService
      * Return the session manager.
      *
      * @return Session
+     * @noinspection PhpIncompatibleReturnTypeInspection
+     * @noinspection DuplicatedCode
      */
     public static function session(?SessionConfig $config = null, bool $getShared = true)
     {
@@ -109,6 +134,9 @@ class Services extends BaseService
         $driver = new $driverName($config, AppServices::request()->getIPAddress());
         $driver->setLogger($logger);
 
+        // The CI4 session library was extended to provide a getter method for retrieving
+        // the session driver from the CI session library to provide to PHPCas.
+        //
         // $session = new Session($driver, $config);
         // $session->setLogger($logger);
 
