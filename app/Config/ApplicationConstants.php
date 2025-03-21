@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the constants needed for the application.
- * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
+ * @version 1.7.2_224_6a5abca_2025-03-21_13:43:42
  * @package App\Config
  * @copyright Virginia Tech, All Rights Reserved.
  * @noinspection DuplicatedCode
@@ -105,4 +105,14 @@ defined('FILE_UPLOAD_PATH') || define('FILE_UPLOAD_PATH', WRITEPATH.'uploads/');
 |-----------------------------------------------------------------------------------------------------------------------
 */
 defined('BASE_VIEW') || define('BASE_VIEW', 'system/baseView');
+defined('EMAIL_DOMAIN_VT') || define('EMAIL_DOMAIN_VT', '@vt.edu');
+defined('USER_ACCOUNT_DISABLE_EMAIL_SUBJECT') || define(
+    'USER_ACCOUNT_DISABLE_EMAIL_SUBJECT',
+    'User account disable warning'
+);
 
+defined('DIRECTORY_EMAIL_VIEWS') || define('DIRECTORY_EMAIL_VIEWS_ADMIN', 'email/');
+defined('USER_ACCOUNT_DISABLE_EMAIL_VIEW') || define(
+    'USER_ACCOUNT_DISABLE_EMAIL_VIEW',
+    DIRECTORY_EMAIL_VIEWS_ADMIN . 'UserAccountDisableWarning'
+);
