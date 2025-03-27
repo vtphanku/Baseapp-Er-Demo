@@ -639,3 +639,7 @@ button:focus {
 .p-datatable .p-datatable-tbody>tr>td {
     border: 1px solid var(--vt-white)!important;
 }
+.btn-secondary:focus {
+    outline: 2px dashed var(--vt-burntOrangeWeb-9s);
+    outline-offset: 3px;
+}

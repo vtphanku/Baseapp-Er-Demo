@@ -1,4 +1,4 @@
-// Provides the blank component view. // @version 1.7.2_253_36667e1_2025-02-04_16:12:35
+// Provides the blank component view. // @version 1.7.2_258_f676791_2025-03-27_16:16:51
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
@@ -10,13 +10,22 @@ import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import { FilterMatchMode } from '@primevue/core/api'
 import Fluid from 'primevue/fluid'
+import PVDialog from 'primevue/dialog'
+import FloatLabel from 'primevue/floatlabel'
+import Card from 'primevue/card'
+import useVuelidate from '@vuelidate/core'
+import {requiredWithFieldName} from "@/composables/ValidationHelpers.js";
+import {toastError, toastSuccess, toastUserError} from "@/composables/ToastHandlers.js";
 
 export default {
   // Name of the component.
   name: 'SAITDataTable',
 
   /** Setup **/
-  setup() {},
+  setup() {
+    // Informing Vue that vuelidate is going to be used.
+    return { v$: useVuelidate() }
+  },
 
   /** Created **/
   created() {
@@ -31,6 +40,9 @@ export default {
     return {
       pageTitle: 'SAIT Data Table',
       showDialog: false,
+      loading: false,
+      email: '',
+      emailErrorMessages: [],
       // dummy data for a users table
       users: [
         { id: 1, name: 'John Doe', email: 'johndoe@localhost.com', status: 'Active' },
@@ -68,20 +80,69 @@ export default {
 
   /* Components */
   components: {
+    Card,
+    FloatLabel,
     Toast,
     DataTable,
     Column,
     InputText,
     IconField,
     InputIcon,
-    Fluid
+    Fluid,
+    PVDialog
+  },
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true
+  },
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      email: {
+        requiredWithFieldName: requiredWithFieldName('Email')
+      },
+    }
+  },
+  /* Methods */
+  methods: {
+    /** @inheritDoc **/
+    toastError,
+    /** @inheritDoc **/
+    toastSuccess,
+    /** @inheritDoc **/
+    toastUserError,
+    /**
+     * Shows the dialog.
+     */
+    openTheDialog() {
+      this.showDialog = true
+    },
+    /**
+     * Closes the dialog.
+     */
+    closeTheDialog() {
+      this.showDialog = false
+    }
   },
 
-  /* Methods */
-  methods: {},
-
   /** Watch **/
-  watch: {}
+  watch: {
+    /**
+     * Watches the email input and updates the error messages accordingly.
+     */
+    email() {
+      this.v$.email.$touch()
+      this.emailErrorMessages = [] // Clear the error messages array
+      if (this.v$.email.requiredWithFieldName.$invalid) {
+        this.emailErrorMessages.push(this.v$.email.requiredWithFieldName.$message)
+      }
+    }
+  }
 }
 </script>
 
@@ -96,13 +157,29 @@ export default {
       :rowsPerPageOptions="[5, 10, 20]"
     >
       <template #header>
-        <div class="flex justify-end">
-          <IconField>
-            <InputIcon>
-              <i class="pi pi-search" />
-            </InputIcon>
-            <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
-          </IconField>
+        <div class="row d-flex justify-content-between align-items-center">
+          <div class="col">
+            <button
+              :disabled="loading"
+              type="button"
+              class="btn btn-secondary"
+              @click="openTheDialog"
+            >
+              <i class="pi pi-plus mr-2" /> Open Dialog
+            </button>
+          </div>
+          <div class="col">
+            <IconField>
+              <InputIcon>
+                <i class="pi pi-search" />
+              </InputIcon>
+              <InputText
+                v-model="filters['global'].value"
+                placeholder="Keyword Search"
+                style="min-width: 200px"
+              />
+            </IconField>
+          </div>
         </div>
       </template>
       <template #empty> No users found.</template>
@@ -112,6 +189,85 @@ export default {
       <Column field="status" header="Status" :sortable="true"></Column>
     </DataTable>
   </Fluid>
+  <PVDialog
+    v-model:visible="showDialog"
+    header="Dialog Title"
+    :modal="true"
+    :closable="true"
+    :style="{ width: '75rem' }"
+    :breakpoints="{ '1199px': '75vw', '575px': '90vw' }"
+  >
+    <template #header>
+      <span>Dialog Title</span>
+    </template>
+    <p class="m-0">
+      Directly using InputText and other components causes some styles
+      like outline colors to break. So one solution to this
+      is to use a Card component within a Dialog and styles
+      will work as before.
+    </p>
+    <div class="row">
+      <div class="col">
+        <Card class="p-2 p-md-4 py-5">
+          <template #content>
+            <div class="row">
+              <div class="col">
+                <Fluid>
+                  <FloatLabel>
+                    <InputText
+                      id="email"
+                      v-model="email"
+                      placeholder=""
+                      @focus="emailErrorMessages = []"
+                      @blur="this.v$.email.$touch()"
+                    />
+                    <label for="email">Email</label>
+                    <template v-if="emailErrorMessages.length > 0">
+                      <small
+                          v-for="(errorMessage, index) in emailErrorMessages"
+                          :key="index"
+                          class="p-error d-block mt-2 mb-2"
+                      >{{ errorMessage }}</small>
+                    </template>
+                  </FloatLabel>
+                </Fluid>
+              </div>
+            </div>
+            <div class="row mt-4">
+              <div class="col">
+                <button
+                  :disabled="loading"
+                  type="button"
+                  class="btn btn-secondary"
+                  @click="closeTheDialog"
+                >
+                  <i class="pi pi-plus mr-2" /> Submit
+                </button>
+              </div>
+            </div>
+          </template>
+        </Card>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 mb-4">
+      <label for="username" class="font-semibold w-24">Username</label>
+      <InputText id="username" class="flex-auto" autocomplete="off" />
+    </div>
+    <template #footer>
+      <button :disabled="loading" type="button" class="btn btn-secondary" @click="closeTheDialog">
+        <i class="pi pi-times mr-2" /> Cancel
+      </button>
+      <button
+        :disabled="loading"
+        type="button"
+        class="btn btn-secondary"
+        @click="closeTheDialog"
+        :autofocus="true"
+      >
+        <i class="pi pi-save mr-2" /> Save
+      </button>
+    </template>
+  </PVDialog>
   <Toast position="top-left" />
 </template>
 

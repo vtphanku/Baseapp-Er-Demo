@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 1.7.2_255_4277cce_2025-02-28_13:46:03
+// @version 1.7.2_258_f676791_2025-03-27_16:16:51
 
 <template>
   <div class="row">
@@ -18,7 +18,7 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-12 col-md-6">
+    <div class="col-12">
       <SAITForm/>
     </div>
   </div>
@@ -51,6 +51,8 @@ import PageTitleManager from "@/composables/PageTitleManager";
 import SAITForm from "@/components/SAITForm.vue";
 import NewPrimeVueForm from "@/components/NewPrimeVueForm.vue";
 import SAITDataTable from "@/components/SAITDataTable.vue";
+import useVuelidate from "@vuelidate/core";
+import {requiredWithFieldName} from "@/composables/ValidationHelpers.js";
 
 export default {
   name: 'MainView',
@@ -61,15 +63,44 @@ export default {
     NewPrimeVueForm
   },
 
+  setup(){
+    // Informing Vue that vuelidate is going to be used.
+    return {v$: useVuelidate()}
+  },
+
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true
+    // $lazy: true
+  },
+
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      newUser: {
+        username: requiredWithFieldName('Username'),
+        password: requiredWithFieldName('Password')
+      }
+    }
+  },
+
   data() {
     return {
       pageTitle: 'Home',
+      username: '',
+      password: '',
     }
   },
   created() {
     this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
   mounted() {
+    // Check permissions here.
   }
 }
 </script>
