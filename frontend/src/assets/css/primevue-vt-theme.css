@@ -106,10 +106,11 @@ textarea.p-invalid,
 
 .p-error {
     background: #861f41;
-    padding: 5px;
+    padding: 5px 0.8em;
     color: var(--vt-white);
     width: 100%;
     min-width: 100%;
+    display: block;
 }
 
 .p-selectbutton .p-button .p-button-icon-left,
