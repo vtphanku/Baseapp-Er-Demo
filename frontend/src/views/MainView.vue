@@ -1,58 +1,12 @@
 // Provides the main view for the application.
-// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
-
-<template>
-  <div class="row">
-    <div class="col">
-      <h1>{{ pageTitle }}</h1>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col">
-      <h2>Example Components</h2>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <h3>This is an example of a form that does NOT utilize the Form Component from PrimeVue</h3>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <SAITForm/>
-    </div>
-  </div>
-  <br>
-  <div class="row">
-    <div class="col-12">
-      <h3>This is an example of a form that uses the NEW Form Component from PrimeVue</h3>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12 col-md-6">
-      <NewPrimeVueForm/>
-    </div>
-  </div>
-  <br>
-  <div class="row">
-    <div class="col-12">
-      <h3>This is an example of a Data Table</h3>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <SAITDataTable/>
-    </div>
-  </div>
-</template>
-
+// @version 1.7.2_271_1843fbb_2025-03-28_13:42:45
 <script>
 import PageTitleManager from "@/composables/PageTitleManager";
 import SAITForm from "@/components/SAITForm.vue";
-import NewPrimeVueForm from "@/components/NewPrimeVueForm.vue";
 import SAITDataTable from "@/components/SAITDataTable.vue";
 import useVuelidate from "@vuelidate/core";
 import {requiredWithFieldName} from "@/composables/ValidationHelpers.js";
+import PVButton from "primevue/button"
 
 export default {
   name: 'MainView',
@@ -60,7 +14,7 @@ export default {
   components: {
     SAITDataTable,
     SAITForm,
-    NewPrimeVueForm
+    PVButton
   },
 
   setup(){
@@ -104,6 +58,50 @@ export default {
   }
 }
 </script>
+<template>
+  <div class="row">
+    <div class="col">
+      <h1>{{ pageTitle }}</h1>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <PVButton label="Check If Theme Preset Works" />
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <h2>Example Components</h2>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <h3>This is an example of a form that does NOT utilize the Form Component from PrimeVue</h3>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <SAITForm/>
+    </div>
+  </div>
+  <br>
+  <div class="row">
+    <div class="col-12">
+      <h3>This is an example of a form that uses the NEW Form Component from PrimeVue</h3>
+    </div>
+  </div>
+  <br>
+  <div class="row">
+    <div class="col-12">
+      <h3>This is an example of a Data Table</h3>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <SAITDataTable/>
+    </div>
+  </div>
+</template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
