@@ -1,5 +1,5 @@
 // Provides example of file upload and download.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
 
 <script>
 import ConfirmPopup from 'primevue/confirmpopup'
@@ -7,7 +7,7 @@ import Toast from 'primevue/toast'
 import FileUpload from 'primevue/fileupload'
 import FileUploadService from '@/services/FileUploadService'
 import DataTable from 'primevue/datatable'
-import { FilterMatchMode } from 'primevue/api'
+import { FilterMatchMode } from '@primevue/core/api'
 import Column from 'primevue/column'
 import { convertBytes } from '@/composables/BytesConverter'
 import { formatCI4Timestamps } from '@/composables/CI4Converters'
@@ -269,7 +269,8 @@ export default {
             <template #body="slotProps">
               <button
                 label="Delete"
-                class="p-row-editor-init p-link"
+                class="p-row-editor-init"
+                variant="link"
                 type="button"
                 @click="fileDeleteConfirm($event)"
                 :data-id="slotProps.data.id"
@@ -282,7 +283,8 @@ export default {
             <template #body="slotProps">
               <button
                 label="Download"
-                class="p-row-editor-init p-link"
+                class="p-row-editor-init"
+                variant="link"
                 type="button"
                 @click="downloadFile($event)"
                 :data-id="slotProps.data.id"

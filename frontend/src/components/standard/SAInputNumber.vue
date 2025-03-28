@@ -1,5 +1,5 @@
 // Provides a input field for numbers
-// * @version 1.7.1_222_a7be0bf_2024-07-25_14:50:15
+// * @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -155,7 +155,6 @@ export default {
                  :fieldID="fieldID"
                  :format="format"
                  :hasError="hasError"
-                 :invalid="isError"
                  :incrementButtonClass="incrementButtonClass"
                  :inputClass="inputClass"
                  :inputId="theInputID"
@@ -175,7 +174,7 @@ export default {
                  :step="step"
                  :suffix="suffix"
                  :useGrouping="useGrouping"
-                 @update:modelValue="this.$emit('update:modelValue', $event)"
+                 @blur="this.$emit('update:modelValue', $event.target.value)"
                  @focus="this.isError = false; this.$emit('update:isError')"
     />
     <label :for="theFieldID">{{ theLabel }}</label>

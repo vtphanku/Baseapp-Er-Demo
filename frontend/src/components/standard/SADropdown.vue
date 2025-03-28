@@ -1,10 +1,10 @@
 // Provides the component for a dropdown component
-// * @version 0.1.0_208_47b9b00_2024-05-17_15:33:04
+// * @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
 
 <script>
 
 // noinspection JSUnusedGlobalSymbols
-import Dropdown from "primevue/dropdown";
+import PVSelect from "primevue/select";
 import {getUID} from "@/composables/CI4Converters";
 import FloatLabel from "primevue/floatlabel";
 
@@ -139,7 +139,7 @@ export default {
 
 <template>
   <FloatLabel :class="{'float_label_white_background': onWhiteBackground}">
-    <Dropdown :id="theFieldID"
+    <PVSelect :id="theFieldID"
               v-model="theValue"
               :options="options"
               :optionLabel="optionLabel"

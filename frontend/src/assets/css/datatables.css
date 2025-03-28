@@ -1,0 +1,334 @@
+/**
+ * Partial CSS for Datatables style.
+ * @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+ * @since 3.0.0_250_3339292_2019-05-07_13:19:15
+ * @copyright Virginia Tech
+ */
+
+/***********************/
+/* Datable wrapper div */
+/***********************/
+
+/* table.dataTables_wrapper class handles the looks for the filter/search */
+table.dataTables_wrapper .dataTables_filter {
+    /* Floats the search box right. */
+    float: right !important;
+}
+
+table.dataTables_wrapper .dataTables_filter label {
+    display: flex;
+}
+
+/* Adds spacing between search label and input field. */
+table.dataTables_wrapper .dataTables_filter input {
+    margin-left: 5px;
+}
+
+/* table.dataTables_wrapper .dataTables_paginate .pagination class 
+Other styles for .pagination inside .dataTables_paginate inside table.dataTables_wrapper
+*/
+
+table.dataTables_wrapper .dataTables_paginate .pagination .page-item.active .page-link {
+    background-color: var(--vt-maroon);
+}
+
+table.dataTables_wrapper .dataTables_paginate .pagination .page-item .page-link {
+    border: 1px solid var(--vt-white);
+}
+
+table.dataTables_wrapper .bottom_pagination .dataTables_paginate {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+table.dataTables_wrapper .top_pagination .dataTables_paginate {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 991.98px) {
+    table.dataTables_wrapper .dataTables_filter {
+        float: none !important;
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    table.dataTables_wrapper .dataTables_filter {
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    table.dataTables_wrapper .dataTables_filter {
+        width: 60%;
+    }
+}
+
+@media screen and (min-width: 1700px) {
+    table.dataTables_wrapper .dataTables_filter {
+        width: 50%;
+    }
+}
+
+@media screen and (max-width: 575.98px) {
+    table.dataTables_wrapper .dataTables_filter label {
+        display: block;
+    }
+
+    table.dataTables_wrapper .dataTables_filter input {
+        width: 100%;
+    }
+
+    table.dataTables_wrapper .dataTables_paginate .pagination li.paginate_button:not(.previous):not(.next) {
+        display: none;
+    }
+}
+
+.sorting_direction_indicator {
+    position: absolute;
+    display: block;
+    top: 0.6em;
+    right: 0;
+    transform: rotate(180deg);
+}
+
+/***********************/
+/* Datatable table     */
+/***********************/
+table.dataTable {
+    border-top: 1px solid var(--vt-burntOrange-9s);
+}
+
+table.dataTable thead th {
+    cursor: pointer;
+}
+
+table.dataTable thead th, table.dataTable tfoot th {
+    font-weight: bold;
+    position: relative;
+}
+
+table.dataTable thead th, table.dataTable thead td {
+    padding: 10px 18px 10px 10px;
+    border-bottom: 1px solid #000;
+}
+
+table.dataTable thead .sorting::before,
+table.dataTable thead .sorting_asc::before,
+table.dataTable thead .sorting_desc::before,
+table.dataTable thead .sorting_asc_disabled::before,
+table.dataTable thead .sorting_desc_disabled::before {
+    position: absolute;
+    display: block;
+    top: 0.6em;
+    right: 0;
+    transform: rotate(180deg);
+    font-family: 'Font Awesome 5 Pro';
+    content: '\f161';
+}
+
+table.dataTable thead .sorting::after,
+table.dataTable thead .sorting_asc::after,
+table.dataTable thead .sorting_desc::after,
+table.dataTable thead .sorting_asc_disabled::after,
+table.dataTable thead .sorting_desc_disabled::after {
+    position: absolute;
+    display: block;
+    top: 0.6em;
+    right: 0;
+    transform: rotate(180deg);
+    font-family: 'Font Awesome 5 Pro';
+    content: '\f160';
+}
+
+table.dataTable thead .sorting_asc::before {
+    opacity: 0.5;
+}
+
+table.dataTable thead .sorting_asc::after {
+    display: none;
+}
+
+table.dataTable thead .sorting_asc::after,
+table.dataTable thead .sorting_asc_disabled::after,
+table.dataTable thead .sorting_desc::before,
+table.dataTable thead .sorting_desc_disabled::before {
+    display: none;
+}
+
+table.dataTable tbody th, table.dataTable tbody td {
+    padding: 5px 5px 5px 10px;
+}
+
+table.dataTable tbody td a.btn {
+    color: var(--vt-white);
+}
+
+table.dataTable .button-column {
+    text-align: center;
+}
+
+table.dataTable.stripe tbody tr.odd,
+table.dataTable.display tbody tr.odd {
+    background-color: rgba(109, 106, 117, 0.9);
+    color: var(--vt-white);
+    /* //text-shadow: rgb(0, 0, 0) 1px 0px 0px,
+      //  rgb(0, 0, 0) 0.540302px 0.841471px 0px,
+      //  rgb(0, 0, 0) -0.416147px 0.909297px 0px,
+      //  rgb(0, 0, 0) -0.989992px 0.14112px 0px,
+      //  rgb(0, 0, 0) -0.653644px -0.756802px 0px,
+      //  rgb(0, 0, 0) 0.283662px -0.958924px 0px,
+      //  rgb(0, 0, 0) 0.96017px -0.279415px 0px; */
+}
+
+table.dataTable.stripe tbody tr.odd.selected,
+table.dataTable.display tbody tr.odd.selected {
+    background-color: #acbad4;
+}
+
+table.dataTable.hover tbody tr:hover,
+table.dataTable.display tbody tr:hover {
+    color: #000;
+    font-weight: 400;
+    background-color: rgba(139, 31, 65, 0.3);
+}
+
+table.dataTable.hover tbody tr:hover.selected,
+table.dataTable.display tbody tr:hover.selected {
+    background-color: #aab7d1;
+}
+
+table.dataTable.order-column tbody tr > .sorting_1,
+table.dataTable.order-column tbody tr > .sorting_2,
+table.dataTable.order-column tbody tr > .sorting_3,
+table.dataTable.display tbody tr > .sorting_1,
+table.dataTable.display tbody tr > .sorting_2,
+table.dataTable.display tbody tr > .sorting_3 {
+    background-color: rgba(139, 31, 65, 0.1);
+}
+
+table.dataTable.order-column tbody tr.selected > .sorting_1,
+table.dataTable.order-column tbody tr.selected > .sorting_2,
+table.dataTable.order-column tbody tr.selected > .sorting_3,
+table.dataTable.display tbody tr.selected > .sorting_1,
+table.dataTable.display tbody tr.selected > .sorting_2,
+table.dataTable.display tbody tr.selected > .sorting_3 {
+    background-color: #acbad5;
+}
+
+table.dataTable.display tbody tr.odd > .sorting_1,
+table.dataTable.order-column.stripe tbody tr.odd > .sorting_1,
+table.dataTable.display tbody tr.odd > .sorting_2,
+table.dataTable.order-column.stripe tbody tr.odd > .sorting_2,
+table.dataTable.display tbody tr.odd > .sorting_3,
+table.dataTable.order-column.stripe tbody tr.odd > .sorting_3 {
+    background-color: rgba(109, 106, 117, 0.1);
+}
+
+table.dataTable.display tbody tr.odd.selected > .sorting_1,
+table.dataTable.order-column.stripe tbody tr.odd.selected > .sorting_1 {
+    background-color: #a6b4cd;
+}
+
+table.dataTable.display tbody tr.odd.selected > .sorting_2,
+table.dataTable.order-column.stripe tbody tr.odd.selected > .sorting_2 {
+    background-color: #a8b5cf;
+}
+
+table.dataTable.display tbody tr.odd.selected > .sorting_3,
+table.dataTable.order-column.stripe tbody tr.odd.selected > .sorting_3 {
+    background-color: #a9b7d1;
+}
+
+table.dataTable.display tbody tr.even > .sorting_1,
+table.dataTable.order-column.stripe tbody tr.even > .sorting_1 {
+    background-color: rgba(139, 31, 65, 0.1);
+}
+
+table.dataTable.display tbody tr.even > .sorting_2,
+table.dataTable.order-column.stripe tbody tr.even > .sorting_2 {
+    background-color: rgba(139, 31, 65, 0.1);
+}
+
+table.dataTable.display tbody tr.even > .sorting_3,
+table.dataTable.order-column.stripe tbody tr.even > .sorting_3 {
+    background-color: rgba(139, 31, 65, 0.1);
+}
+
+table.dataTable.display tbody tr.even.selected > .sorting_1,
+table.dataTable.order-column.stripe tbody tr.even.selected > .sorting_1 {
+    background-color: #acbad5;
+}
+
+table.dataTable.display tbody tr.even.selected > .sorting_2,
+table.dataTable.order-column.stripe tbody tr.even.selected > .sorting_2 {
+    background-color: #aebcd6;
+}
+
+table.dataTable.display tbody tr.even.selected > .sorting_3,
+table.dataTable.order-column.stripe tbody tr.even.selected > .sorting_3 {
+    background-color: #afbdd8;
+}
+
+/* When datatable responsive module collapses due to small width. */
+/* Adding padding to the TD to make space for the unfold icon. */
+table.dataTable.collapsed tbody tr[role='row'] td:first-child:before {
+    top: 15px;
+    width: 25px;
+    height: 25px;
+    line-height: 26px;
+}
+
+table.dataTable > tbody > tr.child > td.child > ul.dtr-details {
+    width: 100%;
+    border: 1px solid black;
+}
+
+table.dataTable > tbody > tr.child > td.child > ul.dtr-details li {
+    border-bottom: 1px solid black;
+}
+
+/* Datatable details control */
+table.dataTable > tbody > tr.child > td.child > ul.dtr-details {
+    width: 100%;
+    border: 1px solid black;
+}
+
+table.dataTable > tbody > tr.child > td.child > ul.dtr-details li {
+    border-bottom: 1px solid black;
+}
+
+table.dataTable td.details-control-always {
+    position: relative;
+    width: 35px;
+}
+
+table.dataTable td.details-control-always:before {
+    top: 15px;
+    width: 25px;
+    height: 25px;
+    line-height: 26px;
+    left: 4px;
+    display: block;
+    /* position: absolute */
+    color: white;
+    border: 2px solid white;
+    border-radius: 14px;
+    box-shadow: 0 0 3px #444;
+    box-sizing: content-box;
+    text-align: center;
+    text-indent: 0 !important;
+    font-family: 'Courier New', Courier, monospace;
+    content: '+';
+    background-color: #0275d8;
+}
+
+table.dataTable td.details-control-always.syncing:before {
+    content: '\f110';
+    font-family: 'Font Awesome 5 Pro', serif;
+    animation: a 2s infinite linear;
+}
+
+.p-datatable-table-container > table > tbody > tr > td:nth-child(1) {
+    padding-left: 10px;
+}

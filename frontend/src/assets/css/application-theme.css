@@ -1,3 +1,645 @@
 /**
  * Provides the CSS file for over ridding the CSS themes provided by Primevue.
  */
+
+.p-icon {
+    width: 1rem!important;
+    height: 1rem!important;
+}
+
+.p-datepicker .p-datepicker-header {
+    border-bottom: 1px solid var(--vt-white);
+}
+
+.p-checkbox .p-checkbox-box .p-checkbox-icon.p-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover {
+    background: var(--vt-white);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.p-selectbutton .p-button.p-highlight {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.p-selectbutton .p-button.p-highlight:hover {
+    background: var(--vt-white);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Change background color of the select button when using tab keys to navigate the page */
+.p-selectbutton .p-button:not(.p-disabled):focus-within  {
+    outline: 2px dashed var(--vt-burntOrangeWeb-9s);
+    outline-offset: 3px;
+}
+
+.p-button {
+    color: var(--vt-white);
+    background: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.p-button:enabled:hover {
+    background: var(--vt-white);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.p-button.p-button-text {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+    border-color: var(--secondary);
+}
+
+.p-button.p-button-text:enabled:hover {
+    background: var(--vt-white);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.fc.fc-theme-standard .fc-view-harness .fc-scrollgrid {
+    border-color: var(--secondary);
+}
+
+.fc.fc-theme-standard .fc-view-harness th {
+    background: var(--vt-white);
+    border-color: var(--secondary);
+    color: rgba(255, 255, 255, 0.87);
+}
+
+.fc.fc-theme-standard .fc-view-harness td {
+    color: rgba(255, 255, 255, 0.87);
+    border-color: var(--secondary);
+}
+
+.fc.fc-theme-standard .fc-view-harness .fc-view {
+    background: var(--vt-white);
+}
+
+.fc.fc-theme-standard .fc-view-harness .fc-event.fc-daygrid-block-event {
+    color: var(--vt-white);
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+.fc.fc-theme-standard .fc-view-harness .fc-event.fc-daygrid-block-event .fc-event-main {
+    color: var(--vt-white);
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button {
+    color: var(--vt-white);
+    background: var(--primary);
+    border: 1px solid var(--secondary);
+    font-size: 1rem;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    border-radius: 4px;
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button:enabled:hover {
+    background: var(--vt-white);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button:disabled {
+    opacity: 0.65;
+    color: var(--vt-white);
+    background: var(--primary);
+    border: 1px solid var(--secondary);
+}
+.fc.fc-theme-standard .fc-toolbar .fc-button .fc-icon-chevron-left {
+    line-height: 0.5;
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button .fc-icon-chevron-right {
+    line-height: 0.5;
+}
+
+.p-orderlist .p-orderlist-list {
+    outline: 0 none;
+}
+
+.p-picklist .p-picklist-list {
+    outline: 0 none;
+}
+
+.p-divider.p-divider-horizontal:before {
+    border-top: 1px var(--vt-white);
+}
+
+.p-panel .p-panel-header {
+    border: 1px solid var(--secondary);
+    background: var(--secondary);
+    color: rgba(255, 255, 255, 1);
+}
+
+.p-panel .p-panel-content {
+    border: 1px solid var(--secondary);
+    background: var(--vt-white);
+    color: rgba(0, 0, 0, 1);
+}
+
+.p-dialog .p-dialog-header {
+    border-bottom: 1px solid var(--vt-white);
+}
+
+.p-dialog .p-dialog-footer {
+    border-top: 1px solid var(--vt-white);
+}
+
+.p-overlaypanel:before {
+    border-bottom-color: #3c4756;
+}
+
+.p-panelmenu .p-panelmenu-header .p-panelmenu-header-content {
+    border: 1px solid var(--vt-white);
+    color: rgba(255, 255, 255, 0.87);
+    background: var(--primary);
+}
+
+.p-panelmenu .p-panelmenu-header:not(.p-highlight):not(.p-disabled):hover .p-panelmenu-header-content {
+    background: var(--vt-white);
+    border-color: var(--primary);
+    color: rgba(255, 255, 255, 0.87);
+}
+
+.p-panelmenu .p-panelmenu-header:not(.p-highlight):not(.p-disabled):hover .p-panelmenu-header-content > a {
+    color: var(--primary);
+}
+
+.p-panelmenu .p-panelmenu-header:not(.p-disabled).p-highlight .p-panelmenu-header-content {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: var(--vt-white);
+    margin-bottom: 0;
+}
+
+.p-panelmenu .p-panelmenu-header:not(.p-disabled).p-highlight:hover .p-panelmenu-header-content {
+    border-color: var(--primary);
+    background: var(--vt-white);
+    color: rgba(255, 255, 255, 0.87);
+}
+
+.fc-theme-standard td, .fc-theme-standard th {
+    border: 1px solid var(--secondary);
+}
+
+.list-group-item {
+    border: 1px solid #000;
+}
+
+.p-datatable .p-datatable-loading-overlay {
+    color: var(--vt-white);
+}
+
+.p-datatable .p-datatable-tbody > tr > td .p-row-editor-cancel,
+.p-datatable .p-datatable-tbody > tr > td .p-row-editor-init,
+.p-datatable .p-datatable-tbody > tr > td .p-row-editor-save,
+.p-datatable .p-datatable-tbody > tr > td .p-row-toggler {
+    color: hsla(0, 0%, 100%, 1);
+}
+
+.p-datatable .p-datatable-tbody > tr > td .p-row-editor-cancel:disabled,
+.p-datatable .p-datatable-tbody > tr > td .p-row-editor-init:disabled,
+.p-datatable .p-datatable-tbody > tr > td .p-row-editor-save:disabled,
+.p-datatable .p-datatable-tbody > tr > td .p-row-toggler:disabled {
+    color: hsla(0, 0%, 100%, .3);
+}
+
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link,
+.p-accordion .p-accordion-content,
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-tbody > tr > td,
+.p-accordion .p-accordion-header .p-accordion-header-link {
+    border: 1px solid var(--vt-white);
+}
+
+.p-accordion .p-accordion-header:not(.p-highlight):not(.p-disabled):hover .p-accordion-header-link {
+    border: 1px solid #a03800;
+}
+
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight:hover .p-accordion-header-link {
+    background: var(--secondary);
+    border: 1px solid #a03800;
+    color: var(--vt-white);
+}
+
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link {
+    background: var(--secondary);
+    color: var(--vt-white);
+}
+
+.p-datatable.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+    background: rgba(47, 54, 65, 0.9);
+}
+
+.loading_spinner_container {
+    text-align: center;
+}
+
+.loading_indicator {
+    position: absolute;
+    height: 70px;
+    width: 70px;
+    display: inline-block;
+    top: 10px;
+    left: calc(50% - 35px);
+    z-index: 110;
+}
+
+.loading_spinner {
+    color: #000000;
+}
+
+.btn-secondary:hover,
+.btn-primary:hover {
+    background: var(--vt-white);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/*
+ A Firefox specific CSS fix.
+ https://stackoverflow.com/questions/7517127/borders-not-shown-in-firefox-with-border-collapse-on-table-position-relative-o
+ */
+.fc.fc-theme-standard .fc-view-harness td,
+.fc.fc-theme-standard .fc-view-harness th {
+    background-clip: padding-box;
+}
+
+.p-divider-solid.p-divider-horizontal:before {
+    border-top-style: solid;
+}
+
+.col-12 {
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.p-fluid .p-button-icon-only {
+    width: 2.357rem !important;
+}
+
+.p-divider.divider-white-background.p-divider-horizontal:before {
+    border-top: 1px solid #000;
+}
+
+.p-divider.divider-white-background .p-divider-content {
+    background-color: var(--vt-white);
+    color: #000;
+}
+
+.p-skeleton.maroon {
+    background-color: rgba(134, 31, 65, 0.10);
+    border-radius: 4px;
+}
+
+.p-skeleton.maroon:after {
+    background: linear-gradient(90deg, rgba(134, 31, 65, 0), rgba(134, 31, 65, 1), rgba(134, 31, 65, 0));
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button:focus {
+    outline: unset;
+    outline-offset: 0;
+    box-shadow: 0 0 0 1px #000;
+}
+
+.p-icon-field-left > .p-inputtext {
+    padding-left: 2.5rem;
+}
+
+.p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover {
+    background: var(--vt-white);
+    border-color: var(--primary);
+    color: #000;
+}
+
+.p-panelmenu .p-panelmenu-header .p-panelmenu-header-content {
+    border: 1px solid var(--vt-white);
+    color: #ffffff;
+    background: var(--primary);
+}
+
+.p-panelmenu .p-panelmenu-header .p-panelmenu-header-content .p-panelmenu-header-action {
+    color: var(--vt-white);
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+}
+
+.p-dropdown {
+    border: 1px solid var(--vt-white);
+}
+
+.p-inputtext {
+    border: none!important;
+    padding: 0.5rem .75rem;
+}
+.p-card-content .p-inputtext,
+.p-card-content .p-inputtext:focus,
+.p-card-content .p-inputtext:focus-within {
+    outline-color: var(--vt-white)!important;
+    outline-offset: 3px;
+}
+
+/*
+* The radio button icon from PrimeVue
+*/
+.p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
+    background-color: var(--vt-burntOrangeWeb);
+    border-color: var(--vt-burntOrangeWeb);
+    background: var(--vt-burntOrangeWeb);
+}
+
+.p-radiobutton.p-highlight .p-radiobutton-box {
+    background-color: var(--vt-burntOrangeWeb);
+    border-color: var(--vt-burntOrangeWeb);
+    background: var(--vt-burntOrangeWeb);
+}
+.p-radiobutton .p-radiobutton-box {
+    border: none;
+}
+
+input[type="radio"]:checked + .p-radiobutton-box {
+    background-color: var(--vt-burntOrangeWeb);
+    border-color: var(--vt-burntOrangeWeb);
+    background: var(--vt-burntOrangeWeb);
+    transition: none;
+}
+
+.p-dropdown {
+    line-height: normal;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Show outline over the dropdown when it is not disabled and has focus */
+.p-dropdown:not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-burntOrangeWeb-9s);
+    outline-offset: 3px;
+}
+
+/* Show outline over the textarea when it is not disabled and has focus */
+.p-textarea:not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-burntOrangeWeb-9s);
+    outline-offset: 3px;
+}
+/* Move label off a little bit in textarea */
+.float_label_white_background.p-float-label textarea ~ label {
+    margin-top: 0.1rem;
+}
+/* Move label off a little bit more in textarea when focused */
+.float_label_white_background.p-float-label textarea:focus ~ label {
+    margin-top: -0.5rem;
+}
+
+/* Selects the $ symbol in span that shows up before currency input */
+.p-inputgroup-addon {
+    color: var(--vt-white);
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+/* Add margins above and below inputtext (affects textarea, inputnumber, etc.) */
+.p-inputtext {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 2;
+}
+
+/* Show outline over the inputtext when it is not disabled and has focus */
+.p-inputtext:not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-burntOrangeWeb-9s);
+    outline-offset: 3px;
+}
+
+/* Show outline over a button when it has focus */
+button:focus {
+    outline: 2px dashed var(--vt-burntOrangeWeb-9s);
+    outline-offset: 3px;
+}
+
+.p-calendar {
+    border-radius: 0.2rem;
+}
+
+/** Custom class for changing outline for any buttons in DataTable **/
+.p-datatable button:focus {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 4px;
+}
+
+/* Change color outline for buttons in Card */
+.p-card-caption button:focus {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 4px;
+}
+
+/** Custom class for removing box-shadow for any icons in DataTable **/
+/*noinspection CssUnusedSymbol*/
+.p-datatable .p-link:focus-visible {
+    box-shadow: none;
+}
+/** Change background and text color on focus similar to what you see when hovering
+ a sortable column that is currently highlighted (has .p-highlight) class on it. **/
+/* noinspection CssUnusedSymbol */
+:deep(.p-datatable .p-sortable-column.p-highlight:focus-visible) {
+    background: var(--secondary);
+    color: #8dd0ff;
+}
+
+/** Change background and text color on focus similar to what you see when hovering
+ the column that is not highlighted but is sortable. **/
+/* noinspection CssUnusedSymbol */
+:deep(.p-datatable .p-sortable-column:not(.p-highlight):focus-visible) {
+    background: var(--secondary);
+    color: #ffffffde;
+}
+/*----------------------------------------------------*/
+
+:root {
+    --p-disabled-opacity: 0.65;
+    /* Styling the float label */
+    --p-floatlabel-color: var(--vt-white);
+    --p-floatlabel-focus-color: var(--vt-white);
+    --p-floatlabel-font-weight: 500;
+    --p-floatlabel-label-active-font-weight: 500;
+    --p-floatlabel-position-x: 0.5em;
+    /* InputText styles */
+    --p-inputtext-background: #20262e;
+    --p-inputtext-border-color: var(--vt-white);
+    --p-inputtext-border-radius: 4px;
+    --p-inputtext-color: var(--vt-white);
+    --p-inputtext-disabled-background: #20262e;
+    --p-inputtext-disabled-color: var(--vt-white);
+    --p-inputtext-focus-border-color: var(--vt-white);
+    --p-inputtext-focus-ring-color: var(--vt-burntOrangeWeb-9s);
+    --p-inputtext-focus-ring-offset: 3px;
+    --p-inputtext-focus-ring-shadow: none;
+    --p-inputtext-focus-ring-style: dashed;
+    --p-inputtext-focus-ring-width: 2px;
+    --p-inputtext-padding-x: 0.75rem;
+    --p-inputtext-padding-y: 0.5rem;
+    --p-inputtext-shadow: none;
+    --p-inputtext-transition-duration: 0.15s;
+    /* styles for dropdown */
+    --p-select-background: #20262e;
+    --p-select-border-color: var(--vt-white);
+    --p-select-border-radius: 4px;
+    --p-select-shadow: none;
+    /*--p-select-transition-duration*/
+}
+
+.p-inputtext:disabled {
+    opacity: 0.65!important;
+}
+
+.p-select {
+    display: inline-grid!important;
+    grid-template-columns: 1fr 16px;
+    align-items: center;
+    width: 100%;
+    padding: 0.1em 0.4em 0.1em 0.2em;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.p-select-label {
+    width: 100%!important;
+}
+.p-select-dropdown {
+    justify-content: flex-end!important;
+}
+.p-selectbutton {
+    color: var(--vt-white);
+    border: 1px solid var(--primary);
+    background: #20262e;
+    margin: 0.4em;
+}
+.p-selectbutton .p-togglebutton {
+    /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
+    border: none;
+}
+.p-selectbutton .p-togglebutton:focus-within {
+    outline: 2px dashed var(--vt-burntOrangeWeb-9s);
+    outline-offset: 4px;
+}
+.p-floatlabel:has(input.p-filled) label,
+.p-floatlabel:has(textarea.p-filled) label,
+.p-floatlabel:has(.p-inputwrapper-filled) label {
+    color: #000000!important;
+}
+/* Inside of class field where there is a floatlabel and input or other element*/
+.field .p-floatlabel:first-child {
+    margin-bottom: 1em;
+}
+/* Buttons inside the file upload header */
+.p-fileupload-choose,
+.p-fileupload-upload,
+.p-fileupload-cancel{
+    border: 1px solid var(--primary);
+    cursor: pointer;
+    color: var(--vt-white);
+    background-color: var(--primary);
+}
+/* Icon only button danger for file upload cancel icon that shows up when a file is uploaded only.*/
+.p-button-icon-only.p-button-rounded {
+    border-radius: 0!important;
+}
+
+.p-message {
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+}
+.p-message .p-message-text {
+    font-size: 1rem;
+    font-weight: 500!important;
+}
+
+/* For different background color of alternate rows in a DataTable*/
+.p-datatable-tbody>tr:nth-child(2n) {
+    background: #2f3641e6!important;
+}
+
+.p-listbox {
+    width: 100%
+}
+
+.p-listbox-header {
+    border-bottom: 1px solid var(--vt-white);
+    padding-left: 1rem;
+}
+
+.p-listbox-list-padding {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-block-start: 0;
+    margin-block-end: 0;
+}
+
+.p-datepicker-weekday-cell {
+    text-align: center;
+}
+
+.p-picklist-transfer-controls button {
+    color: #fff;
+    background: #c64600;
+    border: 1px solid #c64600;
+}
+.user_delete_container > button {
+    color: var(--vt-white);
+    background-color: transparent;
+    border: none;
+}
+.p-confirmpopup-footer button {
+    background: transparent;
+    color: #8dd0ff;
+    padding: .5rem .75rem;
+    border-color: transparent;
+    border-radius: 0;
+}
+.p-confirmpopup-footer button:not(:first-child) {
+    background: #8dd0ff;
+    color: #151515;
+    padding: .5rem .75rem;
+    border-color: transparent;
+    border-radius: 0;
+}
+.p-confirmpopup-footer button.p-button-text:not(:disabled):active {
+    background: #8dd0ff29;
+    color: #8dd0ff;
+    border-color: transparent;
+}
+.p-confirmpopup-footer button:not(:disabled):active {
+    background: #1dadff;
+    color: #151515;
+    border-color: #1dadff;
+}
+.p-confirmpopup-footer button:not(:disabled):hover {
+    background: #56bdff;
+    color: #151515;
+    border-color: #56bdff;
+}
+.p-select {
+    padding: 0.4em;
+}
+.p-floatlabel:has(textarea.p-filled) label {
+    top: -1.5rem;
+}
+.p-datatable-header .p-inputtext:enabled:focus {
+    outline-color: var(--vt-white)!important;
+}
+.p-datatable-table {
+    border-collapse: collapse!important;
+}
+.p-datatable .p-datatable-tbody>tr>td {
+    border: 1px solid var(--vt-white)!important;
+}
+.btn-secondary:focus {
+    outline: 2px dashed var(--vt-burntOrangeWeb-9s);
+    outline-offset: 3px;
+}

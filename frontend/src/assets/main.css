@@ -1,4 +1,6 @@
 @import './base.css';
+@import './css/application-theme.css';
+@import './css/datatables.css';
 
 #app {
   max-width: 1280px;
