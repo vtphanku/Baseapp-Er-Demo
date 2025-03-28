@@ -2,7 +2,8 @@
  * PrimeVue provides a way to define a theme preset that can be used to style the components.
  * This file defines the SAIT_VT_Preset that is used in the main.js file to style the application.
  * However, the theme is not currently being used in the application.
- * TODO: Implement the theme in the application OR REMOVE THIS FILE.
+ * TODO: Implement the following theme in the application OR REMOVE THIS FILE. At the moment,
+ * it does not seem to make any difference from what I can tell.
  */
 import { definePreset } from "@primevue/themes";
 
