@@ -1,6 +1,7 @@
+@import './brand-colors.css';
 /**
  * Partial CSS for Datatables style.
- * @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+ * @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -29,7 +30,7 @@ Other styles for .pagination inside .dataTables_paginate inside table.dataTables
 */
 
 table.dataTables_wrapper .dataTables_paginate .pagination .page-item.active .page-link {
-    background-color: var(--vt-maroon);
+    background-color: var(--secondary);
 }
 
 table.dataTables_wrapper .dataTables_paginate .pagination .page-item .page-link {
@@ -96,7 +97,7 @@ table.dataTables_wrapper .top_pagination .dataTables_paginate {
 /* Datatable table     */
 /***********************/
 table.dataTable {
-    border-top: 1px solid var(--vt-burntOrange-9s);
+    border-top: 1px solid var(--p-impactOrange-950);
 }
 
 table.dataTable thead th {
@@ -331,4 +332,89 @@ table.dataTable td.details-control-always.syncing:before {
 
 .p-datatable-table-container > table > tbody > tr > td:nth-child(1) {
     padding-left: 10px;
+}
+/* For different background color of alternate rows in a DataTable*/
+.p-datatable-tbody>tr:nth-child(2n) {
+    background: #2f3641e6;
+}
+.p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+}
+.p-datatable-hoverable .p-datatable-tbody > tr:nth-child(2n):not(.p-datatable-row-selected):hover {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+}
+.p-datatable-row-selected {
+    background-color: var(--secondary)!important;
+    color: var(--vt-white);
+}
+.p-datatable-header .p-inputtext:enabled:focus {
+    outline-color: var(--vt-white)!important;
+}
+.p-datatable-table {
+    border-collapse: collapse!important;
+}
+.p-datatable .p-datatable-tbody>tr>td {
+    border: 1px solid var(--vt-white)!important;
+}
+/** Custom class for changing outline for any buttons in DataTable **/
+.p-datatable button:focus {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 4px;
+}
+/** Change background and text color on focus similar to what you see when hovering
+ a sortable column that is currently highlighted (has .p-highlight) class on it. **/
+/* noinspection CssUnusedSymbol */
+:deep(.p-datatable .p-sortable-column.p-highlight:focus-visible) {
+    background: var(--secondary);
+    color: #8dd0ff;
+}
+
+/** Change background and text color on focus similar to what you see when hovering
+ the column that is not highlighted but is sortable. **/
+/* noinspection CssUnusedSymbol */
+:deep(.p-datatable .p-sortable-column:not(.p-highlight):focus-visible) {
+    background: var(--secondary);
+    color: #ffffffde;
+}
+
+.p-datatable .p-link {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/** Custom class for removing box-shadow for any icons in DataTable **/
+/*noinspection CssUnusedSymbol*/
+.p-datatable .p-link:focus-visible {
+    box-shadow: none;
+}
+
+.p-datatable.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+    background: rgba(47, 54, 65, 0.9);
+}
+
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-tbody > tr > td {
+    border: 1px solid var(--vt-white);
+}
+
+.p-datatable .p-datatable-loading-overlay {
+    color: var(--vt-white);
+}
+
+.p-datatable .p-datatable-tbody > tr:not(:first-child) > td .p-datatable-row-editor-cancel.p-link,
+.p-datatable .p-datatable-tbody > tr:not(:first-child) > td .p-datatable-row-editor-init.p-link,
+.p-datatable .p-datatable-tbody > tr:not(:first-child) > td .p-datatable-row-editor-save,
+.p-datatable .p-datatable-tbody > tr:not(:first-child) > td .p-row-toggler {
+    color: hsla(0, 0%, 100%, 1);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.p-datatable .p-datatable-tbody > tr > td .p-datatable-row-editor-cancel:disabled,
+.p-datatable .p-datatable-tbody > tr > td .p-datatable-row-editor-init:disabled,
+.p-datatable .p-datatable-tbody > tr > td .p-datatable-row-editor-save:disabled,
+.p-datatable .p-datatable-tbody > tr > td .p-row-toggler:disabled {
+    color: hsla(0, 0%, 100%, .3);
 }

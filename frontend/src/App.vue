@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
 
 <script>
 export default {
@@ -13,9 +13,16 @@ export default {
 
 <style>
 @import 'primeicons/primeicons.css';
+@import './assets/base.css';
+/* Brand color are already imported into the following files and are available using CSS variables
+ * and PrimeVue\'s $dt utility. Example usage:
+ * 1) With CSS variables: var(--p-maroon-500);
+ * 2) With JS using PrimeVue\'s $dt utility: $dt('maroon-500');
+ */
+@import './assets/css/root-design-tokens.css';
 @import './assets/css/primevue-vt-theme.css';
 @import './assets/css/application-theme.css';
-@import './assets/css/root-design-tokens.css';
+@import './assets/css/datatables.css';
 
 textarea {
   min-height: 250px;

@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 1.7.2_271_1843fbb_2025-03-28_13:42:45
+// @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
 <script>
 import PageTitleManager from "@/composables/PageTitleManager";
 import SAITForm from "@/components/SAITForm.vue";
@@ -65,8 +65,11 @@ export default {
     </div>
   </div>
   <div class="row">
-    <div class="col">
-      <PVButton label="Check If Theme Preset Works" />
+    <div class="col-6">
+      <PVButton class="btn btn-primary" label="Primary color" />
+    </div>
+    <div class="col-6">
+      <PVButton severity="secondary" label="Secondary color" />
     </div>
   </div>
   <div class="row">

@@ -1,0 +1,289 @@
+/**
+ * @file brand-colors.css
+ * @description This file contains the CSS variables for the brand colors used in the project.
+ * The colors are defined using CSS custom properties (variables) for easy reuse throughout the stylesheets.
+ * The colors are based on the Virginia Tech color palette, however the names have been changed to be meet the PrimeVue
+ * theming naming conventions.
+ */
+:root {
+    --p-maroon-50: #F3E8EC;
+    --p-maroon-100: #E7D2D9;
+    --p-maroon-150: #DABBC6;
+    --p-maroon-200: #CFA5B3;
+    --p-maroon-250: #C28FA0;
+    --p-maroon-300: #B6798D;
+    --p-maroon-350: #AB637A;
+    --p-maroon-400: #9E4C67;
+    --p-maroon-450: #923654;
+    --p-maroon-500: #861F41;
+    --p-maroon-550: #791C3B;
+    --p-maroon-600: #6B1934;
+    --p-maroon-650: #5E162E;
+    --p-maroon-700: #501327;
+    --p-maroon-750: #431021;
+    --p-maroon-800: #360C1A;
+    --p-maroon-850: #280913;
+    --p-maroon-900: #1B060D;
+    --p-maroon-950: #0D0306;
+
+    --p-burntOrange-500: #E5751F;
+    --p-burntOrange-550: #CD6921;
+    --p-burntOrange-600: #B65E1E;
+    --p-burntOrange-650: #A0521A;
+    --p-burntOrange-700: #894616;
+    --p-burntOrange-750: #723B13;
+    --p-burntOrange-800: #5B2F0F;
+    --p-burntOrange-850: #44230B;
+    --p-burntOrange-900: #2E1707;
+    --p-burntOrange-950: #170C04;
+
+    --p-hokieStone-50: #F1F1F2;
+    --p-hokieStone-100: #E3E4E5;
+    --p-hokieStone-150: #D5D6D7;
+    --p-hokieStone-200: #C8C9CA;
+    --p-hokieStone-250: #BABBBD;
+    --p-hokieStone-300: #ACAEB0;
+    --p-hokieStone-350: #9FA1A3;
+    --p-hokieStone-400: #919395;
+    --p-hokieStone-450: #838688;
+    --p-hokieStone-500: #75787b;
+    --p-hokieStone-550: #696C6F;
+    --p-hokieStone-600: #5E6062;
+    --p-hokieStone-650: #525456;
+    --p-hokieStone-700: #46484A;
+    --p-hokieStone-750: #3B3C3E;
+    --p-hokieStone-800: #2F3031;
+    --p-hokieStone-850: #232425;
+    --p-hokieStone-900: #171819;
+    --p-hokieStone-950: #0C0C0C;
+
+    --p-white-500: #FFFFFF;
+    --p-white-550: #E6E6E6;
+    --p-white-600: #CCCCCC;
+    --p-white-650: #B3B3B3;
+    --p-white-700: #999999;
+    --p-white-750: #808080;
+    --p-white-800: #666666;
+    --p-white-850: #4C4C4C;
+    --p-white-900: #333333;
+    --p-white-950: #191919;
+
+    --p-purple-50: #EFE9EF;
+    --p-purple-100: #E0D4E1;
+    --p-purple-150: #D0BDD1;
+    --p-purple-200: #C1A8C2;
+    --p-purple-250: #B192B3;
+    --p-purple-300: #A27DA4;
+    --p-purple-350: #936895;
+    --p-purple-400: #835185;
+    --p-purple-450: #743C76;
+    --p-purple-500: #642667;
+    --p-purple-550: #5A225D;
+    --p-purple-600: #501E52;
+    --p-purple-650: #461B48;
+    --p-purple-700: #3C173E;
+    --p-purple-750: #321334;
+    --p-purple-800: #280F29;
+    --p-purple-850: #1E0B1F;
+    --p-purple-900: #140815;
+    --p-purple-950: #0A040A;
+
+    --p-pink-50: #FAE6EE;
+    --p-pink-100: #F5CCDE;
+    --p-pink-150: #F0B3CD;
+    --p-pink-200: #EB99BC;
+    --p-pink-250: #E780AC;
+    --p-pink-300: #E2669B;
+    --p-pink-350: #DD4D8A;
+    --p-pink-400: #D83379;
+    --p-pink-450: #D31A69;
+    --p-pink-500: #CE0058;
+    --p-pink-550: #B9004F;
+    --p-pink-600: #A50046;
+    --p-pink-650: #90003E;
+    --p-pink-700: #7C0035;
+    --p-pink-750: #67002C;
+    --p-pink-800: #520023;
+    --p-pink-850: #3E001A;
+    --p-pink-900: #290012;
+    --p-pink-950: #150009;
+
+    --p-yellow-50: #FEFDEC;
+    --p-yellow-100: #FDFBDA;
+    --p-yellow-150: #FDF9C8;
+    --p-yellow-200: #FCF7B6;
+    --p-yellow-250: #FBF4A3;
+    --p-yellow-300: #FAF291;
+    --p-yellow-350: #F9F07F;
+    --p-yellow-400: #F9EE6D;
+    --p-yellow-450: #F8EC5B;
+    --p-yellow-500: #F7EA48;
+    --p-yellow-550: #DED341;
+    --p-yellow-600: #C6BB3A;
+    --p-yellow-650: #ADA432;
+    --p-yellow-700: #948C2B;
+    --p-yellow-750: #7C7524;
+    --p-yellow-800: #635E1D;
+    --p-yellow-850: #4A4616;
+    --p-yellow-900: #312F0E;
+    --p-yellow-950: #191707;
+
+    --p-teal-50: #EDF3F4;
+    --p-teal-100: #DCE7E9;
+    --p-teal-150: #CADADD;
+    --p-teal-200: #B9CED3;
+    --p-teal-250: #A7C2C7;
+    --p-teal-300: #96B6BC;
+    --p-teal-350: #85AAB2;
+    --p-teal-400: #739DA6;
+    --p-teal-450: #62919B;
+    --p-teal-500: #508590;
+    --p-teal-550: #487882;
+    --p-teal-600: #406A73;
+    --p-teal-650: #385D65;
+    --p-teal-700: #305056;
+    --p-teal-750: #284348;
+    --p-teal-800: #20353A;
+    --p-teal-850: #18282B;
+    --p-teal-900: #101B1D;
+    --p-teal-950: #080D0E;
+
+    --p-turquoise-50: #E9FBF9;
+    --p-turquoise-100: #D5F7F3;
+    --p-turquoise-150: #BFF2ED;
+    --p-turquoise-200: #ABEEE7;
+    --p-turquoise-250: #95EAE1;
+    --p-turquoise-300: #80E6DC;
+    --p-turquoise-350: #6CE2D6;
+    --p-turquoise-400: #56DDD0;
+    --p-turquoise-450: #42D9CA;
+    --p-turquoise-500: #2CD5C4;
+    --p-turquoise-550: #28C0B0;
+    --p-turquoise-600: #23AA9D;
+    --p-turquoise-650: #1F9589;
+    --p-turquoise-700: #1A8076;
+    --p-turquoise-750: #166B62;
+    --p-turquoise-800: #12554E;
+    --p-turquoise-850: #0D403B;
+    --p-turquoise-900: #092B27;
+    --p-turquoise-950: #041514;
+
+    --p-grey-50: #FBFAFA;
+    --p-grey-100: #F7F6F5;
+    --p-grey-150: #F3F1EF;
+    --p-grey-200: #EFEDEA;
+    --p-grey-250: #EBE8E5;
+    --p-grey-300: #E7E4E0;
+    --p-grey-350: #E3E0DB;
+    --p-grey-400: #DFDBD5;
+    --p-grey-450: #DBD7D0;
+    --p-grey-500: #D7D2CB;
+    --p-grey-550: #C2BDB7;
+    --p-grey-600: #ACA8A2;
+    --p-grey-650: #97938E;
+    --p-grey-700: #817E7A;
+    --p-grey-750: #6C6966;
+    --p-grey-800: #565451;
+    --p-grey-850: #403F3D;
+    --p-grey-900: #2B2A29;
+    --p-grey-950: #151514;
+
+    --p-smoke-50: #FAF9FA;
+    --p-smoke-150: #F2F0F2;
+    --p-smoke-500: #E5E1E6;
+    --p-smoke-550: #CECBCF;
+    --p-smoke-600: #B7B4B8;
+    --p-smoke-650: #A09EA1;
+    --p-smoke-700: #89878A;
+    --p-smoke-750: #737173;
+    --p-smoke-800: #5C5A5C;
+    --p-smoke-850: #454345;
+    --p-smoke-900: #2E2D2E;
+    --p-smoke-950: #171617;
+
+    --p-impactOrange-50: #FAEDE6;
+    --p-impactOrange-100: #F4DCCC;
+    --p-impactOrange-150: #EFCAB3;
+    --p-impactOrange-200: #EAB999;
+    --p-impactOrange-250: #E5A780;
+    --p-impactOrange-300: #DF9566;
+    --p-impactOrange-350: #DA844D;
+    --p-impactOrange-400: #D57233;
+    --p-impactOrange-450: #CF611A;
+    --p-impactOrange-500: #CA4F00;
+    --p-impactOrange-550: #B64700;
+    --p-impactOrange-600: #A23F00;
+    --p-impactOrange-650: #8D3700;
+    --p-impactOrange-700: #792F00;
+    --p-impactOrange-750: #652800;
+    --p-impactOrange-800: #512000;
+    --p-impactOrange-850: #3D1800;
+    --p-impactOrange-900: #281000;
+    --p-impactOrange-950: #140800;
+
+    /** To match PrimeVue v4 theming conventions */
+    --p-primary-50: var(--p-impactOrange-50);
+    --p-primary-100: var(--p-impactOrange-100);
+    --p-primary-150: var(--p-impactOrange-150);
+    --p-primary-200: var(--p-impactOrange-200);
+    --p-primary-250: var(--p-impactOrange-250);
+    --p-primary-300: var(--p-impactOrange-300);
+    --p-primary-350: var(--p-impactOrange-350);
+    --p-primary-400: var(--p-impactOrange-400);
+    --p-primary-450: var(--p-impactOrange-450);
+    --p-primary-500: var(--p-impactOrange-500);
+    --p-primary-550: var(--p-impactOrange-550);
+    --p-primary-600: var(--p-impactOrange-600);
+    --p-primary-650: var(--p-impactOrange-650);
+    --p-primary-700: var(--p-impactOrange-700);
+    --p-primary-750: var(--p-impactOrange-750);
+    --p-primary-800: var(--p-impactOrange-800);
+    --p-primary-850: var(--p-impactOrange-850);
+    --p-primary-900: var(--p-impactOrange-900);
+    --p-primary-950: var(--p-impactOrange-950);
+
+    --p-secondary-50: var(--p-maroon-50);
+    --p-secondary-100: var(--p-maroon-100);
+    --p-secondary-150: var(--p-maroon-150);
+    --p-secondary-200: var(--p-maroon-200);
+    --p-secondary-250: var(--p-maroon-250);
+    --p-secondary-300: var(--p-maroon-300);
+    --p-secondary-350: var(--p-maroon-350);
+    --p-secondary-400: var(--p-maroon-400);
+    --p-secondary-450: var(--p-maroon-450);
+    --p-secondary-500: var(--p-maroon-500);
+    --p-secondary-550: var(--p-maroon-550);
+    --p-secondary-600: var(--p-maroon-600);
+    --p-secondary-650: var(--p-maroon-650);
+    --p-secondary-700: var(--p-maroon-700);
+    --p-secondary-750: var(--p-maroon-750);
+    --p-secondary-800: var(--p-maroon-800);
+    --p-secondary-850: var(--p-maroon-850);
+    --p-secondary-900: var(--p-maroon-900);
+    --p-secondary-950: var(--p-maroon-950);
+
+    --p-surface-0: #ffffff;
+    --p-surface-50: #fafafa;
+    --p-surface-100: #f4f4f5;
+    --p-surface-200: #e4e4e7;
+    --p-surface-300: #d4d4d8;
+    --p-surface-400: #a1a1aa;
+    --p-surface-500: #71717a;
+    --p-surface-600: #52525b;
+    --p-surface-700: #3f3f46;
+    --p-surface-800: #27272a;
+    --p-surface-900: #18181b;
+    --p-surface-950: #09090b;
+
+    /* Comes from older version*/
+    --hr-color: #000000;
+    --hr-thickness: 1px;
+    --border-white: #fff;
+    --vt-white: #fff;
+    --primary: #CA4F00;
+    --secondary: #861F41;
+
+    /* Additional ones just in case */
+    --p-vt-primary: var(--p-impactOrange-500);
+    --p-vt-secondary: var(--p-maroon-500);
+}

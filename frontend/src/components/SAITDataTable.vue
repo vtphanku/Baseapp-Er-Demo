@@ -1,4 +1,4 @@
-// Provides the blank component view. // @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// Provides the blank component view. // @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
@@ -65,7 +65,8 @@ export default {
         name: { value: null, matchMode: FilterMatchMode.STARTS_WITH },
         email: { value: null, matchMode: FilterMatchMode.CONTAINS },
         status: { value: null, matchMode: FilterMatchMode.EQUALS }
-      }
+      },
+      selectedUser: null,
     }
   },
 
@@ -151,9 +152,13 @@ export default {
     <DataTable
       :value="users"
       v-model:filters="filters"
+      v-model:selection="selectedUser"
       :paginator="true"
       data-key="id"
+      selection-mode="single"
+
       :rows="10"
+      :row-hover="true"
       :rowsPerPageOptions="[5, 10, 20]"
     >
       <template #header>

@@ -1,5 +1,5 @@
 // Main JS file for the front end.
-// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
 
 import Introduction from '@/composables/Introduction'
 import { createApp } from 'vue'
@@ -20,6 +20,13 @@ const MainApp = createApp(App)
 MainApp.use(PrimeVue, {
   theme: {
     preset: SAIT_VT_Preset,
+      options: {
+        cssLayer: {
+            name: 'primevue',
+            darkModeSelector: 'system',
+            order: 'primevue, app-styles'
+        }
+      }
   }
 })
 MainApp.use(router)
