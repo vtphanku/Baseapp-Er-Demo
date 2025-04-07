@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
+// @version 2.0.0_278_862a435_2025-04-07_15:12:32
 
 <script>
 export default {
@@ -13,7 +13,7 @@ export default {
 
 <style>
 @import 'primeicons/primeicons.css';
-@import './assets/base.css';
+@import './assets/css/base.css';
 /* Brand color are already imported into the following files and are available using CSS variables
  * and PrimeVue\'s $dt utility. Example usage:
  * 1) With CSS variables: var(--p-maroon-500);
