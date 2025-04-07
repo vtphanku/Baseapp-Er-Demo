@@ -1,5 +1,5 @@
 // Main JS file for the front end.
-// @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
+// @version 2.0.0_277_2aee0a9_2025-04-07_15:11:53
 
 import Introduction from '@/composables/Introduction'
 import { createApp } from 'vue'
@@ -25,7 +25,8 @@ MainApp.use(PrimeVue, {
             name: 'primevue',
             darkModeSelector: 'system',
             order: 'primevue, app-styles'
-        }
+        },
+        darkModeSelector: false || 'none',
       }
   }
 })
