@@ -485,7 +485,7 @@ textarea.p-invalid,
 .p-button-secondary:not(.p-disabled):not(.p-highlight):hover  {
     background-color: var(--vt-white);
     color: var(--secondary);
-    border-color: var(--vt-white);
+    border-color: var(--secondary);
 }
 /* Secondary button background */
 .p-button-secondary:not(.p-disabled):not(.p-highlight):active {

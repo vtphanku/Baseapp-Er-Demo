@@ -15,6 +15,9 @@
     width: 14px;
     height: 14px;
 }
+.p-checkbox-checked .p-checkbox-icon {
+    color: var(--vt-white);
+}
 
 .p-selectbutton  {
     color: var(--vt-white);
@@ -27,7 +30,7 @@
     border: none;
 }
 .p-selectbutton .p-togglebutton:focus-within {
-    outline: 2px dashed var(--p-impactOrange-950);
+    outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 4px;
 }
 @media (prefers-color-scheme: dark) {
@@ -38,8 +41,8 @@
 }
 .p-selectbutton .p-togglebutton:not(.p-disabled):not(.p-togglebutton-checked):hover {
     background: var(--vt-white);
-    border-color: #ffffff;
-    color: var(--primary);
+    border-color:  var(--primary);
+    color: var(--text-color);
 }
 .p-selectbutton .p-togglebutton:not(.p-disabled):not(.p-togglebutton-checked):focus {
     background: var(--vt-white);
@@ -316,10 +319,18 @@
     border: none!important;
     padding: 0.5rem .75rem;
 }
-.p-card-content .p-inputtext,
+/* Show outline over the inputtext when it is not disabled and has focus */
+.p-inputtext:not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-impactOrange-9s);
+    outline-offset: 3px;
+}
+.p-card-content .p-inputtext {
+    outline: 1px solid var(--vt-white);
+    outline-offset: 3px;
+}
 .p-card-content .p-inputtext:focus,
 .p-card-content .p-inputtext:focus-within {
-    outline-color: var(--vt-white)!important;
+    outline: 2px dashed var(--vt-white);
     outline-offset: 3px;
 }
 
@@ -356,13 +367,13 @@ input[type="radio"]:checked + .p-radiobutton-box {
 
 /* Show outline over the dropdown when it is not disabled and has focus */
 .p-dropdown:not(.p-disabled):focus-within {
-    outline: 2px dashed var(--p-impactOrange-950);
+    outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 3px;
 }
 
 /* Show outline over the textarea when it is not disabled and has focus */
 .p-textarea:not(.p-disabled):focus-within {
-    outline: 2px dashed var(--p-impactOrange-950);
+    outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 3px;
 }
 /* Move label off a little bit in textarea */
@@ -388,15 +399,9 @@ input[type="radio"]:checked + .p-radiobutton-box {
     line-height: 2;
 }
 
-/* Show outline over the inputtext when it is not disabled and has focus */
-.p-inputtext:not(.p-disabled):focus-within {
-    outline: 2px dashed var(--p-impactOrange-950);
-    outline-offset: 3px;
-}
-
 /* Show outline over a button when it has focus */
 button:focus {
-    outline: 2px dashed var(--p-impactOrange-950);
+    outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 3px;
 }
 
@@ -429,7 +434,7 @@ button:focus {
     --p-inputtext-disabled-background: #20262e;
     --p-inputtext-disabled-color: var(--vt-white);
     --p-inputtext-focus-border-color: var(--vt-white);
-    --p-inputtext-focus-ring-color: var(--p-impactOrange-950);
+    --p-inputtext-focus-ring-color: var(--vt-impactOrange-9s);
     --p-inputtext-focus-ring-offset: 3px;
     --p-inputtext-focus-ring-shadow: none;
     --p-inputtext-focus-ring-style: dashed;
@@ -469,6 +474,11 @@ button:focus {
 .p-floatlabel:has(textarea.p-filled) label,
 .p-floatlabel:has(.p-inputwrapper-filled) label {
     color: #000000!important;
+}
+.p-card-content .p-floatlabel:has(input.p-filled) label,
+.p-card-content .p-floatlabel:has(textarea.p-filled) label,
+.p-card-content .p-floatlabel:has(.p-inputwrapper-filled) label {
+    color: var(--vt-white)!important;
 }
 /* Inside of class field where there is a floatlabel and input or other element*/
 .field .p-floatlabel:first-child {

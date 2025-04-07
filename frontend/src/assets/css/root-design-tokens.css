@@ -172,7 +172,7 @@
     /*--p-button-warn-hover-background:;*//*button.warn.hover.background,--p-button-warn-hover-background,Warn hover background of root*/
     /*--p-button-warn-hover-border-color:;*//*button.warn.hover.border.color,--p-button-warn-hover-border-color,Warn hover border color of root*/
     /*--p-button-warn-hover-color:;*//*button.warn.hover.color,--p-button-warn-hover-color,Warn hover color of root*/
-    --p-card-background:#2a323d;/*card.background,--p-card-background,Background of root*/
+    --p-card-background:var(--card-bg);/*card.background,--p-card-background,Background of root*/
     --p-card-body-gap:1rem;/*card.body.gap,--p-card-body-gap,Gap of body*/
     --p-card-body-padding: 1.5rem;/*card.body.padding,--p-card-body-padding,Padding of body*/
     --p-card-border-radius:4px;/*card.border.radius,--p-card-border-radius,Border radius of root*/
@@ -185,22 +185,22 @@
     --p-checkbox-background:#20262e;/*checkbox.background,--p-checkbox-background,Background of root*/
     --p-checkbox-border-color:#3f4b5b;/*checkbox.border.color,--p-checkbox-border-color,Border color of root*/
     --p-checkbox-border-radius:4px;/*checkbox.border.radius,--p-checkbox-border-radius,Border radius of root*/
-    --p-checkbox-checked-background:#8dd0ff;/*checkbox.checked.background,--p-checkbox-checked-background,Checked background of root*/
-    --p-checkbox-checked-border-color:#8dd0ff;/*checkbox.checked.border.color,--p-checkbox-checked-border-color,Checked border color of root*/
+    --p-checkbox-checked-background:var(--primary);/*checkbox.checked.background,--p-checkbox-checked-background,Checked background of root*/
+    --p-checkbox-checked-border-color:var(--primary);/*checkbox.checked.border.color,--p-checkbox-checked-border-color,Checked border color of root*/
     /*--p-checkbox-checked-disabled-border-color:;*//*checkbox.checked.disabled.border.color,--p-checkbox-checked-disabled-border-color,Checked disabled border color of root*/
-    --p-checkbox-checked-focus-border-color:#8dd0ff;/*checkbox.checked.focus.border.color,--p-checkbox-checked-focus-border-color,Checked focus border color of root*/
-    --p-checkbox-checked-hover-background:#1dadff;/*checkbox.checked.hover.background,--p-checkbox-checked-hover-background,Checked hover background of root*/
-    --p-checkbox-checked-hover-border-color:#1dadff;/*checkbox.checked.hover.border.color,--p-checkbox-checked-hover-border-color,Checked hover border color of root*/
+    --p-checkbox-checked-focus-border-color:var(--vt-impactOrange-3t);/*checkbox.checked.focus.border.color,--p-checkbox-checked-focus-border-color,Checked focus border color of root*/
+    --p-checkbox-checked-hover-background:var(--vt-impactOrange-3t);/*checkbox.checked.hover.background,--p-checkbox-checked-hover-background,Checked hover background of root*/
+    --p-checkbox-checked-hover-border-color:var(--vt-impactOrange-3t);/*checkbox.checked.hover.border.color,--p-checkbox-checked-hover-border-color,Checked hover border color of root*/
     /*--p-checkbox-disabled-background:;*//*checkbox.disabled.background,--p-checkbox-disabled-background,Disabled background of root*/
     /*--p-checkbox-filled-background:;*//*checkbox.filled.background,--p-checkbox-filled-background,Filled background of root*/
-    /*--p-checkbox-focus-border-color:;*//*checkbox.focus.border.color,--p-checkbox-focus-border-color,Focus border color of root*/
+    --p-checkbox-focus-border-color:var(--primary);/*checkbox.focus.border.color,--p-checkbox-focus-border-color,Focus border color of root*/
     /*--p-checkbox-focus-ring-color:;*//*checkbox.focus.ring.color,--p-checkbox-focus-ring-color,Focus ring color of root*/
     /*--p-checkbox-focus-ring-offset:;*//*checkbox.focus.ring.offset,--p-checkbox-focus-ring-offset,Focus ring offset of root*/
     --p-checkbox-focus-ring-shadow:0 0 0 1px #e3f3fe;/*checkbox.focus.ring.shadow,--p-checkbox-focus-ring-shadow,Focus ring shadow of root*/
-    /*--p-checkbox-focus-ring-style:;*//*checkbox.focus.ring.style,--p-checkbox-focus-ring-style,Focus ring style of root*/
-    /*--p-checkbox-focus-ring-width:;*//*checkbox.focus.ring.width,--p-checkbox-focus-ring-width,Focus ring width of root*/
+    --p-checkbox-focus-ring-style: solid;/*checkbox.focus.ring.style,--p-checkbox-focus-ring-style,Focus ring style of root*/
+    --p-checkbox-focus-ring-width: 1px;/*checkbox.focus.ring.width,--p-checkbox-focus-ring-width,Focus ring width of root*/
     --p-checkbox-height:20px;/*checkbox.height,--p-checkbox-height,Height of root*/
-    /*--p-checkbox-hover-border-color:#1dadff;*//*checkbox.hover.border.color,--p-checkbox-hover-border-color,Hover border color of root*/
+    --p-checkbox-hover-border-color:var(--vt-impactOrange-3t);/*checkbox.hover.border.color,--p-checkbox-hover-border-color,Hover border color of root*/
     --p-checkbox-icon-checked-color:#151515;/*checkbox.icon.checked.color,--p-checkbox-icon-checked-color,Checked color of icon*/
     --p-checkbox-icon-checked-hover-color:#151515;/*checkbox.icon.checked.hover.color,--p-checkbox-icon-checked-hover-color,Checked hover color of icon*/
     --p-checkbox-icon-color:#151515;/*checkbox.icon.color,--p-checkbox-icon-color,Color of icon*/
@@ -856,7 +856,7 @@
     /*--p-textarea-filled-background:;*//*textarea.filled.background,--p-textarea-filled-background,Filled background of root*/
     /*--p-textarea-filled-focus-background:;*//*textarea.filled.focus.background,--p-textarea-filled-focus-background,Filled focus background of root*/
     --p-textarea-focus-border-color:var(--p-textarea-border-color);/*textarea.focus.border.color,--p-textarea-focus-border-color,Focus border color of root*/
-    --p-textarea-focus-ring-color: var(--vt-burntOrangeWeb-9s);/*textarea.focus.ring.color,--p-textarea-focus-ring-color,Focus ring color of root*/
+    --p-textarea-focus-ring-color: var(--vt-impactOrange-9s);/*textarea.focus.ring.color,--p-textarea-focus-ring-color,Focus ring color of root*/
     --p-textarea-focus-ring-offset:3px;/*textarea.focus.ring.offset,--p-textarea-focus-ring-offset,Focus ring offset of root*/
     /*--p-textarea-focus-ring-shadow:;*//*textarea.focus.ring.shadow,--p-textarea-focus-ring-shadow,Focus ring shadow of root*/
     --p-textarea-focus-ring-style: dashed;/*textarea.focus.ring.style,--p-textarea-focus-ring-style,Focus ring style of root*/
@@ -957,9 +957,9 @@
     /*--p-togglebutton-invalid-border-color:;*//*togglebutton.invalid.border.color,--p-togglebutton-invalid-border-color,Invalid border color of root*/
     --p-togglebutton-focus-ring-width:2px;/*togglebutton.focus.ring.width,--p-togglebutton-focus-ring-width,Focus ring width of root*/
     --p-togglebutton-focus-ring-style:dashed;/*togglebutton.focus.ring.style,--p-togglebutton-focus-ring-style,Focus ring style of root*/
-    --p-togglebutton-focus-ring-color:var(--vt-burntOrangeWeb-9s);/*togglebutton.focus.ring.color,--p-togglebutton-focus-ring-color,Focus ring color of root*/
-    --p-togglebutton-focus-ring-offset:3px;/*togglebutton.focus.ring.offset,--p-togglebutton-focus-ring-offset,Focus ring offset of root*/
-    /*--p-togglebutton-focus-ring-shadow:;*//*togglebutton.focus.ring.shadow,--p-togglebutton-focus-ring-shadow,Focus ring shadow of root*/
+    --p-togglebutton-focus-ring-color:var(--vt-impactOrange-9s);/*togglebutton.focus.ring.color,--p-togglebutton-focus-ring-color,Focus ring color of root*/
+    --p-togglebutton-focus-ring-offset:4px;/*togglebutton.focus.ring.offset,--p-togglebutton-focus-ring-offset,Focus ring offset of root*/
+    --p-togglebutton-focus-ring-shadow: 2px 2px var(--vt-impactOrange-4s);/*togglebutton.focus.ring.shadow,--p-togglebutton-focus-ring-shadow,Focus ring shadow of root*/
     --p-togglebutton-transition-duration:.15s;/*togglebutton.transition.duration,--p-togglebutton-transition-duration,Transition duration of root*/
     /*--p-togglebutton-sm-font-size:;*//*togglebutton.sm.font.size,--p-togglebutton-sm-font-size,Sm font size of root*/
     /*--p-togglebutton-sm-padding:;*//*togglebutton.sm.padding,--p-togglebutton-sm-padding,Sm padding of root*/
@@ -970,7 +970,7 @@
     --p-togglebutton-hover-background:var(--vt-white);/*togglebutton.hover.background,--p-togglebutton-hover-background,Hover background of root*/
     --p-togglebutton-border-color:var(--vt-burntOrangeWeb);/*togglebutton.border.color,--p-togglebutton-border-color,Border color of root*/
     --p-togglebutton-color:var(--vt-white);/*togglebutton.color,--p-togglebutton-color,Color of root*/
-    --p-togglebutton-hover-color:var(--vt-burntOrangeWeb);/*togglebutton.hover.color,--p-togglebutton-hover-color,Hover color of root*/
+    --p-togglebutton-hover-color:var(--vt-impactOrange-9s);/*togglebutton.hover.color,--p-togglebutton-hover-color,Hover color of root*/
     --p-togglebutton-checked-color:var(--vt-white);/*togglebutton.checked.color,--p-togglebutton-checked-color,Checked color of root*/
     --p-togglebutton-checked-border-color:var(--vt-burntOrangeWeb);/*togglebutton.checked.border.color,--p-togglebutton-checked-border-color,Checked border color of root*/
     /*--p-togglebutton-icon-disabled-color:;*//*togglebutton.icon.disabled.color,--p-togglebutton-icon-disabled-color,Disabled color of icon*/
