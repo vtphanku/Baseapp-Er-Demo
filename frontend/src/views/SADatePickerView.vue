@@ -1,0 +1,177 @@
+// Provides the SADatePicker View. // @version 2.0.0_283_882b49e_2025-04-11_16:51:15
+
+<script>
+import PageTitleManager from '@/composables/PageTitleManager'
+import Fluid from 'primevue/fluid'
+import SADatePicker from '@/components/new/SADatePicker.vue'
+import SATextarea from 'primevue/textarea'
+import Toast from 'primevue/toast'
+import { toastError } from '@/composables/ToastHandlers.js'
+
+export default {
+  // Name of the component.
+  name: 'SADatePickerView',
+
+  /** Setup **/
+  setup() {},
+
+  /** Created **/
+  created() {
+    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.toastError = toastError.bind(this)
+  },
+
+  /** Mounted **/
+  async mounted() {},
+
+  /** Data **/
+  data() {
+    return {
+      pageTitle: 'SA Date Picker View',
+      selectedButton: '',
+      code: '',
+      selectedButtonType: 'button',
+      selectedSeverity: 'primary',
+      selectedFullWidth: false,
+      selectedOnDarkBackground: false
+    }
+  },
+
+  /* Props */
+  props: {},
+
+  /* Emits */
+  emits: [],
+
+  /* Directives */
+  directives: {},
+
+  /* Components */
+  components: {
+    Toast,
+    Fluid,
+    SADatePicker,
+    SATextarea
+  },
+
+  /* Methods */
+  methods: {
+    /** @inheritDoc **/
+    toastError,
+    /**
+     * Generates the code for the button component to display in the textarea.
+     * @returns {void}
+     */
+    codeBuilder() {
+      // noinspection VueMissingComponentImportInspection
+      this.code = `<SADatePicker `
+      this.code += `\n type="${this.selectedButtonType}"`
+      this.code += `\n severity="${this.selectedSeverity}"`
+      this.code += `\n :fullWidth="true"`
+      this.code += `\n :onDarkBackground="${this.selectedOnDarkBackground}"`
+      this.code += `\n :onClick="console.log('Button clicked!')"`
+      this.code += `\n />`
+    },
+    /**
+     * Handles the click event for the primary button.
+     * @returns {void}
+     */
+    handlePrimaryClick(isDark) {
+      this.selectedOnDarkBackground = isDark
+      this.selectedSeverity = 'primary'
+      this.codeBuilder()
+    },
+    /**
+     * Handles the click event for the secondary button.
+     * @returns {void}
+     */
+    handleSecondaryClick(isDark) {
+      this.selectedOnDarkBackground = isDark
+      this.selectedSeverity = 'secondary'
+      this.codeBuilder()
+    },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError('Please click a button to generate code')
+        return
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          console.log('Code copied to clipboard')
+        })
+        .catch((err) => {
+          console.error('Error copying code: ', err)
+        })
+    }
+  },
+
+  /** Watch **/
+  watch: {}
+}
+</script>
+
+<template>
+  <Fluid>
+    <div class="row">
+      <div class="col-12 mt-2">
+        <h2>PrimeVue Button component</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 white-background p-4">
+        <div class="row">
+          <div class="col-12 col-md-6 col-lg-3">
+            <SADatePicker />
+          </div>
+          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
+            <SADatePicker />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 dark-background p-4">
+        <div class="row">
+          <div class="col-12 col-md-6 col-lg-3">
+            <SADatePicker />
+          </div>
+          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
+            <SADatePicker />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12">
+        <h2>Usage</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <SATextarea v-model="code" label="Preferred name" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <button class="btn btn-secondary" type="button" @click="copyCode">Copy Code</button>
+      </div>
+    </div>
+  </Fluid>
+  <Toast position="top-left" />
+</template>
+
+<!-- Add "scoped" attribute to limit CSS to this component only -->
+<style scoped>
+.white-background {
+  background-color: white;
+}
+
+.dark-background {
+  background-color: var(--card-bg);
+}
+</style>
