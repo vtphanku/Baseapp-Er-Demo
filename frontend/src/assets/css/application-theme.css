@@ -7,10 +7,21 @@
     height: 1rem!important;
 }
 
-.p-datepicker .p-datepicker-header {
+.p-datepicker-calendar .p-datepicker-header {
     border-bottom: 1px solid var(--vt-white);
 }
-
+.p-datepicker-day {
+  color: #ffffffde;
+    background: var(--card-bg);
+}
+.p-datepicker-day:hover {
+    color: var(--vt-white);
+    background: #ffffff0a;
+}
+.p-datepicker-day-selected {
+    background: var(--p-datepicker-date-selected-background);
+    color: var(--p-datepicker-date-selected-color);
+}
 .p-checkbox .p-checkbox-box .p-checkbox-icon.p-icon {
     width: 14px;
     height: 14px;

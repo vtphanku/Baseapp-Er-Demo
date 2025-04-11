@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// @version 2.0.0_281_2206714_2025-04-11_16:00:43
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -15,9 +15,14 @@ const ServerError = () => Promise.resolve(import('../views/system/ServerError.vu
 const FileUploadExample = () => Promise.resolve(import('../views/FileUploadExample.vue'))
 const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
+const componentRoutes = [
+    {path: '/SAButton', name: 'SAButton', component: () => import('../views/SAButtonView.vue')},
+];
+
 const router = createRouter({
     history: createWebHashHistory(import.meta.env.BASE_URL),
     routes: [
+        ...componentRoutes,
         {path: '/', name: 'Home', component: MainView},
         {path: '/ManageUsers', name: 'ManageUsers', component: ManageUsers},
         {path: '/ManageUserGroups', name: 'ManageUserGroups', component: ManageUserGroups},

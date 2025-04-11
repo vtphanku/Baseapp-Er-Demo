@@ -129,7 +129,7 @@
     /*--p-button-success-border-color:;*//*button.success.border.color,--p-button-success-border-color,Success border color of root*/
     /*--p-button-success-color:;*//*button.success.color,--p-button-success-color,Success color of root*/
     /*--p-button-success-focus-ring-color:;*//*button.success.focus.ring.color,--p-button-success-focus-ring-color,Success focus ring color of root*/
-    /*--p-button-success-focus-ring-shadow:;*//*button.success.focus.ring.shadow,--p-button-success-focus-ring-shadow,Success focus ring shadow of root*/
+    --p-button-success-focus-ring-shadow:rgba(207, 98, 38, 0.5) 0px 0px 0px 0px;/*button.success.focus.ring.shadow,--p-button-success-focus-ring-shadow,Success focus ring shadow of root*/
     /*--p-button-success-hover-background:;*//*button.success.hover.background,--p-button-success-hover-background,Success hover background of root*/
     /*--p-button-success-hover-border-color:;*//*button.success.hover.border.color,--p-button-success-hover-border-color,Success hover border color of root*/
     /*--p-button-success-hover-color:;*//*button.success.hover.color,--p-button-success-hover-color,Success hover color of root*/
@@ -344,13 +344,13 @@
     /*--p-datepicker-date-focus-ring-style:;*//*datepicker.date.focus.ring.style,--p-datepicker-date-focus-ring-style,Focus ring style of date*/
     /*--p-datepicker-date-focus-ring-width:;*//*datepicker.date.focus.ring.width,--p-datepicker-date-focus-ring-width,Focus ring width of date*/
     /*--p-datepicker-date-height:;*//*datepicker.date.height,--p-datepicker-date-height,Height of date*/
-    /*--p-datepicker-date-hover-background:;*//*datepicker.date.hover.background,--p-datepicker-date-hover-background,Hover background of date*/
+    --p-datepicker-date-hover-background:#ffffff0a;/*datepicker.date.hover.background,--p-datepicker-date-hover-background,Hover background of date*/
     /*--p-datepicker-date-hover-color:;*//*datepicker.date.hover.color,--p-datepicker-date-hover-color,Hover color of date*/
     --p-datepicker-date-padding:1rem;/*datepicker.date.padding,--p-datepicker-date-padding,Padding of date*/
     /*--p-datepicker-date-range-selected-background:;*//*datepicker.date.range.selected.background,--p-datepicker-date-range-selected-background,Range selected background of date*/
     /*--p-datepicker-date-range-selected-color:;*//*datepicker.date.range.selected.color,--p-datepicker-date-range-selected-color,Range selected color of date*/
     --p-datepicker-date-selected-background:#8dd0ff;/*datepicker.date.selected.background,--p-datepicker-date-selected-background,Selected background of date*/
-    --p-datepicker-date-selected-color:#8dd0ff;/*datepicker.date.selected.color,--p-datepicker-date-selected-color,Selected color of date*/
+    --p-datepicker-date-selected-color:var(--vt-impactOrange-9s);/*datepicker.date.selected.color,--p-datepicker-date-selected-color,Selected color of date*/
     /*--p-datepicker-date-width:;*//*datepicker.date.width,--p-datepicker-date-width,Width of date*/
     --p-datepicker-day-view-margin: 0;/*datepicker.day.view.margin,--p-datepicker-day-view-margin,Margin of day view*/
     /*--p-datepicker-dropdown-active-background:;*//*datepicker.dropdown.active.background,--p-datepicker-dropdown-active-background,Active background of dropdown*/
@@ -388,12 +388,12 @@
     --p-datepicker-panel-padding:0;/*datepicker.panel.padding,--p-datepicker-panel-padding,Padding of panel*/
     /*--p-datepicker-panel-shadow:;*//*datepicker.panel.shadow,--p-datepicker-panel-shadow,Shadow of panel*/
     /*--p-datepicker-select-month-border-radius:;*//*datepicker.select.month.border.radius,--p-datepicker-select-month-border-radius,Border radius of select month*/
-    /*--p-datepicker-select-month-color:;*//*datepicker.select.month.color,--p-datepicker-select-month-color,Color of select month*/
+    --p-datepicker-select-month-color:ffffffde;/*datepicker.select.month.color,--p-datepicker-select-month-color,Color of select month*/
     /*--p-datepicker-select-month-hover-background:;*//*datepicker.select.month.hover.background,--p-datepicker-select-month-hover-background,Hover background of select month*/
     /*--p-datepicker-select-month-hover-color:;*//*datepicker.select.month.hover.color,--p-datepicker-select-month-hover-color,Hover color of select month*/
     /*--p-datepicker-select-month-padding:;*//*datepicker.select.month.padding,--p-datepicker-select-month-padding,Padding of select month*/
     /*--p-datepicker-select-year-border-radius:;*//*datepicker.select.year.border.radius,--p-datepicker-select-year-border-radius,Border radius of select year*/
-    /*--p-datepicker-select-year-color:;*//*datepicker.select.year.color,--p-datepicker-select-year-color,Color of select year*/
+    --p-datepicker-select-year-color: #ffffffde;/*datepicker.select.year.color,--p-datepicker-select-year-color,Color of select year*/
     /*--p-datepicker-select-year-hover-background:;*//*datepicker.select.year.hover.background,--p-datepicker-select-year-hover-background,Hover background of select year*/
     /*--p-datepicker-select-year-hover-color:;*//*datepicker.select.year.hover.color,--p-datepicker-select-year-hover-color,Hover color of select year*/
     /*--p-datepicker-select-year-padding:;*//*datepicker.select.year.padding,--p-datepicker-select-year-padding,Padding of select year*/
@@ -403,10 +403,10 @@
     /*--p-datepicker-time-picker-padding:;*//*datepicker.time.picker.padding,--p-datepicker-time-picker-padding,Padding of time picker*/
     --p-datepicker-title-font-weight:600;/*datepicker.title.font.weight,--p-datepicker-title-font-weight,Font weight of title*/
     --p-datepicker-title-gap:1rem;/*datepicker.title.gap,--p-datepicker-title-gap,Gap of title*/
-    /*--p-datepicker-today-background:;*//*datepicker.today.background,--p-datepicker-today-background,Background of today*/
+    --p-datepicker-today-background:var(--card-bg);/*datepicker.today.background,--p-datepicker-today-background,Background of today*/
     --p-datepicker-today-color:#8dd0ff;/*datepicker.today.color,--p-datepicker-today-color,Color of today*/
     --p-datepicker-transition-duration: box-shadow .15s;/*datepicker.transition.duration,--p-datepicker-transition-duration,Transition duration of root*/
-    /*--p-datepicker-week-day-color:;*//*datepicker.week.day.color,--p-datepicker-week-day-color,Color of week day*/
+    --p-datepicker-week-day-color:#ffffffde;/*datepicker.week.day.color,--p-datepicker-week-day-color,Color of week day*/
     /*--p-datepicker-week-day-font-weight:;*//*datepicker.week.day.font.weight,--p-datepicker-week-day-font-weight,Font weight of week day*/
     --p-datepicker-week-day-padding:0.5rem;/*datepicker.week.day.padding,--p-datepicker-week-day-padding,Padding of week day*/
     --p-datepicker-year-border-radius:4px;/*datepicker.year.border.radius,--p-datepicker-year-border-radius,Border radius of year*/
@@ -769,7 +769,7 @@
     /*--p-radiobutton-focus-border-color:;*//*radiobutton.focus.border.color,--p-radiobutton-focus-border-color,Focus border color of root*/
     /*--p-radiobutton-focus-ring-color:;*//*radiobutton.focus.ring.color,--p-radiobutton-focus-ring-color,Focus ring color of root*/
     /*--p-radiobutton-focus-ring-offset:;*//*radiobutton.focus.ring.offset,--p-radiobutton-focus-ring-offset,Focus ring offset of root*/
-    /*--p-radiobutton-focus-ring-shadow:;*//*radiobutton.focus.ring.shadow,--p-radiobutton-focus-ring-shadow,Focus ring shadow of root*/
+    --p-radiobutton-focus-ring-shadow: none;/*radiobutton.focus.ring.shadow, Focus ring shadow of root*/
     /*--p-radiobutton-focus-ring-style:;*//*radiobutton.focus.ring.style,--p-radiobutton-focus-ring-style,Focus ring style of root*/
     /*--p-radiobutton-focus-ring-width:;*//*radiobutton.focus.ring.width,--p-radiobutton-focus-ring-width,Focus ring width of root*/
     /*--p-radiobutton-height:;*//*radiobutton.height,--p-radiobutton-height,Height of root*/
@@ -804,13 +804,13 @@
     /*--p-select-filled-background:;*//*select.filled.background,--p-select-filled-background,Filled background of root*/
     /*--p-select-filled-focus-background:;*//*select.filled.focus.background,--p-select-filled-focus-background,Filled focus background of root*/
     /*--p-select-filled-hover-background:;*//*select.filled.hover.background,--p-select-filled-hover-background,Filled hover background of root*/
-    /*--p-select-focus-border-color:;*//*select.focus.border.color,--p-select-focus-border-color,Focus border color of root*/
-    /*--p-select-focus-ring-color:;*//*select.focus.ring.color,--p-select-focus-ring-color,Focus ring color of root*/
-    /*--p-select-focus-ring-offset:;*//*select.focus.ring.offset,--p-select-focus-ring-offset,Focus ring offset of root*/
-    /*--p-select-focus-ring-shadow:;*//*select.focus.ring.shadow,--p-select-focus-ring-shadow,Focus ring shadow of root*/
-    /*--p-select-focus-ring-style:;*//*select.focus.ring.style,--p-select-focus-ring-style,Focus ring style of root*/
-    /*--p-select-focus-ring-width:;*//*select.focus.ring.width,--p-select-focus-ring-width,Focus ring width of root*/
-    /*--p-select-hover-border-color:;*//*select.hover.border.color,--p-select-hover-border-color,Hover border color of root*/
+    --p-select-focus-border-color:white;/*select.focus.border.color,--p-select-focus-border-color,Focus border color of root*/
+    --p-select-focus-ring-color:var(--dark);/*!*select.focus.ring.color,--p-select-focus-ring-color,Focus ring color of root*!*/
+    --p-select-focus-ring-offset:3px;/*select.focus.ring.offset,--p-select-focus-ring-offset,Focus ring offset of root*/
+    --p-select-focus-ring-shadow:none;/*select.focus.ring.shadow, Focus ring shadow of root*/
+    --p-select-focus-ring-style:dashed;/*select.focus.ring.style,--p-select-focus-ring-style,Focus ring style of root*/
+    --p-select-focus-ring-width:2px;/*select.focus.ring.width,--p-select-focus-ring-width,Focus ring width of root*/
+    --p-select-hover-border-color:var(--vt-white);/*select.hover.border.color,--p-select-hover-border-color,Hover border color of root*/
     /*--p-select-invalid-border-color:;*//*select.invalid.border.color,--p-select-invalid-border-color,Invalid border color of root*/
     /*--p-select-invalid-placeholder-color:;*//*select.invalid.placeholder.color,--p-select-invalid-placeholder-color,Invalid placeholder color of root*/
     /*--p-select-lg-font-size:;*//*select.lg.font.size,--p-select-lg-font-size,Lg font size of root*/
@@ -858,7 +858,7 @@
     --p-textarea-focus-border-color:var(--p-textarea-border-color);/*textarea.focus.border.color,--p-textarea-focus-border-color,Focus border color of root*/
     --p-textarea-focus-ring-color: var(--vt-impactOrange-9s);/*textarea.focus.ring.color,--p-textarea-focus-ring-color,Focus ring color of root*/
     --p-textarea-focus-ring-offset:3px;/*textarea.focus.ring.offset,--p-textarea-focus-ring-offset,Focus ring offset of root*/
-    /*--p-textarea-focus-ring-shadow:;*//*textarea.focus.ring.shadow,--p-textarea-focus-ring-shadow,Focus ring shadow of root*/
+    --p-textarea-focus-ring-shadow:none;/*textarea.focus.ring.shadow,--p-textarea-focus-ring-shadow,Focus ring shadow of root*/
     --p-textarea-focus-ring-style: dashed;/*textarea.focus.ring.style,--p-textarea-focus-ring-style,Focus ring style of root*/
     --p-textarea-focus-ring-width:2px;/*textarea.focus.ring.width,--p-textarea-focus-ring-width,Focus ring width of root*/
     /*--p-textarea-hover-border-color:;*//*textarea.hover.border.color,--p-textarea-hover-border-color,Hover border color of root*/
@@ -907,8 +907,8 @@
     /*--p-toast-error-close-button-focus-ring-shadow:;*//*toast.error.close.button.focus.ring.shadow,--p-toast-error-close-button-focus-ring-shadow,Close button focus ring shadow of error*/
     /*--p-toast-error-close-button-hover-background:;*//*toast.error.close.button.hover.background,--p-toast-error-close-button-hover-background,Close button hover background of error*/
     --p-toast-error-color: #721c24;/*toast.error.color,--p-toast-error-color,Color of error*/
-    /*--p-toast-error-detail-color:;*//*toast.error.detail.color,--p-toast-error-detail-color,Detail color of error*/
-    /*--p-toast-error-shadow:;*//*toast.error.shadow,--p-toast-error-shadow,Shadow of error*/
+    --p-toast-error-detail-color:#721c24;/*toast.error.detail.color,--p-toast-error-detail-color,Detail color of error*/
+    --p-toast-error-shadow:none;/*toast.error.shadow,--p-toast-error-shadow,Shadow of error*/
     --p-toast-icon-size:2rem;/*toast.icon.size,--p-toast-icon-size,Size of icon*/
     --p-toast-info-background:#cce5ff;/*toast.info.background,--p-toast-info-background,Background of info*/
     --p-toast-info-border-color: #b8daff;/*toast.info.border.color,--p-toast-info-border-color,Border color of info*/

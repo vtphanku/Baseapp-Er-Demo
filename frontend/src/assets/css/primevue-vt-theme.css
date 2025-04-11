@@ -462,10 +462,10 @@ textarea.p-invalid,
     border-color: var(--primary);
 }
 /* Primary button background Hover excluding disabled buttons */
-.btn-secondary:not(.p-disabled):not(.p-highlight):hover  {
+.btn-primary:not(.p-disabled):not(.p-highlight):hover  {
     background-color: var(--vt-white);
     color: var(--primary);
-    border-color: var(--vt-white);
+    border-color: var(--primary);
 }
 /* Primary button background */
 .btn-primary:not(.p-disabled):not(.p-highlight):active {
@@ -476,21 +476,29 @@ textarea.p-invalid,
 }
 
 /* Secondary button background */
+.btn-secondary:not(.p-disabled):not(.p-highlight),
 .p-button-secondary:not(.p-disabled):not(.p-highlight) {
     background-color: var(--secondary);
     color: var(--vt-white);
     border-color: var(--secondary);
 }
 /* Secondary button background Hover excluding disabled buttons */
+.btn-secondary:not(.p-disabled):not(.p-highlight):hover,
 .p-button-secondary:not(.p-disabled):not(.p-highlight):hover  {
     background-color: var(--vt-white);
     color: var(--secondary);
     border-color: var(--secondary);
 }
 /* Secondary button background */
+.btn-secondary:not(.p-disabled):not(.p-highlight):active,
 .p-button-secondary:not(.p-disabled):not(.p-highlight):active {
     background-color: var(--secondary);
     color: var(--vt-white);
     border-color: var(--secondary);
     box-shadow: 0 0 0 0 rgba(152, 65, 94, 0.5);
+}
+
+div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within {
+    outline: 2px dashed var(--vt-impactOrange-9s);
+    outline-offset: 2px;
 }

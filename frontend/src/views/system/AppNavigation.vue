@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// @version 2.0.0_281_2206714_2025-04-11_16:00:43
 
 <template>
   <!-- Menu item with children example -->
@@ -49,6 +49,28 @@
       </li>
       <li class="nav-item">
         <router-link to="/applicationconfigurations" v-on:click="closeNavigation">Application Configurations</router-link>
+      </li>
+    </ul>
+  </li>
+  <li class="nav-item has-submenu">
+    <div class="link-wrapper">
+      <a href="#" class="" tabindex="-1">Components</a>
+      <button tabindex="-1" class="fold-icon" onclick="javascript:foldAction(this);" aria-expanded="false" aria-label="Components" aria-controls="components_submenu">
+        <span class="far fa-times" focusable="false"></span>
+
+        <!-- !!!!!!!!!!!! -->
+        <!-- update "menu item" to be the name of the container link above -->
+        <span class="sr-only">Menu item with children Submenu Toggle</span>
+        <!-- update "menu item" to be the name of the container link above -->
+        <!-- !!!!!!!!!!!! -->
+      </button>
+    </div>
+    <ul class="submenu" id="components_submenu" aria-label="Components Submenu">
+      <li class="nav-item">
+        <router-link to="/SAButton" v-on:click="closeNavigation">Button</router-link>
+      </li>
+      <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
+        <router-link to="/manageusers" v-on:click="closeNavigation">Manage Users</router-link>
       </li>
     </ul>
   </li>
