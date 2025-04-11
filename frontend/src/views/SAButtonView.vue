@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.0.0_281_2206714_2025-04-11_16:00:43
+// Provides the SAButton View. // @version 2.0.0_282_904280b_2025-04-11_16:30:02
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,6 +6,7 @@ import Fluid from 'primevue/fluid'
 import SAButton from '@/components/new/SAButton.vue'
 import SATextarea from 'primevue/textarea'
 import Toast from 'primevue/toast'
+import { toastError } from '@/composables/ToastHandlers.js'
 
 export default {
   // Name of the component.
@@ -17,6 +18,7 @@ export default {
   /** Created **/
   created() {
     this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.toastError = toastError.bind(this)
   },
 
   /** Mounted **/
@@ -54,6 +56,8 @@ export default {
 
   /* Methods */
   methods: {
+    /** @inheritDoc **/
+    toastError,
     /**
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
@@ -92,13 +96,7 @@ export default {
      */
     copyCode() {
       if(!this.code) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'Warning',
-          detail: 'Please click on a button to generate the code.',
-          life: 1000000,
-          sticky: true
-        })
+        this.toastError('Please click a button to generate code')
         return
       }
       navigator.clipboard
@@ -134,7 +132,7 @@ export default {
               :onClick="() => handlePrimaryClick(false)"
             />
           </div>
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
             <SAButton
               text="Secondary color"
               buttonType="button"
@@ -157,7 +155,7 @@ export default {
               :onClick="() => handlePrimaryClick(true)"
             />
           </div>
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
             <SAButton
               text="Secondary color"
               buttonType="button"

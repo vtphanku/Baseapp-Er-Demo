@@ -1,13 +1,23 @@
 // Provides the methods to handle displaying toast messages.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 2.0.0_282_904280b_2025-04-11_16:30:02
 
 /**
  * Handles displaying messages from an error object from a failed service call.
  * @param error The error.
  */
 export function toastError(error) {
+  if(error?.error?.response?.data?.messages === undefined) {
+    // Displaying toaster message.
+    this.$toast.add({
+      severity: 'error',
+      summary: 'Error!',
+      detail: error,
+      life: 3000
+    })
+    return
+  }
   // Displaying the errors to the user via toaster.
-  for (const property in error.error.response.data.messages) {
+  for (const property in error?.error?.response?.data?.messages) {
     this.$toast.add({
       severity: 'error',
       summary: 'Error!',
@@ -15,6 +25,7 @@ export function toastError(error) {
       life: 3000
     })
   }
+
 }
 
 /**
