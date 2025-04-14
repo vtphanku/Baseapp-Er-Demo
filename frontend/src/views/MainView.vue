@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
+// @version 2.0.0_284_9b35322_2025-04-14_15:23:47
 <script>
 import PageTitleManager from "@/composables/PageTitleManager";
 import SAITForm from "@/components/SAITForm.vue";
@@ -85,12 +85,6 @@ export default {
   <div class="row">
     <div class="col-12">
       <SAITForm/>
-    </div>
-  </div>
-  <br>
-  <div class="row">
-    <div class="col-12">
-      <h3>This is an example of a form that uses the NEW Form Component from PrimeVue</h3>
     </div>
   </div>
   <br>

@@ -502,3 +502,48 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within {
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 2px;
 }
+
+/* DatePicker secondary button transparent background */
+.p-datepicker-next-button,
+.p-datepicker-prev-button {
+    background-color: transparent!important;
+    color: var(--vt-white)!important;
+    border-color: transparent!important;
+}
+.p-datepicker-next-button:not(:disabled):hover,
+.p-datepicker-prev-button:not(:disabled):hover {
+    background-color: transparent!important;
+    border-color: transparent!important;
+    color: #ffffffde!important;
+}
+.p-datepicker-day:hover {
+    background: var(--p-datepicker-date-selected-background)!important;
+    color: var(--p-datepicker-date-selected-color)!important;
+}
+/** Set the styles for DatePicker year and month */
+.p-datepicker-select-year, .p-datepicker-select-month {
+    font-weight: 600;
+}
+.p-datepicker-dropdown {
+    height: 3rem;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+.p-datepicker-fluid {
+    align-items: center;
+}
+.p-datepicker .p-inputtext,
+.p-datepicker .p-datepicker-dropdown{
+    outline: 1px solid var(--vt-white);
+    outline-offset: 0;
+}
+.p-datepicker:has(.p-inputtext:not(.p-disabled):focus-within) .p-datepicker-input,
+.p-datepicker:has(.p-inputtext:not(.p-disabled):focus) .p-datepicker-input{
+    outline: 2px dashed var(--vt-white); /* Apply outline to all sides */
+    outline-offset: 0;
+}
+.p-datepicker:has(.p-inputtext:not(.p-disabled):focus-within) .p-datepicker-dropdown,
+.p-datepicker:has(.p-inputtext:not(.p-disabled):focus) .p-datepicker-dropdown{
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 0;
+}

@@ -1,10 +1,11 @@
-// Provides the SADatePicker View. // @version 2.0.0_283_882b49e_2025-04-11_16:51:15
+// Provides the SADatePicker View. // @version 2.0.0_284_9b35322_2025-04-14_15:23:47
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SADatePicker from '@/components/new/SADatePicker.vue'
 import SATextarea from 'primevue/textarea'
+import PVSelect from 'primevue/select';
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 
@@ -19,6 +20,7 @@ export default {
   created() {
     this.pageTitleManager = new PageTitleManager(this.pageTitle)
     this.toastError = toastError.bind(this)
+    this.setMinDate()
   },
 
   /** Mounted **/
@@ -28,11 +30,23 @@ export default {
   data() {
     return {
       pageTitle: 'SA Date Picker View',
-      selectedButton: '',
       code: '',
-      selectedButtonType: 'button',
-      selectedSeverity: 'primary',
-      selectedFullWidth: false,
+      selectedDateFormat: '',
+      dateFormatArray: [
+        "mm/dd/yy", // Default format
+        "dd-mm-yy",
+        "yy/mm/dd",
+        "d M, yy",
+        "DD, MM d, yy",
+        "o", // Day of the year (no leading zeros)
+        "oo", // Day of the year (three digits)
+        "@", // Unix timestamp
+        "!", // Windows ticks
+        "'Today is' DD", // Literal text with long day name
+        "''dd''", // Single quotes around the day
+        "MM/dd/yyyy"
+      ],
+      minDate: new Date(),
       selectedOnDarkBackground: false
     }
   },
@@ -51,7 +65,8 @@ export default {
     Toast,
     Fluid,
     SADatePicker,
-    SATextarea
+    SATextarea,
+    PVSelect
   },
 
   /* Methods */
@@ -65,11 +80,10 @@ export default {
     codeBuilder() {
       // noinspection VueMissingComponentImportInspection
       this.code = `<SADatePicker `
-      this.code += `\n type="${this.selectedButtonType}"`
-      this.code += `\n severity="${this.selectedSeverity}"`
-      this.code += `\n :fullWidth="true"`
+      this.code += `\n dateFormat="${this.selectedDateFormat}"`
+      this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
       this.code += `\n :onDarkBackground="${this.selectedOnDarkBackground}"`
-      this.code += `\n :onClick="console.log('Button clicked!')"`
+      this.code += `\n :onDateSelect="console.log('Button clicked!')"`
       this.code += `\n />`
     },
     /**
@@ -89,6 +103,14 @@ export default {
       this.selectedOnDarkBackground = isDark
       this.selectedSeverity = 'secondary'
       this.codeBuilder()
+    },
+    /**
+     * Sets the min date for the date picker.
+     */
+    setMinDate() {
+      // set the min date to today
+      const today = new Date()
+      this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
     },
     /**
      * Copies the code to the clipboard.
@@ -119,48 +141,69 @@ export default {
   <Fluid>
     <div class="row">
       <div class="col-12 mt-2">
-        <h2>PrimeVue Button component</h2>
+        <h2>PrimeVue DatePicker component</h2>
       </div>
     </div>
     <div class="row">
-      <div class="col-12 white-background p-4">
-        <div class="row">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SADatePicker />
-          </div>
-          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
-            <SADatePicker />
+      <div class="col-12 col-md-6 col-lg-4">
+        <PVSelect v-model="selectedDateFormat" :options="dateFormatArray" placeholder="Select a Date Format" />
+      </div>
+    </div>
+    <template v-if="selectedDateFormat !== ''">
+      <div class="row mt-4">
+        <div class="col-12 white-background p-4">
+          <div class="row">
+            <div class="col-12 col-md-6 col-lg-3">
+              <SADatePicker
+                  dateFormat="mm/dd/yy"
+                  :minDate="minDate"
+                  :onDateSelect="() => handlePrimaryClick(false)" />
+            </div>
+            <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
+              <SADatePicker
+                  dateFormat="mm/dd/yy"
+                  :minDate="minDate"
+                  :onDateSelect="() => handleSecondaryClick(false)" />
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4">
-        <div class="row">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SADatePicker />
-          </div>
-          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
-            <SADatePicker />
+      <div class="row mt-4">
+        <div class="col-12 dark-background p-4">
+          <div class="row">
+            <div class="col-12 col-md-6 col-lg-3">
+              <SADatePicker
+                  dateFormat="mm/dd/yy"
+                  :minDate="minDate"
+                  :onDarkBackground="true"
+                  :onDateSelect="() => handlePrimaryClick(true)" />
+            </div>
+            <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
+              <SADatePicker
+                  dateFormat="mm/dd/yy"
+                  :minDate="minDate"
+                  :onDarkBackground="true"
+                  :onDateSelect="() => handleSecondaryClick(true)" />
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
+      <div class="row mt-4">
+        <div class="col-12">
+          <h2>Usage</h2>
+        </div>
       </div>
-    </div>
-    <div class="row">
-      <div class="col-12">
-        <SATextarea v-model="code" label="Preferred name" />
+      <div class="row">
+        <div class="col-12">
+          <SATextarea v-model="code" label="Preferred name" />
+        </div>
       </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <button class="btn btn-secondary" type="button" @click="copyCode">Copy Code</button>
+      <div class="row">
+        <div class="col">
+          <button class="btn btn-secondary" type="button" @click="copyCode">Copy Code</button>
+        </div>
       </div>
-    </div>
+    </template>
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -169,6 +212,7 @@ export default {
 <style scoped>
 .white-background {
   background-color: white;
+  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
 }
 
 .dark-background {

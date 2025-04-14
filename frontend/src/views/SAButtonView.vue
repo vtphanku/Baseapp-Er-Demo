@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.0.0_282_904280b_2025-04-11_16:30:02
+// Provides the SAButton View. // @version 2.0.0_284_9b35322_2025-04-14_15:23:47
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -28,7 +28,6 @@ export default {
   data() {
     return {
       pageTitle: 'SA Button View',
-      selectedButton: '',
       code: '',
       selectedButtonType: 'button',
       selectedSeverity: 'primary',
@@ -191,6 +190,7 @@ export default {
 <style scoped>
 .white-background {
   background-color: white;
+  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
 }
 
 .dark-background {

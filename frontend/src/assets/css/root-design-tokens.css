@@ -337,7 +337,7 @@
     /*--p-datepicker-buttonbar-border-color:;*//*datepicker.buttonbar.border.color,--p-datepicker-buttonbar-border-color,Border color of buttonbar*/
     /*--p-datepicker-buttonbar-padding:;*//*datepicker.buttonbar.padding,--p-datepicker-buttonbar-padding,Padding of buttonbar*/
     /*--p-datepicker-date-border-radius:;*//*datepicker.date.border.radius,--p-datepicker-date-border-radius,Border radius of date*/
-    /*--p-datepicker-date-color:;*//*datepicker.date.color,--p-datepicker-date-color,Color of date*/
+    --p-datepicker-date-color:#ffffffde;/*datepicker.date.color,--p-datepicker-date-color,Color of date*/
     /*--p-datepicker-date-focus-ring-color:;*//*datepicker.date.focus.ring.color,--p-datepicker-date-focus-ring-color,Focus ring color of date*/
     /*--p-datepicker-date-focus-ring-offset:;*//*datepicker.date.focus.ring.offset,--p-datepicker-date-focus-ring-offset,Focus ring offset of date*/
     /*--p-datepicker-date-focus-ring-shadow:;*//*datepicker.date.focus.ring.shadow,--p-datepicker-date-focus-ring-shadow,Focus ring shadow of date*/
@@ -345,7 +345,7 @@
     /*--p-datepicker-date-focus-ring-width:;*//*datepicker.date.focus.ring.width,--p-datepicker-date-focus-ring-width,Focus ring width of date*/
     /*--p-datepicker-date-height:;*//*datepicker.date.height,--p-datepicker-date-height,Height of date*/
     --p-datepicker-date-hover-background:#ffffff0a;/*datepicker.date.hover.background,--p-datepicker-date-hover-background,Hover background of date*/
-    /*--p-datepicker-date-hover-color:;*//*datepicker.date.hover.color,--p-datepicker-date-hover-color,Hover color of date*/
+    --p-datepicker-date-hover-color:var(--vt-white);/*datepicker.date.hover.color,--p-datepicker-date-hover-color,Hover color of date*/
     --p-datepicker-date-padding:1rem;/*datepicker.date.padding,--p-datepicker-date-padding,Padding of date*/
     /*--p-datepicker-date-range-selected-background:;*//*datepicker.date.range.selected.background,--p-datepicker-date-range-selected-background,Range selected background of date*/
     /*--p-datepicker-date-range-selected-color:;*//*datepicker.date.range.selected.color,--p-datepicker-date-range-selected-color,Range selected color of date*/
@@ -356,19 +356,19 @@
     /*--p-datepicker-dropdown-active-background:;*//*datepicker.dropdown.active.background,--p-datepicker-dropdown-active-background,Active background of dropdown*/
     /*--p-datepicker-dropdown-active-border-color:;*//*datepicker.dropdown.active.border.color,--p-datepicker-dropdown-active-border-color,Active border color of dropdown*/
     /*--p-datepicker-dropdown-active-color:;*//*datepicker.dropdown.active.color,--p-datepicker-dropdown-active-color,Active color of dropdown*/
-    --p-datepicker-dropdown-background:#2a323d;/*datepicker.dropdown.background,--p-datepicker-dropdown-background,Background of dropdown*/
-    --p-datepicker-dropdown-border-color:#3f4b5b;/*datepicker.dropdown.border.color,--p-datepicker-dropdown-border-color,Border color of dropdown*/
+    --p-datepicker-dropdown-background:var(--vt-impactOrange);/*datepicker.dropdown.background,--p-datepicker-dropdown-background,Background of dropdown*/
+    --p-datepicker-dropdown-border-color:var(--vt-impactOrange);/*datepicker.dropdown.border.color,--p-datepicker-dropdown-border-color,Border color of dropdown*/
     --p-datepicker-dropdown-border-radius:4px;/*datepicker.dropdown.border.radius,--p-datepicker-dropdown-border-radius,Border radius of dropdown*/
     --p-datepicker-dropdown-color:#ffffffde;/*datepicker.dropdown.color,--p-datepicker-dropdown-color,Color of dropdown*/
     /*--p-datepicker-dropdown-focus-ring-color:;*//*datepicker.dropdown.focus.ring.color,--p-datepicker-dropdown-focus-ring-color,Focus ring color of dropdown*/
     /*--p-datepicker-dropdown-focus-ring-offset:;*//*datepicker.dropdown.focus.ring.offset,--p-datepicker-dropdown-focus-ring-offset,Focus ring offset of dropdown*/
-    /*--p-datepicker-dropdown-focus-ring-shadow:;*//*datepicker.dropdown.focus.ring.shadow,--p-datepicker-dropdown-focus-ring-shadow,Focus ring shadow of dropdown*/
+    --p-datepicker-dropdown-focus-ring-shadow:none;/*datepicker.dropdown.focus.ring.shadow,--p-datepicker-dropdown-focus-ring-shadow,Focus ring shadow of dropdown*/
     /*--p-datepicker-dropdown-focus-ring-style:;*//*datepicker.dropdown.focus.ring.style,--p-datepicker-dropdown-focus-ring-style,Focus ring style of dropdown*/
     /*--p-datepicker-dropdown-focus-ring-width:;*//*datepicker.dropdown.focus.ring.width,--p-datepicker-dropdown-focus-ring-width,Focus ring width of dropdown*/
-    /*--p-datepicker-dropdown-hover-background:;*//*datepicker.dropdown.hover.background,--p-datepicker-dropdown-hover-background,Hover background of dropdown*/
-    /*--p-datepicker-dropdown-hover-border-color:;*//*datepicker.dropdown.hover.border.color,--p-datepicker-dropdown-hover-border-color,Hover border color of dropdown*/
-    /*--p-datepicker-dropdown-hover-color:;*//*datepicker.dropdown.hover.color,--p-datepicker-dropdown-hover-color,Hover color of dropdown*/
-    /*--p-datepicker-dropdown-lg-width:;*//*datepicker.dropdown.lg.width,--p-datepicker-dropdown-lg-width,Lg width of dropdown*/
+    --p-datepicker-dropdown-hover-background:var(--vt-white);/*datepicker.dropdown.hover.background,--p-datepicker-dropdown-hover-background,Hover background of dropdown*/
+    --p-datepicker-dropdown-hover-border-color:var(--vt-impactOrange);/*datepicker.dropdown.hover.border.color,--p-datepicker-dropdown-hover-border-color,Hover border color of dropdown*/
+    --p-datepicker-dropdown-hover-color:var(--vt-impactOrange);/*datepicker.dropdown.hover.color,--p-datepicker-dropdown-hover-color,Hover color of dropdown*/
+    /**--p-datepicker-dropdown-lg-width:;*!!*datepicker.dropdown.lg.width,--p-datepicker-dropdown-lg-width,Lg width of dropdown*!*/
     /*--p-datepicker-dropdown-sm-width:;*//*datepicker.dropdown.sm.width,--p-datepicker-dropdown-sm-width,Sm width of dropdown*/
     /*--p-datepicker-dropdown-width:;*//*datepicker.dropdown.width,--p-datepicker-dropdown-width,Width of dropdown*/
     /*--p-datepicker-group-border-color:;*//*datepicker.group.border.color,--p-datepicker-group-border-color,Border color of group*/
@@ -389,13 +389,13 @@
     /*--p-datepicker-panel-shadow:;*//*datepicker.panel.shadow,--p-datepicker-panel-shadow,Shadow of panel*/
     /*--p-datepicker-select-month-border-radius:;*//*datepicker.select.month.border.radius,--p-datepicker-select-month-border-radius,Border radius of select month*/
     --p-datepicker-select-month-color:ffffffde;/*datepicker.select.month.color,--p-datepicker-select-month-color,Color of select month*/
-    /*--p-datepicker-select-month-hover-background:;*//*datepicker.select.month.hover.background,--p-datepicker-select-month-hover-background,Hover background of select month*/
-    /*--p-datepicker-select-month-hover-color:;*//*datepicker.select.month.hover.color,--p-datepicker-select-month-hover-color,Hover color of select month*/
+    --p-datepicker-select-month-hover-background:transparent;/*datepicker.select.month.hover.background,--p-datepicker-select-month-hover-background,Hover background of select month*/
+    --p-datepicker-select-month-hover-color:#8dd0ff;/*datepicker.select.month.hover.color,--p-datepicker-select-month-hover-color,Hover color of select month*/
     /*--p-datepicker-select-month-padding:;*//*datepicker.select.month.padding,--p-datepicker-select-month-padding,Padding of select month*/
     /*--p-datepicker-select-year-border-radius:;*//*datepicker.select.year.border.radius,--p-datepicker-select-year-border-radius,Border radius of select year*/
     --p-datepicker-select-year-color: #ffffffde;/*datepicker.select.year.color,--p-datepicker-select-year-color,Color of select year*/
-    /*--p-datepicker-select-year-hover-background:;*//*datepicker.select.year.hover.background,--p-datepicker-select-year-hover-background,Hover background of select year*/
-    /*--p-datepicker-select-year-hover-color:;*//*datepicker.select.year.hover.color,--p-datepicker-select-year-hover-color,Hover color of select year*/
+    --p-datepicker-select-year-hover-background:transparent;/*datepicker.select.year.hover.background,--p-datepicker-select-year-hover-background,Hover background of select year*/
+    --p-datepicker-select-year-hover-color:#8dd0ff;/*datepicker.select.year.hover.color,--p-datepicker-select-year-hover-color,Hover color of select year*/
     /*--p-datepicker-select-year-padding:;*//*datepicker.select.year.padding,--p-datepicker-select-year-padding,Padding of select year*/
     /*--p-datepicker-time-picker-border-color:;*//*datepicker.time.picker.border.color,--p-datepicker-time-picker-border-color,Border color of time picker*/
     /*--p-datepicker-time-picker-button-gap:;*//*datepicker.time.picker.button.gap,--p-datepicker-time-picker-button-gap,Button gap of time picker*/
@@ -839,7 +839,7 @@
     /*--p-select-overlay-shadow:;*//*select.overlay.shadow,--p-select-overlay-shadow,Shadow of overlay*/
     --p-select-padding-x: 0.4em; /*select.padding.x,--p-select-padding-x,Padding x of root*/
     --p-select-padding-y: 0.2em;/*select.padding.y,--p-select-padding-y,Padding y of root*/
-    /*--p-select-placeholder-color:;*//*select.placeholder.color,--p-select-placeholder-color,Placeholder color of root*/
+    --p-select-placeholder-color:#ffffffde;/*select.placeholder.color,--p-select-placeholder-color,Placeholder color of root*/
     /*--p-select-shadow:;*//*select.shadow,--p-select-shadow,Shadow of root*/
     /*--p-select-sm-font-size:;*//*select.sm.font.size,--p-select-sm-font-size,Sm font size of root*/
     /*--p-select-sm-padding-x:;*//*select.sm.padding.x,--p-select-sm-padding-x,Sm padding x of root*/

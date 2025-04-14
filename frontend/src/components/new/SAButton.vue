@@ -1,4 +1,4 @@
-// Provides the blank component view. // @version 2.0.0_281_2206714_2025-04-11_16:00:43
+// Provides the SAButton component. // @version 2.0.0_284_9b35322_2025-04-14_15:23:47
 
 <script>
 import PVButton from 'primevue/button'
