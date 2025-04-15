@@ -1,8 +1,27 @@
-// Provides the SAButton component. // @version 2.0.0_285_736677f_2025-04-15_10:04:55
+// Provides the SAButton component. // @version 2.0.0_286_01353db_2025-04-15_10:09:44
 
 <script>
 import PVButton from 'primevue/button'
 import { getUID } from '@/composables/CI4Converters.js'
+
+/*
+Usage:
+
+-- On dark background
+<SAButton  type="button"
+           severity="primary"
+           :fullWidth="false"
+           :onWhiteBackground="false"
+           :onClick="console.log('Button clicked!')" />
+
+-- On white background
+<SAButton  type="button"
+           severity="primary"
+           :fullWidth="false"
+           :onWhiteBackground="true"
+           :onClick="console.log('Button clicked!')" />
+*/
+
 
 export default {
   // Name of the component.

@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.0.0_285_736677f_2025-04-15_10:04:55
+// Provides the SAButton View. // @version 2.0.0_286_01353db_2025-04-15_10:09:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -64,12 +64,12 @@ export default {
     codeBuilder() {
       // noinspection VueMissingComponentImportInspection
       this.code = `<SAButton `
-      this.code += `\n type="${this.selectedButtonType}"`
-      this.code += `\n severity="${this.selectedSeverity}"`
-      this.code += `\n :fullWidth="true"`
-      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :onClick="console.log('Button clicked!')"`
-      this.code += `\n />`
+      this.code += `\n\t type="${this.selectedButtonType}"`
+      this.code += `\n\t severity="${this.selectedSeverity}"`
+      this.code += `\n\t :fullWidth="${this.selectedFullWidth}"`
+      this.code += `\n\t :onWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n\t :onClick="console.log('Button clicked!')"`
+      this.code += `\n\t />`
     },
     /**
      * Handles the click event for the primary button.
