@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_283_882b49e_2025-04-11_16:51:15
+// @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
 
 <template>
   <!-- Menu item with children example -->
@@ -68,6 +68,9 @@
     <ul class="submenu" id="components_submenu" aria-label="Components Submenu">
       <li class="nav-item">
         <router-link to="/SAButton" v-on:click="closeNavigation">Button</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SAInputText" v-on:click="closeNavigation">Input Text</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SADatePicker" v-on:click="closeNavigation">Date Picker</router-link>

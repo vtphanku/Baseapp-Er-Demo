@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 2.0.0_280_4f10c50_2025-04-07_17:39:01
+// @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
 
 <script>
 export default {
@@ -16,6 +16,7 @@ export default {
 @import './assets/css/base.css';
 @import './assets/css/root-design-tokens.css';
 @import './assets/css/primevue-vt-theme.css';
+@import './assets/css/inputtext.css';
 @import './assets/css/application-theme.css';
 @import './assets/css/datatables.css';
 

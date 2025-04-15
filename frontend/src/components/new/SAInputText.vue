@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_288_97d87bd_2025-04-15_12:41:39
+// Provides a input field for alpha numerical. // * @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -137,7 +137,7 @@ export default {
 </script>
 
 <template>
-  <FloatLabel :class="this.getFloatLabelClasses()" variant="over">
+  <FloatLabel :class="this.getFloatLabelClasses()">
     <InputText
       :id="theFieldID"
       v-model="theValue"
@@ -187,6 +187,7 @@ export default {
 .outline-color.p-invalid,
 .outline-color-for-dark.p-invalid {
   outline: 3px dotted red;
-  outline-offset: 0;
+  outline-offset: 3px;
+  margin-bottom: 0.8rem;
 }
 </style>

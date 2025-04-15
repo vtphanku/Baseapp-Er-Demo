@@ -1,0 +1,68 @@
+/**
+ * Provides the CSS file for over ridding the CSS themes provided by Primevue for the inputtext component
+ */
+
+@import './brand-colors.css';
+
+.p-iconfield-left > .p-inputtext {
+    padding-left: 2.5rem;
+}
+
+.p-inputtext {
+    border: none!important;
+    padding: 0.5rem .75rem;
+    outline: 1px solid var(--vt-white);
+    outline-offset: 0;
+}
+/* Show outline over the inputtext when it is not disabled and has focus */
+.p-inputtext:not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-impactOrange-9s);
+    outline-offset: 3px;
+}
+.p-card-content .p-inputtext {
+    outline: 1px solid var(--vt-white);
+    outline-offset: 3px;
+}
+.p-card-content .p-inputtext:focus,
+.p-card-content .p-inputtext:focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 3px;
+}
+
+/* Selects the $ symbol in span that shows up before currency input */
+.p-inputgroup-addon {
+    color: var(--vt-white);
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+/* Add margins above and below inputtext (affects textarea, inputnumber, etc.) */
+.p-inputtext {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 2;
+}
+
+
+.p-inputtext:disabled {
+    opacity: 0.65!important;
+}
+
+.p-floatlabel:has(input.p-filled) label,
+.p-floatlabel:has(textarea.p-filled) label,
+.p-floatlabel:has(.p-inputwrapper-filled) label {
+    color: #000000!important;
+}
+.p-card-content .p-floatlabel:has(input.p-filled) label,
+.p-card-content .p-floatlabel:has(textarea.p-filled) label,
+.p-card-content .p-floatlabel:has(.p-inputwrapper-filled) label {
+    color: var(--vt-white)!important;
+}
+/* Inside of class field where there is a floatlabel and input or other element*/
+.field .p-floatlabel:first-child {
+    margin-bottom: 1em;
+}
+/** Move the input text to the right so that the icon is on the left */
+.p-iconfield .p-inputtext {
+    padding-left: 2.5rem;
+}

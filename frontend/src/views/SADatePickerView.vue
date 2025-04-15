@@ -1,13 +1,15 @@
-// Provides the SADatePicker View. // @version 2.0.0_284_9b35322_2025-04-14_15:23:47
+// Provides the SADatePicker View. // @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SADatePicker from '@/components/new/SADatePicker.vue'
 import SATextarea from 'primevue/textarea'
-import PVSelect from 'primevue/select';
+import PVSelect from 'primevue/select'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
+import Checkbox from 'primevue/checkbox'
+import SACalendar from '@/components/standard/SACalendar.vue'
 
 export default {
   // Name of the component.
@@ -31,23 +33,24 @@ export default {
     return {
       pageTitle: 'SA Date Picker View',
       code: '',
-      selectedDateFormat: '',
+      selectedDateFormat: 'mm/dd/yy',
       dateFormatArray: [
-        "mm/dd/yy", // Default format
-        "dd-mm-yy",
-        "yy/mm/dd",
-        "d M, yy",
-        "DD, MM d, yy",
-        "o", // Day of the year (no leading zeros)
-        "oo", // Day of the year (three digits)
-        "@", // Unix timestamp
-        "!", // Windows ticks
+        'mm/dd/yy', // Default format
+        'dd-mm-yy',
+        'yy/mm/dd',
+        'd M, yy',
+        'DD, MM d, yy',
+        'o', // Day of the year (no leading zeros)
+        'oo', // Day of the year (three digits)
+        '@', // Unix timestamp
+        '!', // Windows ticks
         "'Today is' DD", // Literal text with long day name
         "''dd''", // Single quotes around the day
-        "MM/dd/yyyy"
+        'MM/dd/yyyy'
       ],
       minDate: new Date(),
-      selectedOnDarkBackground: false
+      selectedOnWhiteBackground: false,
+      hasError: false
     }
   },
 
@@ -62,6 +65,8 @@ export default {
 
   /* Components */
   components: {
+    SACalendar,
+    Checkbox,
     Toast,
     Fluid,
     SADatePicker,
@@ -80,28 +85,23 @@ export default {
     codeBuilder() {
       // noinspection VueMissingComponentImportInspection
       this.code = `<SADatePicker `
+      if (this.selectedDateFormat === '') {
+        this.selectedDateFormat = 'mm/dd/yy'
+      }
       this.code += `\n dateFormat="${this.selectedDateFormat}"`
       this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
-      this.code += `\n :onDarkBackground="${this.selectedOnDarkBackground}"`
+      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
       this.code += `\n :onDateSelect="console.log('Button clicked!')"`
+      this.code += `\n :hasError="false"`
       this.code += `\n />`
     },
     /**
-     * Handles the click event for the primary button.
+     * Handles the click event for the DatePicker component.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
      * @returns {void}
      */
-    handlePrimaryClick(isDark) {
-      this.selectedOnDarkBackground = isDark
-      this.selectedSeverity = 'primary'
-      this.codeBuilder()
-    },
-    /**
-     * Handles the click event for the secondary button.
-     * @returns {void}
-     */
-    handleSecondaryClick(isDark) {
-      this.selectedOnDarkBackground = isDark
-      this.selectedSeverity = 'secondary'
+    handleClick(isOnWhiteBackground = false) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
       this.codeBuilder()
     },
     /**
@@ -111,16 +111,16 @@ export default {
       // set the min date to today
       const today = new Date()
       this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+      if (this.code !== '') {
+        this.codeBuilder()
+      }
     },
     /**
      * Copies the code to the clipboard.
      * @returns {void}
      */
     copyCode() {
-      if (!this.code) {
-        this.toastError('Please click a button to generate code')
-        return
-      }
+      this.codeBuilder()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -144,66 +144,91 @@ export default {
         <h2>PrimeVue DatePicker component</h2>
       </div>
     </div>
-    <div class="row">
-      <div class="col-12 col-md-6 col-lg-4">
-        <PVSelect v-model="selectedDateFormat" :options="dateFormatArray" placeholder="Select a Date Format" />
+
+    <div class="row mt-4">
+      <div class="col-12 white-background p-4">
+        <div class="row">
+          <div class="col-12 col-md-6 col-lg-3">
+            <SADatePicker
+              dateFormat="mm/dd/yy"
+              :minDate="minDate"
+              :hasError="hasError"
+              label="Date of birth"
+              :onWhiteBackground="true"
+              :onDateSelect="() => handleClick(true)"
+            />
+          </div>
+          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
+            <SACalendar
+              dateFormat="mm/dd/yy"
+              :minDate="minDate"
+              :hasError="hasError"
+              label="Date of birth"
+              :onWhiteBackground="true"
+              :onDateSelect="() => handleClick(true)"
+            />
+          </div>
+        </div>
       </div>
     </div>
-    <template v-if="selectedDateFormat !== ''">
-      <div class="row mt-4">
-        <div class="col-12 white-background p-4">
-          <div class="row">
-            <div class="col-12 col-md-6 col-lg-3">
-              <SADatePicker
-                  dateFormat="mm/dd/yy"
-                  :minDate="minDate"
-                  :onDateSelect="() => handlePrimaryClick(false)" />
-            </div>
-            <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
-              <SADatePicker
-                  dateFormat="mm/dd/yy"
-                  :minDate="minDate"
-                  :onDateSelect="() => handleSecondaryClick(false)" />
-            </div>
+    <div class="row mt-4">
+      <div class="col-12 dark-background p-4">
+        <div class="row">
+          <div class="col-12 col-md-6 col-lg-3">
+            <SADatePicker
+              dateFormat="mm/dd/yy"
+              :minDate="minDate"
+              :hasError="hasError"
+              label="Date of birth"
+              :onWhiteBackground="false"
+              :onDateSelect="() => handleClick(false)"
+            />
+          </div>
+          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
+            <SADatePicker
+              dateFormat="mm/dd/yy"
+              :minDate="minDate"
+              :hasError="hasError"
+              label="Date of birth"
+              :onWhiteBackground="false"
+              :onDateSelect="() => handleClick(false)"
+            />
           </div>
         </div>
       </div>
-      <div class="row mt-4">
-        <div class="col-12 dark-background p-4">
-          <div class="row">
-            <div class="col-12 col-md-6 col-lg-3">
-              <SADatePicker
-                  dateFormat="mm/dd/yy"
-                  :minDate="minDate"
-                  :onDarkBackground="true"
-                  :onDateSelect="() => handlePrimaryClick(true)" />
-            </div>
-            <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
-              <SADatePicker
-                  dateFormat="mm/dd/yy"
-                  :minDate="minDate"
-                  :onDarkBackground="true"
-                  :onDateSelect="() => handleSecondaryClick(true)" />
-            </div>
-          </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
+          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
         </div>
       </div>
-      <div class="row mt-4">
-        <div class="col-12">
-          <h2>Usage</h2>
-        </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <PVSelect
+          v-model="selectedDateFormat"
+          :options="dateFormatArray"
+          placeholder="Select a Date Format"
+        />
       </div>
-      <div class="row">
-        <div class="col-12">
-          <SATextarea v-model="code" label="Preferred name" />
-        </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12">
+        <h2>Usage</h2>
       </div>
-      <div class="row">
-        <div class="col">
-          <button class="btn btn-secondary" type="button" @click="copyCode">Copy Code</button>
-        </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <SATextarea v-model="code" label="Preferred name" />
       </div>
-    </template>
+    </div>
+    <div class="row">
+      <div class="col">
+        <button class="btn btn-secondary" type="button" @click="copyCode">Copy Code</button>
+      </div>
+    </div>
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -217,5 +242,9 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
+}
+.custom-width {
+  width: fit-content;
+  padding: 0.5rem;
 }
 </style>

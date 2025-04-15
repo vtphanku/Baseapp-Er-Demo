@@ -1,8 +1,9 @@
-// Provides the DatePicker element. // @version 2.0.0_284_9b35322_2025-04-14_15:23:47
+// Provides the DatePicker element. // @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
 
 <script>
 import DatePicker from 'primevue/datepicker'
 import { getUID } from '@/composables/CI4Converters.js'
+import FloatLabel from 'primevue/floatlabel'
 
 export default {
   // Name of the component.
@@ -153,7 +154,6 @@ export default {
       thePt: this.pt || null,
       thePtOptions: this.ptOptions || null,
       theUnstyled: this.unstyled || false,
-      theOnDarkBackground: this.onDarkBackground || false
     }
   },
 
@@ -625,7 +625,7 @@ export default {
     /**
      * When enabled, it specifies that the component is on a dark background.
      */
-    onDarkBackground: {
+    onWhiteBackground: {
       type: Boolean,
       default: false
     },
@@ -646,6 +646,7 @@ export default {
 
   /* Components */
   components: {
+    FloatLabel,
     DatePicker
   },
 
@@ -657,7 +658,26 @@ export default {
      */
     getClasses() {
       let classes = ''
-      if (this.theOnDarkBackground) classes += ' sa-btn-dark'
+      if (this.maxWidth) classes += ' max_width'
+      if (this.onWhiteBackground) {
+        classes += ' outline-color'
+      } else {
+        classes += ' outline-color-for-dark'
+      }
+      if (this.hasError) classes += ' p-invalid'
+      return classes
+    },
+    /**
+     * Returns the classes for the float label.
+     * @returns {string}
+     */
+    getFloatLabelClasses() {
+      let classes = ''
+      if (this.onWhiteBackground) {
+        classes += ' floatlabel_white_background'
+      } else {
+        classes += ' floatlabel_dark_background'
+      }
       return classes
     }
   },
@@ -669,82 +689,143 @@ export default {
 
 <template>
   <!--suppress JSValidateTypes -->
-  <DatePicker
-    :class="this.getClasses()"
-    :id="theFieldID"
-    :model-value="theModelValue"
-    :default-value="theDefaultValue"
-    :name="theName"
-    :selection-mode="theSelectionMode"
-    :date-format="theDateFormat"
-    :inline="theInline"
-    :show-other-months="theShowOtherMonths"
-    :select-other-months="theSelectOtherMonths"
-    :show-icon="theShowIcon"
-    :icon-display="theIconDisplay"
-    :icon="theIcon"
-    :prev-icon="thePrevIcon"
-    :next-icon="theNextIcon"
-    :increment-icon="theIncrementIcon"
-    :decrement-icon="theDecrementIcon"
-    :number-of-months="theNumberOfMonths"
-    :responsive-options="theResponsiveOptions"
-    :breakpoint="theBreakpoint"
-    :view="theView"
-    :min-date="theMinDate"
-    :max-date="theMaxDate"
-    :disabled-dates="theDisabledDates"
-    :disabled-days="theDisabledDays"
-    :max-date-count="theMaxDateCount"
-    :show-on-focus="theShowOnFocus"
-    :auto-z-index="theAutoZIndex"
-    :base-z-index="theBaseZIndex"
-    :show-button-bar="theShowButtonBar"
-    :short-year-cutoff="theShortYearCutoff"
-    :show-time="theShowTime"
-    :time-only="theTimeOnly"
-    :hour-format="theHourFormat"
-    :step-hour="theStepHour"
-    :step-minute="theStepMinute"
-    :step-second="theStepSecond"
-    :show-seconds="theShowSeconds"
-    :hide-on-date-time-select="theHideOnDateTimeSelect"
-    :hide-on-range-selection="theHideOnRangeSelection"
-    :time-separator="theTimeSeparator"
-    :show-week="theShowWeek"
-    :manual-input="theManualInput"
-    :size="theSize"
-    :invalid="theInvalid"
-    :disabled="theDisabled"
-    :variant="theVariant"
-    :readonly="theReadonly"
-    :placeholder="thePlaceholder"
-    :append-to="theAppendTo"
-    :input-id="theInputId"
-    :input-style="theInputStyle"
-    :input-class="theInputClass"
-    :panel-style="thePanelStyle"
-    :panel-class="thePanelClass"
-    :today-button-props="theTodayButtonProps"
-    :clear-button-props="theClearButtonProps"
-    :navigator-button-props="theNavigatorButtonProps"
-    :timepicker-button-props="theTimepickerButtonProps"
-    :fluid="theFluid"
-    :aria-labelledby="theAriaLabelledby"
-    :aria-label="theAriaLabel"
-    :form-control="theFormControl"
-    :dt="theDt"
-    :pt="thePt"
-    :pt-options="thePtOptions"
-    :unstyled="theUnstyled"
-    @dateSelect="onDateSelect"
-  />
+  <FloatLabel :class="this.getFloatLabelClasses()">
+    <DatePicker
+      :class="this.getClasses()"
+      :id="theFieldID"
+      :model-value="theModelValue"
+      :default-value="theDefaultValue"
+      :name="theName"
+      :selection-mode="theSelectionMode"
+      :date-format="theDateFormat"
+      :inline="theInline"
+      :show-other-months="theShowOtherMonths"
+      :select-other-months="theSelectOtherMonths"
+      :show-icon="theShowIcon"
+      :icon-display="theIconDisplay"
+      :icon="theIcon"
+      :prev-icon="thePrevIcon"
+      :next-icon="theNextIcon"
+      :increment-icon="theIncrementIcon"
+      :decrement-icon="theDecrementIcon"
+      :number-of-months="theNumberOfMonths"
+      :responsive-options="theResponsiveOptions"
+      :breakpoint="theBreakpoint"
+      :view="theView"
+      :min-date="theMinDate"
+      :max-date="theMaxDate"
+      :disabled-dates="theDisabledDates"
+      :disabled-days="theDisabledDays"
+      :max-date-count="theMaxDateCount"
+      :show-on-focus="theShowOnFocus"
+      :auto-z-index="theAutoZIndex"
+      :base-z-index="theBaseZIndex"
+      :show-button-bar="theShowButtonBar"
+      :short-year-cutoff="theShortYearCutoff"
+      :show-time="theShowTime"
+      :time-only="theTimeOnly"
+      :hour-format="theHourFormat"
+      :step-hour="theStepHour"
+      :step-minute="theStepMinute"
+      :step-second="theStepSecond"
+      :show-seconds="theShowSeconds"
+      :hide-on-date-time-select="theHideOnDateTimeSelect"
+      :hide-on-range-selection="theHideOnRangeSelection"
+      :time-separator="theTimeSeparator"
+      :show-week="theShowWeek"
+      :manual-input="theManualInput"
+      :size="theSize"
+      :invalid="theInvalid"
+      :disabled="theDisabled"
+      :variant="theVariant"
+      :readonly="theReadonly"
+      :placeholder="thePlaceholder"
+      :append-to="theAppendTo"
+      :input-id="theInputId"
+      :input-style="theInputStyle"
+      :input-class="theInputClass"
+      :panel-style="thePanelStyle"
+      :panel-class="thePanelClass"
+      :today-button-props="theTodayButtonProps"
+      :clear-button-props="theClearButtonProps"
+      :navigator-button-props="theNavigatorButtonProps"
+      :timepicker-button-props="theTimepickerButtonProps"
+      :fluid="theFluid"
+      :aria-labelledby="theAriaLabelledby"
+      :aria-label="theAriaLabel"
+      :form-control="theFormControl"
+      :dt="theDt"
+      :pt="thePt"
+      :pt-options="thePtOptions"
+      :unstyled="theUnstyled"
+      @dateSelect="onDateSelect"
+    />
+    <label :for="theInputID">{{ theLabel }}</label>
+  </FloatLabel>
+  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 /*noinspection CssUnusedSymbol*/
-.sa-btn-dark *:not(.p-disabled):focus-within {
-  outline-color: var(--vt-white);
+.max_width {
+  width: 100%;
+}
+
+
+
+.floatlabel_white_background.p-floatlabel input ~ label{
+  color: #fff;
+}
+.floatlabel_white_background.p-floatlabel input.p-filled ~ label,
+.floatlabel_white_background.p-floatlabel input:focus ~ label {
+  color: #000;
+}
+
+.floatlabel_dark_background.p-floatlabel input ~ label,
+.floatlabel_dark_background.p-floatlabel input.p-filled ~ label,
+.floatlabel_dark_background.p-floatlabel input:focus ~ label {
+  color: #fff!important;
+}
+/*noinspection CssUnusedSymbol*/
+.outline-color:not(.p-disabled):focus-within .p-datepicker-input {
+  outline: 2px dashed var(--vt-impactOrange-9s);
+  outline-offset: 3px;
+}
+/*noinspection CssUnusedSymbol*/
+.outline-color:not(.p-disabled) .p-datepicker-input {
+  outline: 2px dashed var(--vt-impactOrange-9s);
+  outline-offset: 0;
+}
+
+/*noinspection CssUnusedSymbol*/
+.outline-color .p-datepicker-input {
+  outline: 1px solid var(--vt-impactOrange-9s);
+  outline-offset: 0;
+}
+/*noinspection CssUnusedSymbol*/
+.outline-color-for-dark:not(.p-disabled):focus-within .p-datepicker-input {
+  outline: 2px dashed var(--vt-impactOrange-9s);
+  outline-offset: 3px;
+}
+
+/*noinspection CssUnusedSymbol*/
+.outline-color-for-dark:not(.p-disabled) .p-datepicker-input {
+  outline: 2px dashed var(--vt-white);
+  outline-offset: 0;
+}
+
+/*noinspection CssUnusedSymbol*/
+.outline-color-for-dark .p-datepicker .p-datepicker-input {
+  outline: 1px solid var(--vt-white);
+  outline-offset: 0;
+}
+
+/*noinspection CssUnusedSymbol*/
+.outline-color.p-invalid,
+.outline-color-for-dark.p-invalid {
+  outline: 3px dotted red;
+  outline-offset: 3px;
+  margin-bottom: 0.8rem;
 }
 </style>

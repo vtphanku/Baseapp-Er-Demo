@@ -1,11 +1,12 @@
-// Provides the SAInputText View. // @version 2.0.0_288_97d87bd_2025-04-15_12:41:39
+// Provides the SAInputText View. // @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAInputText from '@/components/new/SAInputText.vue'
 import SATextarea from 'primevue/textarea'
-import Checkbox from 'primevue/checkbox';
+import Checkbox from 'primevue/checkbox'
+import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 
@@ -30,7 +31,7 @@ export default {
     return {
       pageTitle: 'SA InputText View',
       code: '',
-      selectedOnDarkBackground: false,
+      selectedOnWhiteBackground: false,
       fieldId: 'first_name',
       label: 'Please enter your first name',
       inputType: 'text',
@@ -54,6 +55,7 @@ export default {
     SAInputText,
     SATextarea,
     Checkbox,
+    Card
   },
 
   /* Methods */
@@ -64,31 +66,55 @@ export default {
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
      */
-    codeBuilder() {
+    buildCode() {
+      this.code = ''
       // noinspection VueMissingComponentImportInspection
       this.code = `<SAInputText `
       this.code += `\n fieldId="${this.fieldId}"`
       this.code += `\n label="${this.label}"`
       this.code += `\n type="${this.inputType}"`
       this.code += `\n hasError="${this.hasError}"`
-      this.code += `\n onWhiteBackground="${this.selectedOnDarkBackground}"`
+      this.code += `\n onWhiteBackground="${this.selectedOnWhiteBackground}"`
       this.code += `\n />`
     },
     /**
+     * Generates the code for the button component to display in the textarea when inside a card.
+     */
+    buildCodeWithCard() {
+      this.code = ''
+      // noinspection VueMissingComponentImportInspection
+      this.code = `<Card>`
+      this.code += `\n <template #content>`
+      this.code += `\n <SAInputText `
+      this.code += `\n fieldId="${this.fieldId}"`
+      this.code += `\n label="${this.label}"`
+      this.code += `\n type="${this.inputType}"`
+      this.code += `\n hasError="${this.hasError}"`
+      this.code += `\n onWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n />`
+      this.code += `\n </template>`
+      this.code += `\n </Card>`
+    },
+    /**
      * Handles the click event for the primary button.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
      * @returns {void}
      */
-    handleClick(isDark) {
-      console.log('handleClick')
-      this.selectedOnDarkBackground = isDark
-      this.codeBuilder()
+    handleClick(isOnWhiteBackground = false) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
+      this.buildCode()
     },
     /**
      * Copies the code to the clipboard.
+     * @param event
      * @returns {void}
      */
-    copyCode() {
-      this.codeBuilder()
+    copyCode(event) {
+      if(event.target.id === 'copy-to-clipboard-card-button') {
+        this.buildCodeWithCard()
+      } else {
+        this.buildCode()
+      }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -113,34 +139,74 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12 white-background p-4">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAInputText
-              :label="this.label"
-              :fieldId="this.fieldId"
-              :type="this.inputType"
-              :hasError="hasError"
-              :onWhiteBackground="true"
-              @update:modelValue="() => handleClick(true)"
-            />
+      <div class="col-12">
+        <div class="component-wrapper">
+          <div class="col-12 white-background p-4">
+            <div class="row mt-4 mb-4">
+              <div class="col-12 col-md-6 col-lg-3">
+                <SAInputText
+                  :label="this.label"
+                  :fieldId="this.fieldId"
+                  :type="this.inputType"
+                  :hasError="hasError"
+                  :onWhiteBackground="true"
+                  @update:modelValue="() => handleClick(true)"
+                />
+              </div>
+            </div>
           </div>
+          <button class="copy-icon" id="copy-to-clipboard-white-button" @click="copyCode">
+            <i class="pi pi-clipboard"></i>
+          </button>
         </div>
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12 dark-background p-4">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAInputText
+      <div class="col-12">
+        <div class="component-wrapper">
+          <div class="col-12 dark-background p-4">
+            <div class="row mt-4 mb-4">
+              <div class="col-12 col-md-6 col-lg-3">
+                <SAInputText
+                  :label="this.label"
+                  :fieldId="this.fieldId + '1'"
+                  :type="this.inputType"
+                  :hasError="hasError"
+                  :onWhiteBackground="false"
+                  @update:modelValue="() => handleClick(false)"
+                />
+              </div>
+            </div>
+          </div>
+          <button class="copy-icon" id="copy-to-clipboard-dark-button" @click="copyCode">
+            <i class="pi pi-clipboard"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col">
+        <h3>Inside a Card component</h3>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="component-wrapper">
+          <Card>
+            <template #content>
+              <SAInputText
                 :label="this.label"
-                :fieldId="this.fieldId"
+                :fieldId="this.fieldId + '2'"
                 :type="this.inputType"
                 :hasError="hasError"
                 :onWhiteBackground="false"
-                @update:modelValue="() => handleClick(true)"
-            />
-          </div>
+                @update:modelValue="() => handleClick(false)"
+              />
+            </template>
+          </Card>
+          <button class="copy-icon" id="copy-to-clipboard-card-button" @click="copyCode">
+            <i class="pi pi-clipboard"></i>
+          </button>
         </div>
       </div>
     </div>
@@ -164,7 +230,7 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" @click="copyCode">Copy Code</button>
+        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">Copy Code</button>
       </div>
     </div>
   </Fluid>
@@ -184,5 +250,20 @@ export default {
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
+}
+
+.component-wrapper {
+  position: relative;
+}
+
+.copy-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--secondary);
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--vt-white);
 }
 </style>
