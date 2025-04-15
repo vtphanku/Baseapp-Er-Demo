@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.0.0_284_9b35322_2025-04-14_15:23:47
+// Provides the SAButton View. // @version 2.0.0_285_736677f_2025-04-15_10:04:55
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -32,7 +32,7 @@ export default {
       selectedButtonType: 'button',
       selectedSeverity: 'primary',
       selectedFullWidth: false,
-      selectedOnDarkBackground: false
+      selectedOnWhiteBackground: false
     }
   },
 
@@ -67,25 +67,27 @@ export default {
       this.code += `\n type="${this.selectedButtonType}"`
       this.code += `\n severity="${this.selectedSeverity}"`
       this.code += `\n :fullWidth="true"`
-      this.code += `\n :onDarkBackground="${this.selectedOnDarkBackground}"`
+      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
       this.code += `\n :onClick="console.log('Button clicked!')"`
       this.code += `\n />`
     },
     /**
      * Handles the click event for the primary button.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
      * @returns {void}
      */
-    handlePrimaryClick(isDark) {
-      this.selectedOnDarkBackground = isDark
+    handlePrimaryClick(isOnWhiteBackground) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
       this.selectedSeverity = 'primary'
       this.codeBuilder()
     },
     /**
      * Handles the click event for the secondary button.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a dark background.
      * @returns {void}
      */
-    handleSecondaryClick(isDark) {
-      this.selectedOnDarkBackground = isDark
+    handleSecondaryClick(isOnWhiteBackground) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
       this.selectedSeverity = 'secondary'
       this.codeBuilder()
     },
@@ -128,7 +130,8 @@ export default {
             <SAButton
               text="Primary color"
               buttonType="button"
-              :onClick="() => handlePrimaryClick(false)"
+              :onWhiteBackground="true"
+              :onClick="() => handlePrimaryClick(true)"
             />
           </div>
           <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
@@ -136,8 +139,9 @@ export default {
               text="Secondary color"
               buttonType="button"
               severity="secondary"
+              :onWhiteBackground="true"
               :fullWidth="true"
-              :onClick="() => handleSecondaryClick(false)"
+              :onClick="() => handleSecondaryClick(true)"
             />
           </div>
         </div>
@@ -150,8 +154,7 @@ export default {
             <SAButton
               text="Primary color"
               buttonType="button"
-              :onDarkBackground="true"
-              :onClick="() => handlePrimaryClick(true)"
+              :onClick="() => handlePrimaryClick(false)"
             />
           </div>
           <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
@@ -160,8 +163,7 @@ export default {
               buttonType="button"
               severity="secondary"
               :fullWidth="true"
-              :onDarkBackground="true"
-              :onClick="() => handleSecondaryClick(true)"
+              :onClick="() => handleSecondaryClick(false)"
             />
           </div>
         </div>

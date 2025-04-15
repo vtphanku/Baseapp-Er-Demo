@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.0.0_284_9b35322_2025-04-14_15:23:47
+// Provides the SAButton component. // @version 2.0.0_285_736677f_2025-04-15_10:04:55
 
 <script>
 import PVButton from 'primevue/button'
@@ -18,7 +18,7 @@ export default {
     if (this.severity) this.theSeverity = this.severity
     if (this.buttonType) this.theButtonType = this.buttonType
     if (this.fullWidth) this.theFullWidth = this.fullWidth
-    if (this.onDarkBackground) this.theOnDarkBackground = this.onDarkBackground
+    if (this.onWhiteBackground) this.theOnWhiteBackground = this.onWhiteBackground
   },
 
   /** Mounted **/
@@ -32,7 +32,7 @@ export default {
       theSeverity: 'primary',
       theButtonType: 'button',
       theFullWidth: false,
-      theOnDarkBackground: false
+      theOnWhiteBackground: false
     }
   },
 
@@ -58,7 +58,7 @@ export default {
       type: Boolean,
       default: false
     },
-    onDarkBackground: {
+    onWhiteBackground: {
       type: Boolean,
       default: false
     },
@@ -88,8 +88,13 @@ export default {
     getClasses() {
       let classes = '';
       if (!this.theFullWidth) classes += ' sa-btn-width';
-      if (this.theOnDarkBackground) classes += ' sa-btn-dark';
-      return classes;
+      if (this.theOnWhiteBackground) {
+        classes += ' sa-btn-white';
+      } else {
+        classes += ' sa-btn-dark';
+      }
+      console.log(`Classes: ${classes}`);
+      return classes.trim(); // Ensure no leading/trailing spaces
     }
   },
 
@@ -120,5 +125,10 @@ export default {
 /*noinspection CssUnusedSymbol*/
 .sa-btn-dark {
   outline-color: var(--vt-white);
+}
+
+/*noinspection CssUnusedSymbol*/
+.sa-btn-white {
+  outline-color: var(--vt-impactOrange-9s)!important;
 }
 </style>
