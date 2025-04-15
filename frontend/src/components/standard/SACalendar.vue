@@ -1,5 +1,5 @@
 // Provides a calendar web control
-// * @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// * @version 2.0.0_287_6ebb6c3_2025-04-15_10:12:09
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";
@@ -108,7 +108,7 @@ export default {
   /* Components */
   components: {
     FloatLabel,
-    Calendar,
+    DatePicker,
   },
 
   /* Methods */
