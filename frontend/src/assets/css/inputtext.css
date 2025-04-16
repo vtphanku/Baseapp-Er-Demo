@@ -7,9 +7,10 @@
 .p-iconfield-left > .p-inputtext {
     padding-left: 2.5rem;
 }
-
 .p-inputtext {
     border: none!important;
+}
+.p-inputtext:not(.p-invalid):not(.p-disabled) {
     padding: 0.5rem .75rem;
     outline: 1px solid var(--vt-white);
     outline-offset: 0;
@@ -42,7 +43,6 @@
     margin-bottom: 0.5rem;
     line-height: 2;
 }
-
 
 .p-inputtext:disabled {
     opacity: 0.65!important;

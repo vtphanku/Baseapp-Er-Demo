@@ -1,0 +1,305 @@
+// Provides the SACheckbox View. // @version 2.0.0_293_63302a0_2025-04-16_15:55:11
+
+<script>
+import PageTitleManager from '@/composables/PageTitleManager'
+import Fluid from 'primevue/fluid'
+import PVTextarea from 'primevue/textarea'
+import FloatLabel from 'primevue/floatlabel'
+import Toast from 'primevue/toast'
+import { toastError } from '@/composables/ToastHandlers.js'
+import Checkbox from 'primevue/checkbox'
+import Card from 'primevue/card'
+import SACheckbox from '@/components/new/SACheckbox.vue'
+
+export default {
+  // Name of the component.
+  name: 'SACheckBoxView',
+
+  /** Setup **/
+  setup() {},
+
+  /** Created **/
+  created() {
+    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.toastError = toastError.bind(this)
+  },
+
+  /** Mounted **/
+  async mounted() {},
+
+  /** Data **/
+  data() {
+    return {
+      pageTitle: 'SA Checkbox View',
+      code: '',
+      selectedOnWhiteBackground: false,
+      hasError: false,
+      errorMessage: 'Something went wrong'
+    }
+  },
+
+  /* Props */
+  props: {},
+
+  /* Emits */
+  emits: [],
+
+  /* Directives */
+  directives: {},
+
+  /* Components */
+  components: {
+    SACheckbox,
+    Checkbox,
+    Toast,
+    Fluid,
+    PVTextarea,
+    FloatLabel,
+    Card
+  },
+
+  /* Methods */
+  methods: {
+    /** @inheritDoc **/
+    toastError,
+    /**
+     * Generates the code for the button component to display in the textarea.
+     * @returns {void}
+     */
+    buildCode() {
+      // noinspection VueMissingComponentImportInspection
+      this.code = `<SACheckbox `
+      if (this.selectedDateFormat === '') {
+        this.selectedDateFormat = 'mm/dd/yy'
+      }
+      this.code += `\n dateFormat="${this.selectedDateFormat}"`
+      this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
+      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n @update:modelValue="console.log('Button clicked!')"`
+      this.code += `\n :hasError="false"`
+      this.code += `\n />`
+    },
+    /**
+     * Generates the code for the button component to display in the textarea when inside a card.
+     */
+    buildCodeWithCard() {
+      this.code = ''
+      // noinspection VueMissingComponentImportInspection
+      this.code = `<Card>`
+      this.code += `\n <template #content>`
+      // noinspection VueMissingComponentImportInspection
+      this.code += `\n <SACheckbox `
+      if (this.selectedDateFormat === '') {
+        this.selectedDateFormat = 'mm/dd/yy'
+      }
+      this.code += `\n dateFormat="${this.selectedDateFormat}"`
+      this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
+      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n @update:modelValue="console.log('Button clicked!')"`
+      this.code += `\n :hasError="false"`
+      this.code += `\n />`
+      this.code += `\n </template>`
+      this.code += `\n </Card>`
+    },
+    /**
+     * Handles the click event for the DatePicker component.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
+     * @returns {void}
+     */
+    handleClick(isOnWhiteBackground = false) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
+      this.buildCode()
+    },
+    /**
+     * Handles the click event for the copy button.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
+     * @param withCard {boolean} - Indicates if the button is inside a card.
+     * @returns {void}
+     */
+    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
+      if (withCard) {
+        this.buildCodeWithCard()
+      } else {
+        this.buildCode()
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          console.log('Code copied to clipboard')
+        })
+        .catch((err) => {
+          console.error('Error copying code: ', err)
+        })
+    },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError(`Please select a date or click on the clipboard icons to generate code for
+        that DatePicker.`)
+        return
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          console.log('Code copied to clipboard')
+        })
+        .catch((err) => {
+          console.error('Error copying code: ', err)
+        })
+    }
+  },
+
+  /** Watch **/
+  watch: {}
+}
+</script>
+
+<template>
+  <Fluid>
+    <div class="row">
+      <div class="col-12 mt-2">
+        <h2>PrimeVue DatePicker component</h2>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 white-background p-4 position-relative">
+        <div class="row mt-4 mb-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <SACheckbox
+              :hasError="hasError"
+              label="Date of birth"
+              :onWhiteBackground="true"
+              :errorMessage="errorMessage"
+              :binary="true"
+              @update:modelValue="() => handleClick(true)"
+            />
+          </div>
+        </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-white-button"
+          title="Copy on white background"
+          @click="() => handleCopyToClipboard(true)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 dark-background p-4 position-relative">
+        <div class="row mt-4 mb-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <SACheckbox
+              :hasError="hasError"
+              label="Date of birth"
+              :onWhiteBackground="false"
+              :errorMessage="errorMessage"
+              @update:modelValue="() => handleClick(false)"
+            />
+          </div>
+        </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-dark-button"
+          title="Copy on dark background"
+          @click="() => handleCopyToClipboard(false)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col">
+        <h3>Inside a Card component</h3>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 position-relative pl-0 pr-0">
+        <Card>
+          <template #content>
+            <SACheckbox
+              :hasError="hasError"
+              label="Date of birth"
+              :onWhiteBackground="false"
+              :errorMessage="errorMessage"
+              @update:modelValue="() => handleClick(false)"
+            />
+          </template>
+        </Card>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-card-button"
+          title="Copy with card"
+          @click="() => handleCopyToClipboard(false, true)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
+          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12">
+        <h2>Usage</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 pt-4 pb-4">
+        <FloatLabel>
+          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
+          <label for="code_output">Code Output</label>
+        </FloatLabel>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
+          Copy Code
+        </button>
+      </div>
+    </div>
+  </Fluid>
+  <Toast position="top-left" />
+</template>
+
+<!-- Add "scoped" attribute to limit CSS to this component only -->
+<style scoped>
+.white-background {
+  background-color: white;
+  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dark-background {
+  background-color: var(--card-bg);
+}
+
+.custom-width {
+  width: fit-content;
+  padding: 0.5rem;
+}
+
+.copy-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--secondary);
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--vt-white);
+}
+
+.p-floatlabel:has(.p-textarea:focus) label {
+  top: -1.5em !important;
+}
+</style>

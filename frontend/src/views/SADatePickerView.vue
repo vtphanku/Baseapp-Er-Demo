@@ -1,15 +1,16 @@
-// Provides the SADatePicker View. // @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
+// Provides the SADatePicker View. // @version 2.0.0_293_63302a0_2025-04-16_15:55:11
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SADatePicker from '@/components/new/SADatePicker.vue'
-import SATextarea from 'primevue/textarea'
+import PVTextarea from 'primevue/textarea'
+import FloatLabel from 'primevue/floatlabel'
 import PVSelect from 'primevue/select'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import Checkbox from 'primevue/checkbox'
-import SACalendar from '@/components/standard/SACalendar.vue'
+import Card from 'primevue/card'
 
 export default {
   // Name of the component.
@@ -50,7 +51,8 @@ export default {
       ],
       minDate: new Date(),
       selectedOnWhiteBackground: false,
-      hasError: false
+      hasError: false,
+      errorMessage: 'Something went wrong'
     }
   },
 
@@ -65,13 +67,14 @@ export default {
 
   /* Components */
   components: {
-    SACalendar,
     Checkbox,
     Toast,
     Fluid,
     SADatePicker,
-    SATextarea,
-    PVSelect
+    PVTextarea,
+    PVSelect,
+    FloatLabel,
+    Card
   },
 
   /* Methods */
@@ -82,7 +85,7 @@ export default {
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
      */
-    codeBuilder() {
+    buildCode() {
       // noinspection VueMissingComponentImportInspection
       this.code = `<SADatePicker `
       if (this.selectedDateFormat === '') {
@@ -96,13 +99,57 @@ export default {
       this.code += `\n />`
     },
     /**
+     * Generates the code for the button component to display in the textarea when inside a card.
+     */
+    buildCodeWithCard() {
+      this.code = ''
+      // noinspection VueMissingComponentImportInspection
+      this.code = `<Card>`
+      this.code += `\n <template #content>`
+      // noinspection VueMissingComponentImportInspection
+      this.code += `\n <SADatePicker `
+      if (this.selectedDateFormat === '') {
+        this.selectedDateFormat = 'mm/dd/yy'
+      }
+      this.code += `\n dateFormat="${this.selectedDateFormat}"`
+      this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
+      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n :onDateSelect="console.log('Button clicked!')"`
+      this.code += `\n :hasError="false"`
+      this.code += `\n />`
+      this.code += `\n </template>`
+      this.code += `\n </Card>`
+    },
+    /**
      * Handles the click event for the DatePicker component.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
      * @returns {void}
      */
     handleClick(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.codeBuilder()
+      this.buildCode()
+    },
+    /**
+     * Handles the click event for the copy button.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
+     * @param withCard {boolean} - Indicates if the button is inside a card.
+     * @returns {void}
+     */
+    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
+      if (withCard) {
+        this.buildCodeWithCard()
+      } else {
+        this.buildCode()
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          console.log('Code copied to clipboard')
+        })
+        .catch((err) => {
+          console.error('Error copying code: ', err)
+        })
     },
     /**
      * Sets the min date for the date picker.
@@ -111,16 +158,17 @@ export default {
       // set the min date to today
       const today = new Date()
       this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
-      if (this.code !== '') {
-        this.codeBuilder()
-      }
     },
     /**
      * Copies the code to the clipboard.
      * @returns {void}
      */
     copyCode() {
-      this.codeBuilder()
+      if (!this.code) {
+        this.toastError(`Please select a date or click on the clipboard icons to generate code for
+        that DatePicker.`)
+        return
+      }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -144,10 +192,9 @@ export default {
         <h2>PrimeVue DatePicker component</h2>
       </div>
     </div>
-
     <div class="row mt-4">
-      <div class="col-12 white-background p-4">
-        <div class="row">
+      <div class="col-12 white-background p-4 position-relative">
+        <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SADatePicker
               dateFormat="mm/dd/yy"
@@ -155,25 +202,25 @@ export default {
               :hasError="hasError"
               label="Date of birth"
               :onWhiteBackground="true"
-              :onDateSelect="() => handleClick(true)"
-            />
-          </div>
-          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
-            <SACalendar
-              dateFormat="mm/dd/yy"
-              :minDate="minDate"
-              :hasError="hasError"
-              label="Date of birth"
-              :onWhiteBackground="true"
+              :errorMessage="errorMessage"
+              :showIcon="false"
               :onDateSelect="() => handleClick(true)"
             />
           </div>
         </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-white-button"
+          title="Copy on white background"
+          @click="() => handleCopyToClipboard(true)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12 dark-background p-4">
-        <div class="row">
+      <div class="col-12 dark-background p-4 position-relative">
+        <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SADatePicker
               dateFormat="mm/dd/yy"
@@ -181,20 +228,50 @@ export default {
               :hasError="hasError"
               label="Date of birth"
               :onWhiteBackground="false"
+              :errorMessage="errorMessage"
+              :showIcon="true"
               :onDateSelect="() => handleClick(false)"
             />
           </div>
-          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
+        </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-dark-button"
+          title="Copy on dark background"
+          @click="() => handleCopyToClipboard(false)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col">
+        <h3>Inside a Card component</h3>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 position-relative pl-0 pr-0">
+        <Card>
+          <template #content>
             <SADatePicker
               dateFormat="mm/dd/yy"
               :minDate="minDate"
               :hasError="hasError"
               label="Date of birth"
               :onWhiteBackground="false"
+              :errorMessage="errorMessage"
               :onDateSelect="() => handleClick(false)"
             />
-          </div>
-        </div>
+          </template>
+        </Card>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-card-button"
+          title="Copy with card"
+          @click="() => handleCopyToClipboard(false, true)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
     <div class="row mt-4">
@@ -220,13 +297,18 @@ export default {
       </div>
     </div>
     <div class="row">
-      <div class="col-12">
-        <SATextarea v-model="code" label="Preferred name" />
+      <div class="col-12 pt-4 pb-4">
+        <FloatLabel>
+          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
+          <label for="code_output">Code Output</label>
+        </FloatLabel>
       </div>
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" @click="copyCode">Copy Code</button>
+        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
+          Copy Code
+        </button>
       </div>
     </div>
   </Fluid>
@@ -243,8 +325,24 @@ export default {
 .dark-background {
   background-color: var(--card-bg);
 }
+
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
+}
+
+.copy-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--secondary);
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--vt-white);
+}
+
+.p-floatlabel:has(.p-textarea:focus) label {
+  top: -1.5em !important;
 }
 </style>

@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
+// @version 2.0.0_293_63302a0_2025-04-16_15:55:11
 
 <template>
   <!-- Menu item with children example -->
@@ -75,8 +75,8 @@
       <li class="nav-item">
         <router-link to="/SADatePicker" v-on:click="closeNavigation">Date Picker</router-link>
       </li>
-      <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
-        <router-link to="/manageusers" v-on:click="closeNavigation">Manage Users</router-link>
+      <li class="nav-item" >
+        <router-link to="/SACheckbox" v-on:click="closeNavigation">Checkbox</router-link>
       </li>
     </ul>
   </li>

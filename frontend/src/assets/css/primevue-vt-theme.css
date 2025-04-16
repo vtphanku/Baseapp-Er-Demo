@@ -86,9 +86,9 @@ textarea.p-invalid,
 .p-dropdown.p-invalid.p-component,
 .p-editor-container.p-invalid,
 .p-inputtext.p-invalid.p-component {
-    border-color: #ff0000;
-    border-style: dashed solid;
-    border-width: 3px;
+    outline: 3px dotted red;
+    outline-offset: 3px;
+    margin-bottom: 0.8rem;
 }
 
 .p-error {
@@ -443,11 +443,6 @@ textarea.p-invalid,
     min-height: 50px;
 }
 
-/* Calendar */
-.p-datepicker .p-datepicker-calendar thead tr th {
-    text-align: center;
-}
-
 #application_info {
     flex-shrink: 0;
 }
@@ -501,49 +496,4 @@ textarea.p-invalid,
 div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within {
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 2px;
-}
-
-/* DatePicker secondary button transparent background */
-.p-datepicker-next-button,
-.p-datepicker-prev-button {
-    background-color: transparent!important;
-    color: var(--vt-white)!important;
-    border-color: transparent!important;
-}
-.p-datepicker-next-button:not(:disabled):hover,
-.p-datepicker-prev-button:not(:disabled):hover {
-    background-color: transparent!important;
-    border-color: transparent!important;
-    color: #ffffffde!important;
-}
-.p-datepicker-day:hover {
-    background: var(--p-datepicker-date-selected-background)!important;
-    color: var(--p-datepicker-date-selected-color)!important;
-}
-/** Set the styles for DatePicker year and month */
-.p-datepicker-select-year, .p-datepicker-select-month {
-    font-weight: 600;
-}
-.p-datepicker-dropdown {
-    height: 3rem;
-    border-top-right-radius: 4px;
-    border-bottom-right-radius: 4px;
-}
-.p-datepicker-fluid {
-    align-items: center;
-}
-.p-datepicker .p-inputtext,
-.p-datepicker .p-datepicker-dropdown{
-    outline: 1px solid var(--vt-white);
-    outline-offset: 0;
-}
-.p-datepicker:has(.p-inputtext:not(.p-disabled):focus-within) .p-datepicker-input,
-.p-datepicker:has(.p-inputtext:not(.p-disabled):focus) .p-datepicker-input{
-    outline: 2px dashed var(--vt-white); /* Apply outline to all sides */
-    outline-offset: 0;
-}
-.p-datepicker:has(.p-inputtext:not(.p-disabled):focus-within) .p-datepicker-dropdown,
-.p-datepicker:has(.p-inputtext:not(.p-disabled):focus) .p-datepicker-dropdown{
-    outline: 2px dashed var(--vt-white);
-    outline-offset: 0;
 }

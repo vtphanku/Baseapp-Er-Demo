@@ -7,21 +7,6 @@
     height: 1rem!important;
 }
 
-.p-datepicker-calendar .p-datepicker-header {
-    border-bottom: 1px solid var(--vt-white);
-}
-.p-datepicker-day {
-  color: #ffffffde;
-    background: var(--card-bg);
-}
-.p-datepicker-day:hover {
-    color: var(--vt-white);
-    background: #ffffff0a;
-}
-.p-datepicker-day-selected {
-    background: var(--p-datepicker-date-selected-background);
-    color: var(--p-datepicker-date-selected-color);
-}
 .p-checkbox .p-checkbox-box .p-checkbox-icon.p-icon {
     width: 14px;
     height: 14px;
@@ -300,10 +285,6 @@
     box-shadow: 0 0 0 1px #000;
 }
 
-.p-iconfield-left > .p-inputtext {
-    padding-left: 2.5rem;
-}
-
 .p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover {
     background: var(--vt-white);
     border-color: var(--primary);
@@ -326,15 +307,6 @@
     border: 1px solid var(--vt-white);
 }
 
-.p-inputtext {
-    border: none!important;
-    padding: 0.5rem .75rem;
-}
-/* Show outline over the inputtext when it is not disabled and has focus */
-.p-inputtext:not(.p-disabled):focus-within {
-    outline: 2px dashed var(--vt-impactOrange-9s);
-    outline-offset: 3px;
-}
 .p-card-content .p-inputtext {
     outline: 1px solid var(--vt-white);
     outline-offset: 3px;
@@ -403,13 +375,6 @@ input[type="radio"]:checked + .p-radiobutton-box {
     margin-bottom: auto;
 }
 
-/* Add margins above and below inputtext (affects textarea, inputnumber, etc.) */
-.p-inputtext {
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
-    line-height: 2;
-}
-
 /* Show outline over a button when it has focus */
 button:focus {
     outline: 2px dashed var(--vt-impactOrange-9s);
@@ -432,38 +397,8 @@ button:focus {
 :root {
     --p-disabled-opacity: 0.65;
     /* Styling the float label */
-    --p-floatlabel-color: var(--vt-white);
-    --p-floatlabel-focus-color: var(--vt-white);
     --p-floatlabel-font-weight: 500;
     --p-floatlabel-label-active-font-weight: 500;
-    --p-floatlabel-position-x: 0.5em;
-    /* InputText styles */
-    --p-inputtext-background: #20262e;
-    --p-inputtext-border-color: var(--vt-white);
-    --p-inputtext-border-radius: 4px;
-    --p-inputtext-color: var(--vt-white);
-    --p-inputtext-disabled-background: #20262e;
-    --p-inputtext-disabled-color: var(--vt-white);
-    --p-inputtext-focus-border-color: var(--vt-white);
-    --p-inputtext-focus-ring-color: var(--vt-impactOrange-9s);
-    --p-inputtext-focus-ring-offset: 3px;
-    --p-inputtext-focus-ring-shadow: none;
-    --p-inputtext-focus-ring-style: dashed;
-    --p-inputtext-focus-ring-width: 2px;
-    --p-inputtext-padding-x: 0.75rem;
-    --p-inputtext-padding-y: 0.5rem;
-    --p-inputtext-shadow: none;
-    --p-inputtext-transition-duration: 0.15s;
-    /* styles for dropdown */
-    --p-select-background: #20262e;
-    --p-select-border-color: var(--vt-white);
-    --p-select-border-radius: 4px;
-    --p-select-shadow: none;
-    /*--p-select-transition-duration*/
-}
-
-.p-inputtext:disabled {
-    opacity: 0.65!important;
 }
 
 .p-select {
@@ -532,10 +467,6 @@ button:focus {
     padding-bottom: 0;
     margin-block-start: 0;
     margin-block-end: 0;
-}
-
-.p-datepicker-weekday-cell {
-    text-align: center;
 }
 
 .p-picklist-transfer-controls button {

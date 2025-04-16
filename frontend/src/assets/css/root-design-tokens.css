@@ -336,7 +336,7 @@
     --p-datatable-transition-duration:0.15s;/*datatable.transition.duration,--p-datatable-transition-duration,Transition duration of root*/
     /*--p-datepicker-buttonbar-border-color:;*//*datepicker.buttonbar.border.color,--p-datepicker-buttonbar-border-color,Border color of buttonbar*/
     /*--p-datepicker-buttonbar-padding:;*//*datepicker.buttonbar.padding,--p-datepicker-buttonbar-padding,Padding of buttonbar*/
-    /*--p-datepicker-date-border-radius:;*//*datepicker.date.border.radius,--p-datepicker-date-border-radius,Border radius of date*/
+    --p-datepicker-date-border-radius:4px;/*datepicker.date.border.radius,--p-datepicker-date-border-radius,Border radius of date*/
     --p-datepicker-date-color:#ffffffde;/*datepicker.date.color,--p-datepicker-date-color,Color of date*/
     /*--p-datepicker-date-focus-ring-color:;*//*datepicker.date.focus.ring.color,--p-datepicker-date-focus-ring-color,Focus ring color of date*/
     /*--p-datepicker-date-focus-ring-offset:;*//*datepicker.date.focus.ring.offset,--p-datepicker-date-focus-ring-offset,Focus ring offset of date*/
