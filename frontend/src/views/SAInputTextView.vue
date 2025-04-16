@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
+// Provides the SAInputText View. // @version 2.0.0_290_1a500ba_2025-04-16_08:40:03
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -105,15 +105,35 @@ export default {
       this.buildCode()
     },
     /**
-     * Copies the code to the clipboard.
-     * @param event
+     * Handles the click event for the copy button.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
+     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    copyCode(event) {
-      if(event.target.id === 'copy-to-clipboard-card-button') {
+    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
+      if(withCard) {
         this.buildCodeWithCard()
       } else {
         this.buildCode()
+      }
+      navigator.clipboard
+          .writeText(this.code)
+          .then(() => {
+            console.log('Code copied to clipboard')
+          })
+          .catch((err) => {
+            console.error('Error copying code: ', err)
+          })
+    },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if(!this.code) {
+        this.toastError('Please type in an input text to generate code for that inputtext')
+        return
       }
       navigator.clipboard
         .writeText(this.code)
@@ -155,7 +175,7 @@ export default {
               </div>
             </div>
           </div>
-          <button class="copy-icon" id="copy-to-clipboard-white-button" @click="copyCode">
+          <button class="copy-icon" id="copy-to-clipboard-white-button" @click="() => handleCopyToClipboard(true)">
             <i class="pi pi-clipboard"></i>
           </button>
         </div>
@@ -178,7 +198,7 @@ export default {
               </div>
             </div>
           </div>
-          <button class="copy-icon" id="copy-to-clipboard-dark-button" @click="copyCode">
+          <button class="copy-icon" id="copy-to-clipboard-dark-button" @click="() => handleCopyToClipboard(false)">
             <i class="pi pi-clipboard"></i>
           </button>
         </div>
@@ -204,7 +224,7 @@ export default {
               />
             </template>
           </Card>
-          <button class="copy-icon" id="copy-to-clipboard-card-button" @click="copyCode">
+          <button class="copy-icon" id="copy-to-clipboard-card-button" @click="() => handleCopyToClipboard(false, true)">
             <i class="pi pi-clipboard"></i>
           </button>
         </div>
