@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.0.0_290_1a500ba_2025-04-16_08:40:03
+// Provides the SAInputText View. // @version 2.0.0_291_34509da_2025-04-16_08:51:23
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -132,7 +132,8 @@ export default {
      */
     copyCode() {
       if(!this.code) {
-        this.toastError('Please type in an input text to generate code for that inputtext')
+        this.toastError(`Please type in an input text or click on the clipboard icons to generate code for that
+        inputtext.`)
         return
       }
       navigator.clipboard
