@@ -1,10 +1,11 @@
-// Provides the SAInputText View. // @version 2.0.0_291_34509da_2025-04-16_08:51:23
+// Provides the SAInputText View. // @version 2.0.0_292_5260fc8_2025-04-16_09:18:22
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAInputText from '@/components/new/SAInputText.vue'
-import SATextarea from 'primevue/textarea'
+import PVTextarea from 'primevue/textarea'
+import FloatLabel from "primevue/floatlabel";
 import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
@@ -53,9 +54,10 @@ export default {
     Toast,
     Fluid,
     SAInputText,
-    SATextarea,
+    PVTextarea,
     Checkbox,
-    Card
+    Card,
+    FloatLabel,
   },
 
   /* Methods */
@@ -176,7 +178,10 @@ export default {
               </div>
             </div>
           </div>
-          <button class="copy-icon" id="copy-to-clipboard-white-button" @click="() => handleCopyToClipboard(true)">
+          <button class="copy-icon"
+                  id="copy-to-clipboard-white-button"
+                  title="Copy on white background"
+                  @click="() => handleCopyToClipboard(true)">
             <i class="pi pi-clipboard"></i>
           </button>
         </div>
@@ -199,7 +204,10 @@ export default {
               </div>
             </div>
           </div>
-          <button class="copy-icon" id="copy-to-clipboard-dark-button" @click="() => handleCopyToClipboard(false)">
+          <button class="copy-icon"
+                  id="copy-to-clipboard-dark-button"
+                  title="Copy on dark background"
+                  @click="() => handleCopyToClipboard(false)">
             <i class="pi pi-clipboard"></i>
           </button>
         </div>
@@ -225,7 +233,10 @@ export default {
               />
             </template>
           </Card>
-          <button class="copy-icon" id="copy-to-clipboard-card-button" @click="() => handleCopyToClipboard(false, true)">
+          <button class="copy-icon"
+                  id="copy-to-clipboard-card-button"
+                  title="Copy with card"
+                  @click="() => handleCopyToClipboard(false, true)">
             <i class="pi pi-clipboard"></i>
           </button>
         </div>
@@ -245,8 +256,16 @@ export default {
       </div>
     </div>
     <div class="row">
-      <div class="col-12">
-        <SATextarea v-model="code" label="Preferred name" />
+      <div class="col-12 pt-4 pb-4">
+        <FloatLabel>
+          <PVTextarea
+            v-model="code"
+            id="code_output"
+            rows="10"
+            cols="30"
+          />
+          <label for="code_output">Code Output</label>
+        </FloatLabel>
       </div>
     </div>
     <div class="row">
@@ -286,5 +305,8 @@ export default {
   cursor: pointer;
   font-size: 1.2rem;
   color: var(--vt-white);
+}
+.p-floatlabel:has(.p-textarea:focus) label {
+  top: -1.5em!important;
 }
 </style>
