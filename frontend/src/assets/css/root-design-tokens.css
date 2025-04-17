@@ -201,12 +201,12 @@
     --p-checkbox-focus-ring-width: 1px;/*checkbox.focus.ring.width,--p-checkbox-focus-ring-width,Focus ring width of root*/
     --p-checkbox-height:20px;/*checkbox.height,--p-checkbox-height,Height of root*/
     --p-checkbox-hover-border-color:var(--vt-impactOrange-3t);/*checkbox.hover.border.color,--p-checkbox-hover-border-color,Hover border color of root*/
-    --p-checkbox-icon-checked-color:#151515;/*checkbox.icon.checked.color,--p-checkbox-icon-checked-color,Checked color of icon*/
+    --p-checkbox-icon-checked-color:var(--vt-white);/*checkbox.icon.checked.color,--p-checkbox-icon-checked-color,Checked color of icon*/
     --p-checkbox-icon-checked-hover-color:#151515;/*checkbox.icon.checked.hover.color,--p-checkbox-icon-checked-hover-color,Checked hover color of icon*/
     --p-checkbox-icon-color:#151515;/*checkbox.icon.color,--p-checkbox-icon-color,Color of icon*/
     /*--p-checkbox-icon-disabled-color:;*//*checkbox.icon.disabled.color,--p-checkbox-icon-disabled-color,Disabled color of icon*/
     /*--p-checkbox-icon-lg-size:;*//*checkbox.icon.lg.size,--p-checkbox-icon-lg-size,Lg size of icon*/
-    /*--p-checkbox-icon-size:;*//*checkbox.icon.size,--p-checkbox-icon-size,Size of icon*/
+    --p-checkbox-icon-size:14px;/*checkbox.icon.size,--p-checkbox-icon-size,Size of icon*/
     /*--p-checkbox-icon-sm-size:;*//*checkbox.icon.sm.size,--p-checkbox-icon-sm-size,Sm size of icon*/
     /*--p-checkbox-invalid-border-color:;*//*checkbox.invalid.border.color,--p-checkbox-invalid-border-color,Invalid border color of root*/
     /*--p-checkbox-lg-height:;*//*checkbox.lg.height,--p-checkbox-lg-height,Lg height of root*/

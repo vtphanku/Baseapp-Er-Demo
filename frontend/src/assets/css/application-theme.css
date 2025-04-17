@@ -6,15 +6,6 @@
     width: 1rem!important;
     height: 1rem!important;
 }
-
-.p-checkbox .p-checkbox-box .p-checkbox-icon.p-icon {
-    width: 14px;
-    height: 14px;
-}
-.p-checkbox-checked .p-checkbox-icon {
-    color: var(--vt-white);
-}
-
 .p-selectbutton  {
     color: var(--vt-white);
     border: 1px solid var(--primary);
