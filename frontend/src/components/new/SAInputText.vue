@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_289_1bf6d6d_2025-04-15_17:51:15
+// Provides a input field for alpha numerical. // * @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -71,7 +71,10 @@ export default {
   },
 
   /* Emits */
-  emits: ['update:isError', 'update:modelValue'],
+  emits: [
+    'update:is-error',
+    'update:model-value',
+  ],
 
   /* Directives */
   directives: {},
@@ -122,7 +125,6 @@ export default {
      */
     modelValue(newValue) {
       this.theValue = newValue
-      console.log(`modelValue: ${newValue}`)
     },
 
     /**
@@ -147,7 +149,8 @@ export default {
       :pt="pt"
       :ptOptions="ptOptions"
       :size="size"
-      @blur="this.$emit('update:modelValue', $event.target.value)"
+      @blur="this.$emit('update:model-value', $event.target.value)"
+      @focus="this.isError = false; this.$emit('update:isError')"
     />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>
@@ -160,9 +163,10 @@ export default {
   width: 100%;
 }
 
-.floatlabel_white_background.p-floatlabel input ~ label{
+.floatlabel_white_background.p-floatlabel input ~ label {
   color: #fff;
 }
+
 .floatlabel_white_background.p-floatlabel input.p-filled ~ label,
 .floatlabel_white_background.p-floatlabel input:focus ~ label {
   color: #000;
@@ -171,7 +175,7 @@ export default {
 .floatlabel_dark_background.p-floatlabel input ~ label,
 .floatlabel_dark_background.p-floatlabel input.p-filled ~ label,
 .floatlabel_dark_background.p-floatlabel input:focus ~ label {
-  color: #fff!important;
+  color: #fff !important;
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within {

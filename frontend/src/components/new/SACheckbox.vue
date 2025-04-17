@@ -1,7 +1,6 @@
-// Provides a checkbox for boolean logic. // * @version 2.0.0_293_63302a0_2025-04-16_15:55:11
+// Provides a checkbox for boolean logic. // * @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
-import FloatLabel from 'primevue/floatlabel'
 import Checkbox from 'primevue/checkbox'
 
 /*
@@ -63,41 +62,34 @@ export default {
     onWhiteBackground: Boolean,
     // Determines if the control will take the full width of the container.
     maxWidth: { type: Boolean, default: true },
-      value: { type: null, default: null }, // Value of the checkbox.
-      modelValue: { type: null, default: null }, // Value binding of the checkbox.
-      defaultValue: { type: null, default: null }, // Default value when not controlled by modelValue.
-      name: { type: String, default: null }, // Name of the input element.
-      binary: { type: Boolean, default: null }, // Allows selecting a boolean value.
-      indeterminate: { type: Boolean, default: null }, // Specifies input state as indeterminate.
-      size: { type: String, default: null }, // Defines the size of the component.
-      invalid: { type: Boolean, default: false }, // Specifies invalid state style.
-      disabled: { type: Boolean, default: null }, // Specifies that the element should be disabled.
-      variant: { type: [String, null], default: null }, // Specifies the input variant.
-      readonly: { type: Boolean, default: null }, // Specifies that the input field is read-only.
-      required: { type: Boolean, default: null }, // Specifies that the element is required.
-      tabindex: { type: Number, default: null }, // Index of the element in tabbing order.
-      trueValue: { type: null, default: null }, // Value in checked state.
-      falseValue: { type: null, default: null }, // Value in unchecked state.
-      inputId: { type: String, default: null }, // Identifier of the underlying input element.
-      inputClass: { type: Object, default: null }, // Style class of the input field.
-      inputStyle: { type: [String, Object], default: null }, // Inline style of the input field.
-      ariaLabelledby: { type: String, default: null }, // Relationships between the component and label(s).
-      ariaLabel: { type: String, default: null }, // String value that labels the component.
-      formControl: { type: Object, default: null }, // Form control object for validation and state.
-      pt: { type: null, default: null }, // Pass-through attributes for DOM elements.
-      ptOptions: { type: null, default: null }, // Configuration for pass-through options.
-      unstyled: { type: Boolean, default: false } // Removes component-related styles.
+    modelValue: { type: null, default: null }, // Value binding of the checkbox.
+    name: { type: String, default: null }, // Name of the input element.
+    binary: { type: Boolean, default: null }, // Allows selecting a boolean value.
+    size: { type: String, default: null }, // Defines the size of the component.
+    disabled: { type: Boolean, default: null }, // Specifies that the element should be disabled.
+    required: { type: Boolean, default: null }, // Specifies that the element is required.
+    tabindex: { type: Number, default: null }, // Index of the element in tabbing order.
+    inputId: { type: String, default: null }, // Identifier of the underlying input element.
+    inputClass: { type: Object, default: null }, // Style class of the input field.
+    inputStyle: { type: [String, Object], default: null }, // Inline style of the input field.
+    ariaLabelledby: { type: String, default: null }, // Relationships between the component and label(s).
+    ariaLabel: { type: String, default: null }, // String value that labels the component.
+    pt: { type: null, default: null }, // Pass-through attributes for DOM elements.
+    ptOptions: { type: null, default: null }, // Configuration for pass-through options.
+    unstyled: { type: Boolean, default: false } // Removes component-related styles.
   },
 
   /* Emits */
-  emits: ['update:isError', 'update:modelValue'],
+  emits: [
+    'update:is-error',
+    'update:model-value',
+  ],
 
   /* Directives */
   directives: {},
 
   /* Components */
   components: {
-    FloatLabel,
     Checkbox
   },
 
@@ -109,7 +101,6 @@ export default {
      */
     getClasses() {
       let classes = ''
-      if (this.maxWidth) classes += ' max_width'
       if (this.onWhiteBackground) {
         classes += ' outline-color'
       } else {
@@ -119,16 +110,17 @@ export default {
       return classes
     },
     /**
-     * Returns the classes for the float label.
+     * Returns the classes for the wrapper that surround the input and label.
      * @returns {string}
      */
-    getFloatLabelClasses() {
-      let classes = ''
+    getWrapperClasses() {
+      let classes = 'checkbox_wrapper'
       if (this.onWhiteBackground) {
-        classes += ' floatlabel_white_background'
+        classes += ' wrapper_white_background'
       } else {
-        classes += ' floatlabel_dark_background'
+        classes += ' wrapper_dark_background'
       }
+      if (this.maxWidth) classes += ' max_width'
       return classes
     }
   },
@@ -156,15 +148,15 @@ export default {
 </script>
 
 <template>
-  <FloatLabel :class="this.getFloatLabelClasses()">
+  <div :class="this.getWrapperClasses()">
     <Checkbox
-      v-bind="{ ...this.$props }"
-      :id="theFieldID"
+      v-bind="this.$props"
+      :inputId="theFieldID"
       v-model="theValue"
       :class="this.getClasses()"
     />
-    <label :for="theFieldID">{{ theLabel }}</label>
-  </FloatLabel>
+    <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
+  </div>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
 
@@ -174,17 +166,31 @@ export default {
   width: 100%;
 }
 
-.floatlabel_white_background.p-floatlabel input ~ label{
-  color: #fff;
+/*noinspection CssUnusedSymbol*/
+.checkbox_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
-.floatlabel_white_background.p-floatlabel input.p-filled ~ label,
-.floatlabel_white_background.p-floatlabel input:focus ~ label {
+.checkbox_wrapper, .checkbox_wrapper * {
+  cursor: pointer;
+}
+
+.checkbox_wrapper:has(.p-invalid) > label {
+  margin-bottom: 0.8rem!important;
+}
+
+.wrapper_white_background:has(input.p-checkbox-input) > label{
+  color: #000;
+}
+.wrapper_white_background:has(input.p-filled) > label,
+.wrapper_white_background:has(input:focus) > label {
   color: #000;
 }
 
-.floatlabel_dark_background.p-floatlabel input ~ label,
-.floatlabel_dark_background.p-floatlabel input.p-filled ~ label,
-.floatlabel_dark_background.p-floatlabel input:focus ~ label {
+.wrapper_dark_background:has(input.p-checkbox-input) > label,
+.wrapper_dark_background:has(input.p-filled) > label,
+.wrapper_dark_background:has(input:focus) > label {
   color: #fff!important;
 }
 /*noinspection CssUnusedSymbol*/

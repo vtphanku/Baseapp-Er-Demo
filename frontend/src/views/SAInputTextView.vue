@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.0.0_292_5260fc8_2025-04-16_09:18:22
+// Provides the SAInputText View. // @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -66,36 +66,31 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
+     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode() {
+    buildCode(withCard=false) {
       this.code = ''
       // noinspection VueMissingComponentImportInspection
-      this.code = `<SAInputText `
+      if(withCard) {
+        // start with the card component
+        this.code = `<Card>`
+        this.code += `\n <template #content>`
+        this.code += `<SAInputText `
+      } else {
+        // start with the input text component
+        this.code = `<SAInputText `
+      }
       this.code += `\n fieldId="${this.fieldId}"`
       this.code += `\n label="${this.label}"`
       this.code += `\n type="${this.inputType}"`
       this.code += `\n hasError="${this.hasError}"`
       this.code += `\n onWhiteBackground="${this.selectedOnWhiteBackground}"`
       this.code += `\n />`
-    },
-    /**
-     * Generates the code for the button component to display in the textarea when inside a card.
-     */
-    buildCodeWithCard() {
-      this.code = ''
-      // noinspection VueMissingComponentImportInspection
-      this.code = `<Card>`
-      this.code += `\n <template #content>`
-      this.code += `\n <SAInputText `
-      this.code += `\n fieldId="${this.fieldId}"`
-      this.code += `\n label="${this.label}"`
-      this.code += `\n type="${this.inputType}"`
-      this.code += `\n hasError="${this.hasError}"`
-      this.code += `\n onWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n />`
-      this.code += `\n </template>`
-      this.code += `\n </Card>`
+      if(withCard) {
+        this.code += `\n </template>`
+        this.code += `\n </Card>`
+      }
     },
     /**
      * Handles the click event for the primary button.
@@ -115,7 +110,7 @@ export default {
     handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
       if(withCard) {
-        this.buildCodeWithCard()
+        this.buildCode(true)
       } else {
         this.buildCode()
       }

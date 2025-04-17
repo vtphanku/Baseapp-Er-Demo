@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.0.0_293_63302a0_2025-04-16_15:55:11
+// Provides the SADatePicker View. // @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -49,6 +49,9 @@ export default {
         "''dd''", // Single quotes around the day
         'MM/dd/yyyy'
       ],
+      selectedDate1: new Date(),
+      selectedDate2: new Date(),
+      selectedDate3: new Date(),
       minDate: new Date(),
       selectedOnWhiteBackground: false,
       hasError: false,
@@ -83,42 +86,33 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
+     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode() {
+    buildCode(withCard=false) {
       // noinspection VueMissingComponentImportInspection
-      this.code = `<SADatePicker `
+      if(withCard) {
+        // start with the card component
+        this.code = `<Card>`
+        this.code += `\n <template #content>`
+        this.code += `<SADatePicker `
+      } else {
+        // start with the DatePicker component
+        this.code = `<SADatePicker `
+      }
       if (this.selectedDateFormat === '') {
         this.selectedDateFormat = 'mm/dd/yy'
       }
       this.code += `\n dateFormat="${this.selectedDateFormat}"`
       this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
-      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :onDateSelect="console.log('Button clicked!')"`
+      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n @update:modelValue="console.log('Button clicked!')"`
       this.code += `\n :hasError="false"`
       this.code += `\n />`
-    },
-    /**
-     * Generates the code for the button component to display in the textarea when inside a card.
-     */
-    buildCodeWithCard() {
-      this.code = ''
-      // noinspection VueMissingComponentImportInspection
-      this.code = `<Card>`
-      this.code += `\n <template #content>`
-      // noinspection VueMissingComponentImportInspection
-      this.code += `\n <SADatePicker `
-      if (this.selectedDateFormat === '') {
-        this.selectedDateFormat = 'mm/dd/yy'
+      if(withCard) {
+        this.code += `\n </template>`
+        this.code += `\n </Card>`
       }
-      this.code += `\n dateFormat="${this.selectedDateFormat}"`
-      this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
-      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :onDateSelect="console.log('Button clicked!')"`
-      this.code += `\n :hasError="false"`
-      this.code += `\n />`
-      this.code += `\n </template>`
-      this.code += `\n </Card>`
     },
     /**
      * Handles the click event for the DatePicker component.
@@ -130,6 +124,12 @@ export default {
       this.buildCode()
     },
     /**
+     * Handles the error state of the DatePicker component.
+     */
+    handleError(event) {
+      console.log('Error state changed:', event)
+    },
+    /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
      * @param withCard {boolean} - Indicates if the button is inside a card.
@@ -138,7 +138,7 @@ export default {
     handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
       if (withCard) {
-        this.buildCodeWithCard()
+        this.buildCode(true)
       } else {
         this.buildCode()
       }
@@ -197,14 +197,17 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SADatePicker
+              :model-value="selectedDate1"
               dateFormat="mm/dd/yy"
               :minDate="minDate"
               :hasError="hasError"
               label="Date of birth"
-              :onWhiteBackground="true"
+              :hasWhiteBackground="true"
               :errorMessage="errorMessage"
+              fieldID="firstCalendar"
               :showIcon="false"
-              :onDateSelect="() => handleClick(true)"
+              @update:is-error="()=>handleError($event)"
+              @update:model-value="() => handleClick(true)"
             />
           </div>
         </div>
@@ -223,14 +226,17 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SADatePicker
+              :model-value="selectedDate2"
               dateFormat="mm/dd/yy"
               :minDate="minDate"
               :hasError="hasError"
               label="Date of birth"
-              :onWhiteBackground="false"
+              :hasWhiteBackground="false"
               :errorMessage="errorMessage"
+              fieldID="2ndCalendar"
               :showIcon="true"
-              :onDateSelect="() => handleClick(false)"
+              @update:isError="handleError"
+              @update:modelValue="() => handleClick(false)"
             />
           </div>
         </div>
@@ -254,13 +260,16 @@ export default {
         <Card>
           <template #content>
             <SADatePicker
+              :model-value="selectedDate3"
               dateFormat="mm/dd/yy"
               :minDate="minDate"
               :hasError="hasError"
               label="Date of birth"
-              :onWhiteBackground="false"
+              :hasWhiteBackground="false"
+              fieldID="cardCalendar"
               :errorMessage="errorMessage"
-              :onDateSelect="() => handleClick(false)"
+              @update:isError="handleError"
+              @update:modelValue="() => handleClick(false)"
             />
           </template>
         </Card>

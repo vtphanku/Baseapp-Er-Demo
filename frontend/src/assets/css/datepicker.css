@@ -39,8 +39,3 @@
 .p-datepicker-fluid {
     align-items: center;
 }
-.p-datepicker .p-inputtext:not(.p-invalid),
-.p-datepicker .p-datepicker-dropdown{
-    outline: 1px solid var(--vt-white);
-    outline-offset: 0;
-}

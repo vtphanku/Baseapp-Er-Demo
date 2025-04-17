@@ -1,5 +1,4 @@
-// Provides the DatePicker element. // @version 2.0.0_293_63302a0_2025-04-16_15:55:11
-
+// Provides the DatePicker element. // @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
 <script>
 import DatePicker from 'primevue/datepicker'
 import { getUID } from '@/composables/CI4Converters.js'
@@ -19,7 +18,7 @@ Usage:
              :hasError="this.v$.newEmployee.preferred_name.$error"
              :disabled="this.pageLoading"
              label="Preferred name"
-             :onWhiteBackground="true"
+             :hasWhiteBackground="true"
              @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 */
 export default {
@@ -32,6 +31,10 @@ export default {
   /** Created **/
   created() {
     this.theFieldID = this.fieldID ? this.fieldID : getUID()
+    if (this.label !== undefined) this.theLabel = this.label
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage
+    if (this.modelValue) this.theValue = this.modelValue
+    this.isError = this.hasError
   },
 
   /** Mounted **/
@@ -41,513 +44,84 @@ export default {
   data() {
     return {
       theFieldID: this.fieldID || '',
+      theLabel: 'Text Label',
+      theValue: '',
+      isError: false,
+      theErrorMessage: 'required'
     }
   },
 
   /* Props */
   props: {
-      /**
-       * The value of the component, as a Date object or an array of Date objects.
-       */
-      modelValue: {
-        type: [null, Date, Array],
-        default: null
-      },
-      /**
-       * The value of the component, as a Date object or an array of Date objects when not controlled by modelValue.
-       */
-      defaultValue: {
-        type: [null, Date, Array],
-        default: null
-      },
-      /**
-       * The name attribute for the element (used when submitting the form).
-       */
-      name: {
-        type: String,
-        default: null
-      },
-      /**
-       * Determines whether the DatePicker allows selecting a single date, multiple dates, or a range of dates.
-       */
-      selectionMode: {
-        type: String,
-        default: 'single'
-      },
-      /**
-       * The format of the date (defaults to PrimeVue Locale configuration).
-       */
-      dateFormat: {
-        type: String,
-        default: null
-      },
-      /**
-       * Displays the DatePicker as inline instead of an overlay.
-       */
-      inline: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Whether to show days in other months.
-       */
-      showOtherMonths: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Whether days in other months shown before or after the current month are selectable.
-       */
-      selectOtherMonths: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * When enabled, displays a button with an icon next to the input.
-       */
-      showIcon: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Icon position of the component. This only applies if the showIcon option is set to true.
-       */
-      iconDisplay: {
-        type: String,
-        default: 'button'
-      },
-      /**
-       * Icon of the datepicker button.
-       */
-      icon: {
-        type: String,
-        default: null
-      },
-      /**
-       * Icon to show in the previous button.
-       */
-      prevIcon: {
-        type: String,
-        default: null
-      },
-      /**
-       * Icon to show in the next button.
-       */
-      nextIcon: {
-        type: String,
-        default: null
-      },
-
-      /**
-       * Icon to show in each of the increment buttons.
-       */
-      incrementIcon: {
-        type: String,
-        default: null
-      },
-      /**
-       * Icon to show in each of the decrement buttons.
-       */
-      decrementIcon: {
-        type: String,
-        default: null
-      },
-      /**
-       * Number of months to display.
-       */
-      numberOfMonths: {
-        type: Number,
-        default: 1
-      },
-      /**
-       * An array of options for responsive design.
-       */
-      responsiveOptions: {
-        type: Array,
-        default: null
-      },
-      /**
-       * The breakpoint to define the maximum width boundary for the datepicker panel.
-       */
-      breakpoint: {
-        type: String,
-        default: '769px'
-      },
-      /**
-       * Type of view to display.
-       */
-      view: {
-        type: String,
-        default: 'date'
-      },
-      /**
-       * The minimum selectable date.
-       */
-      minDate: {
-        type: Date,
-        default: null
-      },
-      /**
-       * The maximum selectable date.
-       */
-      maxDate: {
-        type: Date,
-        default: null
-      },
-      /**
-       * Array with dates to disable.
-       */
-      disabledDates: {
-        type: Array,
-        default: null
-      },
-      /**
-       * Array with disabled weekday numbers.
-       */
-      disabledDays: {
-        type: Array,
-        default: null
-      },
-      /**
-       * Maximum number of selectable dates in multiple mode.
-       */
-      maxDateCount: {
-        type: Number,
-        default: null
-      },
-      /**
-       * When disabled, the datepicker will not be visible with input focus.
-       */
-      showOnFocus: {
-        type: Boolean,
-        default: true
-      },
-      /**
-       * Whether to automatically manage layering.
-       */
-      autoZIndex: {
-        type: Boolean,
-        default: true
-      },
-      /**
-       * Base zIndex value to use in layering.
-       */
-      baseZIndex: {
-        type: Number,
-        default: 0
-      },
-      /**
-       * Whether to display today and clear buttons at the footer.
-       */
-      showButtonBar: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * The cutoff year for determining the century for a date.
-       */
-      shortYearCutoff: {
-        type: String,
-        default: '+10'
-      },
-      /**
-       * Whether to display the timepicker.
-       */
-      showTime: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Whether to display the timepicker only.
-       */
-      timeOnly: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Specifies the hour format.
-       */
-      hourFormat: {
-        type: String,
-        default: '24'
-      },
-      /**
-       * Hours to change per step.
-       */
-      stepHour: {
-        type: Number,
-        default: 1
-      },
-      /**
-       * Minutes to change per step.
-       */
-      stepMinute: {
-        type: Number,
-        default: 1
-      },
-      /**
-       * Seconds to change per step.
-       */
-      stepSecond: {
-        type: Number,
-        default: 1
-      },
-      /**
-       * Whether to show the seconds in the time picker.
-       */
-      showSeconds: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Whether to hide the overlay on date selection when showTime is enabled.
-       */
-      hideOnDateTimeSelect: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Whether to hide the overlay on date selection when selectionMode is range.
-       */
-      hideOnRangeSelection: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Separator of the time selector.
-       */
-      timeSeparator: {
-        type: String,
-        default: ':'
-      },
-      /**
-       * When enabled, the datepicker will show week numbers.
-       */
-      showWeek: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Whether to allow entering the date manually via typing.
-       */
-      manualInput: {
-        type: Boolean,
-        default: true
-      },
-      /**
-       * Defines the size of the component.
-       */
-      size: {
-        type: String,
-        default: null
-      },
-      /**
-       * When present, it specifies that the component should have an invalid state style.
-       */
-      invalid: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * When present, it specifies that the component should be disabled.
-       */
-      disabled: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Specifies the input variant of the component.
-       */
-      variant: {
-        type: [null, String],
-        default: null
-      },
-      /**
-       * When present, it specifies that an input field is read-only.
-       */
-      readonly: {
-        type: Boolean,
-        default: false
-      },
-      /**
-       * Placeholder text for the input.
-       */
-      placeholder: {
-        type: String,
-        default: null
-      },
-      /**
-       * A valid query selector or an HTMLElement to specify where the overlay gets attached.
-       */
-      appendTo: {
-        type: [HTMLElement, String],
-        default: 'body'
-      },
-      /**
-       * Identifier of the underlying input element.
-       */
-      inputId: {
-        type: String,
-        default: null
-      },
-      /**
-       * Inline style of the input field.
-       */
-      inputStyle: {
-        type: Object,
-        default: null
-      },
-      /**
-       * Style class of the input field.
-       */
-      inputClass: {
-        type: [String, Object],
-        default: null
-      },
-      /**
-       * Inline style of the overlay panel.
-       */
-      panelStyle: {
-        type: Object,
-        default: null
-      },
-      /**
-       * Style class of the overlay panel.
-       */
-      panelClass: {
-        type: [String, Object],
-        default: null
-      },
-      /**
-       * Used to pass all properties of the ButtonProps to the today button component.
-       */
-      todayButtonProps: {
-        type: Object,
-        default: null
-      },
-      /**
-       * Used to pass all properties of the ButtonProps to the clear button component.
-       */
-      clearButtonProps: {
-        type: Object,
-        default: null
-      },
-      /**
-       * Used to pass all properties of the ButtonProps to the navigator button component.
-       */
-      navigatorButtonProps: {
-        type: Object,
-        default: null
-      },
-      /**
-       * Used to pass all properties of the ButtonProps to the timepicker button component.
-       */
-      timepickerButtonProps: {
-        type: Object,
-        default: null
-      },
-      /**
-       * Spans 100% width of the container when enabled.
-       */
-      fluid: {
-        type: Boolean,
-        default: null
-      },
-      /**
-       * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
-       */
-      ariaLabelledby: {
-        type: String,
-        default: null
-      },
-      /**
-       * Establishes a string value that labels the component.
-       */
-      ariaLabel: {
-        type: String,
-        default: null
-      },
-      /**
-       * Form control object, typically used for handling validation and form state.
-       */
-      formControl: {
-        type: Object,
-        default: null
-      },
-      /**
-       * It generates scoped CSS variables using design tokens for the component.
-       */
-      dt: {
-        type: [Object, null],
-        default: null
-      },
-      /**
-       * Used to pass attributes to DOM elements inside the component.
-       */
-      pt: {
-        type: Object,
-        default: null
-      },
-      /**
-       * Used to configure passthrough(pt) options of the component.
-       */
-      ptOptions: {
-        type: [Object, null],
-        default: null
-      },
-      /**
-       * When enabled, it removes component-related styles in the core.
-       */
-      unstyled: {
-        type: Boolean,
-        default: false
-      },
-    /**
-     * Unique identifier of the component.
-     */
-    fieldID: {
-      type: String,
-      default: ''
-    },
-    /**
-     * When enabled, it specifies that the component is on a dark background.
-     */
-    onWhiteBackground: {
-      type: Boolean,
-      default: false
-    },
-    /**
-     * The function to call when the date is selected.
-     */
-    onDateSelect: {
-      type: Function,
-      default: () => {}
-    },
-    /**
-     * The label for the input field.
-     */
-    label: {
-      type: String,
-      default: ''
-    },
-    /**
-     * Whether the component has an error.
-     */
-    hasError: {
-      type: Boolean,
-      default: false
-    },
-    /**
-     * The error message to display.
-     */
-    errorMessage: {
-      type: String,
-      default: 'An error occurred'
-    }
+    // The props below are used for error messages and labels mainly.
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    // the following come directly from the DatePicker component in PrimeVue.
+    appendTo: { type: [HTMLElement, String], default: 'body' },
+    ariaLabel: { type: String, default: null },
+    ariaLabelledby: { type: String, default: null },
+    breakpoint: { type: String, default: '769px' },
+    clearButtonProps: { type: Object, default: null },
+    dateFormat: { type: String, default: null },
+    disabled: { type: Boolean, default: false },
+    disabledDates: { type: Array, default: null },
+    disabledDays: { type: Array, default: null },
+    dt: { type: [Object, null], default: null },
+    fluid: { type: Boolean, default: null },
+    formControl: { type: Object, default: null },
+    hideOnDateTimeSelect: { type: Boolean, default: false },
+    hideOnRangeSelection: { type: Boolean, default: false },
+    hourFormat: { type: String, default: '24' },
+    icon: { type: String, default: null },
+    iconDisplay: { type: String, default: 'button' },
+    inline: { type: Boolean, default: false },
+    inputClass: { type: [String, Object], default: null },
+    inputId: { type: String, default: null },
+    inputStyle: { type: Object, default: null },
+    invalid: { type: Boolean, default: false },
+    manualInput: { type: Boolean, default: true },
+    maxDate: { type: Date, default: null },
+    maxDateCount: { type: Number, default: null },
+    minDate: { type: Date, default: null },
+    modelValue: { type: [null, Date, Array], default: null },
+    name: { type: String, default: null },
+    navigatorButtonProps: { type: Object, default: null },
+    numberOfMonths: { type: Number, default: 1 },
+    panelClass: { type: [String, Object], default: null },
+    panelStyle: { type: Object, default: null },
+    placeholder: { type: String, default: null },
+    pt: { type: Object, default: null },
+    ptOptions: { type: [Object, null], default: null },
+    readonly: { type: Boolean, default: false },
+    responsiveOptions: { type: Array, default: null },
+    selectionMode: { type: String, default: 'single' },
+    selectOtherMonths: { type: Boolean, default: false },
+    shortYearCutoff: { type: String, default: '+10' },
+    showButtonBar: { type: Boolean, default: false },
+    showIcon: { type: Boolean, default: false },
+    showOnFocus: { type: Boolean, default: true },
+    showOtherMonths: { type: Boolean, default: false },
+    showSeconds: { type: Boolean, default: false },
+    showTime: { type: Boolean, default: false },
+    showWeek: { type: Boolean, default: false },
+    size: { type: String, default: null },
+    stepHour: { type: Number, default: 1 },
+    stepMinute: { type: Number, default: 1 },
+    stepSecond: { type: Number, default: 1 },
+    timeOnly: { type: Boolean, default: false },
+    timepickerButtonProps: { type: Object, default: null },
+    timeSeparator: { type: String, default: ':' },
+    todayButtonProps: { type: Object, default: null },
+    unstyled: { type: Boolean, default: false },
+    variant: { type: [null, String], default: null },
+    view: { type: String, default: 'date' }
   },
 
   /* Emits */
-  emits: ['dateSelect'],
+  emits: ['update:is-error', 'update:model-value'],
 
   /* Directives */
   directives: {},
@@ -561,17 +135,33 @@ export default {
   /* Methods */
   methods: {
     /**
-     * Returns the classes for the button.
+     * Returns the classes for the DatePicker.
      * @returns {string}
      */
     getClasses() {
       let classes = ''
-      if (this.onWhiteBackground) {
+      if (this.hasWhiteBackground) {
         classes += ' outline-color'
       } else {
         classes += ' outline-color-for-dark'
       }
-      if (this.hasError) classes += ' p-invalid'
+      if (this.hasError) {
+        classes += ' p-invalid'
+      }
+      return classes
+    },
+    /**
+     * Returns the classes for the input.
+     * @returns {string}
+     */
+    getInputClasses() {
+      let classes = ''
+      if (!this.hasWhiteBackground) {
+        classes += ' dark'
+      }
+      if (this.hasError) {
+        classes += ' p-invalid'
+      }
       return classes
     },
     /**
@@ -580,7 +170,7 @@ export default {
      */
     getFloatLabelClasses() {
       let classes = ''
-      if (this.onWhiteBackground) {
+      if (this.hasWhiteBackground) {
         classes += ' floatlabel_white_background'
       } else {
         classes += ' floatlabel_dark_background'
@@ -590,7 +180,23 @@ export default {
   },
 
   /** Watch **/
-  watch: {}
+  watch: {
+    /**
+     * Watches for updates to the model value prop.
+     * @param newValue The new value.
+     */
+    modelValue(newValue) {
+      this.theValue = newValue
+    },
+
+    /**
+     * Watches for the changes in the has error prop.
+     * @param newVal
+     */
+    hasError(newVal) {
+      this.isError = newVal
+    }
+  }
 }
 </script>
 
@@ -598,33 +204,96 @@ export default {
   <!--suppress JSValidateTypes -->
   <FloatLabel :class="this.getFloatLabelClasses()">
     <DatePicker
-      v-bind="{ ...this.$props }"
-      v-model="this.$props.modelValue"
-      :input-class="this.getClasses()"
+      v-model="theValue"
       :id="theFieldID"
-      @dateSelect="onDateSelect"
+      :class="this.getClasses()"
+      :append-to="appendTo"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
+      :breakpoint="breakpoint"
+      :clear-button-props="clearButtonProps"
+      :date-format="dateFormat"
+      :disabled-dates="disabledDates"
+      :disabled-days="disabledDays"
+      :disabled="disabled"
+      :dt="dt"
+      :fluid="fluid"
+      :form-control="formControl"
+      :hide-on-date-time-select="hideOnDateTimeSelect"
+      :hide-on-range-selection="hideOnRangeSelection"
+      :hour-format="hourFormat"
+      :icon-display="iconDisplay"
+      :icon="icon"
+      :inline="inline"
+      :input-class="this.getInputClasses()"
+      :input-id="theFieldID"
+      :input-style="inputStyle"
+      :invalid="invalid"
+      :manual-input="manualInput"
+      :max-date-count="maxDateCount"
+      :max-date="maxDate"
+      :min-date="minDate"
+      :name="name"
+      :navigator-button-props="navigatorButtonProps"
+      :number-of-months="numberOfMonths"
+      :panel-class="panelClass"
+      :panel-style="panelStyle"
+      :placeholder="placeholder"
+      :pt-options="ptOptions"
+      :pt="pt"
+      :readonly="readonly"
+      :responsive-options="responsiveOptions"
+      :select-other-months="selectOtherMonths"
+      :selection-mode="selectionMode"
+      :short-year-cutoff="shortYearCutoff"
+      :show-button-bar="showButtonBar"
+      :show-icon="showIcon"
+      :show-on-focus="showOnFocus"
+      :show-other-months="showOtherMonths"
+      :show-seconds="showSeconds"
+      :show-time="showTime"
+      :show-week="showWeek"
+      :size="size"
+      :step-hour="stepHour"
+      :step-minute="stepMinute"
+      :step-second="stepSecond"
+      :time-only="timeOnly"
+      :time-separator="timeSeparator"
+      :timepicker-button-props="timepickerButtonProps"
+      :today-button-props="todayButtonProps"
+      :unstyled="unstyled"
+      :variant="variant"
+      :view="view"
+      @focus="
+        this.isError = false;
+        this.$emit('update:isError')
+      "
+      @update:modelValue="this.$emit('update:model-value', $event)"
     />
-    <label :for="this.$props.inputId">{{ label }}</label>
+    <label :for="inputId">{{ label }}</label>
   </FloatLabel>
-  <small v-if="hasError" class="p-error">{{ errorMessage }}</small>
+  <small v-if="isError" class="p-error">{{ errorMessage }}</small>
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.floatlabel_white_background.p-floatlabel span ~ label{
-  color: #fff!important;
+.floatlabel_white_background.p-floatlabel span ~ label {
+  color: #fff !important;
+}
+.floatlabel_white_background.p-floatlabel span:has(.p-filled) ~ label {
+  color: #000 !important;
 }
 
 .floatlabel_white_background.p-floatlabel span.p-filled ~ label,
 .floatlabel_white_background.p-floatlabel span:focus-within ~ label,
 .floatlabel_white_background.p-floatlabel span:focus ~ label {
-  color: #000!important;
+  color: #000 !important;
 }
 
 .floatlabel_dark_background.p-floatlabel span ~ label,
 .floatlabel_dark_background.p-floatlabel span.p-filled ~ label,
 .floatlabel_dark_background.p-floatlabel span:focus ~ label {
-  color: #fff!important;
+  color: #fff !important;
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within > .p-datepicker-input {

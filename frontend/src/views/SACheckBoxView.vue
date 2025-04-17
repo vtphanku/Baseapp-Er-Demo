@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.0.0_293_63302a0_2025-04-16_15:55:11
+// Provides the SACheckbox View. // @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -64,42 +64,29 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
+     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode() {
+    buildCode(withCard=false) {
       // noinspection VueMissingComponentImportInspection
-      this.code = `<SACheckbox `
-      if (this.selectedDateFormat === '') {
-        this.selectedDateFormat = 'mm/dd/yy'
+      if(withCard) {
+        // start with the card component
+        this.code = `<Card>`
+        this.code += `\n <template #content>`
+        this.code += `<SACheckbox `
+      } else {
+        // start with the checkbox component
+        this.code = `<SACheckbox `
       }
-      this.code += `\n dateFormat="${this.selectedDateFormat}"`
-      this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
+      this.code += `\n :fieldID="checkbox-button-id"`
       this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
       this.code += `\n @update:modelValue="console.log('Button clicked!')"`
       this.code += `\n :hasError="false"`
       this.code += `\n />`
-    },
-    /**
-     * Generates the code for the button component to display in the textarea when inside a card.
-     */
-    buildCodeWithCard() {
-      this.code = ''
-      // noinspection VueMissingComponentImportInspection
-      this.code = `<Card>`
-      this.code += `\n <template #content>`
-      // noinspection VueMissingComponentImportInspection
-      this.code += `\n <SACheckbox `
-      if (this.selectedDateFormat === '') {
-        this.selectedDateFormat = 'mm/dd/yy'
+      if(withCard) {
+        this.code += `\n </template>`
+        this.code += `\n </Card>`
       }
-      this.code += `\n dateFormat="${this.selectedDateFormat}"`
-      this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
-      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n @update:modelValue="console.log('Button clicked!')"`
-      this.code += `\n :hasError="false"`
-      this.code += `\n />`
-      this.code += `\n </template>`
-      this.code += `\n </Card>`
     },
     /**
      * Handles the click event for the DatePicker component.
@@ -119,7 +106,7 @@ export default {
     handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
       if (withCard) {
-        this.buildCodeWithCard()
+        this.buildCode(true)
       } else {
         this.buildCode()
       }
@@ -175,6 +162,8 @@ export default {
               :onWhiteBackground="true"
               :errorMessage="errorMessage"
               :binary="true"
+              fieldID="firstDateOfBirthCheckbox"
+              name="firstDateOfBirthCheckbox"
               @update:modelValue="() => handleClick(true)"
             />
           </div>
@@ -195,9 +184,12 @@ export default {
           <div class="col-12 col-md-6 col-lg-3">
             <SACheckbox
               :hasError="hasError"
-              label="Date of birth"
+              label="2nd Date of birth"
               :onWhiteBackground="false"
               :errorMessage="errorMessage"
+              :binary="true"
+              fieldID="2ndDateOfBirthCheckbox"
+              name="2ndDateOfBirthCheckbox"
               @update:modelValue="() => handleClick(false)"
             />
           </div>
@@ -223,9 +215,12 @@ export default {
           <template #content>
             <SACheckbox
               :hasError="hasError"
-              label="Date of birth"
+              label="3rd Date of birth"
               :onWhiteBackground="false"
               :errorMessage="errorMessage"
+              :binary="true"
+              fieldID="3rdDateOfBirthCheckbox"
+              name="3rdDateOfBirthCheckbox"
               @update:modelValue="() => handleClick(false)"
             />
           </template>
@@ -302,4 +297,5 @@ export default {
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;
 }
+
 </style>

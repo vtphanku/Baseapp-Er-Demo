@@ -20,6 +20,10 @@
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 3px;
 }
+.dark.p-inputtext:not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 3px;
+}
 .p-card-content .p-inputtext {
     outline: 1px solid var(--vt-white);
     outline-offset: 3px;
