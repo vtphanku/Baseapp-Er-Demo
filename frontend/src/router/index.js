@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
+// @version 2.0.0_297_9297576_2025-04-18_17:09:16
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -17,11 +17,13 @@ const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
 const componentRoutes = [
     {path: '/SAButton', name: 'SAButton', component: () => import('../views/SAButtonView.vue')},
-    {path: '/SAInputText', name: 'SAInputText', component: () => import('../views/SAInputTextView.vue')},
-    {path: '/SADatePicker', name: 'SADatePicker', component: () => import('../views/SADatePickerView.vue')},
     {path: '/SACheckbox', name: 'SACheckbox', component: () => import('../views/SACheckboxView.vue')},
+    {path: '/SADatePicker', name: 'SADatePicker', component: () => import('../views/SADatePickerView.vue')},
+    {path: '/SAInputText', name: 'SAInputText', component: () => import('../views/SAInputTextView.vue')},
+    {path: '/SAListbox', name: 'SAListbox', component: () => import('../views/SAListboxView.vue')},
     {path: '/SASelect', name: 'SASelect', component: () => import('../views/SASelectView.vue')},
     {path: '/SASelectButton', name: 'SASelectButton', component: () => import('../views/SASelectButtonView.vue')},
+
 ];
 
 const router = createRouter({

@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
+// Provides the SADatePicker View. // @version 2.0.0_297_9297576_2025-04-18_17:09:16
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -106,8 +106,8 @@ export default {
       this.code += `\n dateFormat="${this.selectedDateFormat}"`
       this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
       this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n :hasError="${this.hasError}"`
       this.code += `\n @update:modelValue="console.log('Button clicked!')"`
-      this.code += `\n :hasError="false"`
       this.code += `\n />`
       if(withCard) {
         this.code += `\n </template>`

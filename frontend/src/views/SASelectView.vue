@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
+// Provides the SAInputText View. // @version 2.0.0_297_9297576_2025-04-18_17:09:16
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -91,9 +91,8 @@ export default {
       }
       this.code += `\n fieldID="${this.fieldId}"`
       this.code += `\n label="${this.label}"`
-      this.code += `\n type="${this.inputType}"`
-      this.code += `\n hasError="${this.hasError}"`
-      this.code += `\n hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n :hasError="${this.hasError}"`
       this.code += `\n />`
       if(withCard) {
         this.code += `\n </template>`
