@@ -1,4 +1,4 @@
-// Provides the DatePicker element. // @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
+// Provides the DatePicker element. // @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
 <script>
 import DatePicker from 'primevue/datepicker'
 import { getUID } from '@/composables/CI4Converters.js'
@@ -176,6 +176,13 @@ export default {
         classes += ' floatlabel_dark_background'
       }
       return classes
+    },
+    /**
+     * Resets the error state.
+     */
+    resetError() {
+      this.isError = false
+      this.$emit('update:is-error')
     }
   },
 
@@ -264,12 +271,8 @@ export default {
       :unstyled="unstyled"
       :variant="variant"
       :view="view"
-      @focus="
-        this.isError = false;
-        this.$emit('update:isError')
-      "
       @update:modelValue="this.$emit('update:model-value', $event)"
-    />
+      @focus="this.resetError()" />
     <label :for="inputId">{{ label }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ errorMessage }}</small>

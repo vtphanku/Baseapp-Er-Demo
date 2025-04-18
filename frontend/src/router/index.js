@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.0.0_293_63302a0_2025-04-16_15:55:11
+// @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -20,6 +20,8 @@ const componentRoutes = [
     {path: '/SAInputText', name: 'SAInputText', component: () => import('../views/SAInputTextView.vue')},
     {path: '/SADatePicker', name: 'SADatePicker', component: () => import('../views/SADatePickerView.vue')},
     {path: '/SACheckbox', name: 'SACheckbox', component: () => import('../views/SACheckboxView.vue')},
+    {path: '/SASelect', name: 'SASelect', component: () => import('../views/SASelectView.vue')},
+    {path: '/SASelectButton', name: 'SASelectButton', component: () => import('../views/SASelectButtonView.vue')},
 ];
 
 const router = createRouter({

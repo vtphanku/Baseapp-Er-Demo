@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
+// Provides a input field for alpha numerical. // * @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -19,7 +19,7 @@ Usage:
              :hasError="this.v$.newEmployee.preferred_name.$error"
              :disabled="this.pageLoading"
              label="Preferred name"
-             :onWhiteBackground="true"
+             :hasWhiteBackground="true"
              @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 */
 
@@ -65,7 +65,7 @@ export default {
     fieldID: String,
     label: String,
     // Defines if the float label will turn dark when the element has focus.
-    onWhiteBackground: Boolean,
+    hasWhiteBackground: Boolean,
     // Determines if the control will take the full width of the container.
     maxWidth: { type: Boolean, default: true }
   },
@@ -94,7 +94,7 @@ export default {
     getClasses() {
       let classes = ''
       if (this.maxWidth) classes += ' max_width'
-      if (this.onWhiteBackground) {
+      if (this.hasWhiteBackground) {
         classes += ' outline-color'
       } else {
         classes += ' outline-color-for-dark'
@@ -108,12 +108,19 @@ export default {
      */
     getFloatLabelClasses() {
       let classes = ''
-      if (this.onWhiteBackground) {
+      if (this.hasWhiteBackground) {
         classes += ' floatlabel_white_background'
       } else {
         classes += ' floatlabel_dark_background'
       }
       return classes
+    },
+    /**
+     * Resets the error state.
+     */
+    resetError() {
+      this.isError = false
+      this.$emit('update:is-error')
     }
   },
 
@@ -150,8 +157,7 @@ export default {
       :ptOptions="ptOptions"
       :size="size"
       @blur="this.$emit('update:model-value', $event.target.value)"
-      @focus="this.isError = false; this.$emit('update:isError')"
-    />
+      @focus="this.resetError()" />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>

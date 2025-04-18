@@ -6,36 +6,6 @@
     width: 1rem!important;
     height: 1rem!important;
 }
-.p-selectbutton  {
-    color: var(--vt-white);
-    border: 1px solid var(--primary);
-    background: #20262e;
-    margin: 0.4em;
-}
-.p-selectbutton .p-togglebutton {
-    /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
-    border: none;
-}
-.p-selectbutton .p-togglebutton:focus-within {
-    outline: 2px dashed var(--vt-impactOrange-9s);
-    outline-offset: 4px;
-}
-@media (prefers-color-scheme: dark) {
-    .p-selectbutton .p-togglebutton:focus-within {
-        outline: 2px dashed var(--vt-white);
-        outline-offset: 4px;
-    }
-}
-.p-selectbutton .p-togglebutton:not(.p-disabled):not(.p-togglebutton-checked):hover {
-    background: var(--vt-white);
-    border-color:  var(--primary);
-    color: var(--text-color);
-}
-.p-selectbutton .p-togglebutton:not(.p-disabled):not(.p-togglebutton-checked):focus {
-    background: var(--vt-white);
-    border-color: #ffffff;
-    color: var(--primary);
-}
 
 .p-button {
     color: var(--vt-white);
@@ -276,12 +246,6 @@
     box-shadow: 0 0 0 1px #000;
 }
 
-.p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover {
-    background: var(--vt-white);
-    border-color: var(--primary);
-    color: #000;
-}
-
 .p-panelmenu .p-panelmenu-header .p-panelmenu-header-content {
     border: 1px solid var(--vt-white);
     color: #ffffff;
@@ -409,12 +373,15 @@ button:focus {
 }
 .p-floatlabel:has(input.p-filled) label,
 .p-floatlabel:has(textarea.p-filled) label,
-.p-floatlabel:has(.p-inputwrapper-filled) label {
+.p-floatlabel:has(.p-inputwrapper-filled) label,
+.p-floatlabel:has(.p-select-open) label {
     color: #000000!important;
 }
 .p-card-content .p-floatlabel:has(input.p-filled) label,
 .p-card-content .p-floatlabel:has(textarea.p-filled) label,
-.p-card-content .p-floatlabel:has(.p-inputwrapper-filled) label {
+.p-card-content .p-floatlabel:has(.p-inputwrapper-filled) label,
+.p-card-content .p-floatlabel:has(.p-inputwrapper-focus) label,
+.p-card-content .p-floatlabel:has(.p-select-open) label {
     color: var(--vt-white)!important;
 }
 /* Inside of class field where there is a floatlabel and input or other element*/

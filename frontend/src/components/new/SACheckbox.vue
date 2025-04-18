@@ -1,4 +1,4 @@
-// Provides a checkbox for boolean logic. // * @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
+// Provides a checkbox for boolean logic. // * @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Checkbox from 'primevue/checkbox'
@@ -18,7 +18,7 @@ Usage:
              :hasError="this.v$.newEmployee.preferred_name.$error"
              :disabled="this.pageLoading"
              label="Preferred name"
-             :onWhiteBackground="true"
+             :hasWhiteBackground="true"
              @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 */
 
@@ -59,7 +59,7 @@ export default {
     fieldID: String,
     label: String,
     // Defines if the float label will turn dark when the element has focus.
-    onWhiteBackground: Boolean,
+    hasWhiteBackground: Boolean,
     // Determines if the control will take the full width of the container.
     maxWidth: { type: Boolean, default: true },
     modelValue: { type: null, default: null }, // Value binding of the checkbox.
@@ -101,7 +101,7 @@ export default {
      */
     getClasses() {
       let classes = ''
-      if (this.onWhiteBackground) {
+      if (this.hasWhiteBackground) {
         classes += ' outline-color'
       } else {
         classes += ' outline-color-for-dark'
@@ -115,13 +115,20 @@ export default {
      */
     getWrapperClasses() {
       let classes = 'checkbox_wrapper'
-      if (this.onWhiteBackground) {
+      if (this.hasWhiteBackground) {
         classes += ' wrapper_white_background'
       } else {
         classes += ' wrapper_dark_background'
       }
       if (this.maxWidth) classes += ' max_width'
       return classes
+    },
+    /**
+     * Resets the error state.
+     */
+    resetError() {
+      this.isError = false
+      this.$emit('update:is-error')
     }
   },
 
@@ -153,8 +160,7 @@ export default {
       v-bind="this.$props"
       :inputId="theFieldID"
       v-model="theValue"
-      :class="this.getClasses()"
-    />
+      @focus="this.resetError()" />
     <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
   </div>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>

@@ -488,14 +488,14 @@
     /*--p-floatlabel-in-active-top:;*//*floatlabel.in.active.top,--p-floatlabel-in-active-top,Active top of in*/
     /*--p-floatlabel-in-input-padding-bottom:;*//*floatlabel.in.input.padding.bottom,--p-floatlabel-in-input-padding-bottom,Input padding bottom of in*/
     /*--p-floatlabel-in-input-padding-top:;*//*floatlabel.in.input.padding.top,--p-floatlabel-in-input-padding-top,Input padding top of in*/
-    /*--p-floatlabel-invalid-color:;*//*floatlabel.invalid.color,--p-floatlabel-invalid-color,Invalid color of root*/
+    --p-floatlabel-invalid-color:var(--vt-white);/*floatlabel.invalid.color,--p-floatlabel-invalid-color,Invalid color of root*/
     /*--p-floatlabel-on-active-background:;*//*floatlabel.on.active.background,--p-floatlabel-on-active-background,Active background of on*/
     /*--p-floatlabel-on-active-padding:;*//*floatlabel.on.active.padding,--p-floatlabel-on-active-padding,Active padding of on*/
     /*--p-floatlabel-on-border-radius:;*//*floatlabel.on.border.radius,--p-floatlabel-on-border-radius,Border radius of on*/
     --p-floatlabel-over-active-top: -1em;/*floatlabel.over.active.top,--p-floatlabel-over-active-top,Active top of over*/
     --p-floatlabel-position-x:0.75rem;/*floatlabel.position.x,--p-floatlabel-position-x,Position x of root*/
     --p-floatlabel-position-y: 0.5rem;/*floatlabel.position.y,--p-floatlabel-position-y,Position y of root*/
-    --p-floatlabel-transition-duration:.1s;/*floatlabel.transition.duration,--p-floatlabel-transition-duration,Transition duration of root*/
+    --p-floatlabel-transition-duration:.1s;/*Transition duration of root*/
     --p-iconfield-icon-color:rgba(255, 255, 255, 0.6);/*iconfield.icon.color,--p-iconfield-icon-color,Color of icon*/
     --p-inputgroup-addon-background:#2a323d;/*inputgroup.addon.background,--p-inputgroup-addon-background,Background of addon*/
     --p-inputgroup-addon-border-color: #3f4b5b;/*inputgroup.addon.border.color,--p-inputgroup-addon-border-color,Border color of addon*/
@@ -544,7 +544,7 @@
     /*--p-inputtext-sm-font-size:;*//*inputtext.sm.font.size,--p-inputtext-sm-font-size,Sm font size of root*/
     /*--p-inputtext-sm-padding-x:;*//*inputtext.sm.padding.x,--p-inputtext-sm-padding-x,Sm padding x of root*/
     /*--p-inputtext-sm-padding-y:;*//*inputtext.sm.padding.y,--p-inputtext-sm-padding-y,Sm padding y of root*/
-    --p-inputtext-transition-duration:0.15s;/*inputtext.transition.duration,--p-inputtext-transition-duration,Transition duration of root*/
+    /*--p-inputtext-transition-duration:0.15s;*//*inputtext.transition.duration,--p-inputtext-transition-duration,Transition duration of root*/
     --p-listbox-background:#2a323d;/*listbox.background,--p-listbox-background,Background of root*/
     --p-listbox-border-color:var(--vt-white);/*listbox.border.color,--p-listbox-border-color,Border color of root*/
     --p-listbox-border-radius:4px;/*listbox.border.radius,--p-listbox-border-radius,Border radius of root*/
@@ -789,7 +789,7 @@
     /*--p-radiobutton-transition-duration:;*//*radiobutton.transition.duration,--p-radiobutton-transition-duration,Transition duration of root*/
     /*--p-radiobutton-width:;*//*radiobutton.width,--p-radiobutton-width,Width of root*/
     --p-select-background:#20262e;/*select.background,--p-select-background,Background of root*/
-    --p-select-border-color:var(--vt-white);/*select.border.color,--p-select-border-color,Border color of root*/
+    --p-select-border-color:transparent;/*select.border.color,--p-select-border-color,Border color of root*/
     --p-select-border-radius:4px;/*select.border.radius,--p-select-border-radius,Border radius of root*/
     /*--p-select-checkmark-color:;*//*select.checkmark.color,--p-select-checkmark-color,Color of checkmark*/
     /*--p-select-checkmark-gutter-end:;*//*select.checkmark.gutter.end,--p-select-checkmark-gutter-end,Gutter end of checkmark*/
@@ -804,14 +804,14 @@
     /*--p-select-filled-background:;*//*select.filled.background,--p-select-filled-background,Filled background of root*/
     /*--p-select-filled-focus-background:;*//*select.filled.focus.background,--p-select-filled-focus-background,Filled focus background of root*/
     /*--p-select-filled-hover-background:;*//*select.filled.hover.background,--p-select-filled-hover-background,Filled hover background of root*/
-    --p-select-focus-border-color:white;/*select.focus.border.color,--p-select-focus-border-color,Focus border color of root*/
+    --p-select-focus-border-color:transparent;/*select.focus.border.color,--p-select-focus-border-color,Focus border color of root*/
     --p-select-focus-ring-color:var(--dark);/*!*select.focus.ring.color,--p-select-focus-ring-color,Focus ring color of root*!*/
     --p-select-focus-ring-offset:3px;/*select.focus.ring.offset,--p-select-focus-ring-offset,Focus ring offset of root*/
     --p-select-focus-ring-shadow:none;/*select.focus.ring.shadow, Focus ring shadow of root*/
     --p-select-focus-ring-style:dashed;/*select.focus.ring.style,--p-select-focus-ring-style,Focus ring style of root*/
     --p-select-focus-ring-width:2px;/*select.focus.ring.width,--p-select-focus-ring-width,Focus ring width of root*/
-    --p-select-hover-border-color:var(--vt-white);/*select.hover.border.color,--p-select-hover-border-color,Hover border color of root*/
-    /*--p-select-invalid-border-color:;*//*select.invalid.border.color,--p-select-invalid-border-color,Invalid border color of root*/
+    --p-select-hover-border-color:transparent;/*select.hover.border.color,--p-select-hover-border-color,Hover border color of root*/
+    --p-select-invalid-border-color:transparent;/*select.invalid.border.color,--p-select-invalid-border-color,Invalid border color of root*/
     /*--p-select-invalid-placeholder-color:;*//*select.invalid.placeholder.color,--p-select-invalid-placeholder-color,Invalid placeholder color of root*/
     /*--p-select-lg-font-size:;*//*select.lg.font.size,--p-select-lg-font-size,Lg font size of root*/
     /*--p-select-lg-padding-x:;*//*select.lg.padding.x,--p-select-lg-padding-x,Lg padding x of root*/

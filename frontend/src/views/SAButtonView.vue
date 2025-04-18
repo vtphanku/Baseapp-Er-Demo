@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.0.0_286_01353db_2025-04-15_10:09:44
+// Provides the SAButton View. // @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -67,7 +67,7 @@ export default {
       this.code += `\n\t type="${this.selectedButtonType}"`
       this.code += `\n\t severity="${this.selectedSeverity}"`
       this.code += `\n\t :fullWidth="${this.selectedFullWidth}"`
-      this.code += `\n\t :onWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       this.code += `\n\t :onClick="console.log('Button clicked!')"`
       this.code += `\n\t />`
     },
@@ -130,7 +130,7 @@ export default {
             <SAButton
               text="Primary color"
               buttonType="button"
-              :onWhiteBackground="true"
+              :hasWhiteBackground="true"
               :onClick="() => handlePrimaryClick(true)"
             />
           </div>
@@ -139,7 +139,7 @@ export default {
               text="Secondary color"
               buttonType="button"
               severity="secondary"
-              :onWhiteBackground="true"
+              :hasWhiteBackground="true"
               :fullWidth="true"
               :onClick="() => handleSecondaryClick(true)"
             />

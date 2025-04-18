@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.0.0_295_79dd8b7_2025-04-17_16:45:52
+// Provides the SACheckbox View. // @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -79,7 +79,7 @@ export default {
         this.code = `<SACheckbox `
       }
       this.code += `\n :fieldID="checkbox-button-id"`
-      this.code += `\n :onWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       this.code += `\n @update:modelValue="console.log('Button clicked!')"`
       this.code += `\n :hasError="false"`
       this.code += `\n />`
@@ -149,7 +149,7 @@ export default {
   <Fluid>
     <div class="row">
       <div class="col-12 mt-2">
-        <h2>PrimeVue DatePicker component</h2>
+        <h2>PrimeVue Checkbox component</h2>
       </div>
     </div>
     <div class="row mt-4">
@@ -159,7 +159,7 @@ export default {
             <SACheckbox
               :hasError="hasError"
               label="Date of birth"
-              :onWhiteBackground="true"
+              :hasWhiteBackground="true"
               :errorMessage="errorMessage"
               :binary="true"
               fieldID="firstDateOfBirthCheckbox"
@@ -185,7 +185,7 @@ export default {
             <SACheckbox
               :hasError="hasError"
               label="2nd Date of birth"
-              :onWhiteBackground="false"
+              :hasWhiteBackground="false"
               :errorMessage="errorMessage"
               :binary="true"
               fieldID="2ndDateOfBirthCheckbox"
@@ -216,7 +216,7 @@ export default {
             <SACheckbox
               :hasError="hasError"
               label="3rd Date of birth"
-              :onWhiteBackground="false"
+              :hasWhiteBackground="false"
               :errorMessage="errorMessage"
               :binary="true"
               fieldID="3rdDateOfBirthCheckbox"

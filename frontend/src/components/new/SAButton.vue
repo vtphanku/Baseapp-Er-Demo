@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.0.0_286_01353db_2025-04-15_10:09:44
+// Provides the SAButton component. // @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
 
 <script>
 import PVButton from 'primevue/button'
@@ -11,14 +11,14 @@ Usage:
 <SAButton  type="button"
            severity="primary"
            :fullWidth="false"
-           :onWhiteBackground="false"
+           :hasWhiteBackground="false"
            :onClick="console.log('Button clicked!')" />
 
 -- On white background
 <SAButton  type="button"
            severity="primary"
            :fullWidth="false"
-           :onWhiteBackground="true"
+           :hasWhiteBackground="true"
            :onClick="console.log('Button clicked!')" />
 */
 
@@ -37,7 +37,7 @@ export default {
     if (this.severity) this.theSeverity = this.severity
     if (this.buttonType) this.theButtonType = this.buttonType
     if (this.fullWidth) this.theFullWidth = this.fullWidth
-    if (this.onWhiteBackground) this.theOnWhiteBackground = this.onWhiteBackground
+    if (this.hasWhiteBackground) this.theHasWhiteBackground = this.hasWhiteBackground
   },
 
   /** Mounted **/
@@ -51,7 +51,7 @@ export default {
       theSeverity: 'primary',
       theButtonType: 'button',
       theFullWidth: false,
-      theOnWhiteBackground: false
+      theHasWhiteBackground: false
     }
   },
 
@@ -77,7 +77,7 @@ export default {
       type: Boolean,
       default: false
     },
-    onWhiteBackground: {
+    hasWhiteBackground: {
       type: Boolean,
       default: false
     },
@@ -107,7 +107,7 @@ export default {
     getClasses() {
       let classes = '';
       if (!this.theFullWidth) classes += ' sa-btn-width';
-      if (this.theOnWhiteBackground) {
+      if (this.theHasWhiteBackground) {
         classes += ' sa-btn-white';
       } else {
         classes += ' sa-btn-dark';

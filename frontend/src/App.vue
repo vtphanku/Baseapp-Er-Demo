@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 2.0.0_293_63302a0_2025-04-16_15:55:11
+// @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
 
 <script>
 export default {
@@ -18,6 +18,7 @@ export default {
 @import './assets/css/primevue-vt-theme.css';
 @import './assets/css/inputtext.css';
 @import './assets/css/datepicker.css';
+@import './assets/css/selectbutton.css';
 @import './assets/css/application-theme.css';
 @import './assets/css/datatables.css';
 
