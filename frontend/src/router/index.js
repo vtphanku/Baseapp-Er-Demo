@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.0.0_297_9297576_2025-04-18_17:09:16
+// @version 2.0.0_298_9f321d9_2025-04-21_15:20:57
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -7,9 +7,6 @@ import {createRouter, createWebHashHistory} from 'vue-router'
 const MainView = () => Promise.resolve(import('../views/MainView.vue'))
 const ManageUsers = () => Promise.resolve(import('../views/ManageUsers.vue'))
 const ManageUserGroups = () => Promise.resolve(import('../views/ManageUserGroups.vue'))
-const DataTableAdvancedExample = () => Promise.resolve(import('../views/DataTableAdvancedExample.vue'))
-const DataTableBasicExample = () => Promise.resolve(import('../views/DataTableBasicExample.vue'))
-const DataTableDynamicColumnsExample = () => Promise.resolve(import('../views/DataTableDynamicColumnsExample.vue'))
 const NotFound = () => Promise.resolve(import('../views/system/NotFound.vue'))
 const ServerError = () => Promise.resolve(import('../views/system/ServerError.vue'))
 const FileUploadExample = () => Promise.resolve(import('../views/FileUploadExample.vue'))
@@ -18,12 +15,14 @@ const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 const componentRoutes = [
     {path: '/SAButton', name: 'SAButton', component: () => import('../views/SAButtonView.vue')},
     {path: '/SACheckbox', name: 'SACheckbox', component: () => import('../views/SACheckboxView.vue')},
+    {path: '/SADataTable', name: 'SADataTable', component: () => import('../views/SADataTableView.vue')},
     {path: '/SADatePicker', name: 'SADatePicker', component: () => import('../views/SADatePickerView.vue')},
+    {path: '/SAIconField', name: 'SAIconField', component: () => import('../views/SAIconFieldView.vue')},
     {path: '/SAInputText', name: 'SAInputText', component: () => import('../views/SAInputTextView.vue')},
     {path: '/SAListbox', name: 'SAListbox', component: () => import('../views/SAListboxView.vue')},
+    {path: '/SAOrderList', name: 'SAOrderList', component: () => import('../views/SAOrderListView.vue')},
     {path: '/SASelect', name: 'SASelect', component: () => import('../views/SASelectView.vue')},
     {path: '/SASelectButton', name: 'SASelectButton', component: () => import('../views/SASelectButtonView.vue')},
-
 ];
 
 const router = createRouter({
@@ -33,10 +32,6 @@ const router = createRouter({
         {path: '/', name: 'Home', component: MainView},
         {path: '/ManageUsers', name: 'ManageUsers', component: ManageUsers},
         {path: '/ManageUserGroups', name: 'ManageUserGroups', component: ManageUserGroups},
-        {path: '/DataTableBasicExample', name: 'DataTableBasicExample', component: DataTableBasicExample},
-        {path: '/DataTableDynamicColumnsExample', name: 'DataTableAdvancedExample', component: DataTableAdvancedExample},
-        {path: '/DataTableDynamicColumnsExample', name: 'DataTableDynamicColumnsExample', component: DataTableDynamicColumnsExample},
-
         {path: '/FileUpload', name: 'FileUploadExample', component: FileUploadExample},
         {path: "/BlankVue", name: "BlankVue", component: BlankVue},
         {path: '/serverError', name: 'ServerError', component: ServerError},

@@ -729,7 +729,7 @@
     /*--p-paginator-nav-button-color:;*//*paginator.nav.button.color,--p-paginator-nav-button-color,Color of nav button*/
     /*--p-paginator-nav-button-focus-ring-color:;*//*paginator.nav.button.focus.ring.color,--p-paginator-nav-button-focus-ring-color,Focus ring color of nav button*/
     /*--p-paginator-nav-button-focus-ring-offset:;*//*paginator.nav.button.focus.ring.offset,--p-paginator-nav-button-focus-ring-offset,Focus ring offset of nav button*/
-    /*--p-paginator-nav-button-focus-ring-shadow:;*//*paginator.nav.button.focus.ring.shadow,--p-paginator-nav-button-focus-ring-shadow,Focus ring shadow of nav button*/
+    --p-paginator-nav-button-focus-ring-shadow:none;/*paginator.nav.button.focus.ring.shadow,--p-paginator-nav-button-focus-ring-shadow,Focus ring shadow of nav button*/
     /*--p-paginator-nav-button-focus-ring-style:;*//*paginator.nav.button.focus.ring.style,--p-paginator-nav-button-focus-ring-style,Focus ring style of nav button*/
     /*--p-paginator-nav-button-focus-ring-width:;*//*paginator.nav.button.focus.ring.width,--p-paginator-nav-button-focus-ring-width,Focus ring width of nav button*/
     /*--p-paginator-nav-button-height:;*//*paginator.nav.button.height,--p-paginator-nav-button-height,Height of nav button*/

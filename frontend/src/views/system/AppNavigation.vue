@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_297_9297576_2025-04-18_17:09:16
+// @version 2.0.0_298_9f321d9_2025-04-21_15:20:57
 
 <template>
   <!-- Menu item with children example -->
@@ -73,13 +73,22 @@
         <router-link to="/SACheckbox" v-on:click="closeNavigation">Checkbox</router-link>
       </li>
       <li class="nav-item">
+        <router-link to="/SADataTable" v-on:click="closeNavigation">DataTable</router-link>
+      </li>
+      <li class="nav-item">
         <router-link to="/SADatePicker" v-on:click="closeNavigation">Date Picker</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SAIconField" v-on:click="closeNavigation">IconField</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SAInputText" v-on:click="closeNavigation">Input Text</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SAListbox" v-on:click="closeNavigation">Listbox</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SAOrderList" v-on:click="closeNavigation">OrderList</router-link>
       </li>
       <li class="nav-item" >
         <router-link to="/SASelect" v-on:click="closeNavigation">Select</router-link>
