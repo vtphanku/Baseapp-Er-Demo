@@ -1,5 +1,4 @@
-// Provides the SAOrderList View.
-// @version 2.0.0_298_9f321d9_2025-04-21_15:20:57
+// Provides the SAOrderList View. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -47,7 +46,7 @@ export default {
         { name: 'Amsterdam', id: 'AMS' },
         { name: 'Brussels', id: 'BRU' }
       ],
-      withSecondaryColors: false,
+      withSecondaryColors: false
     }
   },
 
@@ -176,56 +175,48 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12">
-        <div class="component-wrapper">
-          <div class="col-12 white-background p-4">
-            <div class="row mt-4 mb-4">
-              <div class="col-12 col-md-6 col-lg-3">
-                <SAOrderList
-                  :model-value="cities"
-                  data-key="id"
-                  :hasWhiteBackground="true"
-                  @update:model-value="() => handleClick(true)"
-               />
-              </div>
-            </div>
+      <div class="col-12 white-background p-4 position-relative">
+        <div class="row mt-4 mb-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <SAOrderList
+              :model-value="cities"
+              data-key="id"
+              :hasWhiteBackground="true"
+              @update:model-value="() => handleClick(true)"
+            />
           </div>
-          <button
-            class="copy-icon"
-            id="copy-to-clipboard-white-button"
-            title="Copy on white background"
-            @click="() => handleCopyToClipboard(true)"
-          >
-            <i class="pi pi-clipboard"></i>
-          </button>
         </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-white-button"
+          title="Copy on white background"
+          @click="() => handleCopyToClipboard(true)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12">
-        <div class="component-wrapper">
-          <div class="col-12 dark-background p-4">
-            <div class="row mt-4 mb-4">
-              <div class="col-12">
-                <SAOrderList
-                  :model-value="cities"
-                  data-key="id"
-                  :hasWhiteBackground="false"
-                  :with-secondary-colors="true"
-                  @update:modelValue="() => handleClick(false)"
-                />
-              </div>
-            </div>
+      <div class="col-12 dark-background p-4 position-relative">
+        <div class="row mt-4 mb-4">
+          <div class="col-12">
+            <SAOrderList
+              :model-value="cities"
+              data-key="id"
+              :hasWhiteBackground="false"
+              :with-secondary-colors="true"
+              @update:modelValue="() => handleClick(false)"
+            />
           </div>
-          <button
-            class="copy-icon"
-            id="copy-to-clipboard-dark-button"
-            title="Copy on dark background"
-            @click="() => handleCopyToClipboard(false)"
-          >
-            <i class="pi pi-clipboard"></i>
-          </button>
         </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-dark-button"
+          title="Copy on dark background"
+          @click="() => handleCopyToClipboard(false)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
     <div class="row mt-4">
@@ -234,28 +225,26 @@ export default {
       </div>
     </div>
     <div class="row">
-      <div class="col-12">
-        <div class="component-wrapper">
-          <Card>
-            <template #content>
-              <SAOrderList
-                :model-value="cities"
-                data-key="id"
-                :hasWhiteBackground="false"
-                :with-primary-colors="false"
-                @update:modelValue="() => handleClick(false)"
-              />
-            </template>
-          </Card>
-          <button
-            class="copy-icon"
-            id="copy-to-clipboard-card-button"
-            title="Copy with card"
-            @click="() => handleCopyToClipboard(false, true)"
-          >
-            <i class="pi pi-clipboard"></i>
-          </button>
-        </div>
+      <div class="col-12 position-relative pl-0 pr-0">
+        <Card>
+          <template #content>
+            <SAOrderList
+              :model-value="cities"
+              data-key="id"
+              :hasWhiteBackground="false"
+              :with-primary-colors="false"
+              @update:modelValue="() => handleClick(false)"
+            />
+          </template>
+        </Card>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-card-button"
+          title="Copy with card"
+          @click="() => handleCopyToClipboard(false, true)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
     <div class="row mt-4">
@@ -298,10 +287,6 @@ export default {
   padding: 0.5rem;
 }
 
-.component-wrapper {
-  position: relative;
-}
-
 .copy-icon {
   position: absolute;
   top: 0;
@@ -313,6 +298,7 @@ export default {
   color: var(--vt-white);
 }
 
+/*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;
 }

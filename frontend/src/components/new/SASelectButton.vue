@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
+// Provides a input field for alpha numerical. // * @version 2.0.0_299_625cca8_2025-04-22_14:30:45
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import SelectButton from 'primevue/selectbutton'
@@ -143,6 +143,7 @@ export default {
      */
     hasError(newVal) {
       this.isError = newVal
+      this.theErrorMessage = this.$props.errorMessage
     }
   }
 }
@@ -168,6 +169,7 @@ export default {
     :pt="pt"
     :ptOptions="ptOptions"
     :size="size"
+    @update:model-value="this.$emit('update:model-value', $event)"
     @blur="this.$emit('update:model-value', $event.target.value)"
     @focus="this.resetError()" />
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>

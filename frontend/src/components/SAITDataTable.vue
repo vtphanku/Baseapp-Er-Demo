@@ -1,4 +1,4 @@
-// Provides the blank component view. // @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
+// Provides the blank component view. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
@@ -13,9 +13,11 @@ import Fluid from 'primevue/fluid'
 import PVDialog from 'primevue/dialog'
 import FloatLabel from 'primevue/floatlabel'
 import Card from 'primevue/card'
+import SATextInput from "@/components/standard/SATextInput.vue";
 import useVuelidate from '@vuelidate/core'
 import {requiredWithFieldName} from "@/composables/ValidationHelpers.js";
 import {toastError, toastSuccess, toastUserError} from "@/composables/ToastHandlers.js";
+import {alpha} from "@vuelidate/validators";
 
 export default {
   // Name of the component.
@@ -67,6 +69,8 @@ export default {
         status: { value: null, matchMode: FilterMatchMode.EQUALS }
       },
       selectedUser: null,
+      username: '',
+      usernameErrorMessages: []
     }
   },
 
@@ -90,7 +94,8 @@ export default {
     IconField,
     InputIcon,
     Fluid,
-    PVDialog
+    PVDialog,
+    SATextInput
   },
   // Configurations for Vuelidate.
   // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
@@ -107,6 +112,10 @@ export default {
       email: {
         requiredWithFieldName: requiredWithFieldName('Email')
       },
+      username: {
+        requiredWithFieldName: requiredWithFieldName('Username'),
+        alpha: alpha,
+      }
     }
   },
   /* Methods */
@@ -141,6 +150,18 @@ export default {
       this.emailErrorMessages = [] // Clear the error messages array
       if (this.v$.email.requiredWithFieldName.$invalid) {
         this.emailErrorMessages.push(this.v$.email.requiredWithFieldName.$message)
+      }
+    },
+    /**
+     * Watches the username input and updates the error messages accordingly.
+     */
+    username() {
+      this.v$.username.$touch()
+      if (this.v$.username.requiredWithFieldName.$invalid) {
+        this.usernameErrorMessages.push(this.v$.username.requiredWithFieldName.$message)
+      }
+      if (this.v$.username.alpha.$invalid) {
+        this.usernameErrorMessages.push(this.v$.username.alpha.$message)
       }
     }
   }
@@ -255,8 +276,13 @@ export default {
       </div>
     </div>
     <div class="flex items-center gap-4 mb-4">
-      <label for="username" class="font-semibold w-24">Username</label>
-      <InputText id="username" class="flex-auto" autocomplete="off" />
+      <SATextInput v-model="this.username"
+                   :hasError="this.usernameErrorMessages.length > 0"
+                   :disabled="this.loading"
+                   label="Username"
+                   :on-white-background="false"
+                   :errorMessage="this.v$.username.$errors[0]?.$message || 'An error occurred'"
+                   @update:isError="this.usernameErrorMessages = []"/>
     </div>
     <template #footer>
       <button :disabled="loading" type="button" class="btn btn-secondary" @click="closeTheDialog">

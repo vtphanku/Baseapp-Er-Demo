@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
+// Provides a input field for alpha numerical. // * @version 2.0.0_299_625cca8_2025-04-22_14:30:45
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -49,7 +49,7 @@ export default {
       theLabel: 'Text Label',
       theValue: '',
       isError: false,
-      theErrorMessage: 'required'
+      theErrorMessage: ''
     }
   },
 
@@ -59,8 +59,8 @@ export default {
     size: { type: null, default: null },
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
-    hasError: Boolean,
-    errorMessage: String,
+    hasError: { type: Boolean, default: false },
+    errorMessage: { type: String, default: '' },
     disabled: Boolean,
     fieldID: String,
     label: String,
@@ -71,10 +71,7 @@ export default {
   },
 
   /* Emits */
-  emits: [
-    'update:is-error',
-    'update:model-value',
-  ],
+  emits: ['update:is-error', 'update:model-value'],
 
   /* Directives */
   directives: {},
@@ -140,6 +137,7 @@ export default {
      */
     hasError(newVal) {
       this.isError = newVal
+      this.theErrorMessage = this.$props.errorMessage
     }
   }
 }
@@ -156,8 +154,10 @@ export default {
       :pt="pt"
       :ptOptions="ptOptions"
       :size="size"
+      @update:model-value="this.$emit('update:model-value', $event)"
       @blur="this.$emit('update:model-value', $event.target.value)"
-      @focus="this.resetError()" />
+      @focus="this.resetError()"
+    />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>

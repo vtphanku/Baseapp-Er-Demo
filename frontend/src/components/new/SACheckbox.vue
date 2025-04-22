@@ -1,4 +1,4 @@
-// Provides a checkbox for boolean logic. // * @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
+// Provides a checkbox for boolean logic. // * @version 2.0.0_299_625cca8_2025-04-22_14:30:45
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Checkbox from 'primevue/checkbox'
@@ -45,10 +45,10 @@ export default {
   data() {
     return {
       theFieldID: '',
-      theLabel: 'Text Label',
+      theLabel: '',
       theValue: '',
       isError: false,
-      theErrorMessage: 'An error occurred',
+      theErrorMessage: '',
     }
   },
 
@@ -65,15 +65,21 @@ export default {
     modelValue: { type: null, default: null }, // Value binding of the checkbox.
     name: { type: String, default: null }, // Name of the input element.
     binary: { type: Boolean, default: null }, // Allows selecting a boolean value.
+    indeterminate: { type: Boolean, default: null }, // Sets the checkbox to indeterminate state.
     size: { type: String, default: null }, // Defines the size of the component.
     disabled: { type: Boolean, default: null }, // Specifies that the element should be disabled.
+    variant: { type: String, default: null }, // Variant of the checkbox.
+    readonly: { type: Boolean, default: false  }, // Specifies that the element is read-only.
     required: { type: Boolean, default: null }, // Specifies that the element is required.
     tabindex: { type: Number, default: null }, // Index of the element in tabbing order.
+    trueValue: { type: null, default: true }, // Value to be assigned when the checkbox is checked.
+    falseValue: { type: null, default: false }, // Value to be assigned when the checkbox is unchecked.
     inputId: { type: String, default: null }, // Identifier of the underlying input element.
     inputClass: { type: Object, default: null }, // Style class of the input field.
     inputStyle: { type: [String, Object], default: null }, // Inline style of the input field.
     ariaLabelledby: { type: String, default: null }, // Relationships between the component and label(s).
     ariaLabel: { type: String, default: null }, // String value that labels the component.
+    formControl: { type: Boolean, default: null }, // Indicates if the component is a form control.
     pt: { type: null, default: null }, // Pass-through attributes for DOM elements.
     ptOptions: { type: null, default: null }, // Configuration for pass-through options.
     unstyled: { type: Boolean, default: false } // Removes component-related styles.
@@ -129,6 +135,13 @@ export default {
     resetError() {
       this.isError = false
       this.$emit('update:is-error')
+    },
+    /**
+     * Updates the model value and emits the change.
+     * @param {any} value The new value.
+     */
+    updateModelValue(value) {
+      this.$emit('update:model-value', value);
     }
   },
 
@@ -139,8 +152,10 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
+      if(typeof newValue === 'string' && this.$props.binary === true) {
+        this.theValue = newValue === 'on'
+      }
       this.theValue = newValue
-      console.log(`modelValue: ${newValue}`)
     },
 
     /**
@@ -149,6 +164,7 @@ export default {
      */
     hasError(newVal) {
       this.isError = newVal
+      this.theErrorMessage = this.$props.errorMessage
     }
   }
 }
@@ -157,9 +173,28 @@ export default {
 <template>
   <div :class="this.getWrapperClasses()">
     <Checkbox
-      v-bind="this.$props"
-      :inputId="theFieldID"
+      :class="this.getClasses()"
       v-model="theValue"
+      :inputId="theFieldID"
+      :name="name"
+      :binary="binary"
+      :indeterminate="indeterminate"
+      :size="size"
+      :disabled="disabled"
+      :variant="variant"
+      :readonly="readonly"
+      :required="required"
+      :tabindex="tabindex"
+      :true-value="trueValue"
+      :false-value="falseValue"
+      :inputClass="inputClass"
+      :inputStyle="inputStyle"
+      :aria-labelledby="ariaLabelledby"
+      :aria-label="ariaLabel"
+      :pt="pt"
+      :pt-options="ptOptions"
+      :unstyled="unstyled"
+      @update:model-value="updateModelValue($event)"
       @focus="this.resetError()" />
     <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
   </div>

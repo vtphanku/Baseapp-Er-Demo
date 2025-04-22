@@ -1,11 +1,11 @@
-// Provides the SAInputText View. // @version 2.0.0_297_9297576_2025-04-18_17:09:16
+// Provides the SAInputText View. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAInputText from '@/components/new/SAInputText.vue'
 import PVTextarea from 'primevue/textarea'
-import FloatLabel from "primevue/floatlabel";
+import FloatLabel from 'primevue/floatlabel'
 import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
@@ -36,7 +36,7 @@ export default {
       fieldId: 'first_name',
       label: 'Please enter your first name',
       inputType: 'text',
-      hasError: false,
+      hasError: false
     }
   },
 
@@ -57,7 +57,7 @@ export default {
     PVTextarea,
     Checkbox,
     Card,
-    FloatLabel,
+    FloatLabel
   },
 
   /* Methods */
@@ -69,10 +69,10 @@ export default {
      * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard=false) {
+    buildCode(withCard = false) {
       this.code = ''
       // noinspection VueMissingComponentImportInspection
-      if(withCard) {
+      if (withCard) {
         // start with the card component
         this.code = `<Card>`
         this.code += `\n <template #content>`
@@ -87,7 +87,7 @@ export default {
       this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       this.code += `\n :hasError="${this.hasError}"`
       this.code += `\n />`
-      if(withCard) {
+      if (withCard) {
         this.code += `\n </template>`
         this.code += `\n </Card>`
       }
@@ -109,27 +109,28 @@ export default {
      */
     handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if(withCard) {
+      if (withCard) {
         this.buildCode(true)
       } else {
         this.buildCode()
       }
       navigator.clipboard
-          .writeText(this.code)
-          .then(() => {
-            console.log('Code copied to clipboard')
-          })
-          .catch((err) => {
-            console.error('Error copying code: ', err)
-          })
+        .writeText(this.code)
+        .then(() => {
+          console.log('Code copied to clipboard')
+        })
+        .catch((err) => {
+          console.error('Error copying code: ', err)
+        })
     },
     /**
      * Copies the code to the clipboard.
      * @returns {void}
      */
     copyCode() {
-      if(!this.code) {
-        this.toastError(`Please type in an input text or click on the clipboard icons to generate code for that
+      if (!this.code) {
+        this
+          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
         inputtext.`)
         return
       }
@@ -157,55 +158,51 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12">
-        <div class="component-wrapper">
-          <div class="col-12 white-background p-4">
-            <div class="row mt-4 mb-4">
-              <div class="col-12 col-md-6 col-lg-3">
-                <SAInputText
-                  :label="this.label"
-                  :fieldId="this.fieldId"
-                  :type="this.inputType"
-                  :hasError="hasError"
-                  :hasWhiteBackground="true"
-                  @update:modelValue="() => handleClick(true)"
-                />
-              </div>
-            </div>
+      <div class="col-12 white-background p-4 position-relative">
+        <div class="row mt-4 mb-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <SAInputText
+              :label="this.label"
+              :fieldId="this.fieldId"
+              :type="this.inputType"
+              :hasError="hasError"
+              :hasWhiteBackground="true"
+              @update:modelValue="() => handleClick(true)"
+            />
           </div>
-          <button class="copy-icon"
-                  id="copy-to-clipboard-white-button"
-                  title="Copy on white background"
-                  @click="() => handleCopyToClipboard(true)">
-            <i class="pi pi-clipboard"></i>
-          </button>
         </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-white-button"
+          title="Copy on white background"
+          @click="() => handleCopyToClipboard(true)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12">
-        <div class="component-wrapper">
-          <div class="col-12 dark-background p-4">
-            <div class="row mt-4 mb-4">
-              <div class="col-12 col-md-6 col-lg-3">
-                <SAInputText
-                  :label="this.label"
-                  :fieldId="this.fieldId + '1'"
-                  :type="this.inputType"
-                  :hasError="hasError"
-                  :hasWhiteBackground="false"
-                  @update:modelValue="() => handleClick(false)"
-                />
-              </div>
-            </div>
+      <div class="col-12 dark-background p-4 position-relative">
+        <div class="row mt-4 mb-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <SAInputText
+              :label="this.label"
+              :fieldId="this.fieldId + '1'"
+              :type="this.inputType"
+              :hasError="hasError"
+              :hasWhiteBackground="false"
+              @update:modelValue="() => handleClick(false)"
+            />
           </div>
-          <button class="copy-icon"
-                  id="copy-to-clipboard-dark-button"
-                  title="Copy on dark background"
-                  @click="() => handleCopyToClipboard(false)">
-            <i class="pi pi-clipboard"></i>
-          </button>
         </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-dark-button"
+          title="Copy on dark background"
+          @click="() => handleCopyToClipboard(false)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
     <div class="row mt-4">
@@ -214,27 +211,27 @@ export default {
       </div>
     </div>
     <div class="row">
-      <div class="col-12">
-        <div class="component-wrapper">
-          <Card>
-            <template #content>
-              <SAInputText
-                :label="this.label"
-                :fieldId="this.fieldId + '2'"
-                :type="this.inputType"
-                :hasError="hasError"
-                :hasWhiteBackground="false"
-                @update:modelValue="() => handleClick(false)"
-              />
-            </template>
-          </Card>
-          <button class="copy-icon"
-                  id="copy-to-clipboard-card-button"
-                  title="Copy with card"
-                  @click="() => handleCopyToClipboard(false, true)">
-            <i class="pi pi-clipboard"></i>
-          </button>
-        </div>
+      <div class="col-12 position-relative pl-0 pr-0">
+        <Card>
+          <template #content>
+            <SAInputText
+              :label="this.label"
+              :fieldId="this.fieldId + '2'"
+              :type="this.inputType"
+              :hasError="hasError"
+              :hasWhiteBackground="false"
+              @update:modelValue="() => handleClick(false)"
+            />
+          </template>
+        </Card>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-card-button"
+          title="Copy with card"
+          @click="() => handleCopyToClipboard(false, true)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
     <div class="row mt-4">
@@ -253,19 +250,16 @@ export default {
     <div class="row">
       <div class="col-12 pt-4 pb-4">
         <FloatLabel>
-          <PVTextarea
-            v-model="code"
-            id="code_output"
-            rows="10"
-            cols="30"
-          />
+          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
           <label for="code_output">Code Output</label>
         </FloatLabel>
       </div>
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">Copy Code</button>
+        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
+          Copy Code
+        </button>
       </div>
     </div>
   </Fluid>
@@ -282,13 +276,10 @@ export default {
 .dark-background {
   background-color: var(--card-bg);
 }
+
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
-}
-
-.component-wrapper {
-  position: relative;
 }
 
 .copy-icon {
@@ -301,7 +292,9 @@ export default {
   font-size: 1.2rem;
   color: var(--vt-white);
 }
+
+/*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
-  top: -1.5em!important;
+  top: -1.5em !important;
 }
 </style>
