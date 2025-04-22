@@ -1,11 +1,10 @@
-// Provides the SAListbox View. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides the SAListbox View. // @version 2.0.0_300_ce0e917_2025-04-22_16:45:42
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAListbox from '@/components/new/SAListbox.vue'
 import PVTextarea from 'primevue/textarea'
 import FloatLabel from 'primevue/floatlabel'
-import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
@@ -59,7 +58,6 @@ export default {
     Fluid,
     SAListbox,
     PVTextarea,
-    Checkbox,
     Card,
     FloatLabel
   },
@@ -239,14 +237,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
-          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
-        </div>
       </div>
     </div>
     <div class="row mt-4">

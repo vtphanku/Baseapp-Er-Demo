@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides a input field for alpha numerical. // * @version 2.0.0_300_ce0e917_2025-04-22_16:45:42
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import SelectButton from 'primevue/selectbutton'
@@ -71,7 +71,7 @@ export default {
     ptOptions: { type: [null, Object], default: null },
     //
     hasError: Boolean,
-    errorMessage: String,
+    errorMessage: { type: String, default: 'Something went wrong' },
     fieldID: String,
     label: String,
     // Defines if the float label will turn dark when the element has focus.
@@ -171,7 +171,8 @@ export default {
     :size="size"
     @update:model-value="this.$emit('update:model-value', $event)"
     @blur="this.$emit('update:model-value', $event.target.value)"
-    @focus="this.resetError()" />
+    @focus="this.resetError()"
+  />
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
 

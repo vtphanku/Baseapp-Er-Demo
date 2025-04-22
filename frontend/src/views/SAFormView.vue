@@ -1,11 +1,8 @@
-// Provides the SAForm View. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides the SAForm View. // @version 2.0.0_300_ce0e917_2025-04-22_16:45:42
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
-import Checkbox from 'primevue/checkbox'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SAForm from '@/components/new/SAForm.vue'
@@ -30,12 +27,9 @@ export default {
   data() {
     return {
       pageTitle: 'SA Form View',
-      code: '',
-      selectedOnWhiteBackground: false,
       fieldId: 'first_name',
       label: 'Please enter your first name',
       inputType: 'text',
-      hasError: false
     }
   },
 
@@ -53,9 +47,6 @@ export default {
     SAForm,
     Toast,
     Fluid,
-    PVTextarea,
-    Checkbox,
-    FloatLabel
   },
 
   /* Methods */
@@ -121,26 +112,6 @@ export default {
           console.error('Error copying code: ', err)
         })
     },
-    /**
-     * Copies the code to the clipboard.
-     * @returns {void}
-     */
-    copyCode() {
-      if (!this.code) {
-        this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
-        inputtext.`)
-        return
-      }
-      navigator.clipboard
-        .writeText(this.code)
-        .then(() => {
-          console.log('Code copied to clipboard')
-        })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
-        })
-    }
   },
 
   /** Watch **/
@@ -156,14 +127,6 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
-          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
-        </div>
-      </div>
-    </div>
-    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
@@ -171,8 +134,6 @@ export default {
               :label="this.label"
               :fieldId="this.fieldId + '0'"
               :type="this.inputType"
-              :hasError="hasError"
-              :hasWhiteBackground="true"
               @update:modelValue="() => handleClick(true)"
             />
           </div>
@@ -187,26 +148,6 @@ export default {
         </button>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
-      </div>
-    </div>
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -218,11 +159,6 @@ export default {
   box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
 }
 
-.custom-width {
-  width: fit-content;
-  padding: 0.5rem;
-}
-
 .copy-icon {
   position: absolute;
   top: 0;
@@ -232,10 +168,5 @@ export default {
   cursor: pointer;
   font-size: 1.2rem;
   color: var(--vt-white);
-}
-
-/*noinspection CssUnusedSymbol*/
-.p-floatlabel:has(.p-textarea:focus) label {
-  top: -1.5em !important;
 }
 </style>

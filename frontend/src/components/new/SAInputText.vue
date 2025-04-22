@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides a input field for alpha numerical. // * @version 2.0.0_300_ce0e917_2025-04-22_16:45:42
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -60,7 +60,7 @@ export default {
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
     hasError: { type: Boolean, default: false },
-    errorMessage: { type: String, default: '' },
+    errorMessage: { type: String, default: 'Something went wrong' },
     disabled: Boolean,
     fieldID: String,
     label: String,
