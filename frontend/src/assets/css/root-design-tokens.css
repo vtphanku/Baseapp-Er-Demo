@@ -900,7 +900,7 @@
     /*--p-toast-contrast-detail-color:;*//*toast.contrast.detail.color,--p-toast-contrast-detail-color,Detail color of contrast*/
     /*--p-toast-contrast-shadow:;*//*toast.contrast.shadow,--p-toast-contrast-shadow,Shadow of contrast*/
     /*--p-toast-detail-font-size:;*//*toast.detail.font.size,--p-toast-detail-font-size,Font size of detail*/
-    /*--p-toast-detail-font-weight:;*//*toast.detail.font.weight,--p-toast-detail-font-weight,Font weight of detail*/
+    --p-toast-detail-font-weight: 500;/*toast.detail.font.weight,--p-toast-detail-font-weight,Font weight of detail*/
     --p-toast-error-background:#f8d7da;/*toast.error.background,--p-toast-error-background,Background of error*/
     --p-toast-error-border-color:#f5c6cb;/*toast.error.border.color,--p-toast-error-border-color,Border color of error*/
     /*--p-toast-error-close-button-focus-ring-color:;*//*toast.error.close.button.focus.ring.color,--p-toast-error-close-button-focus-ring-color,Close button focus ring color of error*/
@@ -931,11 +931,11 @@
     /*--p-toast-success-close-button-focus-ring-color:;*//*toast.success.close.button.focus.ring.color,--p-toast-success-close-button-focus-ring-color,Close button focus ring color of success*/
     /*--p-toast-success-close-button-focus-ring-shadow:;*//*toast.success.close.button.focus.ring.shadow,--p-toast-success-close-button-focus-ring-shadow,Close button focus ring shadow of success*/
     /*--p-toast-success-close-button-hover-background:;*//*toast.success.close.button.hover.background,--p-toast-success-close-button-hover-background,Close button hover background of success*/
-    --p-toast-success-color:#155724;/*toast.success.color,--p-toast-success-color,Color of success*/
-    /*--p-toast-success-detail-color:;*//*toast.success.detail.color,--p-toast-success-detail-color,Detail color of success*/
+    --p-toast-success-color:var(--text-color);/*toast.success.color,--p-toast-success-color,Color of success*/
+    --p-toast-success-detail-color:var(--text-color);/*toast.success.detail.color,--p-toast-success-detail-color,Detail color of success*/
     /*--p-toast-success-shadow:;*//*toast.success.shadow,--p-toast-success-shadow,Shadow of success*/
     /*--p-toast-summary-font-size:;*//*toast.summary.font.size,--p-toast-summary-font-size,Font size of summary*/
-    /*--p-toast-summary-font-weight:;*//*toast.summary.font.weight,--p-toast-summary-font-weight,Font weight of summary*/
+    --p-toast-summary-font-weight:500;/*toast.summary.font.weight,--p-toast-summary-font-weight,Font weight of summary*/
     --p-toast-text-gap:0.5rem;/*toast.text.gap,--p-toast-text-gap,Gap of text*/
     --p-toast-transition-duration:0.15s;/*toast.transition.duration,--p-toast-transition-duration,Transition duration of root*/
     /*--p-toast-warn-background:;*//*toast.warn.background,--p-toast-warn-background,Background of warn*/

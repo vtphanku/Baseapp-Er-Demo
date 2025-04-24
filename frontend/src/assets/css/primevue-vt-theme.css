@@ -498,3 +498,6 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
     background-color: var(--vt-white)!important;
     color: var(--vt-impactOrange-9s)!important;
 }
+.p-toast-message-text * {
+    font-weight: 500
+}

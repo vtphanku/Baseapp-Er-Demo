@@ -1,4 +1,4 @@
-// Provides the SAToast View. // @version 2.0.0_301_17edc21_2025-04-24_12:13:43
+// Provides the SAToast View. // @version 2.0.0_304_8561ac7_2025-04-24_16:40:15
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -9,6 +9,7 @@ import Checkbox from 'primevue/checkbox'
 import Toast from 'primevue/toast'
 import { toastError, toastInfo, toastSuccess, toastMessage } from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/new/SAButton.vue'
+import SAInputNumber from '@/components/new/SAInputNumber.vue'
 
 export default {
   // Name of the component.
@@ -60,6 +61,7 @@ export default {
     PVTextarea,
     Checkbox,
     FloatLabel,
+    SAInputNumber
   },
 
   /* Methods */
@@ -94,6 +96,8 @@ export default {
       this.code += `\n :hasError="${this.hasError}"`
       if(this.messageSticky) {
         this.code += `\n :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}) }"`
+      } else if(parseInt(this.messageLife) !== 3000) {
+        this.code += `\n :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}, ${this.messageLife}) }"`
       } else {
         this.code += `\n :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}') }"`
       }
@@ -108,7 +112,7 @@ export default {
       this.messageSummary = 'Success message'
       this.messageDetail = 'The message was successful.'
       this.buildCode()
-      this.toastSuccess(this.messageDetail)
+      this.toastMessage(this.messageSeverity, this.messageSummary, this.messageDetail, this.messageSticky, this.messageLife)
     },
     /**
      * Shows an info toast message.
@@ -144,7 +148,7 @@ export default {
       this.messageSummary = 'Error message'
       this.messageDetail = 'The message was an error!'
       this.buildCode()
-      this.toastError(this.messageDetail)
+      this.toastMessage(this.messageSeverity, this.messageSummary, this.messageDetail, this.messageSticky, this.messageLife)
     },
     /**
      * Shows a secondary toast message.
@@ -190,6 +194,16 @@ export default {
           <label for="messageSticky" class="mr-2"> Message sticky? </label>
           <Checkbox v-model="messageSticky" binary inputId="messageSticky" />
         </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+          <SAInputNumber
+            v-model="messageLife"
+            :min="0"
+            :step="1000"
+            label="Message life (duration)"
+            :has-white-background="true"
+            inputId="messageLife"
+          />
       </div>
     </div>
     <div class="row mt-4">
