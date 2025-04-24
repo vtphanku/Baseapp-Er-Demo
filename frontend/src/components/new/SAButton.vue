@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
+// Provides the SAButton component. // @version 2.0.0_301_17edc21_2025-04-24_12:13:43
 
 <script>
 import PVButton from 'primevue/button'
@@ -33,11 +33,6 @@ export default {
   /** Created **/
   created() {
     this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.text) this.theText = this.text
-    if (this.severity) this.theSeverity = this.severity
-    if (this.buttonType) this.theButtonType = this.buttonType
-    if (this.fullWidth) this.theFullWidth = this.fullWidth
-    if (this.hasWhiteBackground) this.theHasWhiteBackground = this.hasWhiteBackground
   },
 
   /** Mounted **/
@@ -47,11 +42,6 @@ export default {
   data() {
     return {
       theFieldID: '',
-      theText: 'Button',
-      theSeverity: 'primary',
-      theButtonType: 'button',
-      theFullWidth: false,
-      theHasWhiteBackground: false
     }
   },
 
@@ -106,13 +96,12 @@ export default {
      */
     getClasses() {
       let classes = '';
-      if (!this.theFullWidth) classes += ' sa-btn-width';
-      if (this.theHasWhiteBackground) {
+      if (!this.fullWidth) classes += ' sa-btn-width';
+      if (this.hasWhiteBackground) {
         classes += ' sa-btn-white';
       } else {
         classes += ' sa-btn-dark';
       }
-      console.log(`Classes: ${classes}`);
       return classes.trim(); // Ensure no leading/trailing spaces
     }
   },
@@ -126,9 +115,9 @@ export default {
   <PVButton
     :class="this.getClasses()"
     :id="theFieldID"
-    :label="theText"
-    :severity="theSeverity"
-    :type="theButtonType"
+    :label="text"
+    :severity="severity"
+    :type="buttonType"
     @click="onClick"
   />
 </template>

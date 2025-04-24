@@ -454,3 +454,47 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 2px;
 }
+.p-button-success {
+    background-color: var(--success)!important;
+    color: var(--vt-white)!important;
+    border-color: var(--success)!important;
+}
+.p-button-success:hover {
+    background-color: var(--vt-white)!important;
+    color: var(--success)!important;
+}
+.p-button-info {
+    background-color: var(--info)!important;
+    color: var(--text-color)!important;
+    border-color: var(--info)!important;
+}
+.p-button-info:hover {
+    background-color: var(--vt-white)!important;
+}
+.p-button-warn {
+    background-color: var(--warning)!important;
+    color: var(--text-color)!important;
+    border-color: var(--warning)!important;
+}
+.p-button-warn:hover {
+    background-color: var(--vt-white)!important;
+    color: var(--text-color)!important;
+}
+.p-button-danger {
+    background-color: var(--danger)!important;
+    color: var(--vt-white)!important;
+    border-color: var(--danger)!important;
+}
+.p-button-danger:hover {
+    background-color: var(--vt-white)!important;
+    color: var(--danger)!important;
+}
+.p-button-contrast {
+    background-color: var(--vt-impactOrange-9s)!important;
+    color: var(--vt-white)!important;
+    border-color: var(--vt-impactOrange-9s)!important;
+}
+.p-button-contrast:hover {
+    background-color: var(--vt-white)!important;
+    color: var(--vt-impactOrange-9s)!important;
+}
