@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_302_4e72c9c_2025-04-24_14:53:36
+// @version 2.0.0_306_1a3c00d_2025-04-25_15:48:15
 
 <template>
   <!-- Menu item with children example -->
@@ -88,6 +88,9 @@
         <router-link to="/SAInputText" v-on:click="closeNavigation">InputText</router-link>
       </li>
       <li class="nav-item">
+        <router-link to="/SAInputMask" v-on:click="closeNavigation">InputMask</router-link>
+      </li>
+      <li class="nav-item">
         <router-link to="/SAInputNumber" v-on:click="closeNavigation">InputNumber</router-link>
       </li>
       <li class="nav-item">
@@ -104,6 +107,9 @@
       </li>
       <li class="nav-item">
         <router-link to="/SASelectButton" v-on:click="closeNavigation">SelectButton</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SATextarea" v-on:click="closeNavigation">Textarea</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SAToast" v-on:click="closeNavigation">Toast</router-link>

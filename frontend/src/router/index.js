@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.0.0_302_4e72c9c_2025-04-24_14:53:36
+// @version 2.0.0_306_1a3c00d_2025-04-25_15:48:15
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -19,6 +19,7 @@ const componentRoutes = [
     {path: '/SADatePicker', name: 'SADatePicker', component: () => import('../views/SADatePickerView.vue')},
     {path: '/SAForm', name: 'SAForm', component: () => import('../views/SAFormView.vue')},
     {path: '/SAIconField', name: 'SAIconField', component: () => import('../views/SAIconFieldView.vue')},
+    {path: '/SAInputMask', name: 'SAInputMask', component: () => import('../views/SAInputMaskView.vue')},
     {path: '/SAInputText', name: 'SAInputText', component: () => import('../views/SAInputTextView.vue')},
     {path: '/SAInputNumber', name: 'SAInputNumber', component: () => import('../views/SAInputNumberView.vue')},
     {path: '/SAListbox', name: 'SAListbox', component: () => import('../views/SAListboxView.vue')},
@@ -26,6 +27,7 @@ const componentRoutes = [
     {path: '/SAPassword', name: 'SAPassword', component: () => import('../views/SAPasswordView.vue')},
     {path: '/SASelect', name: 'SASelect', component: () => import('../views/SASelectView.vue')},
     {path: '/SASelectButton', name: 'SASelectButton', component: () => import('../views/SASelectButtonView.vue')},
+    {path: '/SATextarea', name: 'SATextarea', component: () => import('../views/SATextareaView.vue')},
     {path: '/SAToast', name: 'SAToast', component: () => import('../views/SAToastView.vue')},
 ];
 

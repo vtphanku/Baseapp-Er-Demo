@@ -70,3 +70,10 @@
 .p-iconfield .p-inputtext {
     padding-left: 2.5rem;
 }
+/* Some Text area styles */
+.p-card-body {
+    padding: 2rem 1rem;
+}
+.p-floatlabel:has(.p-textarea:focus) label {
+    top: -1.5em !important;
+}
