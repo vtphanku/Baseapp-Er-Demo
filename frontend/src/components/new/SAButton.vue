@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.0.0_303_a1fac3c_2025-04-24_14:54:32
+// Provides the SAButton component. // @version 2.0.0_305_18707b6_2025-04-25_15:47:11
 
 <script>
 import PVButton from 'primevue/button'
@@ -47,14 +47,14 @@ export default {
 
   /* Props */
   props: {
-    fieldID: { type: String, default: '' },
-    text: { type: String, default: 'Button' },
-    severity: { type: String, default: 'primary' },
-    buttonType: { type: String, default: 'button', validator: value => ['button', 'submit', 'reset'].includes(value) },
-    fullWidth: { type: Boolean, default: false },
     ariaLabel: { type: String, default: '' },
+    buttonType: { type: String, default: 'button', validator: value => ['button', 'submit', 'reset'].includes(value) },
+    fieldID: { type: String, default: '' },
+    fullWidth: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
-    onClick: { type: Function, default: () => {} }
+    onClick: { type: Function, default: () => {} },
+    severity: { type: String, default: 'primary' },
+    text: { type: String, default: 'Button' },
   },
 
   /* Emits */
@@ -93,12 +93,12 @@ export default {
 
 <template>
   <PVButton
+    :aria-label="ariaLabel ? ariaLabel : text"
     :class="this.getClasses()"
     :id="theFieldID"
     :label="text"
     :severity="severity"
     :type="buttonType"
-    :aria-label="ariaLabel ? ariaLabel : text"
     @click="onClick"
   />
 </template>

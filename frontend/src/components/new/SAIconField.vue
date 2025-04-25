@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_298_9f321d9_2025-04-21_15:20:57
+// Provides a input field for alpha numerical. // * @version 2.0.0_305_18707b6_2025-04-25_15:47:11
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -57,27 +57,38 @@ export default {
 
   /* Props */
   props: {
-    modelValue: { type: [null, String], default: null },
-    size: { type: null, default: null },
-    hasError: Boolean,
-    errorMessage: String,
-    disabled: Boolean,
-    fieldID: String,
-    label: String,
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    /**
+     * The following props come directly from the DatePicker component in PrimeVue.
+     */
+    disabled: Boolean,
     maxWidth: { type: Boolean, default: true },
+    modelValue: { type: [null, Date], default: null }, // Value binding of the checkbox.
     placeholder: { type: [String, null], default: null },
-
+    size: { type: null, default: null },
+    /**
+     * The following props are passed to the IconField component
+     */
     // Provides props for IconField component
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
     unstyled: { type: Boolean, default: false },
-
-    // Provides props for InputIcon component
+    /**
+     * The following props are for the InputIcon component
+     */
+    icon: { type: [String, null], default: 'pi pi-search' },
     inputIconPt: { type: [null, Object], default: null },
     inputIconPtOptions: { type: [null, Object], default: null },
     inputIconUnstyled: { type: Boolean, default: false },
-    icon: { type: [String, null], default: 'pi pi-search' }
   },
 
   /* Emits */
@@ -101,7 +112,7 @@ export default {
      * @returns {string}
      */
     getInputTextClasses() {
-      let classes = ''
+      let classes = 'extra_padding_left'
       if (this.maxWidth) classes += ' max_width'
       if (this.hasWhiteBackground) {
         classes += ' outline-color'
@@ -168,17 +179,16 @@ export default {
     <IconField>
       <InputIcon :class="this.getIconClasses()" :pt="{ root: { 'class' : 'pb-4'} }" />
       <InputText
-        :id="theFieldID"
-        v-model="theValue"
-        class="extra_padding_left"
         :class="this.getInputTextClasses()"
         :disabled="disabled"
+        :id="theFieldID"
         :invalid="isError"
         :pt="pt"
         :ptOptions="ptOptions"
         :size="size"
         @blur="this.$emit('update:model-value', $event.target.value)"
         @focus="this.resetError()"
+        v-model="theValue"
       />
     </IconField>
     <label :for="theFieldID">{{ theLabel }}</label>

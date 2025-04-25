@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_300_ce0e917_2025-04-22_16:45:42
+// Provides a input field for alpha numerical. // * @version 2.0.0_305_18707b6_2025-04-25_15:47:11
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -55,19 +55,25 @@ export default {
 
   /* Props */
   props: {
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    /**
+     * The following props come directly from the DatePicker component in PrimeVue.
+     */
+    disabled: Boolean,
+    fluid: { type: [Boolean, null], default: null },
     modelValue: { type: [null, String], default: null },
-    size: { type: null, default: null },
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
-    hasError: { type: Boolean, default: false },
-    errorMessage: { type: String, default: 'Something went wrong' },
-    disabled: Boolean,
-    fieldID: String,
-    label: String,
-    // Defines if the float label will turn dark when the element has focus.
-    hasWhiteBackground: Boolean,
-    // Determines if the control will take the full width of the container.
-    maxWidth: { type: Boolean, default: true }
+    size: { type: null, default: null },
   },
 
   /* Emits */

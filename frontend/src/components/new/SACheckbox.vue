@@ -1,4 +1,4 @@
-// Provides a checkbox for boolean logic. // * @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides a checkbox for boolean logic. // * @version 2.0.0_305_18707b6_2025-04-25_15:47:11
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Checkbox from 'primevue/checkbox'
@@ -54,35 +54,41 @@ export default {
 
   /* Props */
   props: {
-    hasError: Boolean,
-    errorMessage: String,
-    fieldID: String,
-    label: String,
-    // Defines if the float label will turn dark when the element has focus.
-    hasWhiteBackground: Boolean,
-    // Determines if the control will take the full width of the container.
-    maxWidth: { type: Boolean, default: true },
-    modelValue: { type: null, default: null }, // Value binding of the checkbox.
-    name: { type: String, default: null }, // Name of the input element.
-    binary: { type: Boolean, default: null }, // Allows selecting a boolean value.
-    indeterminate: { type: Boolean, default: null }, // Sets the checkbox to indeterminate state.
-    size: { type: String, default: null }, // Defines the size of the component.
-    disabled: { type: Boolean, default: null }, // Specifies that the element should be disabled.
-    variant: { type: String, default: null }, // Variant of the checkbox.
-    readonly: { type: Boolean, default: false  }, // Specifies that the element is read-only.
-    required: { type: Boolean, default: null }, // Specifies that the element is required.
-    tabindex: { type: Number, default: null }, // Index of the element in tabbing order.
-    trueValue: { type: null, default: true }, // Value to be assigned when the checkbox is checked.
-    falseValue: { type: null, default: false }, // Value to be assigned when the checkbox is unchecked.
-    inputId: { type: String, default: null }, // Identifier of the underlying input element.
-    inputClass: { type: Object, default: null }, // Style class of the input field.
-    inputStyle: { type: [String, Object], default: null }, // Inline style of the input field.
-    ariaLabelledby: { type: String, default: null }, // Relationships between the component and label(s).
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    /**
+     * The following props come directly from the DatePicker component in PrimeVue.
+     */
     ariaLabel: { type: String, default: null }, // String value that labels the component.
+    ariaLabelledby: { type: String, default: null }, // Relationships between the component and label(s).
+    binary: { type: Boolean, default: null }, // Allows selecting a boolean value.
+    disabled: { type: Boolean, default: null }, // Specifies that the element should be disabled.
+    falseValue: { type: null, default: false }, // Value to be assigned when the checkbox is unchecked.
+    fluid: { type: [Boolean, null], default: null },
     formControl: { type: Boolean, default: null }, // Indicates if the component is a form control.
+    indeterminate: { type: Boolean, default: null }, // Sets the checkbox to indeterminate state.
+    inputClass: { type: Object, default: null }, // Style class of the input field.
+    inputId: { type: String, default: null }, // Identifier of the underlying input element.
+    inputStyle: { type: [String, Object], default: null }, // Inline style of the input field.
+    modelValue: { type: [null, Date], default: null }, // Value binding of the checkbox.
+    name: { type: String, default: null }, // Name of the input element.
     pt: { type: null, default: null }, // Pass-through attributes for DOM elements.
     ptOptions: { type: null, default: null }, // Configuration for pass-through options.
-    unstyled: { type: Boolean, default: false } // Removes component-related styles.
+    readonly: { type: Boolean, default: false  }, // Specifies that the element is read-only.
+    required: { type: Boolean, default: null }, // Specifies that the element is required.
+    size: { type: String, default: null }, // Defines the size of the component.
+    tabindex: { type: Number, default: null }, // Index of the element in tabbing order.
+    trueValue: { type: null, default: true }, // Value to be assigned when the checkbox is checked.
+    unstyled: { type: Boolean, default: false }, // Removes component-related styles.
+    variant: { type: String, default: null }, // Variant of the checkbox.
   },
 
   /* Emits */
@@ -173,29 +179,29 @@ export default {
 <template>
   <div :class="this.getWrapperClasses()">
     <Checkbox
-      :class="this.getClasses()"
-      v-model="theValue"
-      :inputId="theFieldID"
-      :name="name"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
       :binary="binary"
-      :indeterminate="indeterminate"
-      :size="size"
+      :class="this.getClasses()"
       :disabled="disabled"
-      :variant="variant"
+      :false-value="falseValue"
+      :indeterminate="indeterminate"
+      :inputClass="inputClass"
+      :inputId="theFieldID"
+      :inputStyle="inputStyle"
+      :name="name"
+      :pt-options="ptOptions"
+      :pt="pt"
       :readonly="readonly"
       :required="required"
+      :size="size"
       :tabindex="tabindex"
       :true-value="trueValue"
-      :false-value="falseValue"
-      :inputClass="inputClass"
-      :inputStyle="inputStyle"
-      :aria-labelledby="ariaLabelledby"
-      :aria-label="ariaLabel"
-      :pt="pt"
-      :pt-options="ptOptions"
       :unstyled="unstyled"
+      :variant="variant"
+      @focus="this.resetError()"
       @update:model-value="updateModelValue($event)"
-      @focus="this.resetError()" />
+      v-model="theValue" />
     <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
   </div>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>

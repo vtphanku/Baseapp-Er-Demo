@@ -1,4 +1,4 @@
-// Provides the DatePicker element. // @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
+// Provides the DatePicker element. // @version 2.0.0_305_18707b6_2025-04-25_15:47:11
 <script>
 import DatePicker from 'primevue/datepicker'
 import { getUID } from '@/composables/CI4Converters.js'
@@ -53,13 +53,19 @@ export default {
 
   /* Props */
   props: {
-    // The props below are used for error messages and labels mainly.
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
     errorMessage: { type: String, default: 'An error occurred' },
     fieldID: { type: String, default: '' },
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
-    // the following come directly from the DatePicker component in PrimeVue.
+    /**
+     * The following props come directly from the DatePicker component in PrimeVue.
+     */
     appendTo: { type: [HTMLElement, String], default: 'body' },
     ariaLabel: { type: String, default: null },
     ariaLabelledby: { type: String, default: null },
@@ -97,8 +103,8 @@ export default {
     ptOptions: { type: [Object, null], default: null },
     readonly: { type: Boolean, default: false },
     responsiveOptions: { type: Array, default: null },
-    selectionMode: { type: String, default: 'single' },
     selectOtherMonths: { type: Boolean, default: false },
+    selectionMode: { type: String, default: 'single' },
     shortYearCutoff: { type: String, default: '+10' },
     showButtonBar: { type: Boolean, default: false },
     showIcon: { type: Boolean, default: false },
@@ -112,8 +118,8 @@ export default {
     stepMinute: { type: Number, default: 1 },
     stepSecond: { type: Number, default: 1 },
     timeOnly: { type: Boolean, default: false },
-    timepickerButtonProps: { type: Object, default: null },
     timeSeparator: { type: String, default: ':' },
+    timepickerButtonProps: { type: Object, default: null },
     todayButtonProps: { type: Object, default: null },
     unstyled: { type: Boolean, default: false },
     variant: { type: [null, String], default: null },
@@ -211,13 +217,11 @@ export default {
   <!--suppress JSValidateTypes -->
   <FloatLabel :class="this.getFloatLabelClasses()">
     <DatePicker
-      v-model="theValue"
-      :id="theFieldID"
-      :class="this.getClasses()"
       :append-to="appendTo"
       :aria-label="ariaLabel"
       :aria-labelledby="ariaLabelledby"
       :breakpoint="breakpoint"
+      :class="this.getClasses()"
       :clear-button-props="clearButtonProps"
       :date-format="dateFormat"
       :disabled-dates="disabledDates"
@@ -231,6 +235,7 @@ export default {
       :hour-format="hourFormat"
       :icon-display="iconDisplay"
       :icon="icon"
+      :id="theFieldID"
       :inline="inline"
       :input-class="this.getInputClasses()"
       :input-id="theFieldID"
@@ -271,8 +276,9 @@ export default {
       :unstyled="unstyled"
       :variant="variant"
       :view="view"
+      @focus="this.resetError()"
       @update:modelValue="this.$emit('update:model-value', $event)"
-      @focus="this.resetError()" />
+      v-model="theValue" />
     <label :for="inputId">{{ label }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ errorMessage }}</small>

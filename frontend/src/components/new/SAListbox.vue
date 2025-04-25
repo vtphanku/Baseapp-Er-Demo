@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_297_9297576_2025-04-18_17:09:16
+// Provides a input field for alpha numerical. // * @version 2.0.0_305_18707b6_2025-04-25_15:47:11
 <script>
 import Listbox from 'primevue/listbox'
 
@@ -43,44 +43,52 @@ export default {
     return {
       theValue: '',
       isError: false,
-      theErrorMessage: 'required',
+      theErrorMessage: 'required'
     }
   },
 
   /* Props */
   props: {
-    modelValue: { type: [null, String], default: null },
-    name: String,
-    options: { type: Array, required: true },
-    optionLabel: { type: [String, Function], default: 'label' },
-    optionValue: { type: [String, Function], default: 'value' },
-    optionDisabled: { type: [String, Function], default: null },
-    optionGroupLabel: { type: [String, Function, null], default: null },
-    optionGroupChildren: { type: [String, Function, null], default: null },
-    listStyle: { type: [null, String], default: null },
-    scrollHeight: { type: String, default: "14rem" },
-    disabled: Boolean,
-    dataKey: { type: [null, String], default: null },
-    multiple: { type: Boolean, default: false },
-    metaKeySelection: { type: Boolean, default: false },
-    filter: { type: Boolean, default: false },
-    filterPlaceholder: { type: [null, String], default: null },
-    filterLocale: { type: [null, String], default: null },
-    filterMatchMode: { type: [null, String], default: "contains" },
-    filterFields: { type: [null, Array], default: null },
-    striped: { type: Boolean, default: false },
-    tabIndex: { type: [null, Number], default: 1 },
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    maxWidth: { type: Boolean, default: false },
+    loading: { type: Boolean, default: false },
+    /**
+     * The props below are used for the listbox component.
+     */
     ariaLabel: { type: [null, String], default: null },
     ariaLabelledby: { type: [null, String], default: null },
+    dataKey: { type: [null, String], default: null },
+    disabled: { type: Boolean, default: false },
+    filter: { type: Boolean, default: false },
+    filterFields: { type: [null, Array], default: null },
+    filterLocale: { type: [null, String], default: null },
+    filterMatchMode: { type: [null, String], default: 'contains' },
+    filterPlaceholder: { type: [null, String], default: null },
+    listStyle: { type: [null, String], default: null },
+    metaKeySelection: { type: Boolean, default: false },
+    modelValue: { type: [null, String], default: null },
+    multiple: { type: Boolean, default: false },
+    name: String,
+    optionDisabled: { type: [String, Function], default: null },
+    optionGroupChildren: { type: [String, Function, null], default: null },
+    optionGroupLabel: { type: [String, Function, null], default: null },
+    optionLabel: { type: [String, Function], default: 'label' },
+    optionValue: { type: [String, Function], default: 'value' },
+    options: { type: Array, required: true },
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
-    //
-    hasError: Boolean,
-    errorMessage: String,
-    maxWidth: { type: Boolean, default: false },
-    // Defines if the float label will turn dark when the element has focus.
-    hasWhiteBackground: Boolean,
-    loading: Boolean
+    scrollHeight: { type: String, default: '14rem' },
+    striped: { type: Boolean, default: false },
+    tabIndex: { type: [null, Number], default: 1 },
   },
 
   /* Emits */
@@ -167,7 +175,8 @@ export default {
     :striped="striped"
     :tabindex="tabIndex"
     @blur="this.$emit('update:model-value', $event.target.value)"
-    @focus="this.resetError()" />
+    @focus="this.resetError()"
+  />
 </template>
 
 <style scoped>

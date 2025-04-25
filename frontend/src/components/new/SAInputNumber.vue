@@ -1,4 +1,4 @@
-// Provides a input field for numbers. // * @version 2.0.0_302_4e72c9c_2025-04-24_14:53:36
+// Provides a input field for numbers. // * @version 2.0.0_305_18707b6_2025-04-25_15:47:11
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -55,32 +55,40 @@ export default {
 
   /* Props */
   props: {
-    modelValue: { type: [Number, null], default: null },
-    defaultValue: { type: [Number, null], default: null },
-    name: { type: [String, null], default: null },
-    format: { type: Boolean, default: true },
-    showButtons: { type: Boolean, default: false },
-    buttonLayout: { type: String, default: 'stacked' },
-    locale: { type: [String, null], default: null },
-    mode: { type: String, default: 'decimal' },
-    min: { type: [Number, null], default: null },
-    max: { type:  [Number, null], default: null },
-    step: { type:  [Number, null], default: 1 },
-    disabled: { type: Boolean, default: false },
-    readonly: { type: Boolean, default: false },
-    placeholder: { type: String, default: null },
-    size: { type: [String, null], default: null },
-    invalid: { type: Boolean, default: false },
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    /**
+     * The following props come directly from the DatePicker component in PrimeVue.
+     */
     ariaLabel: { type: [String, null], default: null },
     ariaLabelledby: { type: [String, null], default: null },
+    buttonLayout: { type: String, default: 'stacked' },
+    defaultValue: { type: [Number, null], default: null },
+    disabled: { type: Boolean, default: false },
+    fluid: { type: Boolean, default: true },
+    format: { type: Boolean, default: true },
+    invalid: { type: Boolean, default: false },
+    locale: { type: [String, null], default: null },
+    max: { type:  [Number, null], default: null },
+    min: { type: [Number, null], default: null },
+    mode: { type: String, default: 'decimal' },
+    modelValue: { type: [Number, null], default: null },
+    name: { type: [String, null], default: null },
+    placeholder: { type: String, default: null },
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
-    hasError: { type: Boolean, default: false },
-    errorMessage: { type: String, default: 'Something went wrong' },
-    fieldID: String,
-    label: String,
-    hasWhiteBackground: Boolean,
-    maxWidth: { type: Boolean, default: true }
+    readonly: { type: Boolean, default: false },
+    showButtons: { type: Boolean, default: false },
+    size: { type: [String, null], default: null },
+    step: { type:  [Number, null], default: 1 },
   },
 
   /* Emits */
@@ -194,10 +202,10 @@ export default {
       :aria-labelledby="ariaLabelledby"
       :pt="pt"
       :ptOptions="ptOptions"
-      :fluid="maxWidth"
-      @update:model-value="this.$emit('update:model-value', $event)"
+      :fluid="fluid"
       @blur="console.log($event)"
       @focus="this.resetError()"
+      @update:model-value="this.$emit('update:model-value', $event)"
     />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>

@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_298_9f321d9_2025-04-21_15:20:57
+// Provides a input field for alpha numerical. // * @version 2.0.0_305_18707b6_2025-04-25_15:47:11
 <script>
 import OrderList from 'primevue/orderlist'
 
@@ -57,34 +57,43 @@ export default {
 
   /* Props */
   props: {
-    modelValue: { type: [null, Array], default: null },
-    dataKey: { type: [null, String], default: null },
-    selection: { type: [null, Array], default: null },
-    metaKeySelection: { type: Boolean, default: false },
-    autoOptionFocus: { type: Boolean, default: true },
-    focusOnHover: { type: Boolean, default: true },
-    listStyle: { type: [null, String], default: null },
-    responsive: { type: Boolean, default: true },
-    breakpoint: { type: [null, String], default: '960px' },
-    striped: { type: Boolean, default: false },
-    tabindex: { type: [null, String, Number], default: null },
-    scrollHeight: { type: String, default: '14rem' },
-    buttonProps: { type: [null, Object], default: null },
-    moveUpButtonProps: { type: [null, Object], default: null },
-    moveTopButtonProps: { type: [null, Object], default: null },
-    moveDownButtonProps: { type: [null, Object], default: null },
-    moveBottomButtonProps: { type: [null, Object], default: null },
-    ariaLabel: { type: [null, String], default: null },
-    ariaLabelledby: { type: [null, String], default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    unstyled: { type: Boolean, default: false },
-    //
-    hasError: Boolean,
-    errorMessage: String,
-    hasWhiteBackground: Boolean,
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
     loading: Boolean,
     withSecondaryColors: { type: Boolean, default: false },
+    /**
+     * The props below are used for the listbox component.
+     */
+    ariaLabel: { type: [null, String], default: null },
+    ariaLabelledby: { type: [null, String], default: null },
+    autoOptionFocus: { type: Boolean, default: true },
+    breakpoint: { type: [null, String], default: '960px' },
+    buttonProps: { type: [null, Object], default: null },
+    dataKey: { type: [null, String], default: null },
+    focusOnHover: { type: Boolean, default: true },
+    listStyle: { type: [null, String], default: null },
+    metaKeySelection: { type: Boolean, default: false },
+    modelValue: { type: [null, Array], default: null },
+    moveBottomButtonProps: { type: [null, Object], default: null },
+    moveDownButtonProps: { type: [null, Object], default: null },
+    moveTopButtonProps: { type: [null, Object], default: null },
+    moveUpButtonProps: { type: [null, Object], default: null },
+    pt: { type: [null, Object], default: null },
+    ptOptions: { type: [null, Object], default: null },
+    responsive: { type: Boolean, default: true },
+    scrollHeight: { type: String, default: '14rem' },
+    selection: { type: [null, Array], default: null },
+    striped: { type: Boolean, default: false },
+    tabindex: { type: [null, String, Number], default: null },
+    unstyled: { type: Boolean, default: false },
   },
 
   /* Emits */
