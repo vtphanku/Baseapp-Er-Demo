@@ -1,4 +1,4 @@
-// Provides the SAOrderList View. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides the SAOrderList View. // @version 2.0.0_310_6f9442b_2025-04-28_09:37:21
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -163,7 +163,7 @@ export default {
   <Fluid>
     <div class="row">
       <div class="col-12 mt-2">
-        <h2>Order List component</h2>
+        <h2>OrderList component</h2>
       </div>
     </div>
     <div class="row mt-4">
