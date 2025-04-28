@@ -855,14 +855,14 @@
     /*--p-textarea-disabled-color:;*//*textarea.disabled.color,--p-textarea-disabled-color,Disabled color of root*/
     /*--p-textarea-filled-background:;*//*textarea.filled.background,--p-textarea-filled-background,Filled background of root*/
     /*--p-textarea-filled-focus-background:;*//*textarea.filled.focus.background,--p-textarea-filled-focus-background,Filled focus background of root*/
-    --p-textarea-focus-border-color:var(--p-textarea-border-color);/*textarea.focus.border.color,--p-textarea-focus-border-color,Focus border color of root*/
+    --p-textarea-focus-border-color:transparent;/*textarea.focus.border.color,--p-textarea-focus-border-color,Focus border color of root*/
     --p-textarea-focus-ring-color: var(--vt-impactOrange-9s);/*textarea.focus.ring.color,--p-textarea-focus-ring-color,Focus ring color of root*/
     --p-textarea-focus-ring-offset:3px;/*textarea.focus.ring.offset,--p-textarea-focus-ring-offset,Focus ring offset of root*/
     --p-textarea-focus-ring-shadow:none;/*textarea.focus.ring.shadow,--p-textarea-focus-ring-shadow,Focus ring shadow of root*/
     --p-textarea-focus-ring-style: dashed;/*textarea.focus.ring.style,--p-textarea-focus-ring-style,Focus ring style of root*/
     --p-textarea-focus-ring-width:2px;/*textarea.focus.ring.width,--p-textarea-focus-ring-width,Focus ring width of root*/
     --p-textarea-hover-border-color:transparent;/*textarea.hover.border.color,--p-textarea-hover-border-color,Hover border color of root*/
-    /*--p-textarea-invalid-border-color:;*//*textarea.invalid.border.color,--p-textarea-invalid-border-color,Invalid border color of root*/
+    --p-textarea-invalid-border-color:transparent;/*textarea.invalid.border.color,--p-textarea-invalid-border-color,Invalid border color of root*/
     /*--p-textarea-invalid-placeholder-color:;*//*textarea.invalid.placeholder.color,--p-textarea-invalid-placeholder-color,Invalid placeholder color of root*/
     /*--p-textarea-lg-font-size:;*//*textarea.lg.font.size,--p-textarea-lg-font-size,Lg font size of root*/
     /*--p-textarea-lg-padding-x:;*//*textarea.lg.padding.x,--p-textarea-lg-padding-x,Lg padding x of root*/
