@@ -1,4 +1,4 @@
-// Provides the SATextarea View. // @version 2.0.0_307_9b5665b_2025-04-25_15:51:28
+// Provides the SATextarea View. // @version 2.0.0_309_e233838_2025-04-28_08:43:05
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -35,7 +35,6 @@ export default {
       selectedOnWhiteBackground: false,
       fieldId: 'first_name',
       label: 'Please enter your first name',
-      inputType: 'text',
       hasError: false
     }
   },
@@ -76,14 +75,13 @@ export default {
         // start with the card component
         this.code = `<Card>`
         this.code += `\n <template #content>`
-        this.code += `<SATextarea `
+        this.code += `\n<SATextarea `
       } else {
         // start with the input text component
         this.code = `<SATextarea `
       }
       this.code += `\n fieldID="${this.fieldId}"`
       this.code += `\n label="${this.label}"`
-      this.code += `\n type="${this.inputType}"`
       this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       this.code += `\n :hasError="${this.hasError}"`
       this.code += `\n />`
@@ -162,7 +160,6 @@ export default {
             <SATextarea
               :label="this.label"
               :fieldId="this.fieldId"
-              :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="true"
               @update:modelValue="() => handleClick(true)"
@@ -186,7 +183,6 @@ export default {
             <SATextarea
               :label="this.label"
               :fieldId="this.fieldId + '1'"
-              :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"
               @update:modelValue="() => handleClick(false)"
@@ -215,7 +211,6 @@ export default {
             <SATextarea
               :label="this.label"
               :fieldId="this.fieldId + '2'"
-              :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"
               @update:modelValue="() => handleClick(false)"
