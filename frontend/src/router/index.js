@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.0.0_310_6f9442b_2025-04-28_09:37:21
+// @version 2.0.0_312_785b738_2025-04-28_17:47:58
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -23,8 +23,10 @@ const componentRoutes = [
     {path: '/SAInputText', name: 'SAInputText', component: () => import('../views/SAInputTextView.vue')},
     {path: '/SAInputNumber', name: 'SAInputNumber', component: () => import('../views/SAInputNumberView.vue')},
     {path: '/SAListbox', name: 'SAListbox', component: () => import('../views/SAListboxView.vue')},
+    {path: '/SAMessage', name: 'SAMessage', component: () => import('../views/SAMessageView.vue')},
     {path: '/SAOrderList', name: 'SAOrderList', component: () => import('../views/SAOrderListView.vue')},
     {path: '/SAPassword', name: 'SAPassword', component: () => import('../views/SAPasswordView.vue')},
+    {path: '/SAPaginator', name: 'SAPaginator', component: () => import('../views/SAPaginatorView.vue')},
     {path: '/SAPickList', name: 'SAPickList', component: () => import('../views/SAPickListView.vue')},
     {path: '/SASelect', name: 'SASelect', component: () => import('../views/SASelectView.vue')},
     {path: '/SASelectButton', name: 'SASelectButton', component: () => import('../views/SASelectButtonView.vue')},

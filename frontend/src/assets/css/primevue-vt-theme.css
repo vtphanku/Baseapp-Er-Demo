@@ -21,13 +21,6 @@
     border: 1px solid var(--border-white);
 }
 
-.p-paginator .p-paginator-first,
-.p-paginator .p-paginator-prev,
-.p-paginator .p-paginator-next,
-.p-paginator .p-paginator-last {
-    border: 1px solid var(--border-white);
-}
-
 /* HR */
 
 .container-fluid h1::after,
@@ -269,49 +262,6 @@ textarea.p-invalid,
 .p-fileupload-choose:not(.p-disabled):hover {
     background: var(--vt-white);
     color: #000;
-    border-color: #c64600;
-}
-
-.p-paginator {
-    background: #2a323d;
-    color: #8dd0ff;
-    border: solid var(--vt-white);
-    border-width: 0;
-    padding: 0.75rem;
-    border-radius: 4px;
-}
-
-.p-paginator .p-paginator-pages .p-paginator-page,
-.p-paginator .p-paginator-first,
-.p-paginator .p-paginator-last,
-.p-paginator .p-paginator-next,
-.p-paginator .p-paginator-prev {
-    border: 1px solid var(--vt-white);
-    min-width: 2.357rem;
-    height: 2.357rem;
-    margin: 0 0 0 -1px;
-    transition: box-shadow 0.15s;
-    border-radius: 0;
-}
-
-.p-paginator .p-paginator-pages .p-paginator-page:not(.p-highlight):hover,
-.p-paginator .p-paginator-first:not(.p-disabled):not(.p-highlight):hover,
-.p-paginator .p-paginator-last:not(.p-disabled):not(.p-highlight):hover,
-.p-paginator .p-paginator-next:not(.p-disabled):not(.p-highlight):hover,
-.p-paginator .p-paginator-prev:not(.p-disabled):not(.p-highlight):hover {
-    background: var(--vt-white);
-    color: #c64600;
-    border-color: #c64600;
-}
-
-.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
-    background: #861f41;
-    color: #ffffffde;
-}
-
-.p-paginator .p-paginator-pages .p-paginator-page.p-highlight:hover {
-    background: var(--vt-white);
-    color: #c64600;
     border-color: #c64600;
 }
 

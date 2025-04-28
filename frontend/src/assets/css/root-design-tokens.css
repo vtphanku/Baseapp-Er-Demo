@@ -1,3 +1,5 @@
+@import './brand-colors.css';
+
 :root {
     /*--p-button-badge-size:;*//*button.badge.size,--p-button-badge-size,Badge size of root*/
     --p-button-border-radius:4px;/*button.border.radius,--p-button-border-radius,Border radius of root*/
@@ -591,7 +593,7 @@
     /*--p-message-content-padding:;*//*message.content.padding,--p-message-content-padding,Padding of content*/
     /*--p-message-content-sm-padding:;*//*message.content.sm.padding,--p-message-content-sm-padding,Sm padding of content*/
     /*--p-message-contrast-background:;*//*message.contrast.background,--p-message-contrast-background,Background of contrast*/
-    /*--p-message-contrast-border-color:;*//*message.contrast.border.color,--p-message-contrast-border-color,Border color of contrast*/
+    --p-message-contrast-border-color:var(--vt-white);/*message.contrast.border.color,--p-message-contrast-border-color,Border color of contrast*/
     /*--p-message-contrast-close-button-focus-ring-color:;*//*message.contrast.close.button.focus.ring.color,--p-message-contrast-close-button-focus-ring-color,Close button focus ring color of contrast*/
     /*--p-message-contrast-close-button-focus-ring-shadow:;*//*message.contrast.close.button.focus.ring.shadow,--p-message-contrast-close-button-focus-ring-shadow,Close button focus ring shadow of contrast*/
     /*--p-message-contrast-close-button-hover-background:;*//*message.contrast.close.button.hover.background,--p-message-contrast-close-button-hover-background,Close button hover background of contrast*/
@@ -601,11 +603,11 @@
     /*--p-message-contrast-shadow:;*//*message.contrast.shadow,--p-message-contrast-shadow,Shadow of contrast*/
     /*--p-message-contrast-simple-color:;*//*message.contrast.simple.color,--p-message-contrast-simple-color,Simple color of contrast*/
     /*--p-message-error-background:;*//*message.error.background,--p-message-error-background,Background of error*/
-    /*--p-message-error-border-color:;*//*message.error.border.color,--p-message-error-border-color,Border color of error*/
+    --p-message-error-border-color:var(--p-message-error-color);/*message.error.border.color,--p-message-error-border-color,Border color of error*/
     /*--p-message-error-close-button-focus-ring-color:;*//*message.error.close.button.focus.ring.color,--p-message-error-close-button-focus-ring-color,Close button focus ring color of error*/
     /*--p-message-error-close-button-focus-ring-shadow:;*//*message.error.close.button.focus.ring.shadow,--p-message-error-close-button-focus-ring-shadow,Close button focus ring shadow of error*/
     /*--p-message-error-close-button-hover-background:;*//*message.error.close.button.hover.background,--p-message-error-close-button-hover-background,Close button hover background of error*/
-    /*--p-message-error-color:;*//*message.error.color,--p-message-error-color,Color of error*/
+    --p-message-error-color:var(--vt-pink);/*message.error.color,--p-message-error-color,Color of error*/
     /*--p-message-error-outlined-border-color:;*//*message.error.outlined.border.color,--p-message-error-outlined-border-color,Outlined border color of error*/
     /*--p-message-error-outlined-color:;*//*message.error.outlined.color,--p-message-error-outlined-color,Outlined color of error*/
     /*--p-message-error-shadow:;*//*message.error.shadow,--p-message-error-shadow,Shadow of error*/
@@ -625,7 +627,7 @@
     /*--p-message-info-simple-color:;*//*message.info.simple.color,--p-message-info-simple-color,Simple color of info*/
     /*--p-message-outlined-border-width:;*//*message.outlined.border.width,--p-message-outlined-border-width,Root border width of outlined*/
     /*--p-message-secondary-background:;*//*message.secondary.background,--p-message-secondary-background,Background of secondary*/
-    /*--p-message-secondary-border-color:;*//*message.secondary.border.color,--p-message-secondary-border-color,Border color of secondary*/
+    --p-message-secondary-border-color:var(--vt-grey);/*message.secondary.border.color,--p-message-secondary-border-color,Border color of secondary*/
     /*--p-message-secondary-close-button-focus-ring-color:;*//*message.secondary.close.button.focus.ring.color,--p-message-secondary-close-button-focus-ring-color,Close button focus ring color of secondary*/
     /*--p-message-secondary-close-button-focus-ring-shadow:;*//*message.secondary.close.button.focus.ring.shadow,--p-message-secondary-close-button-focus-ring-shadow,Close button focus ring shadow of secondary*/
     /*--p-message-secondary-close-button-hover-background:;*//*message.secondary.close.button.hover.background,--p-message-secondary-close-button-hover-background,Close button hover background of secondary*/
@@ -636,11 +638,11 @@
     /*--p-message-secondary-simple-color:;*//*message.secondary.simple.color,--p-message-secondary-simple-color,Simple color of secondary*/
     /*--p-message-simple-content-padding:;*//*message.simple.content.padding,--p-message-simple-content-padding,Content padding of simple*/
     /*--p-message-success-background:;*//*message.success.background,--p-message-success-background,Background of success*/
-    /*--p-message-success-border-color:;*//*message.success.border.color,--p-message-success-border-color,Border color of success*/
+    --p-message-success-border-color:var(--success);/*message.success.border.color,--p-message-success-border-color,Border color of success*/
     /*--p-message-success-close-button-focus-ring-color:;*//*message.success.close.button.focus.ring.color,--p-message-success-close-button-focus-ring-color,Close button focus ring color of success*/
     /*--p-message-success-close-button-focus-ring-shadow:;*//*message.success.close.button.focus.ring.shadow,--p-message-success-close-button-focus-ring-shadow,Close button focus ring shadow of success*/
     /*--p-message-success-close-button-hover-background:;*//*message.success.close.button.hover.background,--p-message-success-close-button-hover-background,Close button hover background of success*/
-    /*--p-message-success-color:;*//*message.success.color,--p-message-success-color,Color of success*/
+    --p-message-success-color:var(--success);/*message.success.color,--p-message-success-color,Color of success*/
     /*--p-message-success-outlined-border-color:;*//*message.success.outlined.border.color,--p-message-success-outlined-border-color,Outlined border color of success*/
     /*--p-message-success-outlined-color:;*//*message.success.outlined.color,--p-message-success-outlined-color,Outlined color of success*/
     /*--p-message-success-shadow:;*//*message.success.shadow,--p-message-success-shadow,Shadow of success*/
@@ -650,12 +652,12 @@
     /*--p-message-text-lg-font-size:;*//*message.text.lg.font.size,--p-message-text-lg-font-size,Lg font size of text*/
     /*--p-message-text-sm-font-size:;*//*message.text.sm.font.size,--p-message-text-sm-font-size,Sm font size of text*/
     /*--p-message-transition-duration:;*//*message.transition.duration,--p-message-transition-duration,Transition duration of root*/
-    /*--p-message-warn-background:;*//*message.warn.background,--p-message-warn-background,Background of warn*/
-    /*--p-message-warn-border-color:;*//*message.warn.border.color,--p-message-warn-border-color,Border color of warn*/
+    --p-message-warn-background:var(--vt-yellow-8t);/*message.warn.background,--p-message-warn-background,Background of warn*/
+    --p-message-warn-border-color:var(--vt-yellow-2s);/*message.warn.border.color,--p-message-warn-border-color,Border color of warn*/
     /*--p-message-warn-close-button-focus-ring-color:;*//*message.warn.close.button.focus.ring.color,--p-message-warn-close-button-focus-ring-color,Close button focus ring color of warn*/
     /*--p-message-warn-close-button-focus-ring-shadow:;*//*message.warn.close.button.focus.ring.shadow,--p-message-warn-close-button-focus-ring-shadow,Close button focus ring shadow of warn*/
     /*--p-message-warn-close-button-hover-background:;*//*message.warn.close.button.hover.background,--p-message-warn-close-button-hover-background,Close button hover background of warn*/
-    /*--p-message-warn-color:;*//*message.warn.color,--p-message-warn-color,Color of warn*/
+    --p-message-warn-color:var(--vt-yellow-9s);/*message.warn.color,--p-message-warn-color,Color of warn*/
     /*--p-message-warn-outlined-border-color:;*//*message.warn.outlined.border.color,--p-message-warn-outlined-border-color,Outlined border color of warn*/
     /*--p-message-warn-outlined-color:;*//*message.warn.outlined.color,--p-message-warn-outlined-color,Outlined color of warn*/
     /*--p-message-warn-shadow:;*//*message.warn.shadow,--p-message-warn-shadow,Shadow of warn*/
