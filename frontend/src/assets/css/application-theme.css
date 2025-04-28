@@ -331,7 +331,7 @@ input[type="radio"]:checked + .p-radiobutton-box {
 }
 
 /* Show outline over a button when it has focus */
-button:focus {
+button:not(.p-paginator-*):focus {
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 3px;
 }
@@ -402,14 +402,6 @@ button:focus {
     border-radius: 0!important;
 }
 
-.p-message {
-    padding: 1rem 1.25rem;
-    margin: 1rem 0;
-}
-.p-message .p-message-text {
-    font-size: 1rem;
-    font-weight: 500!important;
-}
 
 .p-listbox {
     width: 100%
@@ -482,4 +474,8 @@ button:focus {
     font-size: 0.875rem;
     line-height: 1.5;
     border-radius: 0.25rem;
+}
+
+textarea {
+    min-height: 250px;
 }
