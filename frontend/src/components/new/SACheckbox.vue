@@ -1,4 +1,4 @@
-// Provides a checkbox for boolean logic. // * @version 2.0.0_305_18707b6_2025-04-25_15:47:11
+// Provides a checkbox for boolean logic. // * @version 2.0.0_313_e3f3b0a_2025-04-29_15:08:17
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Checkbox from 'primevue/checkbox'
@@ -64,6 +64,7 @@ export default {
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
+    labelPosition: { type: String, default: 'left' }, // to the right, left, above or below the checkbox
     /**
      * The following props come directly from the DatePicker component in PrimeVue.
      */
@@ -127,6 +128,15 @@ export default {
      */
     getWrapperClasses() {
       let classes = 'checkbox_wrapper'
+      if (this.labelPosition === 'up') {
+        classes += ' label_position_up'
+      } else if (this.labelPosition === 'down') {
+        classes += ' label_position_down'
+      } else if (this.labelPosition === 'left') {
+        classes += ' label_position_left'
+      } else if (this.labelPosition === 'right') {
+        classes += ' label_position_right'
+      }
       if (this.hasWhiteBackground) {
         classes += ' wrapper_white_background'
       } else {
@@ -219,22 +229,40 @@ export default {
   align-items: center;
   gap: 0.5rem;
 }
+/*noinspection CssUnusedSymbol*/
+.label_position_up {
+  flex-direction: column-reverse;
+}
+/*noinspection CssUnusedSymbol*/
+.label_position_down {
+  flex-direction: column;
+}
+/*noinspection CssUnusedSymbol*/
+.label_position_left {
+  flex-direction: row-reverse;
+}
+/*noinspection CssUnusedSymbol*/
+.label_position_right {
+  flex-direction: row;
+}
+/*noinspection CssUnusedSymbol*/
 .checkbox_wrapper, .checkbox_wrapper * {
   cursor: pointer;
 }
-
+/*noinspection CssUnusedSymbol*/
 .checkbox_wrapper:has(.p-invalid) > label {
   margin-bottom: 0.8rem!important;
 }
-
+/*noinspection CssUnusedSymbol*/
 .wrapper_white_background:has(input.p-checkbox-input) > label{
   color: #000;
 }
+/*noinspection CssUnusedSymbol*/
 .wrapper_white_background:has(input.p-filled) > label,
 .wrapper_white_background:has(input:focus) > label {
   color: #000;
 }
-
+/*noinspection CssUnusedSymbol*/
 .wrapper_dark_background:has(input.p-checkbox-input) > label,
 .wrapper_dark_background:has(input.p-filled) > label,
 .wrapper_dark_background:has(input:focus) > label {
