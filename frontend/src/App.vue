@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 2.0.0_296_b6b0438_2025-04-18_14:50:09
+// @version 2.0.0_316_f205cbd_2025-04-29_15:12:12
 
 <script>
 export default {
@@ -12,17 +12,5 @@ export default {
 </template>
 
 <style>
-@import 'primeicons/primeicons.css';
-@import './assets/css/base.css';
-@import './assets/css/root-design-tokens.css';
-@import './assets/css/primevue-vt-theme.css';
-@import './assets/css/inputtext.css';
-@import './assets/css/datepicker.css';
-@import './assets/css/selectbutton.css';
-@import './assets/css/application-theme.css';
-@import './assets/css/datatables.css';
-
-textarea {
-  min-height: 250px;
-}
+@import '@/assets/main.css';
 </style>
