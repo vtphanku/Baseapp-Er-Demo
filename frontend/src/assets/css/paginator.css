@@ -1,6 +1,14 @@
 @import './brand-colors.css';
 
 .p-paginator {
+    color: #000;
+    border: solid var(--vt-white);
+    border-width: 0;
+    padding: 0.75rem;
+    border-radius: 4px;
+}
+
+.dark .p-paginator {
     background: #2a323d;
     color: #8dd0ff;
     border: solid var(--vt-white);
@@ -9,38 +17,84 @@
     border-radius: 4px;
 }
 
-.p-paginator .p-paginator-pages .p-paginator-page,
+.p-paginator .p-paginator-page,
 .p-paginator .p-paginator-current,
 .p-paginator .p-paginator-first,
 .p-paginator .p-paginator-last,
 .p-paginator .p-paginator-next,
 .p-paginator .p-paginator-prev {
-    border: 1px solid var(--vt-white);
+    border: 1px solid #000;
     min-width: 2.357rem;
     height: 2.357rem;
     margin: 0 0 0 -1px;
     transition: box-shadow 0.15s;
     border-radius: 0;
+    color: #000;
 }
 
-.p-paginator .p-paginator-pages .p-paginator-page:hover,
+.dark .p-paginator .p-paginator-page,
+.dark .p-paginator .p-paginator-current,
+.dark .p-paginator .p-paginator-first,
+.dark .p-paginator .p-paginator-last,
+.dark .p-paginator .p-paginator-next,
+.dark .p-paginator .p-paginator-prev {
+    border: 1px solid var(--vt-white);
+    color: var(--vt-white);
+}
+
+.p-paginator .p-disabled {
+    opacity: var(--p-disabled-opacity);
+    border: 1px solid var(--gray);
+    color: var(--gray);
+}
+
+.p-paginator .p-paginator-page:hover,
 .p-paginator .p-paginator-current:hover,
 .p-paginator .p-paginator-first:not(.p-disabled):not(.p-highlight):hover,
 .p-paginator .p-paginator-last:not(.p-disabled):not(.p-highlight):hover,
 .p-paginator .p-paginator-next:not(.p-disabled):not(.p-highlight):hover,
 .p-paginator .p-paginator-prev:not(.p-disabled):not(.p-highlight):hover {
+    background: var(--primary);
+    color: var(--vt-white);  
+    border: 1px solid var(--primary);
+}
+
+.dark .p-paginator .p-paginator-page:hover,
+.dark .p-paginator .p-paginator-current:hover,
+.dark .p-paginator .p-paginator-first:not(.p-disabled):not(.p-highlight):hover,
+.dark .p-paginator .p-paginator-last:not(.p-disabled):not(.p-highlight):hover,
+.dark .p-paginator .p-paginator-next:not(.p-disabled):not(.p-highlight):hover,
+.dark .p-paginator .p-paginator-prev:not(.p-disabled):not(.p-highlight):hover {
     background: var(--vt-white);
     color: #c64600;
     border-color: #c64600;
 }
 
-.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+.p-paginator .p-paginator-page-selected {
     background: #861f41;
     color: #ffffffde;
 }
-.p-paginator .p-select:not(.p-disabled).p-focus {
+.p-paginator .p-paginator-page:not(.p-disabled):not(.p-highlight):focus-within {
+    outline: 2px dashed var(--vt-impactOrange-9s);
+    outline-color: var(--vt-impactOrange-9s);
+    outline-offset: 1px;
+}
+.dark .p-paginator .p-paginator-page:not(.p-disabled):not(.p-highlight):focus-within {
     outline-color: var(--vt-white);
+}
+
+.p-paginator .p-paginator-dropdown:not(.p-disabled).p-focus {
+    outline-color: var(--vt-impactOrange-9s);
+}
+.dark .p-paginator .p-paginator-dropdown:not(.p-disabled).p-focus {
+    outline-color: var(--vt-white)!important;
+}
+.p-paginator .p-select {
+    outline: 1px solid var(--vt-white);
 }
 .p-paginator .p-select:not(.p-disabled).p-focus .p-select-label {
     outline: none!important;
+}
+.dark .p-paginator .p-inputtext:not(.p-disabled):focus-within {
+    outline-color: var(--vt-white);
 }

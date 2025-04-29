@@ -720,10 +720,10 @@
     /*--p-multiselect-transition-duration:;*//*multiselect.transition.duration,--p-multiselect-transition-duration,Transition duration of root*/
     --p-orderlist-controls-gap: 1rem;/*orderlist.controls.gap,--p-orderlist-controls-gap,Gap of controls*/
     --p-orderlist-gap:1rem;/*orderlist.gap,--p-orderlist-gap,Gap of root*/
-    --p-paginator-background:#2a323d;/*paginator.background,--p-paginator-background,Background of root*/
+    /*--p-paginator-background:#2a323d;*//*paginator.background,--p-paginator-background,Background of root*/
     --p-paginator-border-radius:4px;/*paginator.border.radius,--p-paginator-border-radius,Border radius of root*/
     --p-paginator-color:#8dd0ff;/*paginator.color,--p-paginator-color,Color of root*/
-    /*--p-paginator-current-page-report-color:;*//*paginator.current.page.report.color,--p-paginator-current-page-report-color,Color of current page report*/
+    --p-paginator-current-page-report-color:var(--vt-white);/*paginator.current.page.report.color,--p-paginator-current-page-report-color,Color of current page report*/
     --p-paginator-gap:0px;/*paginator.gap,--p-paginator-gap,Gap of root*/
     /*--p-paginator-jump-to-page-input-max-width:;*//*paginator.jump.to.page.input.max.width,--p-paginator-jump-to-page-input-max-width,Max width of jump to page input*/
     /*--p-paginator-nav-button-background:;*//*paginator.nav.button.background,--p-paginator-nav-button-background,Background of nav button*/

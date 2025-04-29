@@ -1,8 +1,7 @@
-// Provides a Paginator component. // * @version 2.0.0_312_785b738_2025-04-28_17:47:58
+// Provides a Paginator component. // * @version 2.0.0_314_ca1619c_2025-04-29_15:09:21
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Paginator from 'primevue/paginator'
-
 /*
 Usage:
 
@@ -41,8 +40,22 @@ export default {
   data() {
     return {
       theFieldID: '',
+      theTemplateObj: {
+        '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown JumpToPageInput',
+        '768px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        '992px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        'default': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
+      },
       ptOptionsToUse: {
-        'pcRowPerPageDropdown': {
+        pcJumpToPageInputText: {
+          root: {
+            style: {
+              maxWidth: '64px',
+              width: '64px'
+            }
+          }
+        },
+        pcRowPerPageDropdown: {
           root: {
             style: {
               minWidth: '80px',
@@ -51,9 +64,9 @@ export default {
               marginLeft: '0.5rem',
               marginRight: '0.5rem'
             }
-          },
+          }
         }
-      }
+      },
     }
   },
 
@@ -63,6 +76,7 @@ export default {
      * The props below are used for id and message only.
      */
     fieldID: { type: String, default: '' },
+    hasWhiteBackground: { type: Boolean, default: false },
     /**
      * The following props come directly from the Paginator component in PrimeVue.
      */
@@ -71,10 +85,7 @@ export default {
     first: { type: Number, default: 0 }, // Zero-relative number of the first row to be displayed
     pageLinkSize: { type: Number, default: 5 }, // Number of page links to display
     rowsPerPageOptions: { type: Array, default: null }, // Array of integer values for rows per page dropdown
-    template: {
-      type: [String, Object],
-      default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
-    }, // Template of the paginator
+    template: { type: [String, Object], default: '' }, // Template of the paginator
     currentPageReportTemplate: { type: String, default: '({currentPage} of {totalPages})' }, // Template for current page report
     alwaysShow: { type: Boolean, default: true }, // Show paginator even if there is only one page
     dt: { type: [String, Object], default: null }, // Scoped CSS variables
@@ -93,7 +104,7 @@ export default {
         prevPageLabel: 'Previous Page',
         rowsPerPageLabel: 'Rows per page',
         jumpToPageDropdownLabel: 'Jump to Page',
-        jumpToPageInputLabel: 'Jump to Page Input',
+        jumpToPageInputLabel: 'Jump to Page Input'
       })
     }
   },
@@ -111,6 +122,18 @@ export default {
 
   /* Methods */
   methods: {
+    /**
+     * Returns the classes for the paginator.
+     * @returns {string}
+     */
+    getClasses() {
+      let classes = ''
+      if (this.maxWidth) classes += ' max_width'
+      if (!this.hasWhiteBackground) {
+        classes += ' dark'
+      }
+      return classes
+    },
   },
 
   /** Watch **/
@@ -121,12 +144,13 @@ export default {
 
 <template>
   <Paginator
+    :class="this.getClasses()"
     :id="theFieldID"
     :total-records="totalRecords"
     :rows="rows"
     :first="first"
     :page-link-size="pageLinkSize"
-    :template="template"
+    :template="template ? template : theTemplateObj"
     :rows-per-page-options="rowsPerPageOptions"
     :current-page-report-template="currentPageReportTemplate"
     :always-show="alwaysShow"
