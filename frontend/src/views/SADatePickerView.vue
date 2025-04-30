@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.0.0_319_b8f73f2_2025-04-30_12:58:35
+// Provides the SADatePicker View. // @version 2.0.0_320_43dbddf_2025-04-30_12:59:43
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -361,6 +361,7 @@ export default {
   color: var(--vt-white);
 }
 
+/*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;
 }
