@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.0.0_297_9297576_2025-04-18_17:09:16
+// Provides the SADatePicker View. // @version 2.0.0_319_b8f73f2_2025-04-30_12:58:35
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -90,29 +90,39 @@ export default {
      * @returns {void}
      */
     buildCode(withCard=false) {
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if(withCard) {
         // start with the card component
-        this.code = `<Card>`
-        this.code += `\n <template #content>`
-        this.code += `<SADatePicker `
+        codeString = `<Card>`
+        codeString += `\n\t <template #content>`
+        codeString += `\n\t<SADatePicker `
       } else {
         // start with the DatePicker component
-        this.code = `<SADatePicker `
+        codeString = `<SADatePicker `
       }
       if (this.selectedDateFormat === '') {
         this.selectedDateFormat = 'mm/dd/yy'
       }
-      this.code += `\n dateFormat="${this.selectedDateFormat}"`
-      this.code += `\n :minDate="${this.minDate}"` // minDate is a Date object
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :hasError="${this.hasError}"`
-      this.code += `\n @update:modelValue="console.log('Button clicked!')"`
-      this.code += `\n />`
+      codeString += `\n\t :model-value="someModelValueHere"` // selectedDate1 is a Date object
+      codeString += `\n\t dateFormat="${this.selectedDateFormat}"`
+      codeString += `\n\t :minDate="enterDateHere"` // minDate is a Date object
+      codeString += `\n\t :hasError="${this.hasError}"`
+      codeString += `\n\t label="enterLabelHere"`
+      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n\t :errorMessage="${this.errorMessage}"`
+      codeString += `\n\t fieldID="enterFieldIDHere"`
+      codeString += `\n\t :showIcon="false"`
+      codeString += `\n\t @update:isError="handleError"`
+      codeString += `\n\t @update:modelValue="someModelValueHere = $event"`
       if(withCard) {
-        this.code += `\n </template>`
-        this.code += `\n </Card>`
+        codeString += `\n\t />`
+        codeString += `\n\t </template>`
+        codeString += `\n </Card>`
+      } else {
+        codeString += `\n />`
       }
+      this.code = codeString
     },
     /**
      * Handles the click event for the DatePicker component.
@@ -206,8 +216,8 @@ export default {
               :errorMessage="errorMessage"
               fieldID="firstCalendar"
               :showIcon="false"
-              @update:is-error="()=>handleError($event)"
-              @update:model-value="() => handleClick(true)"
+              @update:isError="handleError"
+              @update:modelValue="selectedDate1 = $event"
             />
           </div>
         </div>
@@ -236,7 +246,7 @@ export default {
               fieldID="2ndCalendar"
               :showIcon="true"
               @update:isError="handleError"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="selectedDate2 = $event"
             />
           </div>
         </div>
@@ -269,7 +279,7 @@ export default {
               fieldID="cardCalendar"
               :errorMessage="errorMessage"
               @update:isError="handleError"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="selectedDate3 = $event"
             />
           </template>
         </Card>
