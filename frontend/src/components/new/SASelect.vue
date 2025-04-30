@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_317_2325444_2025-04-30_10:24:05
+// Provides a input field for alpha numerical. // * @version 2.0.0_318_6d67e74_2025-04-30_10:27:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -201,10 +201,10 @@ export default {
   color: #000;
 }
 
+/*noinspection CssUnusedSymbol*/
 .p-card-content .p-floatlabel {
   padding-top: 1rem;
 }
-
 
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background.p-floatlabel input ~ label,
@@ -213,9 +213,13 @@ export default {
 .floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-filled) label {
   color: #fff !important;
 }
+
+/*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background.p-floatlabel:has(.p-select-open) label {
   color: #fff !important;
 }
+
+/*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background.p-floatlabel:has(input.p-filled) label,
 .floatlabel_dark_background.p-floatlabel:has(textarea.p-filled) label,
 .floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-filled) label,

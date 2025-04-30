@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.0.0_317_2325444_2025-04-30_10:24:05
+// Provides the SACheckbox View. // @version 2.0.0_318_6d67e74_2025-04-30_10:27:49
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -354,6 +354,7 @@ export default {
   color: var(--vt-white);
 }
 
+/*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;
 }
