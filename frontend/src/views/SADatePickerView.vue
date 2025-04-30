@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.0.0_320_43dbddf_2025-04-30_12:59:43
+// Provides the SADatePicker View. // @version 2.0.0_322_add6267_2025-04-30_13:31:42
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -199,7 +199,7 @@ export default {
   <Fluid>
     <div class="row">
       <div class="col-12 mt-2">
-        <h2>PrimeVue DatePicker component</h2>
+        <h2>DatePicker component</h2>
       </div>
     </div>
     <div class="row mt-4">

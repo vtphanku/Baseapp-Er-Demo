@@ -1,4 +1,4 @@
-// Provides a input field for numbers. // * @version 2.0.0_305_18707b6_2025-04-25_15:47:11
+// Provides a input field for numbers. // * @version 2.0.0_322_add6267_2025-04-30_13:31:42
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -182,6 +182,7 @@ export default {
     <InputNumber
       :inputId="theFieldID"
       v-model="theValue"
+      :default-value="defaultValue"
       :class="this.getClasses()"
       :input-class="this.getInputClasses()"
       :name="name"
