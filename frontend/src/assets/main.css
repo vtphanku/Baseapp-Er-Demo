@@ -7,6 +7,7 @@
 @import './css/message-and-toast.css';
 @import './css/inputtext.css';
 @import './css/selectbutton.css';
+/* Make sure datepicker comes after inputtext */
 @import './css/datepicker.css';
 @import './css/datatables.css';
 @import './css/application-theme.css';
