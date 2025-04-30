@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides the SAInputText View. // @version 2.0.0_321_ba1e56d_2025-04-30_13:28:16
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -154,7 +154,7 @@ export default {
   <Fluid>
     <div class="row">
       <div class="col-12 mt-2">
-        <h2>PrimeVue InputText component</h2>
+        <h2>InputText component</h2>
       </div>
     </div>
     <div class="row mt-4">

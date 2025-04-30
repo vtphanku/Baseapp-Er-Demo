@@ -1,4 +1,4 @@
-// Provides the SAToast View. // @version 2.0.0_304_8561ac7_2025-04-24_16:40:15
+// Provides the SAToast View. // @version 2.0.0_321_ba1e56d_2025-04-30_13:28:16
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -76,32 +76,32 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      this.code = ''
+      let codeString = ''
 
       // Show a comment saying import the component
-      this.code += `import { toastMessage } from '@/composables/ToastHandlers.js'`
-      this.code += `\n`
-      this.code += `\n`
-      this.code += `methods: {`
-      this.code += `\n  /** @inheritDoc **/`
-      this.code += `\n  toastMessage,`
-      this.code += `\n ... rest of your code`
-      this.code += `\n},`
+      codeString += `import { toastMessage } from '@/composables/ToastHandlers.js'`
+      codeString += `\n`
+      codeString += `methods: {`
+      codeString += `\n\t  /** @inheritDoc **/`
+      codeString += `\n\t  toastMessage,`
+      codeString += `\n\t ... rest of your code`
+      codeString += `\n},`
       // show a button component's code with onClick event
-      this.code += `\n`
-      this.code += `\n <SAButton `
-      this.code += `\n fieldID="${this.fieldId}"`
-      this.code += `\n label="${this.label}"`
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :hasError="${this.hasError}"`
+      codeString += `\n`
+      codeString += `\n <SAButton `
+      codeString += `\n\t fieldID="${this.fieldId}"`
+      codeString += `\n\t label="${this.label}"`
+      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n\t :hasError="${this.hasError}"`
       if(this.messageSticky) {
-        this.code += `\n :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}) }"`
+        codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}) }"`
       } else if(parseInt(this.messageLife) !== 3000) {
-        this.code += `\n :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}, ${this.messageLife}) }"`
+        codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}, ${this.messageLife}) }"`
       } else {
-        this.code += `\n :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}') }"`
+        codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}') }"`
       }
-      this.code += `\n />`
+      codeString += `\n />`
+      this.code = codeString
     },
     /**
      * Shows a success toast message

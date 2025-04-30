@@ -1,4 +1,4 @@
-// Provides the SAMessage View. // @version 2.0.0_312_785b738_2025-04-28_17:47:58
+// Provides the SAMessage View. // @version 2.0.0_321_ba1e56d_2025-04-30_13:28:16
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -83,7 +83,7 @@ export default {
   <Fluid>
     <div class="row">
       <div class="col-12 mt-2">
-        <h2>Toast component</h2>
+        <h2>Message component</h2>
       </div>
     </div>
     <div class="row mt-4">

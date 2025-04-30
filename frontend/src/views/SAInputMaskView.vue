@@ -1,4 +1,4 @@
-// Provides the SAInputMask View. // @version 2.0.0_307_9b5665b_2025-04-25_15:51:28
+// Provides the SAInputMask View. // @version 2.0.0_321_ba1e56d_2025-04-30_13:28:16
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -156,7 +156,7 @@ export default {
   <Fluid>
     <div class="row">
       <div class="col-12 mt-2">
-        <h2>PrimeVue InputMask component</h2>
+        <h2>InputMask component</h2>
       </div>
     </div>
     <div class="row mt-4">

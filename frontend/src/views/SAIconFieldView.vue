@@ -1,4 +1,4 @@
-// Provides the SAIconField View. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides the SAIconField View. // @version 2.0.0_321_ba1e56d_2025-04-30_13:28:16
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -70,28 +70,32 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      this.code = ''
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
-        this.code = `<Card>`
-        this.code += `\n <template #content>`
-        this.code += `<SAIconField `
+        codeString = `<Card>`
+        codeString += `\n\t<template #content>`
+        codeString += `\n\t\t<SAIconField `
       } else {
         // start with the input text component
-        this.code = `<SAIconField `
+        codeString = `<SAIconField `
       }
-      this.code += `\n fieldID="${this.fieldId}"`
-      this.code += `\n label="${this.label}"`
-      this.code += `\n type="${this.inputType}"`
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :hasError="${this.hasError}"`
-      this.code += `\n icon="pi pi-search"`
-      this.code += `\n />`
+      let numTabsToUse = withCard ? 3 : 1;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}fieldID="${this.fieldId}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}label="${this.label}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}type="${this.inputType}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}icon="pi pi-search"`
       if (withCard) {
-        this.code += `\n </template>`
-        this.code += `\n </Card>`
+        codeString += `\n\t\t />`
+        codeString += `\n\t </template>`
+        codeString += `\n </Card>`
+      } else {
+        codeString += `\n />`
       }
+      this.code = codeString
     },
     /**
      * Handles the click event for the primary button.
