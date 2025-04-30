@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.0.0_297_9297576_2025-04-18_17:09:16
+// Provides the SACheckbox View. // @version 2.0.0_317_2325444_2025-04-30_10:24:05
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,9 +7,9 @@ import PVTextarea from 'primevue/textarea'
 import FloatLabel from 'primevue/floatlabel'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import SACheckbox from '@/components/new/SACheckbox.vue'
+import SASelect from '@/components/new/SASelect.vue'
 
 export default {
   // Name of the component.
@@ -33,8 +33,17 @@ export default {
       pageTitle: 'SA Checkbox View',
       code: '',
       selectedOnWhiteBackground: false,
+      selectedLabelPosition: 'left',
       hasError: false,
-      errorMessage: 'Something went wrong'
+      labelPositionOptions: [
+        { name: 'Top', id: 'top' },
+        { name: 'Left', id: 'left' },
+        { name: 'Right', id: 'right' },
+        { name: 'Bottom', id: 'bottom' }
+      ],
+      firstDateOfBirthValue : false,
+      secondDateOfBirthValue : false,
+      thirdDateOfBirthValue : false,
     }
   },
 
@@ -49,8 +58,8 @@ export default {
 
   /* Components */
   components: {
+    SASelect,
     SACheckbox,
-    Checkbox,
     Toast,
     Fluid,
     PVTextarea,
@@ -72,29 +81,40 @@ export default {
       if(withCard) {
         // start with the card component
         this.code = `<Card>`
-        this.code += `\n <template #content>`
-        this.code += `<SACheckbox `
+        this.code += `\n\t <template #content>`
+        this.code += `\n\t<SACheckbox `
       } else {
         // start with the checkbox component
         this.code = `<SACheckbox `
       }
-      this.code += `\n :fieldID="checkbox-button-id"`
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :hasError="${this.hasError}"`
-      this.code += `\n @update:modelValue="console.log('Button clicked!')"`
-      this.code += `\n />`
+      this.code += `\n\t :modelValue="someModelValue"`
+      this.code += `\n\t :hasError="${this.hasError}"`
+      this.code += `\n\t label="provideLabelValueHere"`
+      this.code += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      this.code += `\n\t errorMessage="provideErrorMessageHere"`
+      this.code += `\n\t :binary="true"`
+      this.code += `\n\t fieldID="someFieldIDHere"`
+      this.code += `\n\t name="provideNameHere"`
+      this.code += `\n\t :label-position="${this.selectedLabelPosition}"`
+      this.code += `\n\t @update:modelValue="someModelValue = $event"`
       if(withCard) {
-        this.code += `\n </template>`
+        this.code += `\n\t />`
+        this.code += `\n\t </template>`
         this.code += `\n </Card>`
+      } else {
+        this.code += `\n />`
       }
     },
     /**
      * Handles the click event for the DatePicker component.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
+     * @param {boolean} event - The event object.
      * @returns {void}
      */
-    handleClick(isOnWhiteBackground = false) {
+    handleClick(isOnWhiteBackground = false, event) {
+      console.log(event)
       this.selectedOnWhiteBackground = isOnWhiteBackground
+      this.firstDateOfBirthValue = event
       this.buildCode()
     },
     /**
@@ -125,8 +145,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please select a date or click on the clipboard icons to generate code for
-        that DatePicker.`)
+        this.toastError(`Pleaseclick on the clipboard icons to generate code for that checkbox.`)
         return
       }
       navigator.clipboard
@@ -137,7 +156,15 @@ export default {
         .catch((err) => {
           console.error('Error copying code: ', err)
         })
-    }
+    },
+    /**
+     * Updates the label position.
+     * @param {string} newValue - The new value.
+     * @returns {void}
+     */
+    updateLabelPosition(newValue) {
+      this.selectedLabelPosition = newValue.id
+    },
   },
 
   /** Watch **/
@@ -152,19 +179,36 @@ export default {
         <h2>PrimeVue Checkbox component</h2>
       </div>
     </div>
+    <div class="=row mt-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <SASelect
+          :model-value="selectedLabelPosition"
+          label="Label Position"
+          fieldID="label-position-options"
+          :hasError="false"
+          :hasWhiteBackground="true"
+          :options="labelPositionOptions"
+          option-label="name"
+          placeholder="Select label position"
+          @update:modelValue="updateLabelPosition"
+        />
+      </div>
+    </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SACheckbox
+              :model-value="firstDateOfBirthValue"
               :hasError="hasError"
+              errorMessage="firstDateOfBirthValue is incorrect"
               label="Date of birth"
               :hasWhiteBackground="true"
-              :errorMessage="errorMessage"
               :binary="true"
-              fieldID="firstDateOfBirthCheckbox"
-              name="firstDateOfBirthCheckbox"
-              @update:modelValue="() => handleClick(true)"
+              fieldID="firstDateOfBirthValue"
+              name="firstDateOfBirthValue"
+              :label-position="selectedLabelPosition"
+              @update:modelValue="firstDateOfBirthValue = $event"
             />
           </div>
         </div>
@@ -183,14 +227,16 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SACheckbox
+              :model-value="secondDateOfBirthValue"
               :hasError="hasError"
+              errorMessage="secondDateOfBirthValue is incorrect"
               label="2nd Date of birth"
               :hasWhiteBackground="false"
-              :errorMessage="errorMessage"
               :binary="true"
-              fieldID="2ndDateOfBirthCheckbox"
-              name="2ndDateOfBirthCheckbox"
-              @update:modelValue="() => handleClick(false)"
+              fieldID="secondDateOfBirthValue"
+              name="secondDateOfBirthValue"
+              :label-position="selectedLabelPosition"
+              @update:modelValue="secondDateOfBirthValue = $event"
             />
           </div>
         </div>
@@ -213,16 +259,22 @@ export default {
       <div class="col-12 position-relative pl-0 pr-0">
         <Card>
           <template #content>
-            <SACheckbox
-              :hasError="hasError"
-              label="3rd Date of birth"
-              :hasWhiteBackground="false"
-              :errorMessage="errorMessage"
-              :binary="true"
-              fieldID="3rdDateOfBirthCheckbox"
-              name="3rdDateOfBirthCheckbox"
-              @update:modelValue="() => handleClick(false)"
-            />
+            <div class="row mt-4 mb-4">
+              <div class="col-12 col-md-6 col-lg-3">
+                <SACheckbox
+                  :model-value="thirdDateOfBirthValue"
+                  :hasError="hasError"
+                  errorMessage="thirdDateOfBirthValue is incorrect"
+                  label="3rd Date of birth"
+                  :hasWhiteBackground="false"
+                  :binary="true"
+                  fieldID="thirdDateOfBirthValue"
+                  name="thirdDateOfBirthValue"
+                  :label-position="selectedLabelPosition"
+                  @update:modelValue="thirdDateOfBirthValue = $event"
+                />
+              </div>
+            </div>
           </template>
         </Card>
         <button
@@ -238,8 +290,16 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
-          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
+          <SACheckbox
+            :model-value="hasError"
+            :hasError="false"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
         </div>
       </div>
     </div>

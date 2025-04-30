@@ -1,4 +1,4 @@
-// Provides a checkbox for boolean logic. // * @version 2.0.0_313_e3f3b0a_2025-04-29_15:08:17
+// Provides a checkbox for boolean logic. // * @version 2.0.0_317_2325444_2025-04-30_10:24:05
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Checkbox from 'primevue/checkbox'
@@ -128,10 +128,10 @@ export default {
      */
     getWrapperClasses() {
       let classes = 'checkbox_wrapper'
-      if (this.labelPosition === 'up') {
-        classes += ' label_position_up'
-      } else if (this.labelPosition === 'down') {
-        classes += ' label_position_down'
+      if (this.labelPosition === 'top') {
+        classes += ' label_position_top'
+      } else if (this.labelPosition === 'bottom') {
+        classes += ' label_position_bottom'
       } else if (this.labelPosition === 'left') {
         classes += ' label_position_left'
       } else if (this.labelPosition === 'right') {
@@ -230,20 +230,24 @@ export default {
   gap: 0.5rem;
 }
 /*noinspection CssUnusedSymbol*/
-.label_position_up {
+.label_position_top {
   flex-direction: column-reverse;
+  justify-content: flex-start;
 }
 /*noinspection CssUnusedSymbol*/
-.label_position_down {
+.label_position_bottom {
   flex-direction: column;
+  justify-content: flex-start;
 }
 /*noinspection CssUnusedSymbol*/
 .label_position_left {
   flex-direction: row-reverse;
+  justify-content: flex-end;
 }
 /*noinspection CssUnusedSymbol*/
 .label_position_right {
   flex-direction: row;
+  justify-content: flex-start;
 }
 /*noinspection CssUnusedSymbol*/
 .checkbox_wrapper, .checkbox_wrapper * {
