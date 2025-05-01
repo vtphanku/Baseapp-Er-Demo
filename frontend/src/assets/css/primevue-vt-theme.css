@@ -357,97 +357,12 @@ textarea.p-invalid,
 #app {
     margin-top: 1rem;
 }
-/* Primary button background */
-.btn-primary:not(.p-disabled):not(.p-highlight) {
-    background-color: var(--primary);
-    color: var(--vt-white);
-    border-color: var(--primary);
-}
-/* Primary button background Hover excluding disabled buttons */
-.btn-primary:not(.p-disabled):not(.p-highlight):hover  {
-    background-color: var(--vt-white);
-    color: var(--primary);
-    border-color: var(--primary);
-}
-/* Primary button background */
-.btn-primary:not(.p-disabled):not(.p-highlight):active {
-    background-color: var(--primary);
-    color: var(--vt-white);
-    border-color: var(--primary);
-    box-shadow: 0 0 0 0 rgba(202, 79, 0, 0.5);
-}
-
-/* Secondary button background */
-.btn-secondary:not(.p-disabled):not(.p-highlight),
-.p-button-secondary:not(.p-disabled):not(.p-highlight) {
-    background-color: var(--secondary);
-    color: var(--vt-white);
-    border-color: var(--secondary);
-}
-/* Secondary button background Hover excluding disabled buttons */
-.btn-secondary:not(.p-disabled):not(.p-highlight):hover,
-.p-button-secondary:not(.p-disabled):not(.p-highlight):hover  {
-    background-color: var(--vt-white);
-    color: var(--secondary);
-    border-color: var(--secondary);
-}
-/* Secondary button background */
-.btn-secondary:not(.p-disabled):not(.p-highlight):active,
-.p-button-secondary:not(.p-disabled):not(.p-highlight):active {
-    background-color: var(--secondary);
-    color: var(--vt-white);
-    border-color: var(--secondary);
-    box-shadow: 0 0 0 0 rgba(152, 65, 94, 0.5);
-}
 
 div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-checkbox{
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 2px;
 }
-.p-button-success {
-    background-color: var(--success)!important;
-    color: var(--vt-white)!important;
-    border-color: var(--success)!important;
-}
-.p-button-success:hover {
-    background-color: var(--vt-white)!important;
-    color: var(--success)!important;
-}
-.p-button-info {
-    background-color: var(--info)!important;
-    color: var(--text-color)!important;
-    border-color: var(--info)!important;
-}
-.p-button-info:hover {
-    background-color: var(--vt-white)!important;
-}
-.p-button-warn {
-    background-color: var(--warning)!important;
-    color: var(--text-color)!important;
-    border-color: var(--warning)!important;
-}
-.p-button-warn:hover {
-    background-color: var(--vt-white)!important;
-    color: var(--text-color)!important;
-}
-.p-button-danger {
-    background-color: var(--danger)!important;
-    color: var(--vt-white)!important;
-    border-color: var(--danger)!important;
-}
-.p-button-danger:hover {
-    background-color: var(--vt-white)!important;
-    color: var(--danger)!important;
-}
-.p-button-contrast {
-    background-color: var(--vt-impactOrange-9s)!important;
-    color: var(--vt-white)!important;
-    border-color: var(--vt-impactOrange-9s)!important;
-}
-.p-button-contrast:hover {
-    background-color: var(--vt-white)!important;
-    color: var(--vt-impactOrange-9s)!important;
-}
+
 .p-toast-message-text * {
     font-weight: 500
 }

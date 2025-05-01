@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_326_515e642_2025-05-01_09:51:01
+// @version 2.0.0_330_610ea19_2025-05-01_16:12:44
 
 <template>
   <!-- Menu item with children example -->
@@ -71,6 +71,9 @@
       </li>
       <li class="nav-item" >
         <router-link to="/SACheckbox" v-on:click="closeNavigation">Checkbox</router-link>
+      </li>
+      <li class="nav-item" >
+        <router-link to="/SAConfirmDialog" v-on:click="closeNavigation">ConfirmDialog</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SADataTable" v-on:click="closeNavigation">DataTable</router-link>

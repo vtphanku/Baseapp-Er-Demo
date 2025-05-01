@@ -3,6 +3,7 @@
 @import './css/brand-colors.css';
 @import './css/root-design-tokens.css';
 @import './css/primevue-vt-theme.css';
+@import './css/button.css';
 @import './css/paginator.css';
 @import './css/message-and-toast.css';
 @import './css/inputtext.css';

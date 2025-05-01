@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.0.0_305_18707b6_2025-04-25_15:47:11
+// Provides the SAButton component. // @version 2.0.0_330_610ea19_2025-05-01_16:12:44
 
 <script>
 import PVButton from 'primevue/button'
@@ -47,14 +47,36 @@ export default {
 
   /* Props */
   props: {
+    /**
+     * Many more props are missing below that can be found on the
+     * PrimeVue documentation page for the Button component but
+     * the important ones are included below.
+     */
     ariaLabel: { type: String, default: '' },
+    as: { type: [String, Object], default: 'Button' },
+    badge: { type: String, default: null },
+    badgeSeverity: { type: String, default: null },
     buttonType: { type: String, default: 'button', validator: value => ['button', 'submit', 'reset'].includes(value) },
+    customStyle: { type: String, default: '' },
+    dt: { type: [String, Object], default: null },
     fieldID: { type: String, default: '' },
     fullWidth: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
+    icon: { type: String, default: null },
+    iconClass: { type: [String, Object], default: null },
+    iconPos: { type: String, default: null },
+    label: { type: String, default: null },
+    loading: { type: Boolean, default: false },
+    loadingIcon: { type: String, default: null },
     onClick: { type: Function, default: () => {} },
+    outlined: { type: Boolean, default: false },
+    pt: { type: [String, Object], default: null },
+    ptOptions: { type: [String, Object], default: null },
+    raised: { type: Boolean, default: false },
+    rounded: { type: Boolean, default: false },
     severity: { type: String, default: 'primary' },
-    text: { type: String, default: 'Button' },
+    text: { type: Boolean, default: false },
+    variant: { type: String }, // can be outlined, text, or link
   },
 
   /* Emits */
@@ -93,12 +115,30 @@ export default {
 
 <template>
   <PVButton
-    :aria-label="ariaLabel ? ariaLabel : text"
+    :aria-label="ariaLabel ? ariaLabel : label"
+    :as="as"
+    :badge="badge"
+    :badge-severity="badgeSeverity"
     :class="this.getClasses()"
+    :dt="dt"
+    :fluid="fullWidth"
+    :icon="icon"
+    :iconClass="iconClass"
+    :iconPos="iconPos"
     :id="theFieldID"
-    :label="text"
+    :label="label"
+    :loading="loading"
+    :loading-icon="loadingIcon"
+    :outlined="outlined"
+    :pt-options="ptOptions"
+    :pt="pt"
+    :raised="raised"
+    :rounded="rounded"
     :severity="severity"
+    :style="customStyle"
+    :text="text"
     :type="buttonType"
+    :variant="variant"
     @click="onClick"
   />
 </template>

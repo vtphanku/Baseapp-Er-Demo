@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
+// Provides the SAButton View. // @version 2.0.0_330_610ea19_2025-05-01_16:12:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -32,7 +32,8 @@ export default {
       selectedButtonType: 'button',
       selectedSeverity: 'primary',
       selectedFullWidth: false,
-      selectedOnWhiteBackground: false
+      selectedOnWhiteBackground: false,
+      hasOutline: false
     }
   },
 
@@ -65,12 +66,18 @@ export default {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
       codeString = `<SAButton `
+      codeString += `\n\t label="enter button text here"`
+      codeString += `\n\t fieldID="enterFieldIDHere"`
       codeString += `\n\t buttonType="${this.selectedButtonType}"`
       codeString += `\n\t severity="${this.selectedSeverity}"`
       codeString += `\n\t :fullWidth="${this.selectedFullWidth}"`
       codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      if(this.hasOutline) {
+        codeString += `\n\t :outlined="true"`
+      }
       codeString += `\n\t :onClick="console.log('Button clicked!')"`
       codeString += `\n\t :ariaLabel="''"`
+      codeString += `\n\t :customStyle="''"`
       codeString += `\n />`
       this.code = codeString
     },
@@ -82,6 +89,7 @@ export default {
     handlePrimaryClick(isOnWhiteBackground) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
       this.selectedSeverity = 'primary'
+      this.hasOutline = false
       this.codeBuilder()
     },
     /**
@@ -92,6 +100,18 @@ export default {
     handleSecondaryClick(isOnWhiteBackground) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
       this.selectedSeverity = 'secondary'
+      this.hasOutline = false
+      this.codeBuilder()
+    },
+    /**
+     * Handles the click event for the secondary button.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a dark background.
+     * @returns {void}
+     */
+    handleOutlinedButtonClick(isOnWhiteBackground) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
+      this.selectedSeverity = 'secondary'
+      this.hasOutline = true
       this.codeBuilder()
     },
     /**
@@ -126,24 +146,70 @@ export default {
         <h2>PrimeVue Button component</h2>
       </div>
     </div>
-    <div class="row">
+    <div class="row mt-4">
       <div class="col-12 white-background p-4">
         <div class="row">
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-12 d-flex flex-wrap" style="gap: 1rem;">
             <SAButton
-              text="Primary color"
+              label="Primary color"
               buttonType="button"
               :hasWhiteBackground="true"
               :onClick="() => handlePrimaryClick(true)"
             />
-          </div>
-          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
             <SAButton
-              text="Secondary color"
+              label="Secondary color"
               buttonType="button"
               severity="secondary"
               :hasWhiteBackground="true"
               :fullWidth="true"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Severity success"
+              buttonType="button"
+              severity="success"
+              :hasWhiteBackground="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Severity info"
+              buttonType="button"
+              severity="info"
+              :hasWhiteBackground="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Severity warn"
+              buttonType="button"
+              severity="warn"
+              :hasWhiteBackground="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Severity help"
+              buttonType="button"
+              severity="help"
+              :hasWhiteBackground="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Severity danger"
+              buttonType="button"
+              severity="danger"
+              :hasWhiteBackground="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Severity contrast"
+              buttonType="button"
+              severity="contrast"
+              :hasWhiteBackground="true"
+              :fullWidth="false"
               :onClick="() => handleSecondaryClick(true)"
             />
           </div>
@@ -155,14 +221,14 @@ export default {
         <div class="row">
           <div class="col-12 col-md-6 col-lg-3">
             <SAButton
-              text="Primary color"
+              label="Primary color"
               buttonType="button"
               :onClick="() => handlePrimaryClick(false)"
             />
           </div>
           <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
             <SAButton
-              text="Secondary color"
+              label="Secondary color"
               buttonType="button"
               severity="secondary"
               :fullWidth="true"
@@ -172,6 +238,135 @@ export default {
         </div>
       </div>
     </div>
+    <div class="row mt-4">
+      <div class="col-12 white-background p-4">
+        <div class="row">
+          <div class="col-12">
+            <h3 class="no-after">Outlined buttons</h3>
+          </div>
+        </div>
+        <div class="row mt-4">
+          <div class="col-12 d-flex flex-wrap" style="gap: 1rem;">
+            <SAButton
+              label="Outlined primary"
+              buttonType="button"
+              :hasWhiteBackground="true"
+              :outlined="true"
+              :onClick="() => handleOutlinedButtonClick(true)"
+            />
+            <SAButton
+              label="Outlined secondary"
+              buttonType="button"
+              severity="secondary"
+              :hasWhiteBackground="true"
+              :outlined="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Outlined success"
+              buttonType="button"
+              severity="success"
+              :hasWhiteBackground="true"
+              :outlined="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Outlined info"
+              buttonType="button"
+              severity="info"
+              :hasWhiteBackground="true"
+              :outlined="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+          </div>
+        </div>
+        <div class="row mt-4">
+          <div class="col-12 d-flex flex-wrap" style="gap: 1rem;">
+            <SAButton
+              label="Outlined warn"
+              buttonType="button"
+              severity="warn"
+              :hasWhiteBackground="true"
+              :outlined="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Outlined help"
+              buttonType="button"
+              severity="help"
+              :hasWhiteBackground="true"
+              :outlined="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Outlined danger"
+              buttonType="button"
+              severity="danger"
+              :hasWhiteBackground="true"
+              :outlined="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+            <SAButton
+              label="Outlined contrast"
+              buttonType="button"
+              severity="contrast"
+              :hasWhiteBackground="true"
+              :outlined="true"
+              :fullWidth="false"
+              :onClick="() => handleSecondaryClick(true)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 dark-background p-4">
+        <div class="row">
+          <div class="col-12">
+            <h3 class="no-after text-white">"Icon only" or "with icon" buttons</h3>
+          </div>
+        </div>
+        <div class="row mt-4">
+          <div class="col-12 col-md-6 col-lg-3 d-flex flex-wrap" style="gap: 1rem;">
+            <SAButton
+              icon="pi pi-send"
+              buttonType="button"
+              aria-label="Send"
+              :onClick="() => handlePrimaryClick(false)"
+            />
+            <SAButton
+              icon="pi pi-send"
+              label="Send it"
+              buttonType="button"
+              severity="success"
+              iconPos="right"
+              customStyle="width: 150px;"
+              aria-label="Send"
+              :onClick="() => handlePrimaryClick(false)"
+            />
+          </div>
+          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
+            <SAButton
+              icon="pi pi-send"
+              label="Send it"
+              buttonType="button"
+              severity="secondary"
+              :fullWidth="false"
+              customStyle="width: 150px;"
+              aria-label="Send"
+              :onClick="() => handleSecondaryClick(false)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="row mt-4">
       <div class="col-12">
         <h2>Usage</h2>
@@ -200,5 +395,12 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
+}
+h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.5rem;
+}
+.no-after::after {
+  display: none;
 }
 </style>

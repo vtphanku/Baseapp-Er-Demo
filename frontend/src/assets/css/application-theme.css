@@ -7,29 +7,6 @@
     height: 1rem!important;
 }
 
-.p-button {
-    color: var(--vt-white);
-    background: var(--primary);
-    border: 1px solid var(--primary);
-}
-
-.p-button:enabled:hover {
-    background: var(--vt-white);
-    color: var(--primary);
-    border-color: var(--primary);
-}
-
-.p-button.p-button-text {
-    background-color: var(--secondary);
-    color: var(--vt-white);
-    border-color: var(--secondary);
-}
-
-.p-button.p-button-text:enabled:hover {
-    background: var(--vt-white);
-    color: var(--primary);
-    border-color: var(--primary);
-}
 
 .fc.fc-theme-standard .fc-view-harness .fc-scrollgrid {
     border-color: var(--secondary);
@@ -305,22 +282,9 @@
     margin-bottom: auto;
 }
 
-/* Show outline over a button when it has focus */
-button:not(.p-paginator-*):focus {
-    outline: 2px dashed var(--vt-impactOrange-9s);
-    outline-offset: 3px;
-}
-
 .p-calendar {
     border-radius: 0.2rem;
 }
-
-/* Change color outline for buttons in Card */
-.p-card-caption button:focus {
-    outline: 2px dashed var(--vt-white);
-    outline-offset: 4px;
-}
-
 
 /*----------------------------------------------------*/
 
