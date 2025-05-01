@@ -1,4 +1,4 @@
-// Provides the SAListbox View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
+// Provides the SAListbox View. // @version 2.0.0_329_6095177_2025-05-01_11:55:45
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -277,11 +277,6 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
-}
-
-.custom-width {
-  width: fit-content;
-  padding: 0.5rem;
 }
 
 .copy-icon {
