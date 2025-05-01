@@ -10,6 +10,7 @@
 /* Make sure datepicker comes after inputtext */
 @import './css/datepicker.css';
 @import './css/datatables.css';
+@import './css/radiobutton.css';
 @import './css/application-theme.css';
 
 /*#app {*/
