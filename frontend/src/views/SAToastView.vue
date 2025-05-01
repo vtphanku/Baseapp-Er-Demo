@@ -1,4 +1,4 @@
-// Provides the SAToast View. // @version 2.0.0_321_ba1e56d_2025-04-30_13:28:16
+// Provides the SAToast View. // @version 2.0.0_333_39f0ac0_2025-05-01_16:27:14
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -144,7 +144,7 @@ export default {
      * @returns {void}
      */
     showError() {
-      this.messageSeverity = 'danger'
+      this.messageSeverity = 'error'
       this.messageSummary = 'Error message'
       this.messageDetail = 'The message was an error!'
       this.buildCode()
