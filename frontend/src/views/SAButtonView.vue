@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.0.0_330_610ea19_2025-05-01_16:12:44
+// Provides the SAButton View. // @version 2.0.0_332_a2a0549_2025-05-01_16:21:14
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -284,12 +284,12 @@ export default {
           </div>
         </div>
         <div class="row mt-4">
-          <div class="col-12 d-flex flex-wrap" style="gap: 1rem;">
+          <div class="col-12 d-flex flex-wrap dark-background p-4" style="gap: 1rem;">
             <SAButton
               label="Outlined warn"
               buttonType="button"
               severity="warn"
-              :hasWhiteBackground="true"
+              :hasWhiteBackground="false"
               :outlined="true"
               :fullWidth="false"
               :onClick="() => handleSecondaryClick(true)"
@@ -298,7 +298,7 @@ export default {
               label="Outlined help"
               buttonType="button"
               severity="help"
-              :hasWhiteBackground="true"
+              :hasWhiteBackground="false"
               :outlined="true"
               :fullWidth="false"
               :onClick="() => handleSecondaryClick(true)"
@@ -307,7 +307,7 @@ export default {
               label="Outlined danger"
               buttonType="button"
               severity="danger"
-              :hasWhiteBackground="true"
+              :hasWhiteBackground="false"
               :outlined="true"
               :fullWidth="false"
               :onClick="() => handleSecondaryClick(true)"
@@ -316,7 +316,7 @@ export default {
               label="Outlined contrast"
               buttonType="button"
               severity="contrast"
-              :hasWhiteBackground="true"
+              :hasWhiteBackground="false"
               :outlined="true"
               :fullWidth="false"
               :onClick="() => handleSecondaryClick(true)"
