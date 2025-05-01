@@ -272,31 +272,6 @@
     outline-offset: 3px;
 }
 
-/*
-* The radio button icon from PrimeVue
-*/
-.p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    background: var(--primary);
-}
-
-.p-radiobutton.p-highlight .p-radiobutton-box {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    background: var(--primary);
-}
-.p-radiobutton .p-radiobutton-box {
-    border: none;
-}
-
-input[type="radio"]:checked + .p-radiobutton-box {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    background: var(--primary);
-    transition: none;
-}
-
 .p-dropdown {
     line-height: normal;
     margin-top: 0.5rem;
