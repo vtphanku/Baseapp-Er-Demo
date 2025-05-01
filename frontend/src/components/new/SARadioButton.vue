@@ -1,6 +1,5 @@
-// Provides a radio button. // * @version 2.0.0_324_99a2758_2025-05-01_09:49:07
+// Provides a radio button. // * @version 2.0.0_327_f2d68c5_2025-05-01_09:52:16
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
 import RadioButton from 'primevue/radiobutton'
 
 /*
@@ -197,6 +196,7 @@ export default {
 </template>
 
 <style scoped>
+/*noinspection CssUnusedSymbol*/
 .radiobutton-wrapper {
   display: flex;
   flex-direction: row;
