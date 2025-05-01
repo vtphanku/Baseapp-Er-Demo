@@ -1,4 +1,4 @@
-// Provides the SAConfirDialog View. // @version 2.0.0_330_610ea19_2025-05-01_16:12:44
+// Provides the SAConfirDialog View. // @version 2.0.0_331_79376fc_2025-05-01_16:14:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -189,11 +189,6 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
-}
-
-.custom-width {
-  width: fit-content;
-  padding: 0.5rem;
 }
 
 /*noinspection CssUnusedSymbol*/
