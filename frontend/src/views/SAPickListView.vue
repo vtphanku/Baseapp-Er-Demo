@@ -1,4 +1,4 @@
-// Provides the SAPickList View. // @version 2.0.0_310_6f9442b_2025-04-28_09:37:21
+// Provides the SAPickList View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -81,31 +81,35 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      this.code = ''
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
-        this.code = `<Card>`
-        this.code += `\n <template #content>`
-        this.code += `\n<SAPickList `
+        codeString = `<Card>`
+        codeString += `\n\t<template #content>`
+        codeString += `\n\t\t<SAPickList `
       } else {
         // start with the input text component
-        this.code = `<SAPickList `
+        codeString = `<SAPickList `
       }
-      this.code += `\n :modelValue="cities"`
-      this.code += `\n dataKey="id"`
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :showSourceHeader="${this.showSourceHeader}"`
-      this.code += `\n :showSourceControls="${this.showSourceControls}"`
-      this.code += `\n :showTargetHeader="${this.showTargetHeader}"`
-      this.code += `\n :showTargetControls="${this.showTargetControls}"`
-      this.code += `\n :withSecondaryColors="${this.withSecondaryColors}"`
-      this.code += `\n whatToShow="name"`
-      this.code += `\n />`
+      let numTabsToUse = withCard ? 3 : 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:dataKey="id"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:showSourceHeader="${this.showSourceHeader}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:showSourceControls="${this.showSourceControls}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:showTargetHeader="${this.showTargetHeader}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:showTargetControls="${this.showTargetControls}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:withSecondaryColors="${this.withSecondaryColors}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:whatToShow="name"`
       if (withCard) {
-        this.code += `\n </template>`
-        this.code += `\n </Card>`
+        codeString += `\n\t\t />`
+        codeString += `\n\t</template>`
+        codeString += `\n </Card>`
+      } else {
+        codeString += `\n />`
       }
+      this.code = codeString
     },
     /**
      * Handles the click event for the primary button.

@@ -1,4 +1,4 @@
-// Provides the SAListbox View. // @version 2.0.0_300_ce0e917_2025-04-22_16:45:42
+// Provides the SAListbox View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -72,27 +72,32 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      this.code = ''
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
-        this.code = `<Card>`
-        this.code += `\n <template #content>`
-        this.code += `<SAListbox `
+        codeString = `<Card>`
+        codeString += `\n\t <template #content>`
+        codeString += `\n\t\t<SAListbox `
       } else {
         // start with the input text component
-        this.code = `<SAListbox `
+        codeString = `<SAListbox `
       }
-      this.code += `\n :options="cities"`
-      this.code += `\n option-label="name"`
-      this.code += `\n option-value="id"`
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :hasError="${this.hasError}"`
-      this.code += `\n />`
+      let numTabsToUse = withCard ? 3 : 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="options"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="optionLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="optionValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="someFieldIdHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
       if (withCard) {
-        this.code += `\n </template>`
-        this.code += `\n </Card>`
+        codeString += `\n\t\t />`
+        codeString += `\n\t </template>`
+        codeString += `\n </Card>`
+      } else {
+        codeString += `\n />`
       }
+      this.code = codeString
     },
     /**
      * Handles the click event for the primary button.

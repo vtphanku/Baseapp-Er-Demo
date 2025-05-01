@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.0.0_318_6d67e74_2025-04-30_10:27:49
+// Provides the SACheckbox View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -77,33 +77,36 @@ export default {
      * @returns {void}
      */
     buildCode(withCard=false) {
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if(withCard) {
         // start with the card component
-        this.code = `<Card>`
-        this.code += `\n\t <template #content>`
-        this.code += `\n\t<SACheckbox `
+        codeString = `<Card>`
+        codeString += `\n\t <template #content>`
+        codeString += `\n\t\t<SACheckbox `
       } else {
         // start with the checkbox component
-        this.code = `<SACheckbox `
+        codeString = `<SACheckbox `
       }
-      this.code += `\n\t :modelValue="someModelValue"`
-      this.code += `\n\t :hasError="${this.hasError}"`
-      this.code += `\n\t label="provideLabelValueHere"`
-      this.code += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n\t errorMessage="provideErrorMessageHere"`
-      this.code += `\n\t :binary="true"`
-      this.code += `\n\t fieldID="someFieldIDHere"`
-      this.code += `\n\t name="provideNameHere"`
-      this.code += `\n\t :label-position="${this.selectedLabelPosition}"`
-      this.code += `\n\t @update:modelValue="someModelValue = $event"`
+      let numTabsToUse = withCard ? 3 : 1;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:modelValue="someModelValue"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}label="provideLabelValueHere"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}errorMessage="provideErrorMessageHere"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:binary="true"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}fieldID="someFieldIDHere"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}name="provideNameHere"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:label-position="${this.selectedLabelPosition}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValue = $event"`
       if(withCard) {
-        this.code += `\n\t />`
-        this.code += `\n\t </template>`
-        this.code += `\n </Card>`
+        codeString += `\n\t\t />`
+        codeString += `\n\t </template>`
+        codeString += `\n </Card>`
       } else {
-        this.code += `\n />`
+        codeString += `\n />`
       }
+      this.code = codeString
     },
     /**
      * Handles the click event for the DatePicker component.
