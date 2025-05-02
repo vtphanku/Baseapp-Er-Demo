@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.0.0_322_add6267_2025-04-30_13:31:42
+// Provides the SADatePicker View. // @version 2.0.0_342_a9f5254_2025-05-02_14:38:19
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -96,7 +96,7 @@ export default {
         // start with the card component
         codeString = `<Card>`
         codeString += `\n\t <template #content>`
-        codeString += `\n\t<SADatePicker `
+        codeString += `\n\t\t<SADatePicker `
       } else {
         // start with the DatePicker component
         codeString = `<SADatePicker `
@@ -104,19 +104,20 @@ export default {
       if (this.selectedDateFormat === '') {
         this.selectedDateFormat = 'mm/dd/yy'
       }
-      codeString += `\n\t :model-value="someModelValueHere"` // selectedDate1 is a Date object
-      codeString += `\n\t dateFormat="${this.selectedDateFormat}"`
-      codeString += `\n\t :minDate="enterDateHere"` // minDate is a Date object
-      codeString += `\n\t :hasError="${this.hasError}"`
-      codeString += `\n\t label="enterLabelHere"`
-      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n\t :errorMessage="${this.errorMessage}"`
-      codeString += `\n\t fieldID="enterFieldIDHere"`
-      codeString += `\n\t :showIcon="false"`
-      codeString += `\n\t @update:isError="handleError"`
-      codeString += `\n\t @update:modelValue="someModelValueHere = $event"`
+      let numTabsToUse = withCard ? 3 : 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="someModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}dateFormat="${this.selectedDateFormat}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:minDate="enterDateHere"` // minDate is a Date object
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="${this.errorMessage}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:showIcon="false"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="handleError"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValueHere = $event"`
       if(withCard) {
-        codeString += `\n\t />`
+        codeString += `\n\t\t />`
         codeString += `\n\t </template>`
         codeString += `\n </Card>`
       } else {

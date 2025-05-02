@@ -1,4 +1,4 @@
-// Provides the SADataTable View. // @version 2.0.0_298_9f321d9_2025-04-21_15:20:57
+// Provides the SADataTable View. // @version 2.0.0_342_a9f5254_2025-05-02_14:38:19
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -59,22 +59,27 @@ export default {
      * @returns {void}
      */
     buildCode(withCard=false) {
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if(withCard) {
         // start with the card component
-        this.code = `<Card>`
-        this.code += `\n <template #content>`
-        this.code += `\n <SADataTable `
+        codeString = `<Card>`
+        codeString += `\n\t <template #content>`
+        codeString += `\n\t\t <SADataTable `
       } else {
         // start with the DatePicker component
-        this.code = `<SADataTable `
+        codeString = `<SADataTable `
       }
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n />`
+      let numTabsToUse = withCard ? 3 : 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       if(withCard) {
-        this.code += `\n </template>`
-        this.code += `\n </Card>`
+        codeString += `\n\t\t />`
+        codeString += `\n\t </template>`
+        codeString += `\n </Card>`
+      } else {
+        codeString += `\n />`
       }
+      this.code = codeString
     },
     /**
      * Handles the click event for the DatePicker component.
