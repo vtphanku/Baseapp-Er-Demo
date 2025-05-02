@@ -1,4 +1,4 @@
-// Provides a Masked Input field. // * @version 2.0.0_339_edaac10_2025-05-02_13:34:51
+// Provides a Masked Input field. // * @version 2.0.0_340_f213a1d_2025-05-02_13:38:25
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -222,11 +222,13 @@ export default {
   color: #fff;
 }
 
+/*noinspection CssUnusedSymbol*/
 .floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input.p-filled) ~ label,
 .floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input:focus) ~ label {
   color: #000;
 }
 
+/*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input) ~ label,
 .floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input.p-filled) ~ label,
 .floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input:focus) ~ label {
