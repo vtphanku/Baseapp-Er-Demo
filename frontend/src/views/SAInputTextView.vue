@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
+// Provides the SAInputText View. // @version 2.0.0_337_7788495_2025-05-02_12:47:14
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -10,13 +10,19 @@ import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
+import { useVuelidate } from '@vuelidate/core'
+import { minLength, required } from '@vuelidate/validators'
 
 export default {
   // Name of the component.
   name: 'SAInputTextView',
 
   /** Setup **/
-  setup() {},
+  setup() {
+    // Informing Vue that vuelidate is going to be used.
+    const v$ = useVuelidate();
+    return { v$ };
+  },
 
   /** Created **/
   created() {
@@ -36,7 +42,10 @@ export default {
       fieldId: 'first_name',
       label: 'Please enter your first name',
       inputType: 'text',
-      hasError: false
+      hasError: false,
+      inputTextValue1: '',
+      inputTextValue2: '',
+      inputTextValue3: ''
     }
   },
 
@@ -58,6 +67,35 @@ export default {
     Checkbox,
     Card,
     FloatLabel
+  },
+
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true,
+    $lazy: true
+  },
+
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      inputTextValue1: {
+        required,
+        minLength: minLength(3)
+      },
+      inputTextValue2: {
+        required,
+        minLength: minLength(3)
+      },
+      inputTextValue3: {
+        required,
+        minLength: minLength(3)
+      }
+    }
   },
 
   /* Methods */
@@ -82,11 +120,16 @@ export default {
         codeString = `<SAInputText `
       }
       let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:label="${this.label}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="${this.fieldId}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:type="${this.inputType}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:is-error="this.v$.enterModelValueHere.$reset()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`
@@ -95,15 +138,6 @@ export default {
         codeString += `\n />`
       }
       this.code = codeString
-    },
-    /**
-     * Handles the click event for the primary button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
     },
     /**
      * Handles the click event for the copy button.
@@ -166,12 +200,16 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputText
+              :model-value="inputTextValue1"
               :label="this.label"
               :fieldId="this.fieldId"
               :type="this.inputType"
-              :hasError="hasError"
+              :hasError="this.v$.inputTextValue1.$error"
+              :errorMessage="this.v$.inputTextValue1.$errors[0]?.$message"
               :hasWhiteBackground="true"
-              @update:modelValue="() => handleClick(true)"
+              @update:modelValue="inputTextValue1 = $event"
+              @update:is-error="this.v$.inputTextValue1.$reset()"
+              @update:validate="this.v$.inputTextValue1.$touch()"
             />
           </div>
         </div>
@@ -190,12 +228,15 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputText
+              :model-value="inputTextValue2"
               :label="this.label"
               :fieldId="this.fieldId + '1'"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="inputTextValue2 = $event"
+              @update:is-error="this.v$.inputTextValue2.$reset()"
+              @update:validate="this.v$.inputTextValue2.$touch()"
             />
           </div>
         </div>
@@ -219,12 +260,15 @@ export default {
         <Card>
           <template #content>
             <SAInputText
+              :model-value="inputTextValue3"
               :label="this.label"
               :fieldId="this.fieldId + '2'"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="inputTextValue3 = $event"
+              @update:is-error="this.v$.inputTextValue3.$reset()"
+              @update:validate="this.v$.inputTextValue3.$touch()"
             />
           </template>
         </Card>
