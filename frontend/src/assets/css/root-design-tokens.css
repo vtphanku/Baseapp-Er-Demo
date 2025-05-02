@@ -231,7 +231,7 @@
     --p-confirmpopup-footer-gap:1rem;/*confirmpopup.footer.gap,--p-confirmpopup-footer-gap,Gap of footer*/
     --p-confirmpopup-footer-padding:0 1.25rem 1.25rem;/*confirmpopup.footer.padding,--p-confirmpopup-footer-padding,Padding of footer*/
     --p-confirmpopup-gutter:#2a323d;/*confirmpopup.gutter,--p-confirmpopup-gutter,Gutter of root*/
-    /*--p-confirmpopup-icon-color:;*//*confirmpopup.icon.color,--p-confirmpopup-icon-color,Color of icon*/
+    --p-confirmpopup-icon-color:var(--vt-white);/*confirmpopup.icon.color,--p-confirmpopup-icon-color,Color of icon*/
     /*--p-confirmpopup-icon-size:;*//*confirmpopup.icon.size,--p-confirmpopup-icon-size,Size of icon*/
     --p-confirmpopup-shadow:none;/*confirmpopup.shadow,--p-confirmpopup-shadow,Shadow of root*/
     --p-datatable-body-cell-border-color:var(--vt-white);/*datatable.body.cell.border.color,--p-datatable-body-cell-border-color,Border color of body cell*/
