@@ -1,4 +1,4 @@
-// Provides the SAInputNumber View. // @version 2.0.0_338_81a39eb_2025-05-02_13:18:14
+// Provides the SAInputNumber View. // @version 2.0.0_341_78dca21_2025-05-02_13:40:37
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -204,8 +204,8 @@ export default {
               :model-value="inputNumberValue1"
               :label="this.label"
               :fieldID="this.fieldID + '1'"
-              :hasError="this.v$.inputNumberValue1.$error"
-              :errorMessage="this.v$.inputNumberValue1.$errors[0]?.$message"
+              :hasError="this.v$.inputNumberValue1.$error || this.hasError"
+              :errorMessage="this.v$.inputNumberValue1.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="true"
               @update:modelValue="inputNumberValue1 = $event"
               @update:is-error="this.v$.inputNumberValue1.$reset()"
@@ -231,8 +231,8 @@ export default {
               :model-value="inputNumberValue2"
               :label="this.label"
               :fieldID="this.fieldID + '2'"
-              :hasError="this.v$.inputNumberValue2.$error"
-              :errorMessage="this.v$.inputNumberValue2.$errors[0]?.$message"
+              :hasError="this.v$.inputNumberValue2.$error || this.hasError"
+              :errorMessage="this.v$.inputNumberValue2.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
               @update:modelValue="inputNumberValue2 = $event"
               @update:is-error="this.v$.inputNumberValue2.$reset()"
@@ -263,8 +263,8 @@ export default {
               :model-value="inputNumberValue3"
               :label="this.label"
               :fieldID="this.fieldID + '3'"
-              :hasError="this.v$.inputNumberValue3.$error"
-              :errorMessage="this.v$.inputNumberValue3.$errors[0]?.$message"
+              :hasError="this.v$.inputNumberValue3.$error || this.hasError"
+              :errorMessage="this.v$.inputNumberValue3.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
               @update:modelValue="inputNumberValue3 = $event"
               @update:is-error="this.v$.inputNumberValue3.$reset()"

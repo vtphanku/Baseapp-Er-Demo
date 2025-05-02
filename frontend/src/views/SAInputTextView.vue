@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.0.0_338_81a39eb_2025-05-02_13:18:14
+// Provides the SAInputText View. // @version 2.0.0_341_78dca21_2025-05-02_13:40:37
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -204,8 +204,8 @@ export default {
               :label="this.label"
               :fieldID="this.fieldID"
               :type="this.inputType"
-              :hasError="this.v$.inputTextValue1.$error"
-              :errorMessage="this.v$.inputTextValue1.$errors[0]?.$message"
+              :hasError="this.v$.inputTextValue1.$error || this.hasError"
+              :errorMessage="this.v$.inputTextValue1.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="true"
               @update:modelValue="inputTextValue1 = $event"
               @update:is-error="this.v$.inputTextValue1.$reset()"
@@ -232,7 +232,8 @@ export default {
               :label="this.label"
               :fieldID="this.fieldID + '1'"
               :type="this.inputType"
-              :hasError="hasError"
+              :hasError="this.v$.inputTextValue2.$error || this.hasError"
+              :errorMessage="this.v$.inputTextValue2.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
               @update:modelValue="inputTextValue2 = $event"
               @update:is-error="this.v$.inputTextValue2.$reset()"
@@ -264,7 +265,8 @@ export default {
               :label="this.label"
               :fieldID="this.fieldID + '2'"
               :type="this.inputType"
-              :hasError="hasError"
+              :hasError="this.v$.inputTextValue3.$error || this.hasError"
+              :errorMessage="this.v$.inputTextValue3.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
               @update:modelValue="inputTextValue3 = $event"
               @update:is-error="this.v$.inputTextValue3.$reset()"
