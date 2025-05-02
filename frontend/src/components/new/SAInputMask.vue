@@ -1,4 +1,4 @@
-// Provides a input field for numbers. // * @version 2.0.0_307_9b5665b_2025-04-25_15:51:28
+// Provides a Masked Input field. // * @version 2.0.0_339_edaac10_2025-05-02_13:34:51
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -66,7 +66,7 @@ export default {
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
     /**
-     * The following props come directly from the DatePicker component in PrimeVue.
+     * The following props come directly from the InputMask component in PrimeVue.
      */
     ariaLabel: { type: [String, null], default: null },
     ariaLabelledby: { type: [String, null], default: null },
@@ -92,7 +92,7 @@ export default {
   },
 
   /* Emits */
-  emits: ['update:is-error', 'update:model-value'],
+  emits: ['update:is-error', 'update:model-value', 'update:validate'],
 
   /* Directives */
   directives: {},
@@ -169,13 +169,12 @@ export default {
     modelValue(newValue) {
       this.theValue = newValue
     },
-
     /**
-     * Watches for the changes in the has error prop.
-     * @param newVal
+     * Watches for updates to the hasError prop.
+     * @param newValue The new value.
      */
-    hasError(newVal) {
-      this.isError = newVal
+    hasError(newValue) {
+      this.isError = newValue
       this.theErrorMessage = this.$props.errorMessage
     }
   }
@@ -185,13 +184,14 @@ export default {
 <template>
   <FloatLabel :class="this.getFloatLabelClasses()">
     <InputMask
+      :id="theFieldID"
+      v-model="theValue"
       :aria-label="ariaLabel"
       :aria-labelledby="ariaLabelledby"
       :autoClear="autoClear"
       :class="this.getClasses()"
       :disabled="disabled"
       :fluid="fluid"
-      :id="theFieldID"
       :invalid="isError"
       :mask="mask"
       :name="name"
@@ -203,8 +203,9 @@ export default {
       :slotChar="slotChar"
       :unmask="unmask"
       :variant="variant"
+      @blur="this.$emit('update:validate', $event.target.value)"
+      @focus="this.resetError()"
       @update:model-value="this.$emit('update:model-value', $event)"
-      v-model="theValue"
     />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>
