@@ -1,4 +1,4 @@
-// Provides the SAInputNumber View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
+// Provides the SAInputNumber View. // @version 2.0.0_338_81a39eb_2025-05-02_13:18:14
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -10,13 +10,19 @@ import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
+import { useVuelidate } from '@vuelidate/core'
+import { minValue, required } from '@vuelidate/validators'
 
 export default {
   // Name of the component.
   name: 'SAInputNumberView',
 
   /** Setup **/
-  setup() {},
+  setup() {
+    // Informing Vue that vuelidate is going to be used.
+    const v$ = useVuelidate()
+    return { v$ }
+  },
 
   /** Created **/
   created() {
@@ -33,11 +39,14 @@ export default {
       pageTitle: 'SA InputNumber View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'quantity',
+      fieldID: 'quantity',
       label: 'Quantity',
       hasError: false,
       ariaLabel: 'Quantity',
       ariaLabelledby: 'quantity',
+      inputNumberValue1: 0,
+      inputNumberValue2: 0,
+      inputNumberValue3: 0
     }
   },
 
@@ -61,6 +70,35 @@ export default {
     FloatLabel
   },
 
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true,
+    $lazy: true
+  },
+
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      inputNumberValue1: {
+        required,
+        minValue: minValue(0)
+      },
+      inputNumberValue2: {
+        required,
+        minValue: minValue(0)
+      },
+      inputNumberValue3: {
+        required,
+        minValue: minValue(0)
+      }
+    }
+  },
+
   /* Methods */
   methods: {
     /** @inheritDoc **/
@@ -82,13 +120,17 @@ export default {
         // start with the input text component
         codeString = `<SAInputNumber `
       }
-      let numTabsToUse = withCard ? 3 : 1;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="someFieldIdHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:label="${this.label}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
+      let numTabsToUse = withCard ? 3 : 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:aria-label="${this.ariaLabel}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:aria-labelledby="${this.ariaLabelledby}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:is-error="this.v$.enterModelValueHere.$reset()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`
@@ -97,15 +139,6 @@ export default {
         codeString += `\n />`
       }
       this.code = codeString
-    },
-    /**
-     * Handles the click event for the primary button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
     },
     /**
      * Handles the click event for the copy button.
@@ -135,9 +168,9 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please click on the clipboard icons to generate code for that
-        input field.`)
+        this.toastError(
+          `Please click on the clipboard icons to generate code for that InputNumber.`
+        )
         return
       }
       navigator.clipboard
@@ -168,13 +201,15 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputNumber
+              :model-value="inputNumberValue1"
               :label="this.label"
-              :fieldId="this.fieldId + '0'"
-              :hasError="hasError"
+              :fieldID="this.fieldID + '1'"
+              :hasError="this.v$.inputNumberValue1.$error"
+              :errorMessage="this.v$.inputNumberValue1.$errors[0]?.$message"
               :hasWhiteBackground="true"
-              :aria-label="this.ariaLabel"
-              :aria-labelledby="this.ariaLabelledby"
-              @update:modelValue="() => handleClick(true)"
+              @update:modelValue="inputNumberValue1 = $event"
+              @update:is-error="this.v$.inputNumberValue1.$reset()"
+              @update:validate="this.v$.inputNumberValue1.$touch()"
             />
           </div>
         </div>
@@ -193,13 +228,15 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputNumber
+              :model-value="inputNumberValue2"
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
-              :hasError="hasError"
+              :fieldID="this.fieldID + '2'"
+              :hasError="this.v$.inputNumberValue2.$error"
+              :errorMessage="this.v$.inputNumberValue2.$errors[0]?.$message"
               :hasWhiteBackground="false"
-              :aria-label="this.ariaLabel"
-              :aria-labelledby="this.ariaLabelledby"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="inputNumberValue2 = $event"
+              @update:is-error="this.v$.inputNumberValue2.$reset()"
+              @update:validate="this.v$.inputNumberValue2.$touch()"
             />
           </div>
         </div>
@@ -223,13 +260,15 @@ export default {
         <Card>
           <template #content>
             <SAInputNumber
+              :model-value="inputNumberValue3"
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
-              :hasError="hasError"
+              :fieldID="this.fieldID + '3'"
+              :hasError="this.v$.inputNumberValue3.$error"
+              :errorMessage="this.v$.inputNumberValue3.$errors[0]?.$message"
               :hasWhiteBackground="false"
-              :aria-label="this.ariaLabel"
-              :aria-labelledby="this.ariaLabelledby"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="inputNumberValue3 = $event"
+              @update:is-error="this.v$.inputNumberValue3.$reset()"
+              @update:validate="this.v$.inputNumberValue3.$touch()"
             />
           </template>
         </Card>

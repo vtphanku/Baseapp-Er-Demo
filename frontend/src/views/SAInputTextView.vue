@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.0.0_337_7788495_2025-05-02_12:47:14
+// Provides the SAInputText View. // @version 2.0.0_338_81a39eb_2025-05-02_13:18:14
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -39,7 +39,7 @@ export default {
       pageTitle: 'SA InputText View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'first_name',
+      fieldID: 'first_name',
       label: 'Please enter your first name',
       inputType: 'text',
       hasError: false,
@@ -127,6 +127,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:is-error="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
@@ -168,17 +169,16 @@ export default {
     copyCode() {
       if (!this.code) {
         this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
-        inputtext.`)
+          .toastError(`Please click on the clipboard icons to generate code for that InputText.`)
         return
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
         .catch((err) => {
-          console.error('Error copying code: ', err)
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -202,7 +202,7 @@ export default {
             <SAInputText
               :model-value="inputTextValue1"
               :label="this.label"
-              :fieldId="this.fieldId"
+              :fieldID="this.fieldID"
               :type="this.inputType"
               :hasError="this.v$.inputTextValue1.$error"
               :errorMessage="this.v$.inputTextValue1.$errors[0]?.$message"
@@ -230,7 +230,7 @@ export default {
             <SAInputText
               :model-value="inputTextValue2"
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
+              :fieldID="this.fieldID + '1'"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"
@@ -262,7 +262,7 @@ export default {
             <SAInputText
               :model-value="inputTextValue3"
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
+              :fieldID="this.fieldID + '2'"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"

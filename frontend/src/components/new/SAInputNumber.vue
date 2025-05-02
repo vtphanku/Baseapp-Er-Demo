@@ -1,4 +1,4 @@
-// Provides a input field for numbers. // * @version 2.0.0_322_add6267_2025-04-30_13:31:42
+// Provides a InputNumber field for numbers. // * @version 2.0.0_338_81a39eb_2025-05-02_13:18:14
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -8,19 +8,32 @@ import InputNumber from 'primevue/inputnumber'
 Usage:
 
 -- On dark background
-<SAInputNumber v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAInputNumber
+ 	:model-value="enterModelValueHere"
+ 	label="enterLabelHere"
+ 	fieldID="enterFieldIDHere"
+ 	:hasError="this.v$.enterModelValueHere.$error"
+ 	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
+ 	:hasWhiteBackground="false"
+ 	:disabled="this.pageLoading"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:is-error="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ />
 
 -- On white background
-<SAInputNumber v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAInputNumber
+ 	:model-value="enterModelValueHere"
+ 	label="enterLabelHere"
+ 	fieldID="enterFieldIDHere"
+ 	:hasError="this.v$.enterModelValueHere.$error"
+ 	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
+ 	:hasWhiteBackground="true"
+ 	:disabled="this.pageLoading"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:is-error="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ />
 */
 
 export default {
@@ -66,7 +79,7 @@ export default {
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
     /**
-     * The following props come directly from the DatePicker component in PrimeVue.
+     * The following props come directly from the InputNumber component in PrimeVue.
      */
     ariaLabel: { type: [String, null], default: null },
     ariaLabelledby: { type: [String, null], default: null },
@@ -92,7 +105,7 @@ export default {
   },
 
   /* Emits */
-  emits: ['update:is-error', 'update:model-value'],
+  emits: ['update:is-error', 'update:model-value', 'update:validate'],
 
   /* Directives */
   directives: {},
@@ -164,13 +177,12 @@ export default {
     modelValue(newValue) {
       this.theValue = newValue
     },
-
     /**
-     * Watches for the changes in the has error prop.
-     * @param newVal
+     * Watches for updates to the hasError prop.
+     * @param newValue The new value.
      */
-    hasError(newVal) {
-      this.isError = newVal
+    hasError(newValue) {
+      this.isError = newValue
       this.theErrorMessage = this.$props.errorMessage
     }
   }
@@ -189,7 +201,7 @@ export default {
       :format="format"
       :showButtons="showButtons"
       :buttonLayout="buttonLayout"
-      locale="en-US"
+      :locale="locale || 'en-US'"
       :mode="mode"
       :min="min"
       :max="max"
@@ -204,9 +216,9 @@ export default {
       :pt="pt"
       :ptOptions="ptOptions"
       :fluid="fluid"
-      @blur="console.log($event)"
-      @focus="this.resetError()"
       @update:model-value="this.$emit('update:model-value', $event)"
+      @blur="this.$emit('update:validate', $event.target.value)"
+      @focus="this.resetError()"
     />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>

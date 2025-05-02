@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_337_7788495_2025-05-02_12:47:14
+// Provides an InputText field. // * @version 2.0.0_338_81a39eb_2025-05-02_13:18:14
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -8,19 +8,33 @@ import InputText from 'primevue/inputtext'
 Usage:
 
 -- On dark background
-<SAInputText v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
+<SAInputText
+ 	:model-value="enterModelValueHere"
+ 	label="enterLabelHere"
+ 	fieldID="enterFieldIDHere"
+ 	:type="text"
+ 	:hasError="this.v$.enterModelValueHere.$error"
+ 	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
+ 	:hasWhiteBackground="false"
+ 	:disabled="this.pageLoading"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:is-error="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ />
 -- On white background
-<SAInputText v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAInputText
+ 	:model-value="enterModelValueHere"
+ 	label="enterLabelHere"
+ 	fieldID="enterFieldIDHere"
+ 	:type="text"
+ 	:hasError="this.v$.enterModelValueHere.$error"
+ 	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
+ 	:hasWhiteBackground="true"
+ 	:disabled="this.pageLoading"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:is-error="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ />
 */
 
 export default {
@@ -66,7 +80,7 @@ export default {
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
     /**
-     * The following props come directly from the DatePicker component in PrimeVue.
+     * The following props come directly from the InputText component in PrimeVue.
      */
     disabled: Boolean,
     fluid: { type: [Boolean, null], default: null },
