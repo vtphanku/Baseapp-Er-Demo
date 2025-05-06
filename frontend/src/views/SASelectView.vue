@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 2.0.0_343_5d47c64_2025-05-06_18:02:15
+// Provides the SASelect (Dropdown) View. // @version 2.0.0_344_3c09220_2025-05-06_18:03:47
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -162,7 +162,7 @@ export default {
         .then(() => {
           // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
+        .catch(() => {
           // console.error('Error copying code: ', err)
         })
     }
