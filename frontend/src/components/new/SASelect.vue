@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_318_6d67e74_2025-04-30_10:27:49
+// Provides a input field for alpha numerical. // * @version 2.0.0_343_5d47c64_2025-05-06_18:02:15
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -181,7 +181,7 @@ export default {
       @blur="this.$emit('update:model-value', $event.target.value)"
       @update:model-value="this.$emit('update:model-value', $event)"
       @focus="this.resetError()" />
-    <label :for="theFieldID">{{ theLabel }}</label>
+    <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
@@ -199,11 +199,6 @@ export default {
 .floatlabel_white_background.p-floatlabel input.p-filled ~ label,
 .floatlabel_white_background.p-floatlabel input:focus ~ label {
   color: #000;
-}
-
-/*noinspection CssUnusedSymbol*/
-.p-card-content .p-floatlabel {
-  padding-top: 1rem;
 }
 
 /*noinspection CssUnusedSymbol*/

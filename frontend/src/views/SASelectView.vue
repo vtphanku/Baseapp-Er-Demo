@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides the SASelect (Dropdown) View. // @version 2.0.0_343_5d47c64_2025-05-06_18:02:15
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -37,7 +37,9 @@ export default {
       label: 'Please enter your first name',
       inputType: 'text',
       hasError: false,
-      selectedCity: null,
+      selectedCity1: null,
+      selectedCity2: null,
+      selectedCity3: null,
       cities: [
         { name: 'New York', id: 'NY' },
         { name: 'Rome', id: 'RM' },
@@ -78,35 +80,51 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      this.code = ''
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
-        this.code = `<Card>`
-        this.code += `\n <template #content>`
-        this.code += `<SASelect `
+        codeString = `<Card>`
+        codeString += `\n\t <template #content>`
+        codeString += `\n\t\t<SASelect `
       } else {
         // start with the input text component
-        this.code = `<SASelect `
+        codeString = `<SASelect `
       }
-      this.code += `\n fieldID="${this.fieldId}"`
-      this.code += `\n label="${this.label}"`
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :hasError="${this.hasError}"`
-      this.code += `\n />`
+      let numTabsToUse = withCard ? 3 : 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="enterOptionsHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="id"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterTheQuestionLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       if (withCard) {
-        this.code += `\n </template>`
-        this.code += `\n </Card>`
+        codeString += `\n\t\t />`
+        codeString += `\n\t </template>`
+        codeString += `\n </Card>`
+      } else {
+        codeString += `\n />`
       }
+      this.code = codeString
     },
     /**
      * Handles the click event for the primary button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
+     * @param {Event} event - The click event.
+     * @param {number} id - The ID used to distinguish the 3 buttons as 1, 2, 3.
      * @returns {void}
      */
-    handleClick(isOnWhiteBackground = false) {
+    handleClick(isOnWhiteBackground = false, event, id) {
+      if(id === 1) {
+        this.selectedCity1 = event
+      } else if(id === 2) {
+        this.selectedCity2 = event
+      } else if(id === 3) {
+        this.selectedCity3 = event
+      }
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
     },
     /**
      * Handles the click event for the copy button.
@@ -136,18 +154,16 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
-        inputtext.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that dropdown.`)
         return
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
         .catch((err) => {
-          console.error('Error copying code: ', err)
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -169,14 +185,15 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SASelect
+              :model-value="selectedCity1"
               :label="this.label"
-              :fieldId="this.fieldId"
+              :fieldId="this.fieldId + '1'"
               :hasError="hasError"
               :hasWhiteBackground="true"
               :options="cities"
               option-label="name"
               option-value="id"
-              @update:modelValue="() => handleClick(true)"
+              @update:modelValue="() => handleClick(true, $event, 1)"
             />
           </div>
         </div>
@@ -184,7 +201,7 @@ export default {
           class="copy-icon"
           id="copy-to-clipboard-white-button"
           title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
+          @click="() => handleCopyToClipboard(true, $event, 2)"
         >
           <i class="pi pi-clipboard"></i>
         </button>
@@ -195,14 +212,15 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SASelect
+              :model-value="selectedCity2"
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
+              :fieldId="this.fieldId + '2'"
               :type="this.inputType"
               :hasError="hasError"
               :options="cities"
               option-label="name"
               option-value="id"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="() => handleClick(false, $event, 2)"
             />
           </div>
         </div>
@@ -226,15 +244,16 @@ export default {
         <Card>
           <template #content>
             <SASelect
+              :model-value="selectedCity3"
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
+              :fieldId="this.fieldId + '3'"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"
               :options="cities"
               option-label="name"
               option-value="id"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="() => handleClick(false, $event, 3)"
             />
           </template>
         </Card>
