@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_349_f93cf8a_2025-05-07_17:32:54
+// Provides a input field for alpha numerical. // * @version 2.0.0_350_58b0105_2025-05-07_17:33:53
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import SelectButton from 'primevue/selectbutton'
@@ -182,10 +182,12 @@ export default {
   width: 100%;
 }
 
+/*noinspection CssUnusedSymbol*/
 .label_white_background {
   color: #000;
 }
 
+/*noinspection CssUnusedSymbol*/
 .label_dark_background {
   color: #fff;
 }
