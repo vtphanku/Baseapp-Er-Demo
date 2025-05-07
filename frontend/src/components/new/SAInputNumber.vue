@@ -1,4 +1,4 @@
-// Provides a InputNumber field for numbers. // * @version 2.0.0_340_f213a1d_2025-05-02_13:38:25
+// Provides a InputNumber field for numbers. // * @version 2.0.0_347_40e6afa_2025-05-06_20:19:42
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -234,11 +234,23 @@ export default {
 .floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input) ~ label {
   color: #fff;
 }
+.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-focus:has(input) ~ label {
+  background-color: var(--card-bg);
+}
+.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-filled:has(input:focus) ~ label {
+  background-color: #fff;
+}
+
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input:not(.p-filled):not(.p-invalid):not(.p-disabled)) input {
+  color: red!important;
+}
 
 /*noinspection CssUnusedSymbol*/
 .floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input.p-filled) ~ label,
 .floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input:focus) ~ label {
   color: #000;
+  background-color: #fff;
 }
 
 /*noinspection CssUnusedSymbol*/
@@ -246,6 +258,7 @@ export default {
 .floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input.p-filled) ~ label,
 .floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input:focus) ~ label {
   color: #fff !important;
+  background-color: var(--card-bg);
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within span {

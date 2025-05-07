@@ -1,4 +1,4 @@
-// Provides the SAInputNumber View. // @version 2.0.0_341_78dca21_2025-05-02_13:40:37
+// Provides the SAInputNumber View. // @version 2.0.0_347_40e6afa_2025-05-06_20:19:42
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -156,10 +156,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -178,7 +178,7 @@ export default {
         .then(() => {
           // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
+        .catch(() => {
           // console.error('Error copying code: ', err)
         })
     }
