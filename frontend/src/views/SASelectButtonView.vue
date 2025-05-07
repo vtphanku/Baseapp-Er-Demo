@@ -1,4 +1,4 @@
-// Provides the SASelectButton View. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides the SASelectButton View. // @version 2.0.0_349_f93cf8a_2025-05-07_17:32:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -78,29 +78,39 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      this.code = ''
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
-        // start with the card component
-        this.code = `<Card>`
-        this.code += `\n <template #content>`
-        this.code += `<SASelectButton `
+        // start with the Card component
+        codeString = `<Card>`
+        codeString += `\n\t <template #content>`
+        codeString += `\n\t\t<SASelectButton `
       } else {
-        // start with the input text component
-        this.code = `<SASelectButton `
+        // start with the SelectButton component
+        codeString = `<SASelectButton `
       }
-      this.code += `\n fieldID="${this.fieldId}"`
-      this.code += `\n label="${this.label}"`
-      this.code += `\n :options="cities"`
-      this.code += `\n option-label="name"`
-      this.code += `\n option-value="id"`
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :hasError="${this.hasError}"`
-      this.code += `\n />`
+      let numTabsToUse = withCard ? 3 : 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="cities"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}option-label="name"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}option-value="id"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:is-error="this.v$.enterModelValueHere.$reset()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       if (withCard) {
-        this.code += `\n </template>`
-        this.code += `\n </Card>`
+        codeString += `\n\t\t />`
+        codeString += `\n\t </template>`
+        codeString += `\n </Card>`
+      } else {
+        codeString += `\n />`
       }
+      this.code = codeString
     },
     /**
      * Handles the click event for the primary button.

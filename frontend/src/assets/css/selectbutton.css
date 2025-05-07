@@ -61,6 +61,13 @@
     /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
     border: none;
 }
+.p-selectbutton .p-togglebutton:not(:last-child) {
+    /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
+    border-right: 1px solid var(--primary);
+}
+.max_width.p-selectbutton .p-togglebutton {
+    width: 100%;
+}
 .p-selectbutton .p-togglebutton:focus-within {
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 4px;
