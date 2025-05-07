@@ -1,4 +1,4 @@
-// Provides a InputNumber field for numbers. // * @version 2.0.0_347_40e6afa_2025-05-06_20:19:42
+// Provides a InputNumber field for numbers. // * @version 2.0.0_351_05dfb08_2025-05-07_17:43:43
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -233,10 +233,12 @@ export default {
 
 .floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input) ~ label {
   color: #fff;
+  background-color: var(--card-bg);
 }
 .floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-focus:has(input) ~ label {
   background-color: var(--card-bg);
 }
+.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-filled:has(input) ~ label,
 .floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-filled:has(input:focus) ~ label {
   background-color: #fff;
 }
