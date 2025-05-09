@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
+// Provides the SACheckbox View. // @version 2.0.0_352_d5e4690_2025-05-09_15:03:57
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -97,7 +97,7 @@ export default {
       codeString += `\n${'\t'.repeat(numTabsToUse)}:binary="true"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}fieldID="someFieldIDHere"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}name="provideNameHere"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}:label-position="${this.selectedLabelPosition}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}label-position="${this.selectedLabelPosition}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValue = $event"`
       if(withCard) {
         codeString += `\n\t\t />`
