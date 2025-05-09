@@ -31,6 +31,15 @@
     border-radius: 0;
     color: #000;
 }
+.p-datatable-table-container .p-paginator .p-paginator-page,
+.p-datatable-table-container .p-paginator .p-paginator-current,
+.p-datatable-table-container .p-paginator .p-paginator-first,
+.p-datatable-table-container .p-paginator .p-paginator-last,
+.p-datatable-table-container .p-paginator .p-paginator-next,
+.p-datatable-table-container .p-paginator .p-paginator-prev {
+    border-color: #fff;
+    color: #8dd0ff;
+}
 
 .dark .p-paginator .p-paginator-page,
 .dark .p-paginator .p-paginator-current,

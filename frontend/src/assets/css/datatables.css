@@ -1,86 +1,86 @@
 @import './brand-colors.css';
 /**
- * Partial CSS for Datatables style.
- * @version 1.7.2_274_ccaa852_2025-04-07_14:46:44
- * @since 3.0.0_250_3339292_2019-05-07_13:19:15
- * @copyright Virginia Tech
- */
+/* Partial CSS for Datatables style.*/
+/* @version 2.0.0_353_6f376f2_2025-05-09_15:05:03
+/* @since 3.0.0_250_3339292_2019-05-07_13:19:15*/
+/* @copyright Virginia Tech*/
+/*
 
-/***********************/
-/* Datable wrapper div */
-/***********************/
+/*!***********************!*/
+/*!* Datable wrapper div *!*/
+/*!***********************!*/
 
-/* table.dataTables_wrapper class handles the looks for the filter/search */
-table.dataTables_wrapper .dataTables_filter {
+/* table.p-datatable-wrapper class handles the looks for the filter/search */
+table.p-datatable-wrapper .dataTables_filter {
     /* Floats the search box right. */
     float: right !important;
 }
 
-table.dataTables_wrapper .dataTables_filter label {
+table.p-datatable-wrapper .dataTables_filter label {
     display: flex;
 }
 
 /* Adds spacing between search label and input field. */
-table.dataTables_wrapper .dataTables_filter input {
+table.p-datatable-wrapper .dataTables_filter input {
     margin-left: 5px;
 }
 
-/* table.dataTables_wrapper .dataTables_paginate .pagination class 
-Other styles for .pagination inside .dataTables_paginate inside table.dataTables_wrapper
+/* table.p-datatable-wrapper .dataTables_paginate .pagination class
+Other styles for .pagination inside .dataTables_paginate inside table.p-datatable-wrapper
 */
 
-table.dataTables_wrapper .dataTables_paginate .pagination .page-item.active .page-link {
+table.p-datatable-wrapper .dataTables_paginate .pagination .page-item.active .page-link {
     background-color: var(--secondary);
 }
 
-table.dataTables_wrapper .dataTables_paginate .pagination .page-item .page-link {
+table.p-datatable-wrapper .dataTables_paginate .pagination .page-item .page-link {
     border: 1px solid var(--vt-white);
 }
 
-table.dataTables_wrapper .bottom_pagination .dataTables_paginate {
+table.p-datatable-wrapper .bottom_pagination .dataTables_paginate {
     margin-top: 20px;
     margin-bottom: 20px;
 }
 
-table.dataTables_wrapper .top_pagination .dataTables_paginate {
+table.p-datatable-wrapper .top_pagination .dataTables_paginate {
     margin-bottom: 20px;
 }
 
 @media (max-width: 991.98px) {
-    table.dataTables_wrapper .dataTables_filter {
+    table.p-datatable-wrapper .dataTables_filter {
         float: none !important;
         width: 100%;
     }
 }
 
 @media screen and (min-width: 992px) {
-    table.dataTables_wrapper .dataTables_filter {
+    table.p-datatable-wrapper .dataTables_filter {
         width: 100%;
     }
 }
 
 @media screen and (min-width: 1200px) {
-    table.dataTables_wrapper .dataTables_filter {
+    table.p-datatable-wrapper .dataTables_filter {
         width: 60%;
     }
 }
 
 @media screen and (min-width: 1700px) {
-    table.dataTables_wrapper .dataTables_filter {
+    table.p-datatable-wrapper .dataTables_filter {
         width: 50%;
     }
 }
 
 @media screen and (max-width: 575.98px) {
-    table.dataTables_wrapper .dataTables_filter label {
+    table.p-datatable-wrapper .dataTables_filter label {
         display: block;
     }
 
-    table.dataTables_wrapper .dataTables_filter input {
+    table.p-datatable-wrapper .dataTables_filter input {
         width: 100%;
     }
 
-    table.dataTables_wrapper .dataTables_paginate .pagination li.paginate_button:not(.previous):not(.next) {
+    table.p-datatable-wrapper .dataTables_paginate .pagination li.paginate_button:not(.previous):not(.next) {
         display: none;
     }
 }
@@ -97,28 +97,28 @@ table.dataTables_wrapper .top_pagination .dataTables_paginate {
 /* Datatable table     */
 /***********************/
 table.dataTable {
-    border-top: 1px solid var(--p-impactOrange-950);
+    border-top: 1px solid var(--vt-impactOrange-9s);
 }
 
-table.dataTable thead th {
+table.p-datatable thead th {
     cursor: pointer;
 }
 
-table.dataTable thead th, table.dataTable tfoot th {
+table.p-datatable thead th, table.p-datatable tfoot th {
     font-weight: bold;
     position: relative;
 }
 
-table.dataTable thead th, table.dataTable thead td {
+table.p-datatable thead th, table.p-datatable thead td {
     padding: 10px 18px 10px 10px;
     border-bottom: 1px solid #000;
 }
 
-table.dataTable thead .sorting::before,
-table.dataTable thead .sorting_asc::before,
-table.dataTable thead .sorting_desc::before,
-table.dataTable thead .sorting_asc_disabled::before,
-table.dataTable thead .sorting_desc_disabled::before {
+table.p-datatable thead .sorting::before,
+table.p-datatable thead .sorting_asc::before,
+table.p-datatable thead .sorting_desc::before,
+table.p-datatable thead .sorting_asc_disabled::before,
+table.p-datatable thead .sorting_desc_disabled::before {
     position: absolute;
     display: block;
     top: 0.6em;
@@ -128,11 +128,11 @@ table.dataTable thead .sorting_desc_disabled::before {
     content: '\f161';
 }
 
-table.dataTable thead .sorting::after,
-table.dataTable thead .sorting_asc::after,
-table.dataTable thead .sorting_desc::after,
-table.dataTable thead .sorting_asc_disabled::after,
-table.dataTable thead .sorting_desc_disabled::after {
+table.p-datatable thead .sorting::after,
+table.p-datatable thead .sorting_asc::after,
+table.p-datatable thead .sorting_desc::after,
+table.p-datatable thead .sorting_asc_disabled::after,
+table.p-datatable thead .sorting_desc_disabled::after {
     position: absolute;
     display: block;
     top: 0.6em;
@@ -142,35 +142,35 @@ table.dataTable thead .sorting_desc_disabled::after {
     content: '\f160';
 }
 
-table.dataTable thead .sorting_asc::before {
+table.p-datatable thead .sorting_asc::before {
     opacity: 0.5;
 }
 
-table.dataTable thead .sorting_asc::after {
+table.p-datatable thead .sorting_asc::after {
     display: none;
 }
 
-table.dataTable thead .sorting_asc::after,
-table.dataTable thead .sorting_asc_disabled::after,
-table.dataTable thead .sorting_desc::before,
-table.dataTable thead .sorting_desc_disabled::before {
+table.p-datatable thead .sorting_asc::after,
+table.p-datatable thead .sorting_asc_disabled::after,
+table.p-datatable thead .sorting_desc::before,
+table.p-datatable thead .sorting_desc_disabled::before {
     display: none;
 }
 
-table.dataTable tbody th, table.dataTable tbody td {
+table.p-datatable tbody th, table.p-datatable tbody td {
     padding: 5px 5px 5px 10px;
 }
 
-table.dataTable tbody td a.btn {
+table.p-datatable tbody td a.btn {
     color: var(--vt-white);
 }
 
-table.dataTable .button-column {
+table.p-datatable .button-column {
     text-align: center;
 }
 
-table.dataTable.stripe tbody tr.odd,
-table.dataTable.display tbody tr.odd {
+table.p-datatable.stripe tbody tr.odd,
+table.p-datatable.display tbody tr.odd {
     background-color: rgba(109, 106, 117, 0.9);
     color: var(--vt-white);
     /* //text-shadow: rgb(0, 0, 0) 1px 0px 0px,
@@ -182,129 +182,129 @@ table.dataTable.display tbody tr.odd {
       //  rgb(0, 0, 0) 0.96017px -0.279415px 0px; */
 }
 
-table.dataTable.stripe tbody tr.odd.selected,
-table.dataTable.display tbody tr.odd.selected {
+table.p-datatable.stripe tbody tr.odd.selected,
+table.p-datatable.display tbody tr.odd.selected {
     background-color: #acbad4;
 }
 
-table.dataTable.hover tbody tr:hover,
-table.dataTable.display tbody tr:hover {
+table.p-datatable.hover tbody tr:hover,
+table.p-datatable.display tbody tr:hover {
     color: #000;
     font-weight: 400;
     background-color: rgba(139, 31, 65, 0.3);
 }
 
-table.dataTable.hover tbody tr:hover.selected,
-table.dataTable.display tbody tr:hover.selected {
+table.p-datatable.hover tbody tr:hover.selected,
+table.p-datatable.display tbody tr:hover.selected {
     background-color: #aab7d1;
 }
 
-table.dataTable.order-column tbody tr > .sorting_1,
-table.dataTable.order-column tbody tr > .sorting_2,
-table.dataTable.order-column tbody tr > .sorting_3,
-table.dataTable.display tbody tr > .sorting_1,
-table.dataTable.display tbody tr > .sorting_2,
-table.dataTable.display tbody tr > .sorting_3 {
+table.p-datatable.order-column tbody tr > .sorting_1,
+table.p-datatable.order-column tbody tr > .sorting_2,
+table.p-datatable.order-column tbody tr > .sorting_3,
+table.p-datatable.display tbody tr > .sorting_1,
+table.p-datatable.display tbody tr > .sorting_2,
+table.p-datatable.display tbody tr > .sorting_3 {
     background-color: rgba(139, 31, 65, 0.1);
 }
 
-table.dataTable.order-column tbody tr.selected > .sorting_1,
-table.dataTable.order-column tbody tr.selected > .sorting_2,
-table.dataTable.order-column tbody tr.selected > .sorting_3,
-table.dataTable.display tbody tr.selected > .sorting_1,
-table.dataTable.display tbody tr.selected > .sorting_2,
-table.dataTable.display tbody tr.selected > .sorting_3 {
+table.p-datatable.order-column tbody tr.selected > .sorting_1,
+table.p-datatable.order-column tbody tr.selected > .sorting_2,
+table.p-datatable.order-column tbody tr.selected > .sorting_3,
+table.p-datatable.display tbody tr.selected > .sorting_1,
+table.p-datatable.display tbody tr.selected > .sorting_2,
+table.p-datatable.display tbody tr.selected > .sorting_3 {
     background-color: #acbad5;
 }
 
-table.dataTable.display tbody tr.odd > .sorting_1,
-table.dataTable.order-column.stripe tbody tr.odd > .sorting_1,
-table.dataTable.display tbody tr.odd > .sorting_2,
-table.dataTable.order-column.stripe tbody tr.odd > .sorting_2,
-table.dataTable.display tbody tr.odd > .sorting_3,
-table.dataTable.order-column.stripe tbody tr.odd > .sorting_3 {
+table.p-datatable.display tbody tr.odd > .sorting_1,
+table.p-datatable.order-column.stripe tbody tr.odd > .sorting_1,
+table.p-datatable.display tbody tr.odd > .sorting_2,
+table.p-datatable.order-column.stripe tbody tr.odd > .sorting_2,
+table.p-datatable.display tbody tr.odd > .sorting_3,
+table.p-datatable.order-column.stripe tbody tr.odd > .sorting_3 {
     background-color: rgba(109, 106, 117, 0.1);
 }
 
-table.dataTable.display tbody tr.odd.selected > .sorting_1,
-table.dataTable.order-column.stripe tbody tr.odd.selected > .sorting_1 {
+table.p-datatable.display tbody tr.odd.selected > .sorting_1,
+table.p-datatable.order-column.stripe tbody tr.odd.selected > .sorting_1 {
     background-color: #a6b4cd;
 }
 
-table.dataTable.display tbody tr.odd.selected > .sorting_2,
-table.dataTable.order-column.stripe tbody tr.odd.selected > .sorting_2 {
+table.p-datatable.display tbody tr.odd.selected > .sorting_2,
+table.p-datatable.order-column.stripe tbody tr.odd.selected > .sorting_2 {
     background-color: #a8b5cf;
 }
 
-table.dataTable.display tbody tr.odd.selected > .sorting_3,
-table.dataTable.order-column.stripe tbody tr.odd.selected > .sorting_3 {
+table.p-datatable.display tbody tr.odd.selected > .sorting_3,
+table.p-datatable.order-column.stripe tbody tr.odd.selected > .sorting_3 {
     background-color: #a9b7d1;
 }
 
-table.dataTable.display tbody tr.even > .sorting_1,
-table.dataTable.order-column.stripe tbody tr.even > .sorting_1 {
+table.p-datatable.display tbody tr.even > .sorting_1,
+table.p-datatable.order-column.stripe tbody tr.even > .sorting_1 {
     background-color: rgba(139, 31, 65, 0.1);
 }
 
-table.dataTable.display tbody tr.even > .sorting_2,
-table.dataTable.order-column.stripe tbody tr.even > .sorting_2 {
+table.p-datatable.display tbody tr.even > .sorting_2,
+table.p-datatable.order-column.stripe tbody tr.even > .sorting_2 {
     background-color: rgba(139, 31, 65, 0.1);
 }
 
-table.dataTable.display tbody tr.even > .sorting_3,
-table.dataTable.order-column.stripe tbody tr.even > .sorting_3 {
+table.p-datatable.display tbody tr.even > .sorting_3,
+table.p-datatable.order-column.stripe tbody tr.even > .sorting_3 {
     background-color: rgba(139, 31, 65, 0.1);
 }
 
-table.dataTable.display tbody tr.even.selected > .sorting_1,
-table.dataTable.order-column.stripe tbody tr.even.selected > .sorting_1 {
+table.p-datatable.display tbody tr.even.selected > .sorting_1,
+table.p-datatable.order-column.stripe tbody tr.even.selected > .sorting_1 {
     background-color: #acbad5;
 }
 
-table.dataTable.display tbody tr.even.selected > .sorting_2,
-table.dataTable.order-column.stripe tbody tr.even.selected > .sorting_2 {
+table.p-datatable.display tbody tr.even.selected > .sorting_2,
+table.p-datatable.order-column.stripe tbody tr.even.selected > .sorting_2 {
     background-color: #aebcd6;
 }
 
-table.dataTable.display tbody tr.even.selected > .sorting_3,
-table.dataTable.order-column.stripe tbody tr.even.selected > .sorting_3 {
+table.p-datatable.display tbody tr.even.selected > .sorting_3,
+table.p-datatable.order-column.stripe tbody tr.even.selected > .sorting_3 {
     background-color: #afbdd8;
 }
 
 /* When datatable responsive module collapses due to small width. */
 /* Adding padding to the TD to make space for the unfold icon. */
-table.dataTable.collapsed tbody tr[role='row'] td:first-child:before {
+table.p-datatable.collapsed tbody tr[role='row'] td:first-child:before {
     top: 15px;
     width: 25px;
     height: 25px;
     line-height: 26px;
 }
 
-table.dataTable > tbody > tr.child > td.child > ul.dtr-details {
+table.p-datatable > tbody > tr.child > td.child > ul.dtr-details {
     width: 100%;
     border: 1px solid black;
 }
 
-table.dataTable > tbody > tr.child > td.child > ul.dtr-details li {
+table.p-datatable > tbody > tr.child > td.child > ul.dtr-details li {
     border-bottom: 1px solid black;
 }
 
 /* Datatable details control */
-table.dataTable > tbody > tr.child > td.child > ul.dtr-details {
+table.p-datatable > tbody > tr.child > td.child > ul.dtr-details {
     width: 100%;
     border: 1px solid black;
 }
 
-table.dataTable > tbody > tr.child > td.child > ul.dtr-details li {
+table.p-datatable > tbody > tr.child > td.child > ul.dtr-details li {
     border-bottom: 1px solid black;
 }
 
-table.dataTable td.details-control-always {
+table.p-datatable td.details-control-always {
     position: relative;
     width: 35px;
 }
 
-table.dataTable td.details-control-always:before {
+table.p-datatable td.details-control-always:before {
     top: 15px;
     width: 25px;
     height: 25px;
@@ -324,7 +324,7 @@ table.dataTable td.details-control-always:before {
     background-color: #0275d8;
 }
 
-table.dataTable td.details-control-always.syncing:before {
+table.p-datatable td.details-control-always.syncing:before {
     content: '\f110';
     font-family: 'Font Awesome 5 Pro', serif;
     animation: a 2s infinite linear;
@@ -417,4 +417,94 @@ table.dataTable td.details-control-always.syncing:before {
 .p-datatable .p-datatable-tbody > tr > td .p-datatable-row-editor-save:disabled,
 .p-datatable .p-datatable-tbody > tr > td .p-row-toggler:disabled {
     color: hsla(0, 0%, 100%, .3);
+}
+
+/* Show header-cell background color when it has focus */
+.p-datatable-header-cell:focus-within {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+    border: 1px solid var(--secondary);
+}
+
+/* Change focus when tabbing over row */
+.p-datatable-tbody > tr:focus-visible, .p-datatable-tbody > tr.p-datatable-contextmenu-row-selected {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+    border: 1px solid var(--secondary);
+}
+
+/* Change focus when tabbing over JumpToPageInput in Paginator in DataTable */
+.p-datatable .p-paginator-content {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+@media (min-width: 576px) {
+    .p-datatable .p-paginator-content {
+        flex-wrap: nowrap;
+    }
+}
+
+.p-datatable .p-paginator-content .p-paginator-rpp-dropdown {
+    margin-left: 1em;
+    max-width: 150px!important;
+    min-width: 100px!important;
+}
+.p-paginator-rpp-dropdown:not(.p-disabled):not(.p-highlight):focus-within {
+    outline: 2px dashed var(--vt-white)!important;
+    outline-offset: 4px!important;
+}
+
+/* Change focus when tabbing over JumpToPageInput in Paginator in DataTable */
+.p-datatable .p-paginator-content .p-inputnumber {
+    justify-content: center;
+    margin-left: 1em;
+}
+/* Change focus when tabbing over JumpToPageInput in Paginator in DataTable */
+.p-datatable .p-paginator-content .p-inputtext:not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 3px;
+}
+/* Change color of icon within svg */
+.p-datatable-column-header-content span svg path {
+    fill: var(--vt-white);
+}
+.p-datatable-column-sorted .p-datatable-column-header-content span svg path {
+    fill: #8dd0ff;
+}
+
+/* The styles below are for Paginator in DataTable */
+
+button.p-paginator-next:not(.p-disabled):not(.p-highlight),
+button.p-paginator-prev:not(.p-disabled):not(.p-highlight),
+button.p-paginator-first:not(.p-disabled):not(.p-highlight) ,
+button.p-paginator-last:not(.p-disabled):not(.p-highlight),
+button.p-paginator-page:not(.p-disabled):not(.p-highlight) {
+    background-color: transparent;
+    color: #8dd0ff;
+    border-color: var(--vt-white);
+}
+button.p-paginator-page-selected:not(.p-disabled):not(.p-highlight) {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+}
+button.p-paginator-page-selected:not(.p-disabled):not(.p-highlight):hover {
+    background-color: #ffffffde;
+    color: var(--secondary);
+}
+button.p-paginator-next:not(.p-disabled):not(.p-highlight):hover,
+button.p-paginator-prev:not(.p-disabled):not(.p-highlight):hover,
+button.p-paginator-first:not(.p-disabled):not(.p-highlight):hover,
+button.p-paginator-last:not(.p-disabled):not(.p-highlight):hover,
+button.p-paginator-page:not(.p-disabled):not(.p-highlight):hover {
+    background-color: var(--vt-white);
+    color: var(--secondary);
+    border-color: var(--secondary);
+}
+button.p-paginator-next:not(.p-disabled):not(.p-highlight):focus-within,
+button.p-paginator-prev:not(.p-disabled):not(.p-highlight):focus-within,
+button.p-paginator-first:not(.p-disabled):not(.p-highlight):focus-within,
+button.p-paginator-last:not(.p-disabled):not(.p-highlight):focus-within,
+button.p-paginator-page:not(.p-disabled):not(.p-highlight):focus-within {
+    outline: 2px dashed var(--vt-white)!important;
+    outline-offset: 4px!important;
 }

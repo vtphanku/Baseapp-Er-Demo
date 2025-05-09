@@ -1,12 +1,12 @@
-// Provides the SADataTable View. // @version 2.0.0_342_a9f5254_2025-05-02_14:38:19
+// Provides the SADataTable View. // @version 2.0.0_353_6f376f2_2025-05-09_15:05:03
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import SADataTable from '@/components/new/SADataTable.vue'
+import SADataTableExample from '@/components/new/SADataTableExample.vue'
 import PVTextarea from 'primevue/textarea'
 import FloatLabel from 'primevue/floatlabel'
-import Card from 'primevue/card'
+import SACheckbox from '@/components/new/SACheckbox.vue'
 
 export default {
   // Name of the component.
@@ -30,6 +30,25 @@ export default {
       pageTitle: 'SA DateTable View',
       code: '',
       selectedOnWhiteBackground: false,
+      showJumpToPageInput: false,
+      paginatorTemplate: {
+        '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
+        '768px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        '992px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        default:
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
+      },
+      paginatorTemplateWithJumpToPageInput: {
+        '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown JumpToPageInput',
+        '768px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        '992px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        default:
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
+      }
     }
   },
 
@@ -45,41 +64,104 @@ export default {
   /* Components */
   components: {
     Fluid,
-    SADataTable,
+    SADataTableExample,
     PVTextarea,
     FloatLabel,
-    Card
+    SACheckbox
   },
 
   /* Methods */
   methods: {
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard=false) {
+    buildCode() {
       let codeString = ''
+      codeString += `\ndata() {`
+      codeString += `\n  return {`
+      if(!this.showJumpToPageInput) {
+        codeString += `\npaginatorTemplate: {
+          '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
+          '768px':
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+          '992px':
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+          default:
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
+        }`
+      } else {
+        codeString += `\npaginatorTemplate: {
+          '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown JumpToPageInput',
+          '768px':
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+          '992px':
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+          default:
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
+        }`
+      }
+      codeString += `\n  }`
       // noinspection VueMissingComponentImportInspection
-      if(withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t <SADataTable `
-      } else {
-        // start with the DatePicker component
-        codeString = `<SADataTable `
-      }
-      let numTabsToUse = withCard ? 3 : 1;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      if(withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n<DataTable
+      :value="users"
+      v-model:filters="filters"
+      v-model:selection="selectedUser"
+      :paginator="true"
+      :rowsPerPageOptions="[5, 10, 20]"`
+
+      codeString += `\n\t:paginatorTemplate="paginatorTemplate"`
+      codeString += `
+      data-key="id"
+      selection-mode="single"
+      :rows="10"
+      :row-hover="true"
+      :pt="pcPaginatorOptions"
+    >
+      <template #header>
+        <div class="row d-flex justify-content-between align-items-center">
+          <div class="col-12 col-md-6 d-flex justify-content-start">
+            <SAButton
+              :modelValue="showDialog"
+              :loading="loading"
+              label="Open Dialog"
+              fieldID="open_dialog_button"
+              buttonType="button"
+              severity="secondary"
+              icon="pi pi-plus"
+              icon-pos="left"
+              @click="openTheDialog"
+              custom-style="max-width: 200px"
+            />
+          </div>
+          <div class="col-12 col-md-6 mt-4 mt-md-0">
+            <SAIconField
+              v-model="filters['global'].value"
+              placeholder="Keyword Search"
+              label="Keyword Search"
+              fieldId="datatable_search_field_1"
+              :hasWhiteBackground="false"
+              :maxWidth="true"
+            />
+          </div>
+        </div>
+      </template>
+      <template #empty> No users found.</template>
+      <Column field="id" header="ID" :sortable="true"></Column>
+      <Column field="name" header="Name" :sortable="true"></Column>
+      <Column field="email" header="Email" :sortable="true"></Column>
+      <Column field="status" header="Status" :sortable="true"></Column>
+    </DataTable>`
+
       this.code = codeString
+    },
+    /**
+     * Sets the min date for the date picker.
+     */
+    setMinDate() {
+      // set the min date to today
+      const today = new Date()
+      this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
     },
     /**
      * Handles the click event for the DatePicker component.
@@ -145,13 +227,33 @@ export default {
         <h2>DateTable component</h2>
       </div>
     </div>
+    <div class="row">
+      <div class="col-12">
+        <p>Due to the variety of options available for a DataTable, a standardized component is not
+        available, however a good working example is provided below.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <SACheckbox
+          :modelValue="showJumpToPageInput"
+          :hasError="false"
+          label="Show Jump To Page Input"
+          :hasWhiteBackground="true"
+          errorMessage=""
+          :binary="true"
+          fieldID="showJumpToPageInput"
+          name="showJumpToPageInput"
+          label-position="left"
+          @update:modelValue="showJumpToPageInput = $event"
+        />
+      </div>
+    </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SADataTable
-              :hasWhiteBackground="true"
-            />
+            <SADataTableExample :showJumpToPageInput="showJumpToPageInput" />
           </div>
         </div>
         <button
@@ -159,49 +261,6 @@ export default {
           id="copy-to-clipboard-white-button"
           title="Copy on white background"
           @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12">
-            <SADataTable
-              :hasWhiteBackground="false"
-            />
-          </div>
-        </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
-          <template #content>
-            <SADataTable
-              :hasWhiteBackground="false"
-            />
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
         >
           <i class="pi pi-clipboard"></i>
         </button>

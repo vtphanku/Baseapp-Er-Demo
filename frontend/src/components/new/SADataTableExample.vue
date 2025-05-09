@@ -1,7 +1,6 @@
-// Provides the DataTable component. // @version 2.0.0_298_9f321d9_2025-04-21_15:20:57
+// Provides the DataTable Example component. // @version 2.0.0_353_6f376f2_2025-05-09_15:05:03
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager.js'
 import Toast from 'primevue/toast'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
@@ -10,11 +9,12 @@ import Fluid from 'primevue/fluid'
 import PVDialog from 'primevue/dialog'
 import Card from 'primevue/card'
 import useVuelidate from '@vuelidate/core'
-import {requiredWithFieldName} from "@/composables/ValidationHelpers.js";
-import {toastError, toastSuccess, toastUserError} from "@/composables/ToastHandlers.js";
-import {alpha} from "@vuelidate/validators";
+import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
+import { toastError, toastSuccess, toastUserError } from '@/composables/ToastHandlers.js'
+import { alpha } from '@vuelidate/validators'
 import SAIconField from '@/components/new/SAIconField.vue'
 import SAInputText from '@/components/new/SAInputText.vue'
+import SAButton from '@/components/new/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -28,7 +28,11 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    if(this.showJumpToPageInput) {
+      this.theShowJumpToPageInput = true
+    } else {
+      this.theShowJumpToPageInput = false
+    }
   },
 
   /** Mounted **/
@@ -66,12 +70,56 @@ export default {
       },
       selectedUser: null,
       username: '',
-      usernameErrorMessages: []
+      usernameErrorMessages: [],
+      pcPaginatorOptions: {
+        pcPaginator: {
+          root: {
+            style:
+              'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+          },
+          firstIcon: {
+            style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+          },
+          lastIcon: {
+            style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+          }
+        },
+        pageButton: {
+          root: {
+            style:
+              'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+          }
+        }
+      },
+      paginatorTemplate: {
+        '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
+        '768px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        '992px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        default:
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
+      },
+      paginatorTemplateWithJumpToPageInput: {
+        '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown JumpToPageInput',
+        '768px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        '992px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        default:
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
+      },
+      theShowJumpToPageInput: false
     }
   },
 
   /* Props */
-  props: {},
+  props: {
+    showJumpToPageInput: {
+      type: Boolean,
+      default: false
+    },
+  },
 
   /* Emits */
   emits: [],
@@ -81,6 +129,7 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
     SAInputText,
     SAIconField,
     Card,
@@ -88,7 +137,7 @@ export default {
     DataTable,
     Column,
     Fluid,
-    PVDialog,
+    PVDialog
   },
   // Configurations for Vuelidate.
   // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
@@ -107,7 +156,7 @@ export default {
       },
       username: {
         requiredWithFieldName: requiredWithFieldName('Username'),
-        alpha: alpha,
+        alpha: alpha
       }
     }
   },
@@ -156,6 +205,12 @@ export default {
       if (this.v$.username.alpha.$invalid) {
         this.usernameErrorMessages.push(this.v$.username.alpha.$message)
       }
+    },
+    /**
+     * Watches the showJumpToPageInput prop and updates the dialog visibility accordingly.
+     */
+    showJumpToPageInput() {
+      this.theShowJumpToPageInput = this.showJumpToPageInput
     }
   }
 }
@@ -168,32 +223,38 @@ export default {
       v-model:filters="filters"
       v-model:selection="selectedUser"
       :paginator="true"
+      :rowsPerPageOptions="[5, 10, 20]"
+      :paginatorTemplate="theShowJumpToPageInput ? { ...paginatorTemplateWithJumpToPageInput } :{ ...paginatorTemplate } "
       data-key="id"
       selection-mode="single"
-
       :rows="10"
       :row-hover="true"
-      :rowsPerPageOptions="[5, 10, 20]"
+      :pt="pcPaginatorOptions"
     >
       <template #header>
         <div class="row d-flex justify-content-between align-items-center">
-          <div class="col">
-            <button
-              :disabled="loading"
-              type="button"
-              class="btn btn-secondary"
+          <div class="col-12 col-md-6 d-flex justify-content-start">
+            <SAButton
+              :modelValue="showDialog"
+              :loading="loading"
+              label="Open Dialog"
+              fieldID="open_dialog_button"
+              buttonType="button"
+              severity="secondary"
+              icon="pi pi-plus"
+              icon-pos="left"
               @click="openTheDialog"
-            >
-              <i class="pi pi-plus mr-2" /> Open Dialog
-            </button>
+              custom-style="max-width: 200px"
+            />
           </div>
-          <div class="col">
+          <div class="col-12 col-md-6 mt-4 mt-md-0">
             <SAIconField
               v-model="filters['global'].value"
               placeholder="Keyword Search"
               label="Keyword Search"
               fieldId="datatable_search_field_1"
               :hasWhiteBackground="false"
+              :maxWidth="true"
             />
           </div>
         </div>
@@ -217,10 +278,9 @@ export default {
       <span>Dialog Title</span>
     </template>
     <p class="m-0">
-      Directly using InputText and other components causes some styles
-      like outline colors to break. So one solution to this
-      is to use a Card component within a Dialog and styles
-      will work as before.
+      Directly using InputText and other components causes some styles like outline colors to break.
+      So one solution to this is to use a Card component within a Dialog and styles will work as
+      before.
     </p>
     <div class="row">
       <div class="col">
