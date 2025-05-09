@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
 /* Partial CSS for Datatables style.*/
-/* @version 2.0.0_353_6f376f2_2025-05-09_15:05:03
+/* @version 2.0.0_354_af236e2_2025-05-09_15:16:02
 /* @since 3.0.0_250_3339292_2019-05-07_13:19:15*/
 /* @copyright Virginia Tech*/
 /*
@@ -470,6 +470,9 @@ table.p-datatable td.details-control-always.syncing:before {
 }
 .p-datatable-column-sorted .p-datatable-column-header-content span svg path {
     fill: #8dd0ff;
+}
+.p-datatable-column-sorted .p-datatable-column-header-content {
+    color: #8dd0ff;
 }
 
 /* The styles below are for Paginator in DataTable */
