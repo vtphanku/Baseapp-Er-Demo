@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_357_9148e7c_2025-05-12_11:40:28
+// Provides a input field for alpha numerical. // * @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -85,7 +85,7 @@ export default {
   },
 
   /* Emits */
-  emits: ['update:is-error', 'update:model-value'],
+  emits: ['update:is-error', 'update:model-value', 'update:validate'],
 
   /* Directives */
   directives: {},
@@ -183,6 +183,7 @@ export default {
       :style="style"
       :unstyled="unstyled"
       :variant="variant"
+      @blur="this.$emit('update:validate', $event.target.value)"
       @focus="this.resetError()"
       @update:valueChange="this.$emit('update:model-value', $event)"
     />

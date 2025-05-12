@@ -1,4 +1,4 @@
-// Provides the SARadioButton View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
+// Provides the SARadioButton View. // @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -91,7 +91,9 @@ export default {
       codeString += `\n${'\t'.repeat(numTabsToUse + 1)}{ label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'enterFieldIDHere' },`
       codeString += `\n${'\t'.repeat(numTabsToUse + 1)}{ label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'enterFieldIDHere' },`
       codeString += `\n${'\t'.repeat(numTabsToUse)}]"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`

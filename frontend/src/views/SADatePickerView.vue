@@ -1,16 +1,15 @@
-// Provides the SADatePicker View. // @version 2.0.0_342_a9f5254_2025-05-02_14:38:19
+// Provides the SADatePicker View. // @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SADatePicker from '@/components/new/SADatePicker.vue'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
 import PVSelect from 'primevue/select'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
+import SACheckbox from '@/components/new/SACheckbox.vue'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
@@ -70,13 +69,12 @@ export default {
 
   /* Components */
   components: {
-    Checkbox,
+    SATextarea,
+    SACheckbox,
     Toast,
     Fluid,
     SADatePicker,
-    PVTextarea,
     PVSelect,
-    FloatLabel,
     Card
   },
 
@@ -89,10 +87,10 @@ export default {
      * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard=false) {
+    buildCode(withCard = false) {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if(withCard) {
+      if (withCard) {
         // start with the card component
         codeString = `<Card>`
         codeString += `\n\t <template #content>`
@@ -104,7 +102,7 @@ export default {
       if (this.selectedDateFormat === '') {
         this.selectedDateFormat = 'mm/dd/yy'
       }
-      let numTabsToUse = withCard ? 3 : 1;
+      let numTabsToUse = withCard ? 3 : 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="someModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}dateFormat="${this.selectedDateFormat}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:minDate="enterDateHere"` // minDate is a Date object
@@ -116,7 +114,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:showIcon="false"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="handleError"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValueHere = $event"`
-      if(withCard) {
+      if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`
         codeString += `\n </Card>`
@@ -297,8 +295,15 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
-          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
         </div>
       </div>
     </div>
@@ -318,10 +323,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
     <div class="row">

@@ -1,4 +1,4 @@
-// Provides the SATextarea View. // @version 2.0.0_358_d8f5da5_2025-05-12_11:43:36
+// Provides the SATextarea View. // @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -85,6 +85,9 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="enterHasErrorHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="enterErrorMessageHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       codeString += `\n />`
       if (withCard) {
         codeString += `\n\t\t />`

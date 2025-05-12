@@ -1,15 +1,14 @@
-// Provides the SASelect (Dropdown) View. // @version 2.0.0_344_3c09220_2025-05-06_18:03:47
+// Provides the SASelect (Dropdown) View. // @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SASelect from '@/components/new/SASelect.vue'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
-import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
+import SACheckbox from '@/components/new/SACheckbox.vue'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
@@ -61,13 +60,12 @@ export default {
 
   /* Components */
   components: {
+    SATextarea,
+    SACheckbox,
     Toast,
     Fluid,
     SASelect,
-    PVTextarea,
-    Checkbox,
     Card,
-    FloatLabel
   },
 
   /* Methods */
@@ -100,6 +98,8 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`
@@ -117,11 +117,11 @@ export default {
      * @returns {void}
      */
     handleClick(isOnWhiteBackground = false, event, id) {
-      if(id === 1) {
+      if (id === 1) {
         this.selectedCity1 = event
-      } else if(id === 2) {
+      } else if (id === 2) {
         this.selectedCity2 = event
-      } else if(id === 3) {
+      } else if (id === 3) {
         this.selectedCity3 = event
       }
       this.selectedOnWhiteBackground = isOnWhiteBackground
@@ -270,8 +270,15 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
-          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
         </div>
       </div>
     </div>
@@ -282,10 +289,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
     <div class="row">
