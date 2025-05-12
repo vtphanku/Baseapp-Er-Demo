@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
+// Provides the SASelect (Dropdown) View. // @version 2.0.0_362_18a56e9_2025-05-12_17:00:03
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -32,9 +32,8 @@ export default {
       pageTitle: 'SA Select (Dropdown) View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'first_name',
-      label: 'Please enter your first name',
-      inputType: 'text',
+      fieldID: 'first_name',
+      label: 'Please select a city',
       hasError: false,
       selectedCity1: null,
       selectedCity2: null,
@@ -187,7 +186,7 @@ export default {
             <SASelect
               :model-value="selectedCity1"
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
+              :fieldID="this.fieldID + '1'"
               :hasError="hasError"
               :hasWhiteBackground="true"
               :options="cities"
@@ -214,8 +213,7 @@ export default {
             <SASelect
               :model-value="selectedCity2"
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
-              :type="this.inputType"
+              :fieldID="this.fieldID + '2'"
               :hasError="hasError"
               :options="cities"
               option-label="name"
@@ -246,8 +244,7 @@ export default {
             <SASelect
               :model-value="selectedCity3"
               :label="this.label"
-              :fieldId="this.fieldId + '3'"
-              :type="this.inputType"
+              :fieldID="this.fieldID + '3'"
               :hasError="hasError"
               :hasWhiteBackground="false"
               :options="cities"

@@ -662,28 +662,28 @@
     /*--p-message-warn-outlined-color:;*//*message.warn.outlined.color,--p-message-warn-outlined-color,Outlined color of warn*/
     /*--p-message-warn-shadow:;*//*message.warn.shadow,--p-message-warn-shadow,Shadow of warn*/
     /*--p-message-warn-simple-color:;*//*message.warn.simple.color,--p-message-warn-simple-color,Simple color of warn*/
-    /*--p-multiselect-background:;*//*multiselect.background,--p-multiselect-background,Background of root*/
-    /*--p-multiselect-border-color:;*//*multiselect.border.color,--p-multiselect-border-color,Border color of root*/
-    /*--p-multiselect-border-radius:;*//*multiselect.border.radius,--p-multiselect-border-radius,Border radius of root*/
-    /*--p-multiselect-chip-border-radius:;*//*multiselect.chip.border.radius,--p-multiselect-chip-border-radius,Border radius of chip*/
+    --p-multiselect-background:var(--p-select-background);/*multiselect.background,--p-multiselect-background,Background of root*/
+    --p-multiselect-border-color: var(--p-select-border-color);/*multiselect.border.color,--p-multiselect-border-color,Border color of root*/
+    --p-multiselect-border-radius:var(--p-select-border-radius);/*multiselect.border.radius,--p-multiselect-border-radius,Border radius of root*/
+    --p-multiselect-chip-border-radius:var(--p-select-border-radius);/*multiselect.chip.border.radius,--p-multiselect-chip-border-radius,Border radius of chip*/
     /*--p-multiselect-clear-icon-color:;*//*multiselect.clear.icon.color,--p-multiselect-clear-icon-color,Color of clear icon*/
-    /*--p-multiselect-color:;*//*multiselect.color,--p-multiselect-color,Color of root*/
+    --p-multiselect-color:var(--p-select-color);/*multiselect.color,--p-multiselect-color,Color of root*/
     /*--p-multiselect-disabled-background:;*//*multiselect.disabled.background,--p-multiselect-disabled-background,Disabled background of root*/
     /*--p-multiselect-disabled-color:;*//*multiselect.disabled.color,--p-multiselect-disabled-color,Disabled color of root*/
-    /*--p-multiselect-dropdown-color:;*//*multiselect.dropdown.color,--p-multiselect-dropdown-color,Color of dropdown*/
+    --p-multiselect-dropdown-color:var(--p-select-dropdown-color);/*multiselect.dropdown.color,--p-multiselect-dropdown-color,Color of dropdown*/
     /*--p-multiselect-dropdown-width:;*//*multiselect.dropdown.width,--p-multiselect-dropdown-width,Width of dropdown*/
     /*--p-multiselect-empty-message-padding:;*//*multiselect.empty.message.padding,--p-multiselect-empty-message-padding,Padding of empty message*/
     /*--p-multiselect-filled-background:;*//*multiselect.filled.background,--p-multiselect-filled-background,Filled background of root*/
     /*--p-multiselect-filled-focus-background:;*//*multiselect.filled.focus.background,--p-multiselect-filled-focus-background,Filled focus background of root*/
     /*--p-multiselect-filled-hover-background:;*//*multiselect.filled.hover.background,--p-multiselect-filled-hover-background,Filled hover background of root*/
-    /*--p-multiselect-focus-border-color:;*//*multiselect.focus.border.color,--p-multiselect-focus-border-color,Focus border color of root*/
-    /*--p-multiselect-focus-ring-color:;*//*multiselect.focus.ring.color,--p-multiselect-focus-ring-color,Focus ring color of root*/
-    /*--p-multiselect-focus-ring-offset:;*//*multiselect.focus.ring.offset,--p-multiselect-focus-ring-offset,Focus ring offset of root*/
-    /*--p-multiselect-focus-ring-shadow:;*//*multiselect.focus.ring.shadow,--p-multiselect-focus-ring-shadow,Focus ring shadow of root*/
-    /*--p-multiselect-focus-ring-style:;*//*multiselect.focus.ring.style,--p-multiselect-focus-ring-style,Focus ring style of root*/
-    /*--p-multiselect-focus-ring-width:;*//*multiselect.focus.ring.width,--p-multiselect-focus-ring-width,Focus ring width of root*/
-    /*--p-multiselect-hover-border-color:;*//*multiselect.hover.border.color,--p-multiselect-hover-border-color,Hover border color of root*/
-    /*--p-multiselect-invalid-border-color:;*//*multiselect.invalid.border.color,--p-multiselect-invalid-border-color,Invalid border color of root*/
+    --p-multiselect-focus-border-color:var(--p-select-focus-border-color);/*multiselect.focus.border.color,--p-multiselect-focus-border-color,Focus border color of root*/
+    --p-multiselect-focus-ring-color:var(--p-select-focus-ring-color);/*multiselect.focus.ring.color,--p-multiselect-focus-ring-color,Focus ring color of root*/
+    --p-multiselect-focus-ring-offset:var(--p-select-focus-ring-offset);/*multiselect.focus.ring.offset,--p-multiselect-focus-ring-offset,Focus ring offset of root*/
+    --p-multiselect-focus-ring-shadow:var(--p-select-focus-ring-shadow);/**multiselect.focus.ring.shadow,--p-multiselect-focus-ring-shadow,Focus ring shadow of root*/
+    --p-multiselect-focus-ring-style:var(--p-select-focus-ring-style);/*multiselect.focus.ring.style,--p-multiselect-focus-ring-style,Focus ring style of root*/
+    --p-multiselect-focus-ring-width:var(--p-select-focus-ring-width);/*multiselect.focus.ring.width,--p-multiselect-focus-ring-width,Focus ring width of root*/
+    --p-multiselect-hover-border-color:var(--p-select-hover-border-color);/*multiselect.hover.border.color,--p-multiselect-hover-border-color,Hover border color of root*/
+    --p-multiselect-invalid-border-color:var(--p-select-invalid-border-color);/*multiselect.invalid.border.color,--p-multiselect-invalid-border-color,Invalid border color of root*/
     /*--p-multiselect-invalid-placeholder-color:;*//*multiselect.invalid.placeholder.color,--p-multiselect-invalid-placeholder-color,Invalid placeholder color of root*/
     /*--p-multiselect-lg-font-size:;*//*multiselect.lg.font.size,--p-multiselect-lg-font-size,Lg font size of root*/
     /*--p-multiselect-lg-padding-x:;*//*multiselect.lg.padding.x,--p-multiselect-lg-padding-x,Lg padding x of root*/
@@ -692,32 +692,32 @@
     /*--p-multiselect-list-header-padding:;*//*multiselect.list.header.padding,--p-multiselect-list-header-padding,Header padding of list*/
     /*--p-multiselect-list-padding:;*//*multiselect.list.padding,--p-multiselect-list-padding,Padding of list*/
     /*--p-multiselect-option-border-radius:;*//*multiselect.option.border.radius,--p-multiselect-option-border-radius,Border radius of option*/
-    /*--p-multiselect-option-color:;*//*multiselect.option.color,--p-multiselect-option-color,Color of option*/
-    /*--p-multiselect-option-focus-background:;*//*multiselect.option.focus.background,--p-multiselect-option-focus-background,Focus background of option*/
-    /*--p-multiselect-option-focus-color:;*//*multiselect.option.focus.color,--p-multiselect-option-focus-color,Focus color of option*/
+    --p-multiselect-option-color:var(--p-select-option-color);/*multiselect.option.color,--p-multiselect-option-color,Color of option*/
+    --p-multiselect-option-focus-background:var(--p-select-option-focus-background);/*multiselect.option.focus.background,--p-multiselect-option-focus-background,Focus background of option*/
+    --p-multiselect-option-focus-color:var(--p-select-option-focus-color);/*multiselect.option.focus.color,--p-multiselect-option-focus-color,Focus color of option*/
     /*--p-multiselect-option-gap:;*//*multiselect.option.gap,--p-multiselect-option-gap,Gap of option*/
     /*--p-multiselect-option-group-background:;*//*multiselect.option.group.background,--p-multiselect-option-group-background,Background of option group*/
     /*--p-multiselect-option-group-color:;*//*multiselect.option.group.color,--p-multiselect-option-group-color,Color of option group*/
     /*--p-multiselect-option-group-font-weight:;*//*multiselect.option.group.font.weight,--p-multiselect-option-group-font-weight,Font weight of option group*/
     /*--p-multiselect-option-group-padding:;*//*multiselect.option.group.padding,--p-multiselect-option-group-padding,Padding of option group*/
-    /*--p-multiselect-option-padding:;*//*multiselect.option.padding,--p-multiselect-option-padding,Padding of option*/
-    /*--p-multiselect-option-selected-background:;*//*multiselect.option.selected.background,--p-multiselect-option-selected-background,Selected background of option*/
-    /*--p-multiselect-option-selected-color:;*//*multiselect.option.selected.color,--p-multiselect-option-selected-color,Selected color of option*/
-    /*--p-multiselect-option-selected-focus-background:;*//*multiselect.option.selected.focus.background,--p-multiselect-option-selected-focus-background,Selected focus background of option*/
-    /*--p-multiselect-option-selected-focus-color:;*//*multiselect.option.selected.focus.color,--p-multiselect-option-selected-focus-color,Selected focus color of option*/
-    /*--p-multiselect-overlay-background:;*//*multiselect.overlay.background,--p-multiselect-overlay-background,Background of overlay*/
-    /*--p-multiselect-overlay-border-color:;*//*multiselect.overlay.border.color,--p-multiselect-overlay-border-color,Border color of overlay*/
-    /*--p-multiselect-overlay-border-radius:;*//*multiselect.overlay.border.radius,--p-multiselect-overlay-border-radius,Border radius of overlay*/
-    /*--p-multiselect-overlay-color:;*//*multiselect.overlay.color,--p-multiselect-overlay-color,Color of overlay*/
-    /*--p-multiselect-overlay-shadow:;*//*multiselect.overlay.shadow,--p-multiselect-overlay-shadow,Shadow of overlay*/
-    /*--p-multiselect-padding-x:;*//*multiselect.padding.x,--p-multiselect-padding-x,Padding x of root*/
-    /*--p-multiselect-padding-y:;*//*multiselect.padding.y,--p-multiselect-padding-y,Padding y of root*/
-    /*--p-multiselect-placeholder-color:;*//*multiselect.placeholder.color,--p-multiselect-placeholder-color,Placeholder color of root*/
-    /*--p-multiselect-shadow:;*//*multiselect.shadow,--p-multiselect-shadow,Shadow of root*/
+    --p-multiselect-option-padding:0.5rem 1rem;/*multiselect.option.padding,--p-multiselect-option-padding,Padding of option*/
+    --p-multiselect-option-selected-background:var(--p-select-option-selected-background);/*multiselect.option.selected.background,--p-multiselect-option-selected-background,Selected background of option*/
+    --p-multiselect-option-selected-color:var(--p-select-option-color);/*multiselect.option.selected.color,--p-multiselect-option-selected-color,Selected color of option*/
+    --p-multiselect-option-selected-focus-background:var(--p-select-option-focus-background);/*multiselect.option.selected.focus.background,--p-multiselect-option-selected-focus-background,Selected focus background of option*/
+    --p-multiselect-option-selected-focus-color:var(--p-select-option-focus-color);/*multiselect.option.selected.focus.color,--p-multiselect-option-selected-focus-color,Selected focus color of option*/
+    --p-multiselect-overlay-background:var(--p-select-overlay-background);/*multiselect.overlay.background,--p-multiselect-overlay-background,Background of overlay*/
+    --p-multiselect-overlay-border-color:var(--p-select-border-color);/*multiselect.overlay.border.color,--p-multiselect-overlay-border-color,Border color of overlay*/
+    --p-multiselect-overlay-border-radius:var(--p-select-overlay-border-radius);/*multiselect.overlay.border.radius,--p-multiselect-overlay-border-radius,Border radius of overlay*/
+    --p-multiselect-overlay-color:var(--p-select-overlay-color);/*multiselect.overlay.color,--p-multiselect-overlay-color,Color of overlay*/
+    --p-multiselect-overlay-shadow:var(--p-select-overlay-shadow);/*multiselect.overlay.shadow,--p-multiselect-overlay-shadow,Shadow of overlay*/
+    --p-multiselect-padding-x:var(--p-select-padding-x);/*multiselect.padding.x,--p-multiselect-padding-x,Padding x of root*/
+    /*--p-multiselect-padding-y:var(--p-select-padding-y)*/;/*multiselect.padding.y,--p-multiselect-padding-y,Padding y of root*/
+    --p-multiselect-placeholder-color:var(--p-select-placeholder-color);/*multiselect.placeholder.color,--p-multiselect-placeholder-color,Placeholder color of root*/
+    --p-multiselect-shadow:var(--p-select-shadow);/*multiselect.shadow,--p-multiselect-shadow,Shadow of root*/
     /*--p-multiselect-sm-font-size:;*//*multiselect.sm.font.size,--p-multiselect-sm-font-size,Sm font size of root*/
     /*--p-multiselect-sm-padding-x:;*//*multiselect.sm.padding.x,--p-multiselect-sm-padding-x,Sm padding x of root*/
     /*--p-multiselect-sm-padding-y:;*//*multiselect.sm.padding.y,--p-multiselect-sm-padding-y,Sm padding y of root*/
-    /*--p-multiselect-transition-duration:;*//*multiselect.transition.duration,--p-multiselect-transition-duration,Transition duration of root*/
+    --p-multiselect-transition-duration:var(--p-select-transition-duration);/*multiselect.transition.duration,--p-multiselect-transition-duration,Transition duration of root*/
     --p-orderlist-controls-gap: 1rem;/*orderlist.controls.gap,--p-orderlist-controls-gap,Gap of controls*/
     --p-orderlist-gap:1rem;/*orderlist.gap,--p-orderlist-gap,Gap of root*/
     /*--p-paginator-background:#2a323d;*//*paginator.background,--p-paginator-background,Background of root*/
@@ -835,10 +835,10 @@
     --p-select-option-selected-focus-background:#8dd0ff;/*select.option.selected.focus.background,--p-select-option-selected-focus-background,Selected focus background of option*/
     --p-select-option-selected-focus-color:#151515;/*select.option.selected.focus.color,--p-select-option-selected-focus-color,Selected focus color of option*/
     --p-select-overlay-background: #2a323d;/*select.overlay.background,--p-select-overlay-background,Background of overlay*/
-    /*--p-select-overlay-border-color:;*//*select.overlay.border.color,--p-select-overlay-border-color,Border color of overlay*/
-    /*--p-select-overlay-border-radius:;*//*select.overlay.border.radius,--p-select-overlay-border-radius,Border radius of overlay*/
-    /*--p-select-overlay-color:;*//*select.overlay.color,--p-select-overlay-color,Color of overlay*/
-    /*--p-select-overlay-shadow:;*//*select.overlay.shadow,--p-select-overlay-shadow,Shadow of overlay*/
+    --p-select-overlay-border-color:#3f4b5b;/*select.overlay.border.color,--p-select-overlay-border-color,Border color of overlay*/
+    --p-select-overlay-border-radius:4px;/*select.overlay.border.radius,--p-select-overlay-border-radius,Border radius of overlay*/
+    --p-select-overlay-color:#ffffffde;/*select.overlay.color,--p-select-overlay-color,Color of overlay*/
+    --p-select-overlay-shadow:none;/*select.overlay.shadow,--p-select-overlay-shadow,Shadow of overlay*/
     --p-select-padding-x: 0.4em; /*select.padding.x,--p-select-padding-x,Padding x of root*/
     --p-select-padding-y: 0.2em;/*select.padding.y,--p-select-padding-y,Padding y of root*/
     --p-select-placeholder-color:#ffffffde;/*select.placeholder.color,--p-select-placeholder-color,Placeholder color of root*/

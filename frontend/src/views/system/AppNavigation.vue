@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_334_fe1b528_2025-05-02_10:11:47
+// @version 2.0.0_362_18a56e9_2025-05-12_17:00:03
 
 <template>
   <!-- Menu item with children example -->
@@ -104,6 +104,9 @@
       </li>
       <li class="nav-item">
         <router-link to="/SAMessage" v-on:click="closeNavigation">Message</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SAMultiSelect" v-on:click="closeNavigation">MultiSelect</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SAOrderList" v-on:click="closeNavigation">OrderList</router-link>

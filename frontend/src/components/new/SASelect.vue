@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_346_cedcf98_2025-05-06_19:02:52
+// Provides a input field for alpha numerical. // * @version 2.0.0_362_18a56e9_2025-05-12_17:00:03
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -55,17 +55,24 @@ export default {
 
   /* Props */
   props: {
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    /**
+     * The following props come directly from the Select component in PrimeVue.
+     */
     modelValue: { type: [null, String], default: null },
     size: { type: null, default: null },
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
-    hasError: Boolean,
-    errorMessage: String,
     disabled: Boolean,
-    fieldID: String,
-    label: String,
-    // Defines if the float label will turn dark when the element has focus.
-    hasWhiteBackground: Boolean,
     name: String,
     options: { type: Array, default: () => [] },
     optionLabel: { type: String, default: 'id' },

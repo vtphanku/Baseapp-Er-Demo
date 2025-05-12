@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.0.0_352_d5e4690_2025-05-09_15:03:57
+// Provides the SACheckbox View. // @version 2.0.0_362_18a56e9_2025-05-12_17:00:03
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -10,6 +10,7 @@ import { toastError } from '@/composables/ToastHandlers.js'
 import Card from 'primevue/card'
 import SACheckbox from '@/components/new/SACheckbox.vue'
 import SASelect from '@/components/new/SASelect.vue'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
@@ -41,9 +42,9 @@ export default {
         { name: 'Right', id: 'right' },
         { name: 'Bottom', id: 'bottom' }
       ],
-      firstDateOfBirthValue : false,
-      secondDateOfBirthValue : false,
-      thirdDateOfBirthValue : false,
+      firstDateOfBirthValue: false,
+      secondDateOfBirthValue: false,
+      thirdDateOfBirthValue: false
     }
   },
 
@@ -58,12 +59,11 @@ export default {
 
   /* Components */
   components: {
+    SATextarea,
     SASelect,
     SACheckbox,
     Toast,
     Fluid,
-    PVTextarea,
-    FloatLabel,
     Card
   },
 
@@ -76,10 +76,10 @@ export default {
      * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard=false) {
+    buildCode(withCard = false) {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if(withCard) {
+      if (withCard) {
         // start with the card component
         codeString = `<Card>`
         codeString += `\n\t <template #content>`
@@ -88,7 +88,7 @@ export default {
         // start with the checkbox component
         codeString = `<SACheckbox `
       }
-      let numTabsToUse = withCard ? 3 : 1;
+      let numTabsToUse = withCard ? 3 : 1
       codeString += `\n${'\t'.repeat(numTabsToUse)}:modelValue="someModelValue"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}label="provideLabelValueHere"`
@@ -99,7 +99,7 @@ export default {
       codeString += `\n${'\t'.repeat(numTabsToUse)}name="provideNameHere"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}label-position="${this.selectedLabelPosition}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValue = $event"`
-      if(withCard) {
+      if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`
         codeString += `\n </Card>`
@@ -167,7 +167,7 @@ export default {
      */
     updateLabelPosition(newValue) {
       this.selectedLabelPosition = newValue.id
-    },
+    }
   },
 
   /** Watch **/
@@ -313,10 +313,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
     <div class="row">
@@ -361,5 +363,4 @@ export default {
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;
 }
-
 </style>
