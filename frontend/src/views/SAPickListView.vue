@@ -1,14 +1,13 @@
-// Provides the SAPickList View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
+// Provides the SAPickList View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAPickList from '@/components/new/SAPickList.vue'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
 import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
@@ -39,13 +38,15 @@ export default {
       selectedItems: null,
       items: [
         // Available items
-        [{ id: 1, name: 'New York' },
-        { id: 2, name: 'Los Angeles' },
-        { id: 3, name: 'Chicago' },
-        { id: 4, name: 'Houston' },
-        { id: 5, name: 'Phoenix' }],
+        [
+          { id: 1, name: 'New York' },
+          { id: 2, name: 'Los Angeles' },
+          { id: 3, name: 'Chicago' },
+          { id: 4, name: 'Houston' },
+          { id: 5, name: 'Phoenix' }
+        ],
         // Assigned items
-        [],
+        []
       ],
       withSecondaryColors: false
     }
@@ -62,13 +63,12 @@ export default {
 
   /* Components */
   components: {
+    SATextarea,
     Toast,
     Fluid,
     SAPickList,
-    PVTextarea,
     Checkbox,
     Card,
-    FloatLabel
   },
 
   /* Methods */
@@ -304,10 +304,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
     <div class="row">

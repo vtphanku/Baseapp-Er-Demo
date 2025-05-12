@@ -1,15 +1,14 @@
-// Provides the SARadioButton View. // @version 2.0.0_324_99a2758_2025-05-01_09:49:07
+// Provides the SARadioButton View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SARadioButton from '@/components/new/SARadioButton.vue'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
-import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
+import SACheckbox from '@/components/new/SACheckbox.vue'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
@@ -38,7 +37,7 @@ export default {
       selectedIngredientForPizza: null,
       selectedIngredientForPizza2: null,
       selectedIngredientForPizza3: null,
-      ingredient: null,
+      ingredient: null
     }
   },
 
@@ -53,13 +52,12 @@ export default {
 
   /* Components */
   components: {
+    SATextarea,
+    SACheckbox,
     Toast,
     Fluid,
     SARadioButton,
-    PVTextarea,
-    Checkbox,
     Card,
-    FloatLabel,
   },
 
   /* Methods */
@@ -180,7 +178,7 @@ export default {
                 { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese' },
                 { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom' },
                 { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper' },
-                { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion' },
+                { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion' }
               ]"
               @update:modelValue="selectedIngredientForPizza = $event"
             />
@@ -208,7 +206,7 @@ export default {
                 { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese2' },
                 { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom2' },
                 { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper2' },
-                { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion2' },
+                { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion2' }
               ]"
               @update:modelValue="selectedIngredientForPizza2 = $event"
             />
@@ -239,11 +237,11 @@ export default {
                 :hasError="hasError"
                 :hasWhiteBackground="false"
                 :radioOptions="[
-                { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese3' },
-                { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom3' },
-                { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper3' },
-                { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion3' },
-              ]"
+                  { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese3' },
+                  { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom3' },
+                  { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper3' },
+                  { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion3' }
+                ]"
                 @update:modelValue="selectedIngredientForPizza3 = $event"
               />
             </div>
@@ -262,8 +260,15 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
-          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
         </div>
       </div>
     </div>
@@ -274,10 +279,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
     <div class="row">

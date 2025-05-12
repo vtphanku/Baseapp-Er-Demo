@@ -1,14 +1,13 @@
-// Provides the ConfirDialog View. // @version 2.0.0_334_fe1b528_2025-05-02_10:11:47
+// Provides the ConfirmDialog View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
 import Toast from 'primevue/toast'
 import { toastMessage } from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/new/SAButton.vue'
 import ConfirmDialog from 'primevue/confirmdialog'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
@@ -59,11 +58,10 @@ export default {
 
   /* Components */
   components: {
+    SATextarea,
     SAButton,
     Toast,
     Fluid,
-    PVTextarea,
-    FloatLabel,
     ConfirmDialog
   },
 
@@ -252,10 +250,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
   </Fluid>

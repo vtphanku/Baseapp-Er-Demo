@@ -1,15 +1,14 @@
-// Provides the SAToast View. // @version 2.0.0_333_39f0ac0_2025-05-01_16:27:14
+// Provides the SAToast View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
 import Checkbox from 'primevue/checkbox'
 import Toast from 'primevue/toast'
 import { toastError, toastInfo, toastSuccess, toastMessage } from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/new/SAButton.vue'
 import SAInputNumber from '@/components/new/SAInputNumber.vue'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
@@ -55,12 +54,11 @@ export default {
 
   /* Components */
   components: {
+    SATextarea,
     SAButton,
     Toast,
     Fluid,
-    PVTextarea,
     Checkbox,
-    FloatLabel,
     SAInputNumber
   },
 
@@ -93,9 +91,9 @@ export default {
       codeString += `\n\t label="${this.label}"`
       codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n\t :hasError="${this.hasError}"`
-      if(this.messageSticky) {
+      if (this.messageSticky) {
         codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}) }"`
-      } else if(parseInt(this.messageLife) !== 3000) {
+      } else if (parseInt(this.messageLife) !== 3000) {
         codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}, ${this.messageLife}) }"`
       } else {
         codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}') }"`
@@ -112,7 +110,13 @@ export default {
       this.messageSummary = 'Success message'
       this.messageDetail = 'The message was successful.'
       this.buildCode()
-      this.toastMessage(this.messageSeverity, this.messageSummary, this.messageDetail, this.messageSticky, this.messageLife)
+      this.toastMessage(
+        this.messageSeverity,
+        this.messageSummary,
+        this.messageDetail,
+        this.messageSticky,
+        this.messageLife
+      )
     },
     /**
      * Shows an info toast message.
@@ -124,7 +128,13 @@ export default {
       this.messageSummary = 'Info message'
       this.messageDetail = 'The message was informational.'
       this.buildCode()
-      this.toastMessage(this.messageSeverity, this.messageSummary, this.messageDetail, this.messageSticky, this.messageLife)
+      this.toastMessage(
+        this.messageSeverity,
+        this.messageSummary,
+        this.messageDetail,
+        this.messageSticky,
+        this.messageLife
+      )
     },
     /**
      * Shows a warning toast message.
@@ -136,7 +146,13 @@ export default {
       this.messageSummary = 'Warning message'
       this.messageDetail = 'The message was a warning!'
       this.buildCode()
-      this.toastMessage(this.messageSeverity, this.messageSummary, this.messageDetail, this.messageSticky, this.messageLife)
+      this.toastMessage(
+        this.messageSeverity,
+        this.messageSummary,
+        this.messageDetail,
+        this.messageSticky,
+        this.messageLife
+      )
     },
     /**
      * Shows an error toast message.
@@ -148,7 +164,13 @@ export default {
       this.messageSummary = 'Error message'
       this.messageDetail = 'The message was an error!'
       this.buildCode()
-      this.toastMessage(this.messageSeverity, this.messageSummary, this.messageDetail, this.messageSticky, this.messageLife)
+      this.toastMessage(
+        this.messageSeverity,
+        this.messageSummary,
+        this.messageDetail,
+        this.messageSticky,
+        this.messageLife
+      )
     },
     /**
      * Shows a secondary toast message.
@@ -160,7 +182,13 @@ export default {
       this.messageSummary = 'Secondary message'
       this.messageDetail = 'The message was secondary!'
       this.buildCode()
-      this.toastMessage(this.messageSeverity, this.messageSummary, this.messageDetail, this.messageSticky, this.messageLife)
+      this.toastMessage(
+        this.messageSeverity,
+        this.messageSummary,
+        this.messageDetail,
+        this.messageSticky,
+        this.messageLife
+      )
     },
     /**
      * Shows a contrast toast message.
@@ -172,7 +200,13 @@ export default {
       this.messageSummary = 'Contrast message'
       this.messageDetail = 'The message was constrasting!'
       this.buildCode()
-      this.toastMessage(this.messageSeverity, this.messageSummary, this.messageDetail, this.messageSticky, this.messageLife)
+      this.toastMessage(
+        this.messageSeverity,
+        this.messageSummary,
+        this.messageDetail,
+        this.messageSticky,
+        this.messageLife
+      )
     }
   },
 
@@ -196,14 +230,14 @@ export default {
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
-          <SAInputNumber
-            v-model="messageLife"
-            :min="0"
-            :step="1000"
-            label="Message life (duration)"
-            :has-white-background="true"
-            inputId="messageLife"
-          />
+        <SAInputNumber
+          v-model="messageLife"
+          :min="0"
+          :step="1000"
+          label="Message life (duration)"
+          :has-white-background="true"
+          inputId="messageLife"
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -277,10 +311,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
   </Fluid>

@@ -1,12 +1,11 @@
-// Provides the SAPaginator View. // @version 2.0.0_315_4f6fe8a_2025-04-29_15:11:33
+// Provides the SAPaginator View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
 import SAPaginator from '@/components/new/SAPaginator.vue'
 import SACheckbox from '@/components/new/SACheckbox.vue'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
@@ -54,11 +53,10 @@ export default {
 
   /* Components */
   components: {
+    SATextarea,
     SACheckbox,
     SAPaginator,
     Fluid,
-    PVTextarea,
-    FloatLabel
   },
 
   /* Methods */
@@ -108,7 +106,7 @@ export default {
       tempCode += `\n\t :page-link-size="3"`
       tempCode += `\n\t :rows-per-page-options="[5, 10, 20]"`
       tempCode += `\n\t :has-white-background="${this.selectedOnWhiteBackground}"`
-      if(!this.useResponsiveMode) {
+      if (!this.useResponsiveMode) {
         tempCode += `\n\t :template="${this.theTemplate}"`
       }
       tempCode += `\n />`
@@ -132,7 +130,7 @@ export default {
         .catch((err) => {
           console.error('Error copying code: ', err)
         })
-    },
+    }
   },
 
   /** Watch **/
@@ -378,10 +376,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
   </Fluid>

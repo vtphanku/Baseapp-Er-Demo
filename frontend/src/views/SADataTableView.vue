@@ -1,12 +1,11 @@
-// Provides the SADataTable View. // @version 2.0.0_353_6f376f2_2025-05-09_15:05:03
+// Provides the SADataTable View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SADataTableExample from '@/components/new/SADataTableExample.vue'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
 import SACheckbox from '@/components/new/SACheckbox.vue'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
@@ -63,10 +62,9 @@ export default {
 
   /* Components */
   components: {
+    SATextarea,
     Fluid,
     SADataTableExample,
-    PVTextarea,
-    FloatLabel,
     SACheckbox
   },
 
@@ -80,7 +78,7 @@ export default {
       let codeString = ''
       codeString += `\ndata() {`
       codeString += `\n  return {`
-      if(!this.showJumpToPageInput) {
+      if (!this.showJumpToPageInput) {
         codeString += `\npaginatorTemplate: {
           '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
           '768px':
@@ -111,6 +109,7 @@ export default {
       :rowsPerPageOptions="[5, 10, 20]"`
 
       codeString += `\n\t:paginatorTemplate="paginatorTemplate"`
+      // noinspection VueMissingComponentImportInspection,VueUnrecognizedSlot
       codeString += `
       data-key="id"
       selection-mode="single"
@@ -229,8 +228,10 @@ export default {
     </div>
     <div class="row">
       <div class="col-12">
-        <p>Due to the variety of options available for a DataTable, a standardized component is not
-        available, however a good working example is provided below.</p>
+        <p>
+          Due to the variety of options available for a DataTable, a standardized component is not
+          available, however a good working example is provided below.
+        </p>
       </div>
     </div>
     <div class="row">
@@ -273,10 +274,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
     <div class="row">
@@ -295,15 +298,6 @@ export default {
 .white-background {
   background-color: white;
   box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
-.custom-width {
-  width: fit-content;
-  padding: 0.5rem;
 }
 
 .copy-icon {
