@@ -1,11 +1,9 @@
-// Provides the SATextarea View. // @version 2.0.0_309_e233838_2025-04-28_08:43:05
+// Provides the SATextarea View. // @version 2.0.0_357_9148e7c_2025-05-12_11:40:28
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SATextarea from '@/components/new/SATextarea.vue'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
 import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
@@ -53,10 +51,8 @@ export default {
     Toast,
     Fluid,
     SATextarea,
-    PVTextarea,
     Checkbox,
     Card,
-    FloatLabel
   },
 
   /* Methods */
@@ -69,26 +65,35 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      this.code = ''
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
-        this.code = `<Card>`
-        this.code += `\n <template #content>`
-        this.code += `\n<SATextarea `
+        codeString = `<Card>`
+        codeString += `\n\t <template #content>`
+        codeString += `\n\t\t <SATextarea `
       } else {
         // start with the input text component
-        this.code = `<SATextarea `
+        codeString = `<SATextarea `
       }
-      this.code += `\n fieldID="${this.fieldId}"`
-      this.code += `\n label="${this.label}"`
-      this.code += `\n :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      this.code += `\n :hasError="${this.hasError}"`
-      this.code += `\n />`
+      let numTabsToUse = withCard ? 3 : 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:rows="enterRowsHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:cols="enterColsHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="enterHasErrorHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="enterErrorMessageHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n />`
       if (withCard) {
-        this.code += `\n </template>`
-        this.code += `\n </Card>`
+        codeString += `\n\t\t />`
+        codeString += `\n\t </template>`
+        codeString += `\n </Card>`
+      } else {
+        codeString += `\n />`
       }
+      this.code = codeString
     },
     /**
      * Handles the click event for the primary button.
@@ -115,10 +120,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
         .catch((err) => {
-          console.error('Error copying code: ', err)
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -133,10 +138,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -242,10 +247,10 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+          <SATextarea :modelValue="code"
+                      fieldID="code_output"
+                      label="Code Output"
+                      :hasWhiteBackground="true" />
       </div>
     </div>
     <div class="row">
@@ -285,6 +290,4 @@ export default {
   font-size: 1.2rem;
   color: var(--vt-white);
 }
-
-
 </style>

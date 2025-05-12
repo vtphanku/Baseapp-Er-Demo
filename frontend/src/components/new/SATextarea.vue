@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_307_9b5665b_2025-04-25_15:51:28
+// Provides a input field for alpha numerical. // * @version 2.0.0_357_9148e7c_2025-05-12_11:40:28
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -60,18 +60,26 @@ export default {
     autoResize: { type: Boolean, default: false },
     cols: { type: Number, default: 30 },
     disabled: Boolean,
+    dt: { type: [null, Object], default: null },
     errorMessage: { type: String, default: 'Something went wrong' },
     fieldID: String,
     fluid: { type: [Boolean, null], default: null },
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: Boolean,
     label: String,
+    maxLength: Number,
+    minLength: Number,
     modelValue: { type: [null, String], default: null },
     name: { type: [null, String], default: null },
+    placeholder: { type: [null, String], default: null },
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
+    readOnly: { type: Boolean, default: false },
+    required: { type: Boolean, default: false },
     rows: { type: Number, default: 5 },
     size: { type: null, default: null },
+    style: { type: [null, String], default: null },
+    unstyled: { type: Boolean, default: false },
     valueChange: { type: Function, default: () => {} },
     variant: { type: String, default: null }
   },
@@ -151,6 +159,7 @@ export default {
 <template>
   <FloatLabel :class="this.getFloatLabelClasses()">
     <PVTextarea
+      v-model="theValue"
       :aria-label="ariaLabel"
       :aria-labelledby="ariaLabelledby"
       :auto-resize="autoResize"
@@ -161,15 +170,21 @@ export default {
       :id="theFieldID"
       :invalid="isError"
       :name="name"
+      :dt="dt"
+      :maxlength="maxLength"
+      :minlength="minLength"
+      :placeholder="placeholder"
       :pt="pt"
       :ptOptions="ptOptions"
+      :readonly="readOnly"
+      :required="required"
       :rows="rows"
       :size="size"
+      :style="style"
+      :unstyled="unstyled"
       :variant="variant"
       @focus="this.resetError()"
-      @update:model-value="this.$emit('update:model-value', $event)"
-      @value-change="console.log('value-change')"
-      v-model="theValue"
+      @update:valueChange="this.$emit('update:model-value', $event)"
     />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>
