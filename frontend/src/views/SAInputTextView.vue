@@ -1,12 +1,11 @@
-// Provides the SAInputText View. // @version 2.0.0_341_78dca21_2025-05-02_13:40:37
+// Provides the SAInputText View. // @version 2.0.0_359_d8745a4_2025-05-12_11:44:29
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAInputText from '@/components/new/SAInputText.vue'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
-import Checkbox from 'primevue/checkbox'
+import SATextarea from '@/components/new/SATextarea.vue'
+import SACheckbox from '@/components/new/SACheckbox.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
@@ -63,10 +62,9 @@ export default {
     Toast,
     Fluid,
     SAInputText,
-    PVTextarea,
-    Checkbox,
+    SATextarea,
+    SACheckbox,
     Card,
-    FloatLabel
   },
 
   // Configurations for Vuelidate.
@@ -177,7 +175,7 @@ export default {
         .then(() => {
           // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
+        .catch(() => {
           // console.error('Error copying code: ', err)
         })
     }
@@ -287,8 +285,15 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
-          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
         </div>
       </div>
     </div>
@@ -299,10 +304,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
     <div class="row">
