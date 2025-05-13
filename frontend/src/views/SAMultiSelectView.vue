@@ -1,4 +1,4 @@
-// Provides the SAMultiSelect (Dropdown) View. // @version 2.0.0_362_18a56e9_2025-05-12_17:00:03
+// Provides the SAMultiSelect (Dropdown) View. // @version 2.0.0_363_cf2090d_2025-05-13_10:56:08
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -9,13 +9,18 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/new/SACheckbox.vue'
 import SATextarea from '@/components/new/SATextarea.vue'
+import useVuelidate from '@vuelidate/core'
+import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
 
 export default {
   // Name of the component.
   name: 'SASelectView',
 
   /** Setup **/
-  setup() {},
+  setup() {
+    // Informing Vue that vuelidate is going to be used.
+    return { v$: useVuelidate() }
+  },
 
   /** Created **/
   created() {
@@ -32,7 +37,7 @@ export default {
       pageTitle: 'SA MultiSelect (Dropdown) View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'first_name',
+      fieldId: 'cities_multiselect_',
       label: 'Please select a city',
       hasError: false,
       selectedCity1: null,
@@ -74,7 +79,31 @@ export default {
     Toast,
     Fluid,
     SAMultiSelect,
-    Card,
+    Card
+  },
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true
+  },
+
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      selectedCity1: {
+        requiredWithFieldName: requiredWithFieldName("Selecting a city is required 1"),
+      },
+      selectedCity2: {
+        requiredWithFieldName: requiredWithFieldName('Selecting a city is required 3')
+      },
+      selectedCity3: {
+        requiredWithFieldName: requiredWithFieldName('Selecting a city is required 3')
+      }
+    }
   },
 
   /* Methods */
@@ -186,7 +215,7 @@ export default {
   <Fluid>
     <div class="row">
       <div class="col-12 mt-2">
-        <h2>Select (dropdown) component</h2>
+        <h2>MultiSelect (dropdown) component</h2>
       </div>
     </div>
     <div class="row mt-4">
@@ -196,13 +225,14 @@ export default {
             <SAMultiSelect
               :model-value="selectedCity1"
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
+              :fieldId="this.fieldId + '2'"
               :hasError="hasError"
-              :hasWhiteBackground="true"
               :options="cities"
               option-label="name"
               option-value="id"
-              @update:modelValue="() => handleClick(true, $event, 1)"
+              @update:modelValue="selectedCity1 = $event"
+              @update:isError="this.v$.selectedCity1.$reset()"
+              @update:validate="this.v$.selectedCity1.$touch()"
             />
           </div>
         </div>
@@ -228,7 +258,9 @@ export default {
               :options="cities"
               option-label="name"
               option-value="id"
-              @update:modelValue="() => handleClick(false, $event, 2)"
+              @update:modelValue="selectedCity2 = $event"
+              @update:isError="this.v$.selectedCity2.$reset()"
+              @update:validate="this.v$.selectedCity2.$touch()"
             />
           </div>
         </div>
@@ -260,7 +292,9 @@ export default {
               :options="cities"
               option-label="name"
               option-value="id"
-              @update:modelValue="() => handleClick(false, $event, 3)"
+              @update:modelValue="selectedCity3 = $event"
+              @update:isError="this.v$.selectedCity3.$reset()"
+              @update:validate="this.v$.selectedCity3.$touch()"
             />
           </template>
         </Card>

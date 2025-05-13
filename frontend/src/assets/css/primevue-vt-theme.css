@@ -500,13 +500,3 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
 .p-toast-message-text * {
     font-weight: 500
 }
-.p-multiselect {
-    max-width: 300px;
-}
-.p-multiselect-dropdown {
-    justify-content: flex-end;
-    padding-right: 0.4em;
-}
-.p-multiselect-dropdown .p-multiselect-option {
-    padding-left: 1em;
-}
