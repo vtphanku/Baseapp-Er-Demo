@@ -1,4 +1,4 @@
-// Provides the SAMultiSelect (Dropdown) View. // @version 2.0.0_363_cf2090d_2025-05-13_10:56:08
+// Provides the SAMultiSelect (Dropdown) View. // @version 2.0.0_364_828b1b0_2025-05-13_16:10:33
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -230,6 +230,7 @@ export default {
               :options="cities"
               option-label="name"
               option-value="id"
+              :hasWhiteBackground="true"
               @update:modelValue="selectedCity1 = $event"
               @update:isError="this.v$.selectedCity1.$reset()"
               @update:validate="this.v$.selectedCity1.$touch()"

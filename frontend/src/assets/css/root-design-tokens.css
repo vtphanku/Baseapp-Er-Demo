@@ -849,6 +849,50 @@
     --p-select-transition-duration:.15s;/*select.transition.duration,--p-select-transition-duration,Transition duration of root*/
     --p-selectbutton-border-radius: 0.2em;/*selectbutton.border.radius,--p-selectbutton-border-radius,Border radius of root*/
     --p-selectbutton-invalid-border-color: #000;/*selectbutton.invalid.border.color,--p-selectbutton-invalid-border-color,Invalid border color of root*/
+    /*--p-tabs-transition-duration:;*/
+    /*--p-tabs-tablist-border-width:;*/
+    /*--p-tabs-tablist-background:;*/
+    /*--p-tabs-tablist-border-color:;*/
+    /*--p-tabs-tab-background:;*/
+    /*--p-tabs-tab-hover-background:;*/
+    /*--p-tabs-tab-active-background:;*/
+    /*--p-tabs-tab-border-width:;*/
+    /*--p-tabs-tab-border-color:;*/
+    /*--p-tabs-tab-hover-border-color:;*/
+    /*--p-tabs-tab-active-border-color:;*/
+    /*--p-tabs-tab-color:;*/
+    /*--p-tabs-tab-hover-color:;*/
+    /*--p-tabs-tab-active-color:;*/
+    /*--p-tabs-tab-padding:;*/
+    /*--p-tabs-tab-font-weight:;*/
+    /*--p-tabs-tab-margin:;*/
+    /*--p-tabs-tab-gap:;*/
+    /*--p-tabs-tab-focus-ring-width:;*/
+    /*--p-tabs-tab-focus-ring-style:;*/
+    /*--p-tabs-tab-focus-ring-color:;*/
+    /*--p-tabs-tab-focus-ring-offset:;*/
+    --p-tabs-tab-focus-ring-shadow:none;
+    /*--p-tabs-tabpanel-background:;*/
+    /*--p-tabs-tabpanel-color:;*/
+    /*--p-tabs-tabpanel-padding:;*/
+    /*--p-tabs-tabpanel-focus-ring-width:;*/
+    /*--p-tabs-tabpanel-focus-ring-style:;*/
+    /*--p-tabs-tabpanel-focus-ring-color:;*/
+    /*--p-tabs-tabpanel-focus-ring-offset:;*/
+    /*--p-tabs-tabpanel-focus-ring-shadow:;*/
+    /*--p-tabs-nav-button-background:;*/
+    /*--p-tabs-nav-button-color:;*/
+    /*--p-tabs-nav-button-hover-color:;*/
+    /*--p-tabs-nav-button-width:;*/
+    /*--p-tabs-nav-button-focus-ring-width:;*/
+    /*--p-tabs-nav-button-focus-ring-style:;*/
+    /*--p-tabs-nav-button-focus-ring-color:;*/
+    /*--p-tabs-nav-button-focus-ring-offset:;*/
+    /*--p-tabs-nav-button-focus-ring-shadow:;*/
+    /*--p-tabs-nav-button-shadow:;*/
+    /*--p-tabs-active-bar-height:;*/
+    /*--p-tabs-active-bar-bottom:;*/
+    /*--p-tabs-active-bar-background:;*/
     --p-textarea-background: #20262e;/*textarea.background,--p-textarea-background,Background of root*/
     --p-textarea-border-color:var(--vt-white);/*textarea.border.color,--p-textarea-border-color,Border color of root*/
     --p-textarea-border-radius:4px;/*textarea.border.radius,--p-textarea-border-radius,Border radius of root*/

@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_362_18a56e9_2025-05-12_17:00:03
+// @version 2.0.0_364_828b1b0_2025-05-13_16:10:33
 
 <template>
   <!-- Menu item with children example -->
@@ -128,6 +128,9 @@
       </li>
       <li class="nav-item">
         <router-link to="/SASelectButton" v-on:click="closeNavigation">SelectButton</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SATabs" v-on:click="closeNavigation">Tabs</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SATextarea" v-on:click="closeNavigation">Textarea</router-link>
