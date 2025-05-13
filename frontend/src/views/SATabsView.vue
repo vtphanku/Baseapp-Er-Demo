@@ -1,4 +1,4 @@
-// Provides the SAMultiSelect (Dropdown) View. // @version 2.0.0_364_828b1b0_2025-05-13_16:10:33
+// Provides the Tabs View. // @version 2.0.0_365_5a74805_2025-05-13_16:24:51
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -223,10 +223,10 @@ export default {
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-12">
             <SATabs
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
+              :fieldId="this.fieldId + '1'"
             />
           </div>
         </div>
@@ -245,16 +245,8 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SATabs
-              :model-value="selectedCity2"
               :label="this.label"
               :fieldId="this.fieldId + '2'"
-              :hasError="hasError"
-              :options="cities"
-              option-label="name"
-              option-value="id"
-              @update:modelValue="selectedCity2 = $event"
-              @update:isError="this.v$.selectedCity2.$reset()"
-              @update:validate="this.v$.selectedCity2.$touch()"
             />
           </div>
         </div>
@@ -277,18 +269,9 @@ export default {
       <div class="col-12 position-relative pl-0 pr-0">
         <Card>
           <template #content>
-            <SAMultiSelect
-              :model-value="selectedCity3"
+            <SATabs
               :label="this.label"
-              :fieldID="this.fieldId + '3'"
-              :hasError="hasError"
-              :hasWhiteBackground="false"
-              :options="cities"
-              option-label="name"
-              option-value="id"
-              @update:modelValue="selectedCity3 = $event"
-              @update:isError="this.v$.selectedCity3.$reset()"
-              @update:validate="this.v$.selectedCity3.$touch()"
+              :fieldId="this.fieldId + '3'"
             />
           </template>
         </Card>
@@ -300,21 +283,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
       </div>
     </div>
     <div class="row mt-4">

@@ -872,14 +872,14 @@
     /*--p-tabs-tab-focus-ring-color:;*/
     /*--p-tabs-tab-focus-ring-offset:;*/
     --p-tabs-tab-focus-ring-shadow:none;
-    /*--p-tabs-tabpanel-background:;*/
-    /*--p-tabs-tabpanel-color:;*/
-    /*--p-tabs-tabpanel-padding:;*/
+    --p-tabs-tabpanel-background:#2a323d;
+    --p-tabs-tabpanel-color:#ffffffde;
+    --p-tabs-tabpanel-padding:1.25rem;
     /*--p-tabs-tabpanel-focus-ring-width:;*/
     /*--p-tabs-tabpanel-focus-ring-style:;*/
     /*--p-tabs-tabpanel-focus-ring-color:;*/
     /*--p-tabs-tabpanel-focus-ring-offset:;*/
-    /*--p-tabs-tabpanel-focus-ring-shadow:;*/
+    --p-tabs-tabpanel-focus-ring-shadow:inset 0 0 0 0.2rem var(--vt-white);
     /*--p-tabs-nav-button-background:;*/
     /*--p-tabs-nav-button-color:;*/
     /*--p-tabs-nav-button-hover-color:;*/
