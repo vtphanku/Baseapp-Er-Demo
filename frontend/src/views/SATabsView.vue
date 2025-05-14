@@ -1,4 +1,4 @@
-// Provides the Tabs View. // @version 2.0.0_367_3401d27_2025-05-14_09:43:45
+// Provides the Tabs View. // @version 2.0.0_368_10a1f2c_2025-05-14_09:47:10
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -365,10 +365,7 @@ export default {
   box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
 }
 
-.dark-background {
-  background-color: var(--card-bg);
-}
-
+/*noinspection CssUnusedSymbol*/
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
