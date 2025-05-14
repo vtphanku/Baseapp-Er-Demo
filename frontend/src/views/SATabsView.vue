@@ -1,26 +1,26 @@
-// Provides the Tabs View. // @version 2.0.0_365_5a74805_2025-05-13_16:24:51
+// Provides the Tabs View. // @version 2.0.0_366_fcd9303_2025-05-14_09:41:02
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import SAMultiSelect from '@/components/new/SAMultiSelect.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SACheckbox from '@/components/new/SACheckbox.vue'
 import SATextarea from '@/components/new/SATextarea.vue'
-import useVuelidate from '@vuelidate/core'
-import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
 import SATabs from '@/components/new/SATabs.vue'
+import TabList from 'primevue/tablist'
+import Tab from 'primevue/tab'
+import TabPanels from 'primevue/tabpanels'
+import TabPanel from 'primevue/tabpanel'
 
 export default {
   // Name of the component.
-  name: 'SASelectView',
+  name: 'SATabsView',
 
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return { v$: useVuelidate() }
+    return {}
   },
 
   /** Created **/
@@ -37,30 +37,7 @@ export default {
     return {
       pageTitle: 'Tabs component',
       code: '',
-      selectedOnWhiteBackground: false,
-      fieldId: 'cities_multiselect_',
-      label: 'Please select a city',
-      hasError: false,
-      selectedCity1: null,
-      selectedCity2: null,
-      selectedCity3: null,
-      cities: [
-        { name: 'New York', id: 'NY' },
-        { name: 'Rome', id: 'RM' },
-        { name: 'London', id: 'LDN' },
-        { name: 'Istanbul', id: 'IST' },
-        { name: 'Paris', id: 'PRS' },
-        { name: 'Tokyo', id: 'TKY' },
-        { name: 'Berlin', id: 'BER' },
-        { name: 'Madrid', id: 'MAD' },
-        { name: 'Barcelona', id: 'BCN' },
-        { name: 'Lisbon', id: 'LIS' },
-        { name: 'Amsterdam', id: 'AMS' },
-        { name: 'Brussels', id: 'BRU' },
-        { name: 'Vienna', id: 'VIE' },
-        { name: 'Zurich', id: 'ZUR' },
-        { name: 'Copenhagen', id: 'CPH' }
-      ]
+      fieldId: 'tabs_'
     }
   },
 
@@ -77,35 +54,13 @@ export default {
   components: {
     SATabs,
     SATextarea,
-    SACheckbox,
     Toast,
     Fluid,
-    SAMultiSelect,
-    Card
-  },
-  // Configurations for Vuelidate.
-  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
-  validationConfig: {
-    $autoDirty: true
-  },
-
-  /**
-   * Provides the validation rules for Vuelidate for the create user form.
-   */
-  validations() {
-    // @see https://vuelidate-next.netlify.app/
-    // Returning the validation rules for Vuelidate
-    return {
-      selectedCity1: {
-        requiredWithFieldName: requiredWithFieldName('Selecting a city is required 1')
-      },
-      selectedCity2: {
-        requiredWithFieldName: requiredWithFieldName('Selecting a city is required 3')
-      },
-      selectedCity3: {
-        requiredWithFieldName: requiredWithFieldName('Selecting a city is required 3')
-      }
-    }
+    Card,
+    TabList,
+    Tab,
+    TabPanels,
+    TabPanel
   },
 
   /* Methods */
@@ -124,56 +79,78 @@ export default {
         // start with the card component
         codeString = `<Card>`
         codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SAMultiSelect `
+        codeString += `\n\t\t<SATabs `
       } else {
         // start with the input text component
-        codeString = `<SAMultiSelect `
+        codeString = `<SATabs `
       }
       let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="enterOptionsHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="id"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterTheQuestionLabelHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:scrollable="true"
+        :lazy="lazy"
+        :show-navigators="showNavigators"
+        :tabindex="tabindex"
+        :select-on-focus="selectOnFocus"
+        :dt="dt"
+        :pt="pt"
+        :pt-options="ptOptions"
+        :unstyled="unstyled"
+        @update:value="this.$emit('value')">
+    <TabList>
+      <Tab value="0">Header I</Tab>
+      <Tab value="1">Header II</Tab>
+      <Tab value="2">Header III</Tab>
+    </TabList>
+    <TabPanels>
+      <TabPanel value="0">
+        <p>
+          rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
+          been the industry's standard dummy text ever since the 1500s, when an unknown printer took
+          a galley of type and scrambled it to make a type specimen book. It has survived not only
+          five centuries, but also the leap into electronic typesetting, remaining essentially
+          unchanged. It was popularised in the 1960s with the release of Letraset sheets containing
+          Lorem Ipsum passages, and more recently with desktop publishing software like Aldus
+          PageMaker including versions of Lorem Ipsum
+        </p>
+      </TabPanel>
+      <TabPanel value="1" header="About">
+        <p>
+          Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor. Proin
+          vitae dolor mollis urna accumsan molestie sed vitae erat. Nunc ac lectus dui. Integer
+          elementum rhoncus varius. Mauris magna metus, tincidunt ac viverra id, mattis at elit.
+          Nulla pretium eu mi a porta. Aenean molestie tortor a lorem blandit aliquet. Vestibulum
+          non ante eget sem pulvinar porttitor. Pellentesque a tortor gravida nibh maximus egestas.
+          Maecenas egestas eros at nisi viverra, at posuere sem mattis. In hac habitasse platea
+          dictumst. Aliquam finibus erat ligula, nec vehicula arcu mollis id. Suspendisse quam
+          lorem, molestie et justo eu, elementum tempus ex.
+        </p>
+      </TabPanel>
+      <TabPanel value="2" header="Profile">
+        <p>
+          Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus sit amet
+          blandit sem. Cras et tellus in justo efficitur fringilla nec sit amet ex. Aenean tempus
+          neque tellus, nec suscipit sapien maximus ac. Morbi congue eros ut feugiat aliquet.
+          Quisque quis porttitor metus, quis interdum arcu. Donec eget mauris rhoncus ligula blandit
+          vestibulum ac eget felis. Vivamus efficitur eget sem vitae pellentesque. Ut eu odio
+          tortor. Vivamus eu varius purus. Aenean vitae sapien tristique, maximus libero in,
+          placerat elit. Integer eu semper mi, sed maximus augue.
+        </p>
+      </TabPanel>
+    </TabPanels>`
       if (withCard) {
-        codeString += `\n\t\t />`
+        codeString += `\n\t\t</SATabs>`
         codeString += `\n\t </template>`
         codeString += `\n </Card>`
       } else {
-        codeString += `\n />`
+        codeString += `\n</SATabs>`
       }
       this.code = codeString
     },
     /**
-     * Handles the click event for the primary button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param {Event} event - The click event.
-     * @param {number} id - The ID used to distinguish the 3 buttons as 1, 2, 3.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false, event, id) {
-      if (id === 1) {
-        this.selectedCity1 = event
-      } else if (id === 2) {
-        this.selectedCity2 = event
-      } else if (id === 3) {
-        this.selectedCity3 = event
-      }
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-    },
-    /**
      * Handles the click event for the copy button.
-     * @param {boolean} whiteBackground - Indicates if the button is on a white background.
      * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(whiteBackground = false, withCard = false) {
-      this.selectedOnWhiteBackground = whiteBackground
+    handleCopyToClipboard(withCard = false) {
       if (withCard) {
         this.buildCode(true)
       } else {
@@ -194,7 +171,9 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that dropdown.`)
+        this.toastError(
+          `Please click on the clipboard icons to generate code for that type of tabviews.`
+        )
         return
       }
       navigator.clipboard
@@ -224,36 +203,58 @@ export default {
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SATabs
-              :label="this.label"
-              :fieldId="this.fieldId + '1'"
-            />
+            <SATabs :fieldId="this.fieldId + '1'">
+              <TabList>
+                <Tab value="0">Header I</Tab>
+                <Tab value="1">Header II</Tab>
+                <Tab value="2">Header III</Tab>
+              </TabList>
+              <TabPanels>
+                <TabPanel value="0">
+                  <p>
+                    rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
+                    Ipsum has been the industry's standard dummy text ever since the 1500s, when an
+                    unknown printer took a galley of type and scrambled it to make a type specimen
+                    book. It has survived not only five centuries, but also the leap into electronic
+                    typesetting, remaining essentially unchanged. It was popularised in the 1960s
+                    with the release of Letraset sheets containing Lorem Ipsum passages, and more
+                    recently with desktop publishing software like Aldus PageMaker including
+                    versions of Lorem Ipsum
+                  </p>
+                </TabPanel>
+                <TabPanel value="1" header="About">
+                  <p>
+                    Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor.
+                    Proin vitae dolor mollis urna accumsan molestie sed vitae erat. Nunc ac lectus
+                    dui. Integer elementum rhoncus varius. Mauris magna metus, tincidunt ac viverra
+                    id, mattis at elit. Nulla pretium eu mi a porta. Aenean molestie tortor a lorem
+                    blandit aliquet. Vestibulum non ante eget sem pulvinar porttitor. Pellentesque a
+                    tortor gravida nibh maximus egestas. Maecenas egestas eros at nisi viverra, at
+                    posuere sem mattis. In hac habitasse platea dictumst. Aliquam finibus erat
+                    ligula, nec vehicula arcu mollis id. Suspendisse quam lorem, molestie et justo
+                    eu, elementum tempus ex.
+                  </p>
+                </TabPanel>
+                <TabPanel value="2" header="Profile">
+                  <p>
+                    Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus
+                    sit amet blandit sem. Cras et tellus in justo efficitur fringilla nec sit amet
+                    ex. Aenean tempus neque tellus, nec suscipit sapien maximus ac. Morbi congue
+                    eros ut feugiat aliquet. Quisque quis porttitor metus, quis interdum arcu. Donec
+                    eget mauris rhoncus ligula blandit vestibulum ac eget felis. Vivamus efficitur
+                    eget sem vitae pellentesque. Ut eu odio tortor. Vivamus eu varius purus. Aenean
+                    vitae sapien tristique, maximus libero in, placerat elit. Integer eu semper mi,
+                    sed maximus augue.
+                  </p>
+                </TabPanel>
+              </TabPanels>
+            </SATabs>
           </div>
         </div>
         <button
           class="copy-icon"
           id="copy-to-clipboard-white-button"
           title="Copy on white background"
-          @click="() => handleCopyToClipboard(true, $event, 2)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SATabs
-              :label="this.label"
-              :fieldId="this.fieldId + '2'"
-            />
-          </div>
-        </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
           @click="() => handleCopyToClipboard(false)"
         >
           <i class="pi pi-clipboard"></i>
@@ -269,17 +270,14 @@ export default {
       <div class="col-12 position-relative pl-0 pr-0">
         <Card>
           <template #content>
-            <SATabs
-              :label="this.label"
-              :fieldId="this.fieldId + '3'"
-            />
+            <SATabs :fieldId="this.fieldId + '2'" />
           </template>
         </Card>
         <button
           class="copy-icon"
           id="copy-to-clipboard-card-button"
           title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
+          @click="() => handleCopyToClipboard(true)"
         >
           <i class="pi pi-clipboard"></i>
         </button>
