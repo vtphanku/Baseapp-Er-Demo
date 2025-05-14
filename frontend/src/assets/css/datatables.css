@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
 /* Partial CSS for Datatables style.*/
-/* @version 2.0.0_354_af236e2_2025-05-09_15:16:02
+/* @version 2.0.0_371_0b3e38c_2025-05-14_14:50:10
 /* @since 3.0.0_250_3339292_2019-05-07_13:19:15*/
 /* @copyright Virginia Tech*/
 /*
@@ -335,7 +335,7 @@ table.p-datatable td.details-control-always.syncing:before {
 }
 /* For different background color of alternate rows in a DataTable*/
 .p-datatable-tbody>tr:nth-child(2n) {
-    background: #2f3641e6;
+    background: #182238;
 }
 .p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover {
     background-color: var(--secondary);
