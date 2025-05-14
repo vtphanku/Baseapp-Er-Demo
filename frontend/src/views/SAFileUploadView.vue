@@ -1,4 +1,4 @@
-// Provides the SAFileUpload View. // @version 2.0.0_369_e1e8aa3_2025-05-14_13:09:51
+// Provides the SAFileUpload View. // @version 2.0.0_370_6ca18e8_2025-05-14_13:46:39
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -100,8 +100,6 @@ export default {
         codeString = `<SAFileUpload `
       }
       let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:includeInstructionsAtTop="${this.includeInstructionsAtTop}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:includeInstructionsAtBottom="${this.includeInstructionsAtBottom}"`
