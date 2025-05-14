@@ -107,7 +107,7 @@
     color: var(--indigo);
     border-color: var(--indigo);
 }
-.p-button-danger:not(.p-disabled):not(.p-highlight),
+.p-button-danger:not(.p-disabled):not(.p-highlight):not(.p-fileupload-file-remove-button),
 .p-button-danger:not(.p-disabled):not(.p-highlight):active {
     background-color: var(--danger);
     color: var(--vt-white);

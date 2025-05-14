@@ -1,6 +1,36 @@
 @import './brand-colors.css';
 
 :root {
+    /*--p-badge-border-radius:;*/
+    /*--p-badge-padding:;*/
+    /*--p-badge-font-size:;*/
+    /*--p-badge-font-weight:;*/
+    /*--p-badge-min-width:;*/
+    /*--p-badge-height:;*/
+    /*--p-badge-dot-size:;*/
+    /*--p-badge-sm-font-size:;*/
+    /*--p-badge-sm-min-width:;*/
+    /*--p-badge-sm-height:;*/
+    /*--p-badge-lg-font-size:;*/
+    /*--p-badge-lg-min-width:;*/
+    /*--p-badge-lg-height:;*/
+    /*--p-badge-xl-font-size:;*/
+    /*--p-badge-xl-min-width:;*/
+    /*--p-badge-xl-height:;*/
+    /*--p-badge-primary-background:;*/
+    /*--p-badge-primary-color:;*/
+    /*--p-badge-secondary-background:;*/
+    /*--p-badge-secondary-color:;*/
+    /*--p-badge-success-background:;*/
+    /*--p-badge-success-color:;*/
+    /*--p-badge-info-background:;*/
+    /*--p-badge-info-color:;*/
+    --p-badge-warn-background:var(--vt-yellow-5t);
+    --p-badge-warn-color:#000;
+    /*--p-badge-danger-background:;*/
+    /*--p-badge-danger-color:;*/
+    /*--p-badge-contrast-background:;*/
+    /*--p-badge-contrast-color:;*/
     /*--p-button-badge-size:;*//*button.badge.size,--p-button-badge-size,Badge size of root*/
     --p-button-border-radius:4px;/*button.border.radius,--p-button-border-radius,Border radius of root*/
     /*--p-button-contrast-active-background:;*//*button.contrast.active.background,--p-button-contrast-active-background,Contrast active background of root*/
@@ -466,7 +496,7 @@
     --p-fileupload-color:var(--vt-white);/*fileupload.color,--p-fileupload-color,Color of root*/
     /*--p-fileupload-content-gap:;*//*fileupload.content.gap,--p-fileupload-content-gap,Gap of content*/
     /*--p-fileupload-content-highlight-border-color:;*//*fileupload.content.highlight.border.color,--p-fileupload-content-highlight-border-color,Highlight border color of content*/
-    --p-fileupload-content-padding:2rem 2rem;/*fileupload.content.padding,--p-fileupload-content-padding,Padding of content*/
+    --p-fileupload-content-padding:2rem 1rem;/*fileupload.content.padding,--p-fileupload-content-padding,Padding of content*/
     --p-fileupload-file-border-color:#3f4b5b;/*fileupload.file.border.color,--p-fileupload-file-border-color,Border color of file*/
     --p-fileupload-file-gap:0.5rem;/*fileupload.file.gap,--p-fileupload-file-gap,Gap of file*/
     /*--p-fileupload-file-info-gap:;*//*fileupload.file.info.gap,--p-fileupload-file-info-gap,Info gap of file*/

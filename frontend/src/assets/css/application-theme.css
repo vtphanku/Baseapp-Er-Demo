@@ -327,20 +327,6 @@
 .field .p-floatlabel:first-child {
     margin-bottom: 1em;
 }
-/* Buttons inside the file upload header */
-.p-fileupload-choose,
-.p-fileupload-upload,
-.p-fileupload-cancel{
-    border: 1px solid var(--primary);
-    cursor: pointer;
-    color: var(--vt-white);
-    background-color: var(--primary);
-}
-/* Icon only button danger for file upload cancel icon that shows up when a file is uploaded only.*/
-.p-button-icon-only.p-button-rounded {
-    border-radius: 0!important;
-}
-
 
 .p-listbox {
     width: 100%

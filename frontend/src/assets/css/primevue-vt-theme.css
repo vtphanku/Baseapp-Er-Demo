@@ -379,25 +379,11 @@ textarea.p-invalid,
     background: #182238;
 }
 
-.p-fileupload button.p-button,
-.p-button.p-fileupload-choose {
-    color: var(--vt-white);
-    background-color: #c64600;
-    border-color: #c64600;
-}
-
-.p-fileupload .p-fileupload-content {
-    border: 1px solid var(--vt-white);
-    border-left: 0;
-    border-right: 0;
-}
-
-.btn-primary:hover,
-.p-fileupload-choose:not(.p-disabled):hover {
-    background: var(--vt-white);
-    color: #000;
-    border-color: #c64600;
-}
+/*.btn-primary:hover {*/
+/*    background: var(--vt-white);*/
+/*    color: #000;*/
+/*    border-color: #c64600;*/
+/*}*/
 
 .p-datatable-header .datatable_search {
     border: 1px solid var(--vt-white);
