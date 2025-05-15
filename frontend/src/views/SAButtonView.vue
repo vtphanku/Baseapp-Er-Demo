@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
+// Provides the SAButton View. // @version 2.0.0_379_aa74f33_2025-05-15_12:31:43
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -209,10 +209,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     }
   },
