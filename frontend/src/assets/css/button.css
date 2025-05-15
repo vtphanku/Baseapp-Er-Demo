@@ -143,9 +143,8 @@
     border-color: var(--primary);
 }
 
-
 /* Show outline over a button when it has focus */
-button:not(.p-paginator-*):focus {
+button:focus {
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 3px;
 }

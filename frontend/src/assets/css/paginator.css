@@ -119,3 +119,40 @@
 .dark .p-paginator .p-inputtext:not(.p-disabled):focus-within {
     outline-color: var(--vt-white);
 }
+
+/* Styles for Paginator in the DataTable */
+
+.p-datatable button.p-paginator-next:not(.p-disabled):not(.p-highlight),
+.p-datatable button.p-paginator-prev:not(.p-disabled):not(.p-highlight),
+.p-datatable button.p-paginator-first:not(.p-disabled):not(.p-highlight) ,
+.p-datatable button.p-paginator-last:not(.p-disabled):not(.p-highlight),
+.p-datatable button.p-paginator-page:not(.p-disabled):not(.p-highlight) {
+    background-color: transparent;
+    color: #8dd0ff;
+    border-color: var(--vt-white);
+}
+.p-datatable button.p-paginator-page-selected:not(.p-disabled):not(.p-highlight) {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+}
+.p-datatable button.p-paginator-page-selected:not(.p-disabled):not(.p-highlight):hover {
+    background-color: #ffffffde;
+    color: var(--secondary);
+}
+.p-datatable button.p-paginator-next:not(.p-disabled):not(.p-highlight):hover,
+.p-datatable button.p-paginator-prev:not(.p-disabled):not(.p-highlight):hover,
+.p-datatable button.p-paginator-first:not(.p-disabled):not(.p-highlight):hover,
+.p-datatable button.p-paginator-last:not(.p-disabled):not(.p-highlight):hover,
+.p-datatable button.p-paginator-page:not(.p-disabled):not(.p-highlight):hover {
+    background-color: var(--vt-white);
+    color: var(--secondary);
+    border-color: var(--secondary);
+}
+.p-datatable button.p-paginator-next:not(.p-disabled):not(.p-highlight):focus-within,
+.p-datatable button.p-paginator-prev:not(.p-disabled):not(.p-highlight):focus-within,
+.p-datatable button.p-paginator-first:not(.p-disabled):not(.p-highlight):focus-within,
+.p-datatable button.p-paginator-last:not(.p-disabled):not(.p-highlight):focus-within,
+.p-datatable button.p-paginator-page:not(.p-disabled):not(.p-highlight):focus-within {
+    outline: 2px dashed var(--vt-white)!important;
+    outline-offset: 4px!important;
+}
