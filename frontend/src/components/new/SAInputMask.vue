@@ -1,4 +1,4 @@
-// Provides a Masked Input field. // * @version 2.0.0_340_f213a1d_2025-05-02_13:38:25
+// Provides a Masked Input field. // * @version 2.0.0_375_3cd7e2c_2025-05-15_11:37:52
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -88,7 +88,7 @@ export default {
     slotChar: { type: String, default: '_' },
     unmask: { type: Boolean, default: false },
     unstyled: { type: Boolean, default: false },
-    variant: { type: [String, null], default: null },
+    variant: { type: [String, null], default: null }
   },
 
   /* Emits */
@@ -111,39 +111,18 @@ export default {
      */
     getClasses() {
       let classes = ''
-      if (this.hasWhiteBackground) {
-        classes += ' outline-color'
-      } else {
-        classes += ' outline-color-for-dark'
+      if (!this.hasWhiteBackground) {
+        classes += ' dark'
       }
       if (this.hasError) classes += ' p-invalid'
       return classes
     },
-    // /**
-    //  * Returns the classes for the input.
-    //  * @returns {string}
-    //  */
-    // getInputClasses() {
-    //   let classes = ''
-    //   if (!this.hasWhiteBackground) {
-    //     classes += ' dark'
-    //   }
-    //   // if (this.hasWhiteBackground) {
-    //   //   classes += ' outline-color'
-    //   // } else {
-    //   //   classes += ' outline-color-for-dark'
-    //   // }
-    //   if (this.hasError) {
-    //     classes += ' p-invalid'
-    //   }
-    //   return classes
-    // },
     /**
      * Returns the classes for the float label.
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ''
+      let classes = ' '
       if (this.hasWhiteBackground) {
         classes += ' floatlabel_white_background'
       } else {
@@ -182,33 +161,33 @@ export default {
 </script>
 
 <template>
-  <FloatLabel :class="this.getFloatLabelClasses()">
-    <InputMask
-      :id="theFieldID"
-      v-model="theValue"
-      :aria-label="ariaLabel"
-      :aria-labelledby="ariaLabelledby"
-      :autoClear="autoClear"
-      :class="this.getClasses()"
-      :disabled="disabled"
-      :fluid="fluid"
-      :invalid="isError"
-      :mask="mask"
-      :name="name"
-      :placeholder="placeholder"
-      :pt="pt"
-      :ptOptions="ptOptions"
-      :readonly="readonly"
-      :size="size"
-      :slotChar="slotChar"
-      :unmask="unmask"
-      :variant="variant"
-      @blur="this.$emit('update:validate', $event.target.value)"
-      @focus="this.resetError()"
-      @update:model-value="this.$emit('update:model-value', $event)"
-    />
-    <label :for="theFieldID">{{ theLabel }}</label>
-  </FloatLabel>
+    <FloatLabel :class="this.getFloatLabelClasses()">
+      <InputMask
+        :id="theFieldID"
+        v-model="theValue"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :autoClear="autoClear"
+        :class="this.getClasses()"
+        :disabled="disabled"
+        :fluid="fluid"
+        :invalid="isError"
+        :mask="mask"
+        :name="name"
+        :placeholder="placeholder"
+        :pt="pt"
+        :ptOptions="ptOptions"
+        :readonly="readonly"
+        :size="size"
+        :slotChar="slotChar"
+        :unmask="unmask"
+        :variant="variant"
+        @blur="this.$emit('update:validate', $event.target.value)"
+        @focus="this.resetError()"
+        @update:model-value="this.$emit('update:model-value', $event)"
+      />
+      <label :for="theFieldID" class="min_width">{{ theLabel }}</label>
+    </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
 
@@ -218,37 +197,46 @@ export default {
   width: 100%;
 }
 
-.floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input) ~ label {
+.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper:has(input) ~ label {
   color: #fff;
+  background-color: var(--p-inputtext-background);
+}
+
+
+.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-focus:has(input) ~ label,
+.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-filled:has(input:focus) ~ label {
+  background-color: var(--p-inputtext-background);
+}
+
+.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-filled:has(input) ~ label,
+.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-filled:has(input:focus) ~ label {
+  background-color: #fff;
+  color: #000;
+}
+
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input):not(.p-filled):not(.p-invalid):not(.p-disabled) input {
+  color: red !important;
 }
 
 /*noinspection CssUnusedSymbol*/
 .floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input.p-filled) ~ label,
 .floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input:focus) ~ label {
   color: #000;
+  background-color: #fff;
 }
-
+.min_width {
+  min-width: 150px;
+}
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input) ~ label,
+.floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input) ~ label{
+  color: #fff !important;
+  background-color: var(--p-inputtext-background);
+}
 .floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input.p-filled) ~ label,
 .floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input:focus) ~ label {
   color: #fff !important;
+  background-color: transparent;
 }
-/*noinspection CssUnusedSymbol*/
-.outline-color:not(.p-disabled):focus-within span {
-  outline: 2px dashed var(--vt-impactOrange-9s);
-  outline-offset: 3px;
-}
-/*noinspection CssUnusedSymbol*/
-.outline-color-for-dark:not(.p-disabled) span:has(.p-inputnumber:focus-within) {
-  outline: 2px dashed var(--vt-white)!important;
-  outline-offset: 3px;
-}
-/*noinspection CssUnusedSymbol*/
-.outline-color.p-invalid span:has(.p-inputnumber:focus-within),
-.outline-color-for-dark.p-invalid span:has(.p-inputnumber:focus-within) {
-  outline: 3px dotted red;
-  outline-offset: 3px;
-  margin-bottom: 0.8rem;
-}
+
 </style>

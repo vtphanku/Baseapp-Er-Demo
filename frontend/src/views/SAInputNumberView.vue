@@ -1,4 +1,4 @@
-// Provides the SAInputNumber View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
+// Provides the SAInputNumber View. // @version 2.0.0_375_3cd7e2c_2025-05-15_11:37:52
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -127,7 +127,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:is-error="this.v$.enterModelValueHere.$reset()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       if (withCard) {
         codeString += `\n\t\t />`

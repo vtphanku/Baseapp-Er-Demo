@@ -1,22 +1,27 @@
-// Provides the SAInputMask View. // @version 2.0.0_328_5d770c6_2025-05-01_11:40:07
+// Provides the SAInputMask View. // @version 2.0.0_375_3cd7e2c_2025-05-15_11:37:52
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAInputMask from '@/components/new/SAInputMask.vue'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
-import Checkbox from 'primevue/checkbox'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
+import { useVuelidate } from '@vuelidate/core'
+import { minValue, required } from '@vuelidate/validators'
+import SACheckbox from '@/components/new/SACheckbox.vue'
+import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
   name: 'SAInputMaskView',
 
   /** Setup **/
-  setup() {},
+  setup() {
+    // Informing Vue that vuelidate is going to be used.
+    const v$ = useVuelidate()
+    return { v$ }
+  },
 
   /** Created **/
   created() {
@@ -33,11 +38,14 @@ export default {
       pageTitle: 'SA InputMask View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'quantity',
+      fieldID: 'quantity',
       label: 'Quantity',
       hasError: false,
       ariaLabel: 'Quantity',
       ariaLabelledby: 'quantity',
+      inputMask1: '',
+      inputMask2: '',
+      inputMask3: ''
     }
   },
 
@@ -52,13 +60,41 @@ export default {
 
   /* Components */
   components: {
+    SATextarea,
+    SACheckbox,
     Toast,
     Fluid,
     SAInputMask,
-    PVTextarea,
-    Checkbox,
     Card,
-    FloatLabel
+  },
+
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true,
+    $lazy: true
+  },
+
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      inputMask1: {
+        required,
+        minValue: minValue(0)
+      },
+      inputMask2: {
+        required,
+        minValue: minValue(0)
+      },
+      inputMask3: {
+        required,
+        minValue: minValue(0)
+      }
+    }
   },
 
   /* Methods */
@@ -82,11 +118,17 @@ export default {
         // start with the input text component
         codeString = `<SAInputMask `
       }
-      let numTabsToUse = withCard ? 3 : 1;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="someFieldIdHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:label="${this.label}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
+      let numTabsToUse = withCard ? 3 : 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="enterFieldIDHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:aria-label="enter aria label here"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:aria-labelledby="enter aria labelledby here"`
       if (withCard) {
@@ -97,15 +139,6 @@ export default {
         codeString += `\n />`
       }
       this.code = codeString
-    },
-    /**
-     * Handles the click event for the primary button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
     },
     /**
      * Handles the click event for the copy button.
@@ -123,10 +156,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -135,9 +168,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please click on the clipboard icons to generate code for that
-        input field.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that InputMask.`)
         return
       }
       navigator.clipboard
@@ -145,7 +176,7 @@ export default {
         .then(() => {
           // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
+        .catch(() => {
           // console.error('Error copying code: ', err)
         })
     }
@@ -168,12 +199,17 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputMask
-              :label="this.label"
-              :fieldId="this.fieldId + '0'"
-              :hasError="hasError"
-              :hasWhiteBackground="true"
+              :model-value="inputMask1"
+              :fieldID="this.fieldID + '1'"
               mask="999999999"
-              @update:modelValue="() => handleClick(true)"
+              placeholder="999999999"
+              :label="this.label"
+              :hasError="this.v$.inputMask1.$error || this.hasError"
+              :errorMessage="this.v$.inputMask1.$errors[0]?.$message || 'An error occurred'"
+              :hasWhiteBackground="true"
+              @update:modelValue="inputMask1 = $event"
+              @update:is-error="this.v$.inputMask1.$reset()"
+              @update:validate="this.v$.inputMask1.$touch()"
             />
           </div>
         </div>
@@ -192,13 +228,16 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputMask
+              :model-value="inputMask2"
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
-              :hasError="hasError"
+              :fieldID="this.fieldID + '1'"
+              :hasError="this.v$.inputMask2.$error || this.hasError"
+              :errorMessage="this.v$.inputMask2.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
-              :aria-label="this.ariaLabel"
-              :aria-labelledby="this.ariaLabelledby"
-              @update:modelValue="() => handleClick(false)"
+              mask="999999999"
+              @update:modelValue="inputMask2 = $event"
+              @update:is-error="this.v$.inputMask2.$reset()"
+              @update:validate="this.v$.inputMask2.$touch()"
             />
           </div>
         </div>
@@ -222,13 +261,16 @@ export default {
         <Card>
           <template #content>
             <SAInputMask
+              :model-value="inputMask3"
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
-              :hasError="hasError"
+              :fieldID="this.fieldID + '1'"
+              :hasError="this.v$.inputMask3.$error || this.hasError"
+              :errorMessage="this.v$.inputMask3.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
-              :aria-label="this.ariaLabel"
-              :aria-labelledby="this.ariaLabelledby"
-              @update:modelValue="() => handleClick(false)"
+              mask="999999999"
+              @update:modelValue="inputMask3 = $event"
+              @update:is-error="this.v$.inputMask3.$reset()"
+              @update:validate="this.v$.inputMask3.$touch()"
             />
           </template>
         </Card>
@@ -245,8 +287,15 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="hasErrorCheckbox" class="mr-2"> Has Error? </label>
-          <Checkbox v-model="hasError" binary inputId="hasErrorCheckbox" />
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
         </div>
       </div>
     </div>
@@ -257,10 +306,12 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-        <FloatLabel>
-          <PVTextarea v-model="code" id="code_output" rows="10" cols="30" />
-          <label for="code_output">Code Output</label>
-        </FloatLabel>
+        <SATextarea
+          :model-value="code"
+          label="Code Output"
+          fieldID="code_output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
     <div class="row">
