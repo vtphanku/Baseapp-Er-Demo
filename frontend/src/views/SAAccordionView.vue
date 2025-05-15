@@ -1,4 +1,4 @@
-// Provides the SAAccordion View. // @version 2.0.0_380_39c11d8_2025-05-15_17:16:41
+// Provides the SAAccordion View. // @version 2.0.0_381_29a088b_2025-05-15_17:27:22
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -119,29 +119,46 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      let codeString = ''
+      let dataString = `// Add the following to the data() method
+      panels: [
+        {
+          header: 'Home Panel',
+          hasTextOnly: false,
+          hasHTML: true,
+          content: \`
+            <p>Welcome to the SA Accordion component!</p>
+            <p>This is a simple example of how to use the SA Accordion component.</p>
+            <p>Click on the headers to expand or collapse the panels.</p>
+          \`,
+          value: '0'
+        },
+        {
+          header: 'About Panel',
+          hasTextOnly: false,
+          hasHTML: true,
+          content: \`
+            <p>This is the About panel.</p>
+            <p>It contains some information about the SA Accordion component.</p>
+            <p>Feel free to customize the content as per your requirements.</p>
+          \`,
+          value: '1'
+        },
+      ]`
+
+      let codeString = '// Add the following to the template'
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
-        codeString = `<Card>`
+        codeString += `\n<Card>`
         codeString += `\n\t <template #content>`
         codeString += `\n\t\t<SAAccordion `
       } else {
         // start with the input text component
-        codeString = `<SAAccordion `
+        codeString += `\n<SAAccordion `
       }
       let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:type="${this.inputType}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:panels="this.panels"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`
@@ -149,7 +166,7 @@ export default {
       } else {
         codeString += `\n />`
       }
-      this.code = codeString
+      this.code = `${dataString}\n\n${codeString}`
     },
     /**
      * Handles the click event for the copy button.
