@@ -1,5 +1,5 @@
 // Provides example of file upload and download.
-// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// @version 2.0.0_376_03d8669_2025-05-15_12:16:47
 
 <script>
 import ConfirmPopup from 'primevue/confirmpopup'
@@ -87,7 +87,7 @@ export default {
         URL.revokeObjectURL(fURL.href)
       })
 
-      console.log(event)
+      // console.log(event)
     },
     /**
      * Handles converting file sizes in bytes to human-readable size.
