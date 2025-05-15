@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.0.0_369_e1e8aa3_2025-05-14_13:09:51
+// @version 2.0.0_380_39c11d8_2025-05-15_17:16:41
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -13,6 +13,7 @@ const FileUploadExample = () => Promise.resolve(import('../views/FileUploadExamp
 const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
 const componentRoutes = [
+    {path: '/SAAccordion', name: 'SAAccordion', component: () => import('../views/SAAccordionView.vue')},
     {path: '/SAButton', name: 'SAButton', component: () => import('../views/SAButtonView.vue')},
     {path: '/SACheckbox', name: 'SACheckbox', component: () => import('../views/SACheckboxView.vue')},
     {path: '/SAConfirmDialog', name: 'SAConfirmDialog', component: () => import('../views/SAConfirmDialogView.vue')},

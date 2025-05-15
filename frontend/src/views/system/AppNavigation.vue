@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_369_e1e8aa3_2025-05-14_13:09:51
+// @version 2.0.0_380_39c11d8_2025-05-15_17:16:41
 
 <template>
   <!-- Menu item with children example -->
@@ -66,6 +66,9 @@
       </button>
     </div>
     <ul class="submenu" id="components_submenu" aria-label="Components Submenu">
+      <li class="nav-item">
+        <router-link to="/SAAccordion" v-on:click="closeNavigation">Accordion</router-link>
+      </li>
       <li class="nav-item">
         <router-link to="/SAButton" v-on:click="closeNavigation">Button</router-link>
       </li>
