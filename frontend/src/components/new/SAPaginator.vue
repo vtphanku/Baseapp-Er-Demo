@@ -1,4 +1,4 @@
-// Provides a Paginator component. // * @version 2.0.0_314_ca1619c_2025-04-29_15:09:21
+// Provides a Paginator component. // * @version 2.0.0_373_5951e3a_2025-05-15_10:49:56
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Paginator from 'primevue/paginator'
@@ -163,4 +163,17 @@ export default {
 </template>
 
 <style scoped>
+/*noinspection CssUnusedSymbol*/
+.white-background .p-paginator-page:not(.p-disabled):not(.p-highlight) {
+  background: var(--vt-white);
+  color: var(--vt-impactOrange-9s);
+  border-color: var(--vt-impactOrange-9s);
+}
+
+/*noinspection CssUnusedSymbol*/
+.dark-background .p-paginator-page:not(.p-disabled):not(.p-highlight) {
+  background: transparent;
+  color: #8dd0ff;
+  border-color: var(--vt-white);
+}
 </style>
