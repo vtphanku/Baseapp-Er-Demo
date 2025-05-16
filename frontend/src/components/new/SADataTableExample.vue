@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.0.0_353_6f376f2_2025-05-09_15:05:03
+// Provides the DataTable Example component. // @version 2.0.0_382_634e509_2025-05-16_13:44:20
 
 <script>
 import Toast from 'primevue/toast'
@@ -223,11 +223,11 @@ export default {
       v-model:filters="filters"
       v-model:selection="selectedUser"
       :paginator="true"
-      :rowsPerPageOptions="[5, 10, 20]"
+      :rowsPerPageOptions="[25, 50, 100]"
       :paginatorTemplate="theShowJumpToPageInput ? { ...paginatorTemplateWithJumpToPageInput } :{ ...paginatorTemplate } "
       data-key="id"
       selection-mode="single"
-      :rows="10"
+      :rows="25"
       :row-hover="true"
       :pt="pcPaginatorOptions"
     >

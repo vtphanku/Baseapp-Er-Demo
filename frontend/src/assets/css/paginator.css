@@ -156,3 +156,7 @@
     outline: 2px dashed var(--vt-white)!important;
     outline-offset: 4px!important;
 }
+/* Remove double outline from UI */
+nav :focus {
+    outline: none;
+}
