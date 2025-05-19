@@ -1,5 +1,5 @@
 // Main JS file for the front end.
-// @version 2.0.0_284_9b35322_2025-04-14_15:23:47
+// @version 2.0.0_387_1665092_2025-05-19_17:20:42
 import '@/assets/css/base.css';
 
 import Introduction from '@/composables/Introduction'
@@ -11,6 +11,7 @@ import App from './App.vue'
 import router from './router'
 import ConfirmationService from 'primevue/confirmationservice'
 import ToastService from 'primevue/toastservice'
+import Tooltip from 'primevue/tooltip';
 import AppNavigation from '@/views/system/AppNavigation.vue'
 import CurrentUserService from '@/services/CurrentUserService.js'
 import { SAIT_VT_Preset } from './vt-theme.js'
@@ -34,6 +35,7 @@ MainApp.use(router)
 MainApp.use(ConfirmationService)
 MainApp.use(ToastService)
 MainApp.use(DialogService);
+MainApp.directive('tooltip', Tooltip)
 
 // Navigation application.
 // noinspection DuplicatedCode
