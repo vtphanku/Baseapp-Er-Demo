@@ -499,6 +499,28 @@
     /*--p-divider-vertical-content-padding:;*//*divider.vertical.content.padding,--p-divider-vertical-content-padding,Content padding of vertical*/
     /*--p-divider-vertical-margin:;*//*divider.vertical.margin,--p-divider-vertical-margin,Margin of vertical*/
     /*--p-divider-vertical-padding:;*//*divider.vertical.padding,--p-divider-vertical-padding,Padding of vertical*/
+    --p-editor-toolbar-background: var(--card-bg); /* Background of toolbar */
+    /* --p-editor-toolbar-border-color: ; */ /* Border color of toolbar */
+    /* --p-editor-toolbar-border-radius: ; */ /* Border radius of toolbar */
+    --p-editor-toolbar-item-color: var(--vt-white-2s); /* Color of toolbar item */
+    --p-editor-toolbar-item-hover-color: var(--vt-white); /* Hover color of toolbar item */
+    /* --p-editor-toolbar-item-active-color: ; */ /* Active color of toolbar item */
+    /* --p-editor-toolbar-item-padding: ; */ /* Padding of toolbar item */
+    /* --p-editor-overlay-background: ; */ /* Background of overlay */
+    /* --p-editor-overlay-border-color: ; */ /* Border color of overlay */
+    /* --p-editor-overlay-border-radius: ; */ /* Border radius of overlay */
+    /* --p-editor-overlay-color: ; */ /* Color of overlay */
+    /* --p-editor-overlay-shadow: ; */ /* Shadow of overlay */
+    /* --p-editor-overlay-padding: ; */ /* Padding of overlay */
+    /* --p-editor-overlay-option-focus-background: ; */ /* Focus background of overlay option */
+    /* --p-editor-overlay-option-color: ; */ /* Color of overlay option */
+    /* --p-editor-overlay-option-focus-color: ; */ /* Focus color of overlay option */
+    /* --p-editor-overlay-option-padding: ; */ /* Padding of overlay option */
+    /* --p-editor-overlay-option-border-radius: ; */ /* Border radius of overlay option */
+    /* --p-editor-content-background: ; */ /* Background of content */
+    /* --p-editor-content-border-color: ; */ /* Border color of content */
+    /* --p-editor-content-color: ; */ /* Color of content */
+    /* --p-editor-content-border-radius: ; */ /* Border radius of content */
     /*--p-fieldset-background:;*//*fieldset.background,--p-fieldset-background,Background of root*/
     /*--p-fieldset-border-color:;*//*fieldset.border.color,--p-fieldset-border-color,Border color of root*/
     /*--p-fieldset-border-radius:;*//*fieldset.border.radius,--p-fieldset-border-radius,Border radius of root*/
