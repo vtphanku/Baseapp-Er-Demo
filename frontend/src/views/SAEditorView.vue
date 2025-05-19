@@ -1,4 +1,4 @@
-// Provides the SAEditor View. // @version 2.0.0_385_ac6bdab_2025-05-19_17:18:20
+// Provides the SAEditor View. // @version 2.0.0_388_0abb81d_2025-05-19_17:21:32
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -258,11 +258,6 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
-}
-
-.custom-width {
-  width: fit-content;
-  padding: 0.5rem;
 }
 
 .copy-icon {
