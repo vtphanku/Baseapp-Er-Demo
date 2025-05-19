@@ -1,4 +1,4 @@
-// Provides the SAEditor View. // @version 2.0.0_383_36ea9b9_2025-05-19_11:46:58
+// Provides the SAEditor View. // @version 2.0.0_385_ac6bdab_2025-05-19_17:18:20
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -204,7 +204,7 @@ export default {
       </div>
     </div>
     <div class="row">
-      <div class="col-12 position-relative p-4 pl-0 pr-0">
+      <div class="col-12 position-relative pl-0 pr-0">
         <Card>
           <template #content>
             <SAEditor
