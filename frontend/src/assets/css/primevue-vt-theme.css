@@ -486,3 +486,10 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
 .p-toast-message-text * {
     font-weight: 500
 }
+
+/* styles for Editor component
+TODO CHANGE BACKGROUND COLOR TO DARK */
+.p-editor-content {
+    background: var(--card-bg);
+    color: var(--vt-white);
+}
