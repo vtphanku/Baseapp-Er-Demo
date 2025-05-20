@@ -493,3 +493,18 @@ TODO CHANGE BACKGROUND COLOR TO DARK */
     background: var(--card-bg);
     color: var(--vt-white);
 }
+
+/* Panel button */
+.p-panel-toggle-button {
+    background: var(--secondary);
+    border: var(--secondary)
+}
+.p-panel-toggle-button:focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 2px;
+}
+.p-panel-toggle-button:hover {
+    color: var(--secondary);
+    background: var(--vt-white);
+    border: var(--vt-white);
+}

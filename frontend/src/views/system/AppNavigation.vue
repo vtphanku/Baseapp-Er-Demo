@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_383_36ea9b9_2025-05-19_11:46:58
+// @version 2.0.0_392_752f6de_2025-05-20_10:04:36
 
 <template>
   <!-- Menu item with children example -->
@@ -121,10 +121,13 @@
         <router-link to="/SAOrderList" v-on:click="closeNavigation">OrderList</router-link>
       </li>
       <li class="nav-item">
-        <router-link to="/SAPassword" v-on:click="closeNavigation">Password</router-link>
+        <router-link to="/SAPaginator" v-on:click="closeNavigation">Paginator</router-link>
       </li>
       <li class="nav-item">
-        <router-link to="/SAPaginator" v-on:click="closeNavigation">Paginator</router-link>
+        <router-link to="/SAPanel" v-on:click="closeNavigation">Panel</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SAPassword" v-on:click="closeNavigation">Password</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SAPickList" v-on:click="closeNavigation">PickList</router-link>
