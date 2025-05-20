@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.0.0_392_752f6de_2025-05-20_10:04:36
+// @version 2.0.0_393_b638201_2025-05-20_14:40:42
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -20,6 +20,7 @@ const componentRoutes = [
     {path: '/SAConfirmPopup', name: 'SAConfirmPopup', component: () => import('../views/SAConfirmPopupView.vue')},
     {path: '/SADataTable', name: 'SADataTable', component: () => import('../views/SADataTableView.vue')},
     {path: '/SADatePicker', name: 'SADatePicker', component: () => import('../views/SADatePickerView.vue')},
+    {path: '/SADialog', name: 'SADialog', component: () => import('../views/SADialogView.vue')},
     {path: '/SAEditor', name: 'SAEditor', component: () => import('../views/SAEditorView.vue')},
     {path: '/SAFileUpload', name: 'SAFileUpload', component: () => import('../views/SAFileUploadView.vue')},
     {path: '/SAForm', name: 'SAForm', component: () => import('../views/SAFormView.vue')},

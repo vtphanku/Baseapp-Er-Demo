@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.0.0_392_752f6de_2025-05-20_10:04:36
+// @version 2.0.0_393_b638201_2025-05-20_14:40:42
 
 <template>
   <!-- Menu item with children example -->
@@ -86,6 +86,9 @@
       </li>
       <li class="nav-item">
         <router-link to="/SADatePicker" v-on:click="closeNavigation">Date Picker</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SADialog" v-on:click="closeNavigation">Dialog</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SAEditor" v-on:click="closeNavigation">Editor</router-link>
