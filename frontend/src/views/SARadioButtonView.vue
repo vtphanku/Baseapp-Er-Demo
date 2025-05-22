@@ -1,4 +1,4 @@
-// Provides the SARadioButton View. // @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
+// Provides the SARadioButton View. // @version 2.0.0_395_9636b17_2025-05-22_09:45:46
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -170,30 +170,28 @@ export default {
     </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SARadioButton
-              :modelValue="selectedIngredientForPizza"
-              :hasError="hasError"
-              :hasWhiteBackground="true"
-              :radioOptions="[
-                { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese' },
-                { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom' },
-                { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper' },
-                { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion' }
-              ]"
-              @update:modelValue="selectedIngredientForPizza = $event"
-            />
-          </div>
-        </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <div class="d-flex">
+          <SARadioButton
+            :modelValue="selectedIngredientForPizza"
+            :hasError="hasError"
+            :hasWhiteBackground="true"
+            :radioOptions="[
+              { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese' },
+              { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom' },
+              { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper' },
+              { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion' }
+            ]"
+            @update:modelValue="selectedIngredientForPizza = $event"
+          />
+      </div>
+      <button
+        class="copy-icon"
+        id="copy-to-clipboard-white-button"
+        title="Copy on white background"
+        @click="() => handleCopyToClipboard(true)"
+      >
+        <i class="pi pi-clipboard"></i>
+      </button>
       </div>
     </div>
     <div class="row mt-4">

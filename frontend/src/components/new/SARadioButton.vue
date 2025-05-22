@@ -1,4 +1,4 @@
-// Provides a radio button. // * @version 2.0.0_327_f2d68c5_2025-05-01_09:52:16
+// Provides a radio button. // * @version 2.0.0_395_9636b17_2025-05-22_09:45:46
 <script>
 import RadioButton from 'primevue/radiobutton'
 
@@ -95,7 +95,7 @@ export default {
   },
 
   /* Emits */
-  emits: ['update:is-error', 'update:model-value'],
+  emits: ['update:is-error', 'update:model-value', 'update:validate'],
 
   /* Directives */
   directives: {},
@@ -184,11 +184,11 @@ export default {
       :pt-options="ptOptions"
       :unstyled="unstyled"
       :class="this.getClasses()"
-      @update:model-value="this.$emit('update:model-value', $event)"
-      @click="this.resetError()"
+      @keydown.space.prevent="this.$emit('update:model-value', $event)"
+      @keydown.enter.prevent="this.$emit('update:model-value', $event)"
+      @blur="this.$emit('update:validate', $event.target.value)"
       @focus="this.resetError()"
-      @keydown.space.prevent="theValue = item.value"
-      @keydown.enter.prevent="theValue = item.value"
+      @update:model-value="this.$emit('update:model-value', $event)"
     />
     <label :for="item.fieldID">{{ item.label }}</label>
   </div>
@@ -205,7 +205,7 @@ export default {
   flex-wrap: wrap;
   gap: 1em;
   width: fit-content;
-  margin-bottom: 0.8rem;
+  margin: 0.4em;
   padding: 0.3rem;
   border-radius: 4px;
 }
