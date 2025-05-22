@@ -1,4 +1,4 @@
-// Provides a radio button. // * @version 2.0.0_395_9636b17_2025-05-22_09:45:46
+// Provides a radio button. // * @version 2.0.0_397_51ab090_2025-05-22_09:59:21
 <script>
 import RadioButton from 'primevue/radiobutton'
 
@@ -64,6 +64,7 @@ export default {
       // provide an array containing objects with label, value, name and fieldID properties
       default: () => [{ label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese' },],
     },
+    showRadioButtonsVertically: { type: Boolean, default: false },
     /**
      * The following props come directly from the RadioButton component in PrimeVue.
      */
@@ -129,6 +130,19 @@ export default {
       return classes
     },
     /**
+     * Returns the classes for the vertical or horizontal layout.
+     * @returns {string}
+     */
+    getVerticalOrHorizontalClasses() {
+      let classes = 'd-flex'
+      if (this.showRadioButtonsVertically) {
+        classes += ' flex-column'
+      } else {
+        classes += ' flex-row'
+      }
+      return classes
+    },
+    /**
      * Resets the error state.
      */
     resetError() {
@@ -160,39 +174,43 @@ export default {
 </script>
 
 <template>
-  <div :class="this.getWrapperClasses()" v-for="(item, index) in radioOptions" :key="index">
-    <RadioButton
-      v-model="theValue"
-      :value="item.value"
-      :default-value="defaultValue"
-      :name="item.name"
-      :binary="binary"
-      :size="size"
-      :invalid="invalid"
-      :disabled="disabled"
-      :variant="variant"
-      :readonly="readonly"
-      :tabindex="tabindex"
-      :inputId="item.fieldID"
-      :inputStyle="inputStyle"
-      :inputClass="inputClass"
-      :aria-labelledby="ariaLabelledby"
-      :aria-label="ariaLabel"
-      :formControl="formControl"
-      :dt="dt"
-      :pt="pt"
-      :pt-options="ptOptions"
-      :unstyled="unstyled"
-      :class="this.getClasses()"
-      @keydown.space.prevent="this.$emit('update:model-value', $event)"
-      @keydown.enter.prevent="this.$emit('update:model-value', $event)"
-      @blur="this.$emit('update:validate', $event.target.value)"
-      @focus="this.resetError()"
-      @update:model-value="this.$emit('update:model-value', $event)"
-    />
-    <label :for="item.fieldID">{{ item.label }}</label>
+  <div class="d-flex flex-column">
+    <div :class="this.getVerticalOrHorizontalClasses()">
+      <div :class="this.getWrapperClasses()" v-for="(item, index) in radioOptions" :key="index">
+        <RadioButton
+          v-model="theValue"
+          :value="item.value"
+          :default-value="defaultValue"
+          :name="item.name"
+          :binary="binary"
+          :size="size"
+          :invalid="invalid"
+          :disabled="disabled"
+          :variant="variant"
+          :readonly="readonly"
+          :tabindex="tabindex"
+          :inputId="item.fieldID"
+          :inputStyle="inputStyle"
+          :inputClass="inputClass"
+          :aria-labelledby="ariaLabelledby"
+          :aria-label="ariaLabel"
+          :formControl="formControl"
+          :dt="dt"
+          :pt="pt"
+          :pt-options="ptOptions"
+          :unstyled="unstyled"
+          :class="this.getClasses()"
+          @keydown.space.prevent="this.$emit('update:model-value', $event)"
+          @keydown.enter.prevent="this.$emit('update:model-value', $event)"
+          @blur="this.$emit('update:validate', $event.target.value)"
+          @focus="this.resetError()"
+          @update:model-value="this.$emit('update:model-value', $event)"
+        />
+        <label :for="item.fieldID">{{ item.label }}</label>
+      </div>
+    </div>
+    <small v-if="isError" class="p-error d-block-important">{{ theErrorMessage }}</small>
   </div>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
 
 <style scoped>

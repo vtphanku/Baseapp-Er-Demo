@@ -1,4 +1,4 @@
-// Provides the SARadioButton View. // @version 2.0.0_395_9636b17_2025-05-22_09:45:46
+// Provides the SARadioButton View. // @version 2.0.0_397_51ab090_2025-05-22_09:59:21
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -85,6 +85,7 @@ export default {
       codeString += `\n${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}:hasError="false"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:showRadioButtonsVertically="false"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}:radioOptions="[`
       codeString += `\n${'\t'.repeat(numTabsToUse + 1)}{ label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'enterFieldIDHere' },`
       codeString += `\n${'\t'.repeat(numTabsToUse + 1)}{ label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'enterFieldIDHere' },`
@@ -202,6 +203,7 @@ export default {
               :modelValue="selectedIngredientForPizza2"
               :hasError="hasError"
               :hasWhiteBackground="false"
+              :showRadioButtonsVertically="true"
               :radioOptions="[
                 { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese2' },
                 { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom2' },
@@ -236,6 +238,7 @@ export default {
                 :modelValue="selectedIngredientForPizza3"
                 :hasError="hasError"
                 :hasWhiteBackground="false"
+                :showRadioButtonsVertically="true"
                 :radioOptions="[
                   { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese3' },
                   { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom3' },
