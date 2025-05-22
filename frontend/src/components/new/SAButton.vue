@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.0.0_330_610ea19_2025-05-01_16:12:44
+// Provides the SAButton component. // @version 2.0.0_396_4117dad_2025-05-22_09:46:19
 
 <script>
 import PVButton from 'primevue/button'
@@ -47,6 +47,7 @@ export default {
 
   /* Props */
   props: {
+    customClass: { type: [String], default: null },
     /**
      * Many more props are missing below that can be found on the
      * PrimeVue documentation page for the Button component but
@@ -104,6 +105,7 @@ export default {
       } else {
         classes += ' sa-btn-dark';
       }
+      if (this.customClass) classes += ` ${this.customClass}`;
       return classes.trim(); // Ensure no leading/trailing spaces
     }
   },
