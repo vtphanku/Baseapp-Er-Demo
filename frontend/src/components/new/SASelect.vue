@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_378_2370cce_2025-05-15_12:30:13
+// Provides a input field for alpha numerical. // * @version 2.0.0_403_5c3d8dd_2025-05-27_12:33:53
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -233,12 +233,24 @@ export default {
   color: var(--vt-white)!important;
 }
 /*noinspection CssUnusedSymbol*/
-.outline-color:not(.p-disabled):focus-within {
+.outline-color {
+  outline: 1px solid var(--vt-impactOrange-9s);
+  outline-offset: 0;
+}
+/*noinspection CssUnusedSymbol*/
+.outline-color-for-dark {
+  outline: 1px solid var(--vt-white);
+  outline-offset: 0;
+}
+/*noinspection CssUnusedSymbol*/
+.outline-color:not(.p-disabled):focus-within,
+.p-select-open.outline-color:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-impactOrange-9s);
   outline-offset: 3px;
 }
 /*noinspection CssUnusedSymbol*/
-.outline-color-for-dark:not(.p-disabled):focus-within {
+.outline-color-for-dark:not(.p-disabled):focus-within,
+.p-select-open.outline-color-for-dark:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-white);
   outline-offset: 3px;
 }
