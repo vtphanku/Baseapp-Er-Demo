@@ -1,4 +1,4 @@
-// Provides an Dialog field. // * @version 2.0.0_393_b638201_2025-05-20_14:40:42
+// Provides an Dialog field. // * @version 2.0.0_402_661d9e4_2025-05-27_12:29:27
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import PVDialog from 'primevue/dialog'
@@ -62,7 +62,7 @@ export default {
     autoZIndex: { type: Boolean, default: true },
     position: { type: String, default: 'center' },
     maximizable: { type: Boolean, default: false },
-    breakpoint: { type: String, default: null },
+    breakpoints: { type: Object, default: null },
     draggable: { type: Boolean, default: true },
     keepInViewport: { type: Boolean, default: true },
     minX: { type: Number, default: 0 },
