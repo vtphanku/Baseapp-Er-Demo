@@ -252,3 +252,24 @@ button:focus {
     color: var(--vt-white);
     border-color: var(--vt-impactOrange-9s);
 }
+
+/* This button is the Row Editor Pencil Icon button in a DataTable. */
+.p-row-editor-init .p-datatable-row-editor-init:not(.p-disabled):not(.p-highlight),
+.p-row-editor-init .p-datatable-row-editor-save:not(.p-disabled):not(.p-highlight),
+.p-row-editor-init .p-datatable-row-editor-cancel:not(.p-disabled):not(.p-highlight) {
+    width: 2rem;
+    height: 2rem;
+    color: #fff9;
+    border: 0 none;
+    background: transparent;
+    border-radius: 50%;
+    transition: color .15s, box-shadow .15s;
+    outline-color: transparent;
+}
+.p-row-editor-init .p-datatable-row-editor-init:enabled:hover,
+.p-row-editor-init .p-datatable-row-editor-save:enabled:hover,
+.p-row-editor-init .p-datatable-row-editor-cancel:enabled:hover {
+    color: #ffffffde;
+    border-color: transparent;
+    background: transparent;
+}

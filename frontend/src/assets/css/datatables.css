@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
 /* Partial CSS for Datatables style.*/
-/* @version 2.0.0_382_634e509_2025-05-16_13:44:20
+/* @version 2.0.0_401_e691cd9_2025-05-27_12:27:39
 /* @since 3.0.0_250_3339292_2019-05-07_13:19:15*/
 /* @copyright Virginia Tech*/
 /*
@@ -329,7 +329,9 @@ table.p-datatable td.details-control-always.syncing:before {
     font-family: 'Font Awesome 5 Pro', serif;
     animation: a 2s infinite linear;
 }
-
+.p-datatable-table-container {
+    scrollbar-color: #d1d1d1 #2c2c2c;
+}
 .p-datatable-table-container > table > tbody > tr > td:nth-child(1) {
     padding-left: 10px;
 }
@@ -388,10 +390,6 @@ table.p-datatable td.details-control-always.syncing:before {
 /*noinspection CssUnusedSymbol*/
 .p-datatable .p-link:focus-visible {
     box-shadow: none;
-}
-
-.p-datatable.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
-    background: rgba(47, 54, 65, 0.9);
 }
 
 .p-datatable .p-datatable-thead > tr > th,
@@ -476,5 +474,6 @@ table.p-datatable td.details-control-always.syncing:before {
 }
 
 /* The styles for the Paginator are in paginator.css */
+/* The styles for the p-row-editor-button are in button.css */
 
 
