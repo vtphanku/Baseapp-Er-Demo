@@ -1,4 +1,4 @@
-// Provides an Accordion. // * @version 2.0.0_399_64fd24c_2025-05-27_09:47:53
+// Provides an Accordion. // * @version 2.0.0_400_7ff0267_2025-05-27_09:55:35
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Accordion from 'primevue/accordion'
@@ -87,9 +87,8 @@ export default {
      */
     getClasses() {
       let classes = ''
-      if (!this.hasWhiteBackground) {
-        classes += ' dark'
-      }
+      // We use dark class regardless of the hasWhiteBackground prop
+      classes += 'dark'
       return classes
     },
   },
