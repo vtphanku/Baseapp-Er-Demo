@@ -1,4 +1,4 @@
-// Provides an Accordion. // * @version 2.0.0_398_0682edc_2025-05-27_09:41:47
+// Provides an Accordion. // * @version 2.0.0_399_64fd24c_2025-05-27_09:47:53
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Accordion from 'primevue/accordion'
@@ -12,9 +12,9 @@ import SAAccordion from '@/components/new/SAAccordion.vue'
 
 <SAAccordion
   :panels="[
-    { header: 'Home Panel', hasTextOnly: false, hasHTML: true, content: `<p>SAAccordion component!</p>`, value: '0' },
-    { header: 'About Panel', hasTextOnly: false, hasHTML: true, content: `<p>About content.</p>`, value: '1' },
-    { header: 'Contact Panel', hasTextOnly: false, hasHTML: true, content: `<p>Contact content.</p>`, value: '2' }
+    { header: 'Home Panel', hasHTML: true, content: `<p>SAAccordion component!</p>`, value: '0' },
+    { header: 'About Panel', hasHTML: true, content: `<p>About content.</p>`, value: '1' },
+    { header: 'Contact Panel', hasHTML: true, content: `<p>Contact content.</p>`, value: '2' }
   ]"
   :hasWhiteBackground="true"
   />
@@ -106,7 +106,7 @@ export default {
       <AccordionHeader>
         {{ panel.header }}
       </AccordionHeader>
-      <AccordionContent v-if="panel.hasTextOnly">
+      <AccordionContent v-if="!panel.hasHTML">
         {{ panel.content }}
       </AccordionContent>
       <AccordionContent v-if="panel.hasHTML" >

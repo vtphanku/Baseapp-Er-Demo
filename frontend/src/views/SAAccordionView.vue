@@ -1,4 +1,4 @@
-// Provides the SAAccordion View. // @version 2.0.0_398_0682edc_2025-05-27_09:41:47
+// Provides the SAAccordion View. // @version 2.0.0_399_64fd24c_2025-05-27_09:47:53
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -39,7 +39,6 @@ export default {
       panels: [
         {
           header: 'Home Panel',
-          hasTextOnly: false,
           hasHTML: true,
           content: `
             <p>Welcome to the SA Accordion component!</p>
@@ -50,7 +49,6 @@ export default {
         },
         {
           header: 'About Panel',
-          hasTextOnly: false,
           hasHTML: true,
           content: `
             <p>This is the About panel.</p>
@@ -61,7 +59,6 @@ export default {
         },
         {
           header: 'Panel Step 3',
-          hasTextOnly: false,
           hasHTML: true,
           content: `
             <p>This is the third panel.</p>
@@ -119,7 +116,7 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      let codeString = ''
+      let codeString = '// If content has HTML, set hasHTML property of the panel to true.\n'
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
@@ -132,9 +129,9 @@ export default {
       }
       let numTabsToUse = withCard ? 3 : 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:panels="[`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Home Panel', hasTextOnly: false, hasHTML: true, content: \`<p>SAAccordion component!</p>\`, value: '0' },`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'About Panel', hasTextOnly: false, hasHTML: true, content: \`<p>About content.</p>\`, value: '1' },`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Contact Panel', hasTextOnly: false, hasHTML: true, content: \`<p>Contact content.</p>\`, value: '2' }`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Home Panel',  hasHTML: true, content: \`<p>SAAccordion component!</p>\`, value: '0' },`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'About Panel',  hasHTML: true, content: \`<p>About content.</p>\`, value: '1' },`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Contact Panel',  hasHTML: true, content: \`<p>Contact content.</p>\`, value: '2' }`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}]"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       if (withCard) {
