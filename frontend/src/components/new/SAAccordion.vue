@@ -1,4 +1,4 @@
-// Provides an Accordion. // * @version 2.0.0_380_39c11d8_2025-05-15_17:16:41
+// Provides an Accordion. // * @version 2.0.0_398_0682edc_2025-05-27_09:41:47
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Accordion from 'primevue/accordion'
@@ -8,6 +8,16 @@ import AccordionContent from 'primevue/accordioncontent'
 
 /*
 Usage:
+import SAAccordion from '@/components/new/SAAccordion.vue'
+
+<SAAccordion
+  :panels="[
+    { header: 'Home Panel', hasTextOnly: false, hasHTML: true, content: `<p>SAAccordion component!</p>`, value: '0' },
+    { header: 'About Panel', hasTextOnly: false, hasHTML: true, content: `<p>About content.</p>`, value: '1' },
+    { header: 'Contact Panel', hasTextOnly: false, hasHTML: true, content: `<p>Contact content.</p>`, value: '2' }
+  ]"
+  :hasWhiteBackground="true"
+  />
 */
 
 export default {

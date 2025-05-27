@@ -1,4 +1,4 @@
-// Provides the SAAccordion View. // @version 2.0.0_381_29a088b_2025-05-15_17:27:22
+// Provides the SAAccordion View. // @version 2.0.0_398_0682edc_2025-05-27_09:41:47
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -119,45 +119,23 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      let dataString = `// Add the following to the data() method
-      panels: [
-        {
-          header: 'Home Panel',
-          hasTextOnly: false,
-          hasHTML: true,
-          content: \`
-            <p>Welcome to the SA Accordion component!</p>
-            <p>This is a simple example of how to use the SA Accordion component.</p>
-            <p>Click on the headers to expand or collapse the panels.</p>
-          \`,
-          value: '0'
-        },
-        {
-          header: 'About Panel',
-          hasTextOnly: false,
-          hasHTML: true,
-          content: \`
-            <p>This is the About panel.</p>
-            <p>It contains some information about the SA Accordion component.</p>
-            <p>Feel free to customize the content as per your requirements.</p>
-          \`,
-          value: '1'
-        },
-      ]`
-
-      let codeString = '// Add the following to the template'
+      let codeString = ''
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
-        codeString += `\n<Card>`
+        codeString += `<Card>`
         codeString += `\n\t <template #content>`
         codeString += `\n\t\t<SAAccordion `
       } else {
         // start with the input text component
-        codeString += `\n<SAAccordion `
+        codeString += `<SAAccordion `
       }
       let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:panels="this.panels"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:panels="[`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Home Panel', hasTextOnly: false, hasHTML: true, content: \`<p>SAAccordion component!</p>\`, value: '0' },`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'About Panel', hasTextOnly: false, hasHTML: true, content: \`<p>About content.</p>\`, value: '1' },`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Contact Panel', hasTextOnly: false, hasHTML: true, content: \`<p>Contact content.</p>\`, value: '2' }`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}]"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       if (withCard) {
         codeString += `\n\t\t />`
@@ -166,7 +144,7 @@ export default {
       } else {
         codeString += `\n />`
       }
-      this.code = `${dataString}\n\n${codeString}`
+      this.code = codeString
     },
     /**
      * Handles the click event for the copy button.
@@ -184,10 +162,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
