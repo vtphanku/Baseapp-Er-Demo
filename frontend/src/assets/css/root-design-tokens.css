@@ -3,7 +3,7 @@
 :root {
     /* --p-accordion-transition-duration: ; */ /* Transition duration of root */
     /* --p-accordion-panel-border-width: ; */ /* Border width of panel */
-    /* --p-accordion-panel-border-color: ; */ /* Border color of panel */
+    --p-accordion-panel-border-color: var(--vt-white); /* Border color of panel */
     --p-accordion-header-color: var(--vt-white); /* Color of header */
     --p-accordion-header-hover-color:var(--vt-white) ;  /* Hover color of header */
     --p-accordion-header-active-color: var(--vt-white);  /* Active color of header */
