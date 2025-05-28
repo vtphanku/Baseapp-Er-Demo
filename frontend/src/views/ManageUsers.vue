@@ -1,5 +1,4 @@
-// Provides the manage user component.
-// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// Provides the Manage Users Page. // @version 2.0.0_409_8e1387d_2025-05-28_12:36:57
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -13,19 +12,18 @@ import { FilterMatchMode } from '@primevue/core/api'
 import Toast from 'primevue/toast'
 import ConfirmPopup from 'primevue/confirmpopup'
 import Column from 'primevue/column'
-import PVSelect from 'primevue/select'
-import PVDialog from 'primevue/dialog'
-import InputText from 'primevue/inputtext'
 import { formatCI4Timestamps, formatNA } from '@/composables/CI4Converters'
 import SALoadingOverlay from '@/components/SALoadingOverlay.vue'
 import PageTitleManager from '@/composables/PageTitleManager'
 import SelectButton from 'primevue/selectbutton'
-import IconField from 'primevue/iconfield'
-import InputIcon from 'primevue/inputicon'
-import FloatLabel from "primevue/floatlabel";
-import Message from "primevue/message";
-import Popover from "primevue/popover";
-import Fluid from "primevue/fluid";
+import Popover from 'primevue/popover'
+import Fluid from 'primevue/fluid'
+import SASelect from '@/components/new/SASelect.vue'
+import SAIconField from '@/components/new/SAIconField.vue'
+import SAMessage from '@/components/new/SAMessage.vue'
+import SAButton from '@/components/new/SAButton.vue'
+import SADialog from '@/components/new/SADialog.vue'
+import SAInputText from "@/components/new/SAInputText.vue";
 
 /**
  * Provides the manage users view.
@@ -50,17 +48,16 @@ export default {
     Column,
     ConfirmPopup,
     Toast,
-    PVDialog,
-    PVSelect,
-    InputText,
+    SASelect,
     SelectButton,
+    SAIconField,
     SALoadingOverlay,
-    IconField,
-    InputIcon,
-    FloatLabel,
-    Message,
     Popover,
-    Fluid
+    Fluid,
+    SAButton,
+    SAMessage,
+    SADialog,
+    SAInputText
   },
 
   // Setting up data points for this component.
@@ -77,9 +74,9 @@ export default {
         autoUserManagement: false,
         processNoLoginAccounts: false,
         processLastLoginAccounts: false,
-        reEnabledGracePeriod: "",
-        noLoginDateInterval: "",
-        lastLoginDateInterval: ""
+        reEnabledGracePeriod: '',
+        noLoginDateInterval: '',
+        lastLoginDateInterval: ''
       },
       // Fetching the current user's ID from the app state.
       currentUserID: AppState.currentUser.getUserEntityProperty('id'),
@@ -125,7 +122,36 @@ export default {
         '7680px': '50vw',
         '1920px': '75vw',
         '768px': '95vw'
-      }
+      },
+      paginatorTemplate: {
+        '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
+        '768px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        '992px':
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        default:
+          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
+      },
+      pcPaginatorOptions: {
+        pcPaginator: {
+          root: {
+            style:
+              'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+          },
+          firstIcon: {
+            style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+          },
+          lastIcon: {
+            style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+          }
+        },
+        pageButton: {
+          root: {
+            style:
+              'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+          }
+        }
+      },
     }
   },
 
@@ -175,7 +201,6 @@ export default {
 
   // Methods available in this component.
   methods: {
-
     autoDisableInfoToggle(event) {
       this.$refs.disabled_account_info.toggle(event)
     },
@@ -186,13 +211,14 @@ export default {
      */
     async readAutoUserManagementConfigurations() {
       // Processing the request to create a new user.
-      this.usersService.readAutoUserManagementConfigs()
-          .then((response) => {
-            this.autoUserManagementConfigurations = response.data;
-          }).catch((error) => {
-            this.toastError(error);
-          }
-      );
+      this.usersService
+        .readAutoUserManagementConfigs()
+        .then((response) => {
+          this.autoUserManagementConfigurations = response.data
+        })
+        .catch((error) => {
+          this.toastError(error)
+        })
     },
 
     /**
@@ -203,13 +229,13 @@ export default {
       let target = event.event.target.closest('.p-selectbutton'),
         id = target.getAttribute('data-id'),
         previousState = target.getAttribute('data-previous-state'),
-          updatedBy = target.getAttribute('data-updated_by'),
-          state = event.value;
+        updatedBy = target.getAttribute('data-updated_by'),
+        state = event.value
 
       // There is nothing to do if the previous state is the same as the user selected state.
       if (previousState === state) return
       if (state && updatedBy === 'auto_disable') {
-        this.displayReEnableWarning = true;
+        this.displayReEnableWarning = true
       }
 
       let payload = {
@@ -264,6 +290,23 @@ export default {
      * @param event The event.
      */
     async onRowEditSave(event) {
+      // Checking to see if the provided PID does not match another user's ID in case they edited the PID.
+      const matches = this.users.filter((user) => {
+        return user.pid === event.newData.pid
+      })
+
+      // if the length of matches is greater than 1, then the PID is not unique.
+      if (matches.length > 1) {
+        this.$toast.add({
+          severity: 'error',
+          summary: 'Error!',
+          detail: "The PID is already in use by another user.",
+          life: 3000
+        })
+        this.isInvalidPid = true
+        return
+      }
+
       // Building the payload object.
       let payload = {
         first_name: event.newData.first_name,
@@ -437,7 +480,6 @@ export default {
       // Hiding the create user dialog.
       this.createUserDialog = false
     },
-
     /**
      * Handles the user delete event.
      * @param event The event.
@@ -546,29 +588,46 @@ export default {
       // Disabling the datatables loading spinner.
       this.dataTableLoading = false
     })
-  }
+  },
+  computed: {
+    pidErrorMessage() {
+      if (this.v$.newUser.pid.$errors.length > 0) {
+        return this.v$.newUser.pid.$errors[0].$message
+      } else if (this.isInvalidPid) {
+        return 'The PID is invalid.'
+      } else if (this.userAlreadyExists) {
+        return 'The user already exists.'
+      }
+      return ''
+    }
+  },
 }
 </script>
 
 <template>
-  <SALoadingOverlay v-show="isLoading"/>
+  <SALoadingOverlay v-show="isLoading" />
   <Fluid>
     <div class="row">
       <div class="col-12">
         <h1 class="mt-2">Manage users</h1>
-        <Message :closable="false" severity="info" icon="pi pi-info-circle">
-          The user of a disabled account will not be able to login to the application.
-        </Message>
-        <Message v-if="displayReEnableWarning"
-                 ref="re_enable_warning"
-                 :life="5000"
-                 :sticky="false"
-                 class="message_black_border"
-                 severity="success">
-          A user account will be automatically disabled if the user does not login within
-          {{ this.autoUserManagementConfigurations.reEnabledGracePeriod }} after the account being
-          re-enabled after being automatically disabled.
-        </Message>
+        <SAMessage
+            fieldID="disabled_account_info"
+            message="The user of a disabled account will not be able to login to the application."
+            severity="info"
+            icon="pi pi-info-circle"
+            :sticky="true"
+            :closable="false"
+        />
+        <SAMessage
+          v-if="displayReEnableWarning"
+          fieldID="re_enable_warning"
+          ref="re_enable_warning"
+          :life="5000"
+          :sticky="false"
+          class="message_black_border"
+          severity="success"
+          :message="`A user account will be automatically disabled if the user does not login within ${autoUserManagementConfigurations.reEnabledGracePeriod} after the account being re-enabled after being automatically disabled.`"
+        />
       </div>
     </div>
     <div class="row">
@@ -576,6 +635,9 @@ export default {
         <DataTable
           ref="dt"
           :value="users"
+          v-model:editingRows="editingRows"
+          v-model:filters="dataTablesFilters"
+          :loading="dataTableLoading"
           responsiveLayout="scroll"
           dataKey="id"
           :paginator="true"
@@ -583,41 +645,44 @@ export default {
           editMode="row"
           class="editable-cells-table"
           showGridlines
-          v-model:editingRows="editingRows"
           @row-edit-save="onRowEditSave"
-          v-model:filters="dataTablesFilters"
-          :loading="dataTableLoading"
           stripedRows
           sortField="id"
           :sortOrder="1"
-          paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
+          :paginatorTemplate="{ ...paginatorTemplate }"
+          :rowsPerPageOptions="[25, 50, 100]"
+          :row-hover="false"
+          :pt="pcPaginatorOptions"
         >
           <template #empty> No users found. </template>
           <template #header>
             <div class="table-header">
-              <div class="row">
-                <div
-                  class="col-auto"
-                  v-if="
-                    AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.create'])
-                  "
-                >
-                  <div class="mb-2">
-                    <div class="col-auto ml-auto">
-                      <button id="new_user" class="btn btn-primary" @click="showNewUserDialog">
-                        <i class="pi pi-plus"></i> New user
-                      </button>
-                    </div>
-                  </div>
+              <div class="row d-flex align-items-center justify-content-between" style="gap: 1rem">
+                <div v-if=" AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.create'])">
+                  <SAButton
+                    label="New user"
+                    fieldID="new_user"
+                    buttonType="button"
+                    severity="primary"
+                    :fullWidth="false"
+                    :hasWhiteBackground="false"
+                    @click="showNewUserDialog"
+                    icon="pi pi-plus"
+                    iconPos="left"
+                    customStyle="width: 200px;"
+                  />
                 </div>
-                <div class="col-auto ml-auto">
-                  <IconField iconPosition="left">
-                    <InputIcon class="pi pi-search"> </InputIcon>
-                    <InputText
-                      v-model="dataTablesFilters['global'].value"
-                      placeholder="Keyword Search"
-                    />
-                  </IconField>
+                <div>
+                  <SAIconField
+                    :modelValue="dataTablesFilters['global'].value"
+                    fieldID="search_field"
+                    label="Keyword Search"
+                    type="text"
+                    :hasWhiteBackground="false"
+                    :hasError="false"
+                    icon="pi pi-search"
+                    placeholder="Keyword Search"
+                  />
                 </div>
               </div>
             </div>
@@ -627,20 +692,21 @@ export default {
             style="text-align: center"
             bodyStyle="text-align:center"
             v-if="AppState.currentUser.hasPermission('admin.user.update')"
+            class="p-row-editor-init"
           ></Column>
           <Column field="last_name" header="Last Name" :sortable="true">
             <template #editor="{ data, field }">
-              <InputText v-model="data[field]" />
+              <SAInputText :modelValue="data[field]" />
             </template>
           </Column>
           <Column field="first_name" header="First Name" :sortable="true">
             <template #editor="{ data, field }">
-              <InputText v-model="data[field]" />
+              <SAInputText :modelValue="data[field]" />
             </template>
           </Column>
           <Column field="pid" header="PID" :sortable="true">
             <template #editor="{ data, field }">
-              <InputText v-model="data[field]" />
+              <SAInputText :modelValue="data[field]" />
             </template>
           </Column>
           <Column field="user_group_id" header="User Group" :sortable="true">
@@ -648,10 +714,16 @@ export default {
               {{ getUserGroupName(slotProps.data.user_group_id) }}
             </template>
             <template #editor="{ data, field }">
-              <PVSelect v-model="data[field]"
-                        :options="userGroups"
-                        optionLabel="name"
-                        optionValue="id"/>
+              <SASelect
+                :v-model="data[field]"
+                :options="userGroups"
+                optionLabel="name"
+                optionValue="id"
+                label=""
+                :hasWhiteBackground="false"
+                :hasError="false"
+                @update:modelValue="userGroups = $event"
+              />
             </template>
           </Column>
           <Column field="enabled" header="Enabled" :sortable="true">
@@ -717,108 +789,129 @@ export default {
     </div>
   </Fluid>
 
-  <PVDialog v-model:visible="createUserDialog"
-            :breakpoints="dialogBreakpoints"
-            :modal="true"
-            header="New User"
-            @closed="v$.$reset()">
+  <SADialog
+    :visible="createUserDialog"
+    :breakpoints="dialogBreakpoints"
+    :modal="true"
+    header="New User"
+    @update:visible="createUserDialog = $event"
+  >
     <Fluid>
       <div class="row">
         <div class="col-12 col-md-6 field mt-4">
-          <FloatLabel>
-            <InputText id="newUserPid"
-                       v-model.trim="newUser.pid"
-                       :class="{ 'p-invalid': isSubmitted && (v$.newUser.pid.$error || userAlreadyExists) }"
-                       type="text"
-                       @focus="v$.newUser.pid.$reset() && this.resetCustomValidations"/>
-            <label for="newUserPid">PID</label>
-          </FloatLabel>
-          <small v-if="userAlreadyExists" class="p-error">The user already exists.</small>
-          <small v-if="isInvalidPid" class="p-error">The PID is invalid.</small>
-          <div v-if="isSubmitted && v$.newUser.pid.$error">
-            <div v-for="error in v$.newUser.pid.$errors" :key="error">
-              <small class="p-error">{{ error.$message }}</small>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 field mt-4">
-          <span class="p-float-label">
-            <InputText
-              id="newUserFirstName"
+          <SAInputText
+              :model-value="newUser.pid"
+              label="PID"
+              fieldID="newUserPid"
               type="text"
-              v-model.trim="newUser.first_name"
-              :class="{ 'p-invalid': isSubmitted && v$.newUser.first_name.$error }"
-              @focus="v$.newUser.first_name.$reset()"
-            />
-            <label for="newUserFirstName">First name</label>
-          </span>
-          <small class="p-error" v-if="isSubmitted && v$.newUser.first_name.$error"
-            >First name is required.</small
-          >
+              :hasError="isSubmitted && (v$.newUser.pid.$error || userAlreadyExists)"
+              :errorMessage="pidErrorMessage"
+              :hasWhiteBackground="false"
+              :disabled="this.isLoading"
+              @update:modelValue="newUser.pid = $event"
+              @update:isError="this.v$.newUser.pid.$reset() && this.resetCustomValidations"
+              @update:validate="this.v$.newUser.pid.$touch()"
+          />
         </div>
         <div class="col-12 col-md-6 field mt-4">
-          <span class="p-float-label">
-            <InputText
-              id="newUserLastName"
+          <SAInputText
+              :model-value="newUser.first_name"
+              label="First name"
+              fieldID="newUserFirstName"
               type="text"
-              v-model.trim="newUser.last_name"
-              :class="{ 'p-invalid': isSubmitted && v$.newUser.last_name.$error }"
-              @focus="v$.newUser.last_name.$reset()"
-            />
-            <label for="newUserLastName">Last name</label>
-          </span>
-          <small class="p-error" v-if="isSubmitted && v$.newUser.last_name.$error"
-            >Last name is required.</small
-          >
+              :hasError="isSubmitted && v$.newUser.first_name.$error"
+              errorMessage="First name is required."
+              :hasWhiteBackground="false"
+              :disabled="this.isLoading"
+              @update:modelValue="newUser.first_name = $event"
+              @update:isError="this.v$.newUser.first_name.$reset()"
+              @update:validate="this.v$.newUser.first_name.$touch()"
+          />
         </div>
         <div class="col-12 col-md-6 field mt-4">
-          <FloatLabel>
-            <Dropdown
-              id="newUserUserGroup"
-              v-model="newUser.user_group_selected"
+          <SAInputText
+              :model-value="newUser.last_name"
+              label="Last name"
+              fieldID="newUserLastName"
+              type="text"
+              :hasError="isSubmitted && v$.newUser.last_name.$error"
+              errorMessage="Last name is required."
+              :hasWhiteBackground="false"
+              :disabled="this.isLoading"
+              @update:modelValue="newUser.last_name = $event"
+              @update:isError="this.v$.newUser.last_name.$reset()"
+              @update:validate="this.v$.newUser.last_name.$touch()"
+          />
+        </div>
+        <div class="col-12 col-md-6 field mt-4">
+          <SASelect
+              fieldID="newUserUserGroup"
+              :model-value="newUser.user_group_selected"
               :options="userGroups"
               optionLabel="name"
-              :class="{ 'p-invalid': isSubmitted && v$.newUser.user_group_selected.$error }"
-              @focus="v$.newUser.user_group_selected.$reset()"
-            />
-            <label for="newUserUserGroup" class="mb-3">User Group</label>
-          </FloatLabel>
-          <small class="p-error" v-if="isSubmitted && v$.newUser.user_group_selected.$error"
-            >Please select a user group.
-          </small>
+              optionValue="id"
+              label="User Group"
+              :hasWhiteBackground="false"
+              :hasError="isSubmitted && v$.newUser.user_group_selected.$error"
+              errorMessage="Please select a user group."
+              @update:modelValue="newUser.user_group_selected = $event"
+              @update:isError="this.v$.newUser.user_group_selected.$reset()"
+              @update:validate="this.v$.newUser.user_group_selected.$touch()"
+          />
         </div>
       </div>
     </Fluid>
-    <template #footer>
-      <button
-        class="pi pi-times btn btn-primary"
-        @click="hideNewUserDialog"
-        :disabled="isSubmitting"
-      >
-        Cancel
-      </button>
-      <button class="pi pi-check btn btn-primary" @click="createNewUser" :disabled="isSubmitting">
-        Save
-      </button>
-    </template>
-  </PVDialog>
+      <template #footer>
+        <SAButton
+            label="Cancel"
+            fieldID="cancel_new_user_btn"
+            buttonType="button"
+            severity="primary"
+            :fullWidth="false"
+            :hasWhiteBackground="false"
+            :disabled="isSubmitting"
+            @click="hideNewUserDialog"
+            icon="pi pi-times"
+            iconPos="left"
+            customStyle="width: 150px;"
+        />
+        <SAButton
+            label="Save"
+            fieldID="save_new_user_btn"
+            buttonType="button"
+            severity="primary"
+            :fullWidth="false"
+            :hasWhiteBackground="false"
+            :disabled="isSubmitting"
+            @click="createNewUser"
+            icon="pi pi-check"
+            iconPos="left"
+            customStyle="width: 150px;"
+        />
+      </template>
+
+  </SADialog>
 
   <ConfirmPopup></ConfirmPopup>
   <Popover ref="disabled_account_info">
-    <Message :closable="false" severity="info">
+    <SAMessage
+        severity="info"
+        :closable="false"
+        :hasHTML="true"
+    >
       <ul id="auto_user_management_rules">
         <li v-if="this.autoUserManagementConfigurations.processNoLoginAccounts">
           A user account will be automatically disabled if created and the user does not login
           within {{ this.autoUserManagementConfigurations.noLoginDateInterval }}.
         </li>
         <li v-if="this.autoUserManagementConfigurations.processLastLoginAccounts">
-          A user account will be automatically disabled if the user does not login
-          within {{ this.autoUserManagementConfigurations.lastLoginDateInterval }}.
+          A user account will be automatically disabled if the user does not login within
+          {{ this.autoUserManagementConfigurations.lastLoginDateInterval }}.
         </li>
       </ul>
-    </Message>
+    </SAMessage>
   </Popover>
-  <Toast position="top-left"/>
+  <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
