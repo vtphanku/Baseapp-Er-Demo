@@ -57,6 +57,22 @@
     margin: 0.4em;
 }
 
+/* Adding Responsiveness and Vertically Stacked SelectButtons using container queries.
+ * Works together with classes defined in SASelectButton component */
+
+/*noinspection CssUnusedSymbol*/
+.select-button-wrapper_responsive .p-selectbutton {
+    flex-direction: column;
+}
+
+/* If the container is larger than 576px */
+@container (min-width: 576px) {
+    /*noinspection CssUnusedSymbol*/
+    .select-button-wrapper_responsive .p-selectbutton {
+        flex-direction: row;
+    }
+}
+
 .p-selectbutton .p-togglebutton {
     /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
     border: none;
@@ -64,6 +80,27 @@
 .p-selectbutton .p-togglebutton:not(:last-child) {
     /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
     border-right: 1px solid var(--primary);
+}
+.select-button-wrapper_responsive .p-selectbutton .p-togglebutton:not(:last-child) {
+    /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
+    border-right: none;
+    border-bottom: 1px solid var(--primary);
+}
+/* If the container is larger than 576px */
+@container (min-width: 576px) {
+    /*noinspection CssUnusedSymbol*/
+    .select-button-wrapper_responsive .p-selectbutton .p-togglebutton:not(:last-child) {
+        /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
+        border-right: 1px solid var(--primary);
+        border-bottom: none;
+    }
+}
+
+.p-togglebutton-label {
+    white-space: nowrap;
+}
+.max_width.p-selectbutton {
+    width: max-content!important;
 }
 .max_width.p-selectbutton .p-togglebutton {
     width: 100%;
@@ -90,3 +127,4 @@
     border-color: var(--primary);
     color: #c64600;
 }
+

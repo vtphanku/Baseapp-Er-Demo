@@ -1,4 +1,4 @@
-// Provides the SASelectButton View. // @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
+// Provides the SASelectButton View. // @version 2.0.0_404_778a376_2025-05-28_12:33:35
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -32,11 +32,13 @@ export default {
       pageTitle: 'SA Select View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'first_name',
+      fieldID: 'first_name',
       label: 'Please select a city',
       inputType: 'text',
       hasError: false,
       selectedCity: null,
+      allowVerticalLayout: false,
+      fullWidthLabel: false,
       cities: [
         { name: 'New York', id: 'NY' },
         { name: 'Rome', id: 'RM' },
@@ -97,6 +99,8 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fullWidthLabel="${this.fullWidthLabel}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:allowVerticalLayout="${this.allowVerticalLayout}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
@@ -175,16 +179,59 @@ export default {
         <h2>SelectButton component</h2>
       </div>
     </div>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="allowVerticalLayout"
+            label="Allow Vertical Layout on Small Screens?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="allowVerticalLayout"
+            name="allowVerticalLayout"
+            @update:modelValue="allowVerticalLayout = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="fullWidthLabel"
+            label="Full Width Label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="fullWidthLabel"
+            name="fullWidthLabel"
+            @update:modelValue="fullWidthLabel = $event"
+          />
+        </div>
+      </div>
+    </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-12 col-md-6">
             <SASelectButton
               :label="this.label"
-              :fieldId="this.fieldId"
+              :fieldID="this.fieldID"
               :hasError="hasError"
               :hasWhiteBackground="true"
+              :fullWidthLabel="fullWidthLabel"
               :options="cities"
+              :allowVerticalLayout="allowVerticalLayout"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(true)"
@@ -204,14 +251,29 @@ export default {
     <div class="row mt-4">
       <div class="col-12 dark-background p-4 position-relative">
         <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-12 col-md-6">
             <SASelectButton
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
-              :type="this.inputType"
+              :fieldID="this.fieldID + '1'"
               :hasError="hasError"
+              :fullWidthLabel="fullWidthLabel"
               :options="cities"
               :maxWidth="true"
+              :allowVerticalLayout="allowVerticalLayout"
+              option-label="name"
+              option-value="id"
+              @update:modelValue="() => handleClick(false)"
+            />
+          </div>
+          <div class="col-12 col-md-6 mt-4 mt-md-0">
+            <SASelectButton
+              :label="this.label"
+              :fieldID="this.fieldID + '4'"
+              :hasError="hasError"
+              :fullWidthLabel="fullWidthLabel"
+              :options="cities"
+              :maxWidth="true"
+              :allowVerticalLayout="allowVerticalLayout"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(false)"
@@ -235,14 +297,15 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="pl-4">
           <template #content>
             <SASelectButton
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
-              :type="this.inputType"
+              :fieldID="this.fieldID + '2'"
               :hasError="hasError"
+              :fullWidthLabel="fullWidthLabel"
               :hasWhiteBackground="false"
+              :allowVerticalLayout="allowVerticalLayout"
               :options="cities"
               option-label="name"
               option-value="id"
@@ -258,21 +321,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
       </div>
     </div>
     <div class="row mt-4">

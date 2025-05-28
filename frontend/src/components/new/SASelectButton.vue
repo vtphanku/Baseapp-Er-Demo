@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_350_58b0105_2025-05-07_17:33:53
+// Provides a input field for alpha numerical. // * @version 2.0.0_404_778a376_2025-05-28_12:33:35
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import SelectButton from 'primevue/selectbutton'
@@ -54,6 +54,21 @@ export default {
 
   /* Props */
   props: {
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    fullWidthLabel: { type: Boolean, default: false },
+    allowVerticalLayout: { type: Boolean, default: false },
+    /**
+     * The following props come directly from the SelectButton component in PrimeVue.
+     */
     modelValue: { type: [null, String], default: null },
     name: String,
     options: { type: Array, required: true },
@@ -69,13 +84,6 @@ export default {
     size: { type: null, default: null },
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
-    //
-    hasError: Boolean,
-    errorMessage: { type: String, default: 'Something went wrong' },
-    fieldID: String,
-    label: String,
-    // Defines if the float label will turn dark when the element has focus.
-    hasWhiteBackground: Boolean,
     loading: Boolean
   },
 
@@ -102,6 +110,22 @@ export default {
         classes += ' label_white_background'
       } else {
         classes += ' label_dark_background'
+      }
+      if (this.fullWidthLabel) {
+        classes += ' full_width_label'
+      }
+      return classes
+    },
+    /**
+     * Returns the classes for the wrapper.
+     * @returns {string}
+     */
+    getWrapperClasses() {
+      let classes = ''
+      if(this.allowVerticalLayout) {
+        classes += ' select-button-wrapper_responsive'
+      } else {
+        classes += ' select-button-wrapper_scrollable'
       }
       return classes
     },
@@ -151,32 +175,50 @@ export default {
 
 <template>
   <label :for="theFieldID" :class="this.getLabelClasses()">{{ theLabel }}</label>
-  <SelectButton
-    :id="theFieldID"
-    v-model="theValue"
-    :allow-empty="allowEmpty"
-    :aria-labelledby="ariaLabelledby"
-    :class="this.getClasses()"
-    :data-key="dataKey"
-    :disabled="loading || disabled"
-    :invalid="isError"
-    :multiple="multiple"
-    :name="name"
-    :optionDisabled="optionDisabled"
-    :optionLabel="optionLabel"
-    :optionValue="optionValue"
-    :options="options"
-    :pt="pt"
-    :ptOptions="ptOptions"
-    :size="size"
-    @update:model-value="this.$emit('update:model-value', $event)"
-    @blur="this.$emit('update:model-value', $event.target.value)"
-    @focus="this.resetError()"
-  />
+  <div :class="this.getWrapperClasses()">
+    <SelectButton
+      :id="theFieldID"
+      v-model="theValue"
+      :allow-empty="allowEmpty"
+      :aria-labelledby="ariaLabelledby"
+      :class="this.getClasses()"
+      :data-key="dataKey"
+      :disabled="loading || disabled"
+      :invalid="isError"
+      :multiple="multiple"
+      :name="name"
+      :optionDisabled="optionDisabled"
+      :optionLabel="optionLabel"
+      :optionValue="optionValue"
+      :options="options"
+      :pt="pt"
+      :ptOptions="ptOptions"
+      :size="size"
+      @update:model-value="this.$emit('update:model-value', $event)"
+      @blur="this.$emit('update:model-value', $event.target.value)"
+      @focus="this.resetError()"
+    />
+  </div>
   <small v-if="isError" class="p-error mt-2">{{ theErrorMessage }}</small>
 </template>
 
 <style scoped>
+/*noinspection CssUnusedSymbol*/
+.select-button-wrapper_scrollable {
+  overflow-x: auto;
+  scrollbar-color: #d1d1d1 #2c2c2c;
+  padding: 0.5rem 0;
+}
+/*noinspection CssUnusedSymbol*/
+.select-button-wrapper_responsive {
+  container-type: inline-size;
+}
+/*noinspection CssUnusedSymbol*/
+.full_width_label {
+  display: block;
+  width: 100%;
+}
+
 /*noinspection CssUnusedSymbol*/
 .max_width {
   width: 100%;
