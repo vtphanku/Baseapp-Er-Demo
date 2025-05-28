@@ -121,6 +121,9 @@
 }
 
 /* Styles for Paginator in the DataTable */
+.p-datatable .p-datatable-paginator-bottom {
+    background: var(--card-bg);
+}
 
 .p-datatable button.p-paginator-next:not(.p-disabled):not(.p-highlight),
 .p-datatable button.p-paginator-prev:not(.p-disabled):not(.p-highlight),
