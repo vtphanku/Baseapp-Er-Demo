@@ -1,4 +1,4 @@
-// Provides a Message component. // * @version 2.0.0_312_785b738_2025-04-28_17:47:58
+// Provides a Message component. // * @version 2.0.0_405_6085c17_2025-05-28_12:34:10
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Message from 'primevue/message'
@@ -51,6 +51,8 @@ export default {
      */
     fieldID: { type: String, default: '' },
     message: { type: String, default: 'This is a message component.' },
+    class: { type: String, default: '' }, // Custom class for the component
+    hasHTML: { type: Boolean, default: false }, // Whether the message can contain HTML
     /**
      * The following props come directly from the DatePicker component in PrimeVue.
      */
@@ -95,6 +97,17 @@ export default {
 
   /* Methods */
   methods: {
+    /**
+     * Returns the classes for the button.
+     * @returns {string}
+     */
+    getClasses() {
+      let classes = ''
+      if(this.class !== '') {
+        classes += ` ${this.class}`
+      }
+      return classes
+    },
   },
 
   /** Watch **/
@@ -108,6 +121,7 @@ export default {
     :id="theFieldID"
     :severity="severity"
     :closable="closable"
+    :class="this.getClasses()"
     :sticky="sticky"
     :life="life"
     :icon="icon"
@@ -120,7 +134,10 @@ export default {
     :size="size"
     :variant="variant"
   >
-    {{ message }}
+    <slot>
+      <span v-if="hasHTML" v-html="message"></span>
+      <span v-else>{{ message }}</span>
+    </slot>
   </Message>
 </template>
 
