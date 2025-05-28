@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
+// Provides the SAInputText View. // @version 2.0.0_407_8648794_2025-05-28_12:35:31
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -121,7 +121,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:type="${this.inputType}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}type="${this.inputType}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
