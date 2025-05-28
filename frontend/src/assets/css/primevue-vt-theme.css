@@ -508,3 +508,20 @@ TODO CHANGE BACKGROUND COLOR TO DARK */
     background: var(--vt-white);
     border: var(--vt-white);
 }
+
+/* Dialog styles */
+.p-dialog-close-button {
+    background: transparent;
+    border-color: transparent;
+    color: var(--vt-white);
+}
+.p-dialog-close-button:hover {
+    background: transparent;
+    border-color: var(--vt-white);
+    border: 1px solid var(--vt-white)!important;
+}
+.p-dialog-close-button:focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 2px;
+    border: none;
+}
