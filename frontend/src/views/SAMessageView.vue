@@ -1,4 +1,4 @@
-// Provides the SAMessage View. // @version 2.0.0_394_f17a3f5_2025-05-22_09:44:35
+// Provides the SAMessage View. // @version 2.0.0_406_d5ac493_2025-05-28_12:34:36
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -108,9 +108,10 @@ export default {
       codeString += `\n\t fieldID="${this.fieldId}"`
       codeString += `\n\t message="${this.label}"`
       codeString += `\n\t severity="${this.messageSeverity}"`
-      codeString += `\n\t sticky="${this.messageSticky}"`
-      codeString += `\n\t life="${this.messageLife}"`
-      codeString += `\n\t closable="true"`
+      codeString += `\n\t :sticky="${this.messageSticky}"`
+      codeString += `\n\t :life="${this.messageLife}"`
+      codeString += `\n\t :closable="true"`
+      codeString += `\n\t icon="pi pi-info-circle"`
       codeString += `\n />`
       this.code = codeString
     },
