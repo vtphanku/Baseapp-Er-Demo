@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.0.0_382_634e509_2025-05-16_13:44:20
+// Provides the DataTable Example component. // @version 2.1.0_433_d7a871d_2025-05-29_14:33:11
 
 <script>
 import Toast from 'primevue/toast'
@@ -28,7 +28,7 @@ export default {
 
   /** Created **/
   created() {
-    if(this.showJumpToPageInput) {
+    if (this.showJumpToPageInput) {
       this.theShowJumpToPageInput = true
     } else {
       this.theShowJumpToPageInput = false
@@ -252,7 +252,7 @@ export default {
               v-model="filters['global'].value"
               placeholder="Keyword Search"
               label="Keyword Search"
-              fieldId="datatable_search_field_1"
+              fieldID="datatable_search_field_1"
               :hasWhiteBackground="false"
               :maxWidth="true"
             />
@@ -291,7 +291,7 @@ export default {
                 <Fluid>
                   <SAInputText
                     label="Email"
-                    fieldId="email_field_id"
+                    fieldID="email_field_id"
                     type="text"
                     :hasError="false"
                     :hasWhiteBackground="false"
@@ -318,7 +318,7 @@ export default {
     <div class="flex items-center gap-4 mb-4">
       <SAInputText
         label="Username"
-        fieldId="username"
+        fieldID="username"
         type="text"
         :hasError="false"
         :hasWhiteBackground="false"

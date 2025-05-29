@@ -1,4 +1,4 @@
-// Provides the SADataTable View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
+// Provides the SADataTable View. // @version 2.1.0_433_d7a871d_2025-05-29_14:33:11
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -108,7 +108,7 @@ export default {
       :paginator="true"
       :rowsPerPageOptions="[5, 10, 20]"`
 
-      codeString += `\n\t:paginatorTemplate="paginatorTemplate"`
+      codeString += `\n\t:paginatorTemplate="{ ...paginatorTemplate }"`
       // noinspection VueMissingComponentImportInspection,VueUnrecognizedSlot
       codeString += `
       data-key="id"
@@ -138,7 +138,7 @@ export default {
               v-model="filters['global'].value"
               placeholder="Keyword Search"
               label="Keyword Search"
-              fieldId="datatable_search_field_1"
+              fieldID="datatable_search_field_1"
               :hasWhiteBackground="false"
               :maxWidth="true"
             />
