@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.1.0_433_d7a871d_2025-05-29_14:33:11
+// Provides the DataTable Example component. // @version 2.1.0_435_20af6e6_2025-05-29_15:32:04
 
 <script>
 import Toast from 'primevue/toast'
@@ -6,7 +6,6 @@ import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import { FilterMatchMode } from '@primevue/core/api'
 import Fluid from 'primevue/fluid'
-import PVDialog from 'primevue/dialog'
 import Card from 'primevue/card'
 import useVuelidate from '@vuelidate/core'
 import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
@@ -15,6 +14,7 @@ import { alpha } from '@vuelidate/validators'
 import SAIconField from '@/components/new/SAIconField.vue'
 import SAInputText from '@/components/new/SAInputText.vue'
 import SAButton from '@/components/new/SAButton.vue'
+import SADialog from '@/components/new/SADialog.vue'
 
 export default {
   // Name of the component.
@@ -137,7 +137,7 @@ export default {
     DataTable,
     Column,
     Fluid,
-    PVDialog
+    SADialog
   },
   // Configurations for Vuelidate.
   // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
@@ -266,13 +266,14 @@ export default {
       <Column field="status" header="Status" :sortable="true"></Column>
     </DataTable>
   </Fluid>
-  <PVDialog
-    v-model:visible="showDialog"
+  <SADialog
+    :visible="showDialog"
+    fieldID="example_dialog_1"
     header="Dialog Title"
     :modal="true"
     :closable="true"
-    :style="{ width: '75rem' }"
-    :breakpoints="{ '1199px': '75vw', '575px': '90vw' }"
+    style="width: 75rem"
+    @update:visible="showDialog = $event"
   >
     <template #header>
       <span>Dialog Title</span>
@@ -338,7 +339,7 @@ export default {
         <i class="pi pi-save mr-2" /> Save
       </button>
     </template>
-  </PVDialog>
+  </SADialog>
   <Toast position="top-left" />
 </template>
 
