@@ -1,4 +1,4 @@
-// Provides the SAPaginator View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
+// Provides the SAPaginator View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -27,7 +27,7 @@ export default {
     return {
       pageTitle: 'SA Paginator View',
       code: '',
-      fieldId: 'sa_paginator',
+      fieldID: 'sa_paginator',
       selectedOnWhiteBackground: false,
       theTemplate: '',
       useResponsiveMode: false,

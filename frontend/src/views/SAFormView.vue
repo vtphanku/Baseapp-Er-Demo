@@ -1,4 +1,4 @@
-// Provides the SAForm View. // @version 2.0.0_321_ba1e56d_2025-04-30_13:28:16
+// Provides the SAForm View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -27,7 +27,7 @@ export default {
   data() {
     return {
       pageTitle: 'SA Form View',
-      fieldId: 'first_name',
+      fieldID: 'first_name',
       label: 'Please enter your first name',
       inputType: 'text',
     }
@@ -72,7 +72,7 @@ export default {
       }
       let numTabsToUse = withCard ? 3 : 1;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:label="${this.label}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="${this.fieldId}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="${this.fieldID}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:type="${this.inputType}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
@@ -136,7 +136,7 @@ export default {
           <div class="col-12 col-md-6 col-lg-3">
             <SAForm
               :label="this.label"
-              :fieldId="this.fieldId + '0'"
+              :fieldID="this.fieldID + '0'"
               :type="this.inputType"
               @update:modelValue="() => handleClick(true)"
             />

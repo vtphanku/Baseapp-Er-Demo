@@ -1,4 +1,4 @@
-// Provides the SAEditor View. // @version 2.0.0_388_0abb81d_2025-05-19_17:21:32
+// Provides the SAEditor View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -31,7 +31,7 @@ export default {
       pageTitle: 'SA Editor View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'first_name',
+      fieldID: 'first_name',
       label: 'Please enter your first name',
       hasError: false
     }
@@ -159,8 +159,8 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12">
             <SAEditor
-              :fieldId="this.fieldId + '0'"
-              :name="this.fieldId + '0'"
+              :fieldID="this.fieldID + '0'"
+              :name="this.fieldID + '0'"
               :hasWhiteBackground="true"
               @update:modelValue="() => handleClick(true)"
             />
@@ -181,8 +181,8 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12">
             <SAEditor
-              :fieldId="this.fieldId + '1'"
-              :name="this.fieldId + '1'"
+              :fieldID="this.fieldID + '1'"
+              :name="this.fieldID + '1'"
               :hasWhiteBackground="false"
               @update:modelValue="() => handleClick(false)"
             />
@@ -208,8 +208,8 @@ export default {
         <Card>
           <template #content>
             <SAEditor
-              :fieldId="this.fieldId + '2'"
-              :name="this.fieldId + '2'"
+              :fieldID="this.fieldID + '2'"
+              :name="this.fieldID + '2'"
               :hasWhiteBackground="false"
               @update:modelValue="() => handleClick(false)"
             />

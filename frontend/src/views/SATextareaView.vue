@@ -1,4 +1,4 @@
-// Provides the SATextarea View. // @version 2.0.0_383_36ea9b9_2025-05-19_11:46:58
+// Provides the SATextarea View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -31,7 +31,7 @@ export default {
       pageTitle: 'SA Textarea View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'first_name',
+      fieldID: 'first_name',
       label: 'Please enter your first name',
       hasError: false
     }
@@ -166,7 +166,7 @@ export default {
           <div class="col-12 col-md-6 col-lg-3">
             <SATextarea
               :label="this.label"
-              :fieldId="this.fieldId"
+              :fieldID="this.fieldID"
               :hasError="hasError"
               :hasWhiteBackground="true"
               @update:modelValue="() => handleClick(true)"
@@ -189,7 +189,7 @@ export default {
           <div class="col-12 col-md-6 col-lg-3">
             <SATextarea
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
+              :fieldID="this.fieldID + '1'"
               :hasError="hasError"
               :hasWhiteBackground="false"
               @update:modelValue="() => handleClick(false)"
@@ -217,7 +217,7 @@ export default {
           <template #content>
             <SATextarea
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
+              :fieldID="this.fieldID + '2'"
               :hasError="hasError"
               :hasWhiteBackground="false"
               @update:modelValue="() => handleClick(false)"

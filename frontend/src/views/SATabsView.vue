@@ -1,4 +1,4 @@
-// Provides the Tabs View. // @version 2.0.0_368_10a1f2c_2025-05-14_09:47:10
+// Provides the Tabs View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -37,7 +37,7 @@ export default {
     return {
       pageTitle: 'Tabs component',
       code: '',
-      fieldId: 'tabs_'
+      fieldID: 'tabs_'
     }
   },
 
@@ -203,7 +203,7 @@ export default {
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SATabs :fieldId="this.fieldId + '1'">
+            <SATabs :fieldID="this.fieldID + '1'">
               <TabList>
                 <Tab value="0">Header I</Tab>
                 <Tab value="1">Header II</Tab>
@@ -272,7 +272,7 @@ export default {
           <template #content>
             <Card>
               <template #content>
-                <SATabs :fieldId="this.fieldId + '2'">
+                <SATabs :fieldID="this.fieldID + '2'">
                   <TabList>
                     <Tab value="0">Header I</Tab>
                     <Tab value="1">Header II</Tab>

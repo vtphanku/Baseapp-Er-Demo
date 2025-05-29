@@ -1,4 +1,4 @@
-// Provides the SAMultiSelect (Dropdown) View. // @version 2.0.0_364_828b1b0_2025-05-13_16:10:33
+// Provides the SAMultiSelect (Dropdown) View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -37,7 +37,7 @@ export default {
       pageTitle: 'SA MultiSelect (Dropdown) View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'cities_multiselect_',
+      fieldID: 'cities_multiselect_',
       label: 'Please select a city',
       hasError: false,
       selectedCity1: null,
@@ -225,7 +225,7 @@ export default {
             <SAMultiSelect
               :model-value="selectedCity1"
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
+              :fieldID="this.fieldID + '2'"
               :hasError="hasError"
               :options="cities"
               option-label="name"
@@ -254,7 +254,7 @@ export default {
             <SAMultiSelect
               :model-value="selectedCity2"
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
+              :fieldID="this.fieldID + '2'"
               :hasError="hasError"
               :options="cities"
               option-label="name"
@@ -287,7 +287,7 @@ export default {
             <SAMultiSelect
               :model-value="selectedCity3"
               :label="this.label"
-              :fieldID="this.fieldId + '3'"
+              :fieldID="this.fieldID + '3'"
               :hasError="hasError"
               :hasWhiteBackground="false"
               :options="cities"

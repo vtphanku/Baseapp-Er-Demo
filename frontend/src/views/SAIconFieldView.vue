@@ -1,4 +1,4 @@
-// Provides the SAIconField View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
+// Provides the SAIconField View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -32,7 +32,7 @@ export default {
       pageTitle: 'SA IconField View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'first_name',
+      fieldID: 'first_name',
       label: 'Please enter your first name',
       inputType: 'text',
       hasError: false
@@ -80,7 +80,7 @@ export default {
         codeString = `<SAIconField `
       }
       let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n${'\t'.repeat(numTabsToUse)}fieldID="${this.fieldId}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}fieldID="${this.fieldID}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}label="${this.label}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}type="${this.inputType}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
@@ -181,7 +181,7 @@ export default {
           <div class="col-12 col-md-6 col-lg-3">
             <SAIconField
               :label="this.label"
-              :fieldId="this.fieldId"
+              :fieldID="this.fieldID"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="true"
@@ -205,7 +205,7 @@ export default {
           <div class="col-12 col-md-6 col-lg-3">
             <SAIconField
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
+              :fieldID="this.fieldID + '1'"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"
@@ -235,7 +235,7 @@ export default {
           <template #content>
             <SAIconField
               :label="this.label"
-              :fieldId="this.fieldId + '2'"
+              :fieldID="this.fieldID + '2'"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"

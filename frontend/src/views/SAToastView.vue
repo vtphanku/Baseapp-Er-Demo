@@ -1,4 +1,4 @@
-// Provides the SAToast View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
+// Provides the SAToast View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -33,7 +33,7 @@ export default {
       pageTitle: 'SA Toast View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'first_name',
+      fieldID: 'first_name',
       label: 'Please select a city',
       messageSeverity: 'success',
       messageSummary: 'Success',
@@ -87,7 +87,7 @@ export default {
       // show a button component's code with onClick event
       codeString += `\n`
       codeString += `\n <SAButton `
-      codeString += `\n\t fieldID="${this.fieldId}"`
+      codeString += `\n\t fieldID="${this.fieldID}"`
       codeString += `\n\t label="${this.label}"`
       codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n\t :hasError="${this.hasError}"`

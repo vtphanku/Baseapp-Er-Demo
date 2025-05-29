@@ -1,4 +1,4 @@
-// Provides the SARadioButton View. // @version 2.0.0_397_51ab090_2025-05-22_09:59:21
+// Provides the SARadioButton View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -32,7 +32,7 @@ export default {
       pageTitle: 'SA RadioButton View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'radio_button',
+      fieldID: 'radio_button',
       hasError: false,
       selectedIngredientForPizza: null,
       selectedIngredientForPizza2: null,

@@ -1,4 +1,4 @@
-// Provides the SAMessage View. // @version 2.0.0_406_d5ac493_2025-05-28_12:34:36
+// Provides the SAMessage View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -39,7 +39,7 @@ export default {
     return {
       pageTitle: 'SA Message View',
       code: '',
-      fieldId: 'message',
+      fieldID: 'message',
       messageSeverity: null,
       messageSticky: false,
       messageLife: 3000,
@@ -105,7 +105,7 @@ export default {
       let codeString = ''
       // show a button component's code with onClick event
       codeString += `<SAMessage `
-      codeString += `\n\t fieldID="${this.fieldId}"`
+      codeString += `\n\t fieldID="${this.fieldID}"`
       codeString += `\n\t message="${this.label}"`
       codeString += `\n\t severity="${this.messageSeverity}"`
       codeString += `\n\t :sticky="${this.messageSticky}"`
