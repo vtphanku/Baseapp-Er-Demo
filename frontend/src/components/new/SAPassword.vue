@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_300_ce0e917_2025-04-22_16:45:42
+// Provides a input field for alpha numerical. // * @version 2.0.0_415_fe27041_2025-05-29_09:50:23
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -56,13 +56,19 @@ export default {
   /* Props */
 
   props: {
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
     hasError: { type: Boolean, default: false },
-    errorMessage: { type: String, default: '' },
-    fieldID: String,
-    label: String,
-    // Defines if the float label will turn dark when the element has focus.
-    hasWhiteBackground: Boolean,
-    // Determines if the control will take the full width of the container.
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    /**
+     * The following props come directly from the Password component in PrimeVue.
+     */
     maxWidth: { type: Boolean, default: true },
     modelValue: { type: [String, null], default: null },
     name: { type: [String, null], default: null },
@@ -123,10 +129,8 @@ export default {
     getClasses() {
       let classes = ''
       if (this.maxWidth) classes += ' max_width'
-      if (this.hasWhiteBackground) {
-        classes += ' .p-password.outline-color'
-      } else {
-        classes += ' .p-password.outline-color-for-dark'
+      if (!this.hasWhiteBackground) {
+        classes += ' dark'
       }
       if (this.hasError) classes += ' p-invalid'
       return classes
@@ -224,35 +228,21 @@ export default {
   width: 100%;
 }
 
-.floatlabel_white_background.p-floatlabel .inputwrapper:has(input.p-password-input) ~ label {
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background.p-floatlabel .p-inputwrapper:has(input.p-password-input) ~ label {
   color: #fff;
 }
 
-.floatlabel_white_background.p-floatlabel .inputwrapper:has(input.p-password-input.p-filled) ~ label,
-.floatlabel_white_background.p-floatlabel .inputwrapper:has(input.p-password-input:focus) ~ label {
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background.p-floatlabel .p-inputwrapper:has(input.p-password-input.p-filled) ~ label,
+.floatlabel_white_background.p-floatlabel .p-inputwrapper:has(input.p-password-input:focus) ~ label {
   color: #000;
 }
 
-.floatlabel_dark_background.p-floatlabel .inputwrapper:has(input.p-password-input) ~ label,
-.floatlabel_dark_background.p-floatlabel .inputwrapper:has(input.p-password-input.p-filled) ~ label,
-.floatlabel_dark_background.p-floatlabel .inputwrapper:has(input.p-password-input:focus) ~ label {
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background.p-floatlabel .p-inputwrapper:has(input.p-password-input) ~ label,
+.floatlabel_dark_background.p-floatlabel .p-inputwrapper:has(input.p-password-input.p-filled) ~ label,
+.floatlabel_dark_background.p-floatlabel .p-inputwrapper:has(input.p-password-input:focus) ~ label {
   color: #fff !important;
-}
-/*noinspection CssUnusedSymbol*/
-.p-password.outline-color:not(.p-disabled):focus-within {
-  outline: 2px dashed var(--vt-impactOrange-9s);
-  outline-offset: 3px;
-}
-/*noinspection CssUnusedSymbol*/
-.p-password.outline-color-for-dark:not(.p-disabled):focus-within {
-  outline: 2px dashed var(--vt-white);
-  outline-offset: 3px;
-}
-/*noinspection CssUnusedSymbol*/
-.p-password.outline-color.p-invalid,
-.p-password.outline-color-for-dark.p-invalid {
-  outline: 3px dotted red;
-  outline-offset: 3px;
-  margin-bottom: 0.8rem;
 }
 </style>
