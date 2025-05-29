@@ -1,4 +1,4 @@
-// Provides the Form component view. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides the Form component view. // @version 2.0.0_418_e2256a8_2025-05-29_10:12:38
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
 import Toast from 'primevue/toast'
@@ -327,7 +327,7 @@ export default {
   <Card class="p-2 p-md-4 py-5 flex justify-center">
     <template #content>
       <div class="row mt-4">
-        <div class="col-12 col-lg-6">
+        <div class="col-12">
           <SASelectButton
             :model-value="this.selectedOption"
             :disabled="this.loading"
@@ -338,6 +338,9 @@ export default {
             :on-white-background="false"
             :max-width="false"
             :allow-empty="false"
+            :fullWidthLabel="true"
+            :allowVerticalLayout="false"
+            :allowHorizontalScroll="false"
             :errorMessage="selectedOptionErrorMessages[0]"
             @update:model-value="this.updateSelectedOption($event)"
             @update:is-error="this.clearSelectedOptionErrorMessages()"
