@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
  * Partial FileUpload CSS
- * @version 2.0.0_369_e1e8aa3_2025-05-14_13:09:51
+ * @version 2.1.0_421_cf4667d_2025-05-29_10:54:17
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -9,6 +9,10 @@
 /*
 * The FileUpload component from PrimeVue
 */
+
+.p-fileupload-header {
+    flex-wrap: wrap;
+}
 
 /* Buttons inside the file upload header */
 .p-fileupload-choose-button,
