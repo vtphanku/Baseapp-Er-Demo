@@ -829,7 +829,7 @@
     --p-paginator-padding:0.75rem;/*paginator.padding,--p-paginator-padding,Padding of root*/
     --p-paginator-transition-duration:0.15s;/*paginator.transition.duration,--p-paginator-transition-duration,Transition duration of root*/
     /*--p-password-content-gap:;*//*password.content.gap,--p-password-content-gap,Gap of content*/
-    /*--p-password-icon-color:;*//*password.icon.color,--p-password-icon-color,Color of icon*/
+    --p-password-icon-color:var(--vt-white);/*password.icon.color,--p-password-icon-color,Color of icon*/
     /*--p-password-meter-background:;*//*password.meter.background,--p-password-meter-background,Background of meter*/
     /*--p-password-meter-border-radius:;*//*password.meter.border.radius,--p-password-meter-border-radius,Border radius of meter*/
     /*--p-password-meter-height:;*//*password.meter.height,--p-password-meter-height,Height of meter*/
