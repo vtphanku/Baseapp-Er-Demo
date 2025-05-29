@@ -1,4 +1,4 @@
-// Provides the SAPassword View. // @version 2.0.0_361_e875f6e_2025-05-12_12:46:05
+// Provides the SAPassword View. // @version 2.1.0_425_731639f_2025-05-29_12:23:22
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -32,7 +32,7 @@ export default {
       pageTitle: 'SA Password View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldId: 'password',
+      fieldID: 'password',
       label: 'Please enter your password',
       inputType: 'password',
       hasError: false
@@ -81,7 +81,7 @@ export default {
       }
       let numTabsToUse = withCard ? 3 : 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="${this.fieldId}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="${this.fieldID}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="${this.label}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}type="enter typeHere"` // Do I need this one TOOO?
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
@@ -169,7 +169,7 @@ export default {
           <div class="col-12 col-md-6 col-lg-3">
             <SAPassword
               :label="this.label"
-              :fieldId="this.fieldId"
+              :fieldID="this.fieldID"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="true"
@@ -193,7 +193,7 @@ export default {
           <div class="col-12 col-md-6 col-lg-3">
             <SAPassword
               :label="this.label"
-              :fieldId="this.fieldId + '1'"
+              :fieldID="this.fieldID + '1'"
               :type="this.inputType"
               :hasError="hasError"
               :hasWhiteBackground="false"
@@ -220,14 +220,18 @@ export default {
       <div class="col-12 position-relative pl-0 pr-0">
         <Card>
           <template #content>
-            <SAPassword
-              :label="this.label"
-              :fieldId="this.fieldId + '2'"
-              :type="this.inputType"
-              :hasError="hasError"
-              :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
-            />
+            <div class="row">
+              <div class="col-12">
+                <SAPassword
+                  :label="this.label"
+                  :fieldID="this.fieldID + '2'"
+                  :type="this.inputType"
+                  :hasError="hasError"
+                  :hasWhiteBackground="false"
+                  @update:modelValue="() => handleClick(false)"
+                />
+              </div>
+            </div>
           </template>
         </Card>
         <button
