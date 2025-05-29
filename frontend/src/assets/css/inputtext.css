@@ -25,7 +25,7 @@
     outline-offset: 3px;
 }
 .dark.p-inputtext:not(.p-invalid):not(.p-disabled):focus-within,
-.dark .p-inputtext:not(.p-invalid):not(.p-disabled):focus-within{
+.dark .p-inputtext:not(.p-invalid):not(.p-disabled):focus-within {
     outline: 2px dashed var(--vt-white);
     outline-offset: 3px;
 }
@@ -74,4 +74,8 @@
 }
 .p-floatlabel:has(.p-textarea:focus) label {
     top: -1.5em !important;
+}
+/* Adjusts icon location inside Password component */
+.p-password-toggle-mask-icon {
+    top: 40%;
 }
