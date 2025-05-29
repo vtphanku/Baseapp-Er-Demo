@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.1.0_435_20af6e6_2025-05-29_15:32:04
+// Provides the DataTable Example component. // @version 2.1.0_437_0aa0f70_2025-05-29_15:37:54
 
 <script>
 import Toast from 'primevue/toast'
@@ -29,7 +29,7 @@ export default {
   /** Created **/
   created() {
     if (this.showJumpToPageInput) {
-      this.theShowJumpToPageInput = true
+      this.theShowJumpToPageInput = this.showJumpToPageInput
     } else {
       this.theShowJumpToPageInput = false
     }
