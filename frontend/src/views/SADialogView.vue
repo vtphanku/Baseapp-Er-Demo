@@ -1,4 +1,4 @@
-// Provides the SADialog View. // @version 2.0.0_393_b638201_2025-05-20_14:40:42
+// Provides the SADialog View. // @version 2.1.0_434_4fb24a4_2025-05-29_15:31:22
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -196,7 +196,8 @@ export default {
               :hasWhiteBackground="true"
               :onClick="handleClick1"
               ariaLabel="Confirm Dialog button"
-              custom-style="width: 150px;"
+              customStyle="width: 150px;"
+              :autofocus="false"
             />
           </div>
         </div>
@@ -221,8 +222,8 @@ export default {
               :fullWidth="false"
               :hasWhiteBackground="false"
               :onClick="handleClick2"
-              ariaLabel="Confirm Dialog button"
-              custom-style="width: 150px;"
+              ariaLabel="Save"
+              customStyle="width: 150px;"
             />
           </div>
         </div>

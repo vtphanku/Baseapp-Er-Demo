@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.0.0_396_4117dad_2025-05-22_09:46:19
+// Provides the SAButton component. // @version 2.1.0_434_4fb24a4_2025-05-29_15:31:22
 
 <script>
 import PVButton from 'primevue/button'
@@ -47,32 +47,43 @@ export default {
 
   /* Props */
   props: {
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
     customClass: { type: [String], default: null },
     /**
+     * The following props come directly from the Button component in PrimeVue.
      * Many more props are missing below that can be found on the
      * PrimeVue documentation page for the Button component but
      * the important ones are included below.
      */
     ariaLabel: { type: String, default: '' },
     as: { type: [String, Object], default: 'Button' },
+    autofocus: { type: [Boolean, null], default: null },
     badge: { type: String, default: null },
     badgeSeverity: { type: String, default: null },
     buttonType: { type: String, default: 'button', validator: value => ['button', 'submit', 'reset'].includes(value) },
     customStyle: { type: String, default: '' },
+    disabled: { type: [Boolean, null], default: null },
     dt: { type: [String, Object], default: null },
-    fieldID: { type: String, default: '' },
     fullWidth: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
     icon: { type: String, default: null },
     iconClass: { type: [String, Object], default: null },
     iconPos: { type: String, default: null },
-    label: { type: String, default: null },
     loading: { type: Boolean, default: false },
     loadingIcon: { type: String, default: null },
+    name: { type: [String, null], default: null },
     onClick: { type: Function, default: () => {} },
     outlined: { type: Boolean, default: false },
     pt: { type: [String, Object], default: null },
-    ptOptions: { type: [String, Object], default: null },
+    ptOptions: { type: Object, default: null },
     raised: { type: Boolean, default: false },
     rounded: { type: Boolean, default: false },
     severity: { type: String, default: 'primary' },
@@ -119,9 +130,11 @@ export default {
   <PVButton
     :aria-label="ariaLabel ? ariaLabel : label"
     :as="as"
+    :autofocus="autofocus"
     :badge="badge"
     :badge-severity="badgeSeverity"
     :class="this.getClasses()"
+    :disabled="disabled"
     :dt="dt"
     :fluid="fullWidth"
     :icon="icon"
@@ -130,9 +143,10 @@ export default {
     :id="theFieldID"
     :label="label"
     :loading="loading"
-    :loading-icon="loadingIcon"
+    :loadingIcon="loadingIcon"
+    :name="name"
     :outlined="outlined"
-    :pt-options="ptOptions"
+    :ptOptions="ptOptions"
     :pt="pt"
     :raised="raised"
     :rounded="rounded"
