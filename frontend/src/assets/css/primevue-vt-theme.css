@@ -526,3 +526,8 @@ TODO CHANGE BACKGROUND COLOR TO DARK */
     outline-offset: 2px;
     border: none;
 }
+.p-dialog-footer .p-button:not(.p-highlight):not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 2px;
+    border: none;
+}
