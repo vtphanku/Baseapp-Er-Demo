@@ -1,16 +1,14 @@
-// Provides the Form component view. // @version 2.0.0_418_e2256a8_2025-05-29_10:12:38
+// Provides the Form component view. // @version 2.1.0_431_c419eef_2025-05-29_14:22:53
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
 import Toast from 'primevue/toast'
 import SAInputText from '@/components/new/SAInputText.vue'
-// import Fluid from 'primevue/fluid'
-import FloatLabel from 'primevue/floatlabel'
 import Card from 'primevue/card'
 import SACheckbox from '@/components/new/SACheckbox.vue'
 import useVuelidate from '@vuelidate/core'
 import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
 import { toastSuccess, toastError, toastUserError } from '@/composables/ToastHandlers'
-import Password from 'primevue/password'
+import SAPassword from '@/components/new/SAPassword.vue'
 import SASelectButton from '@/components/new/SASelectButton.vue'
 import { email } from '@vuelidate/validators'
 export default {
@@ -71,11 +69,10 @@ export default {
   /* Components */
   components: {
     SASelectButton,
-    Password,
+    SAPassword,
     Toast,
     // Fluid,
     SAInputText,
-    FloatLabel,
     Card,
     SACheckbox
   },
@@ -365,16 +362,26 @@ export default {
       </div>
       <div class="row mt-4">
         <div class="col">
-          <FloatLabel>
-            <Password :feedback="false" fluid name="password" toggleMask :v-model="password" />
-            <label for="password">Password</label>
-          </FloatLabel>
-            <small v-if="passwordHasError" class="p-error d-block mt-2 mb-2">{{ passwordErrorMessages[0] }}</small>
+          <SAPassword
+            :modelValue="password"
+            fieldID="password"
+            label="Please enter your password"
+            :hasError="passwordHasError"
+            :hasWhiteBackground="false"
+            :feedback="false"
+            :maxWidth="true"
+            name="password"
+            :toggleMask="true"
+            :errorMessage="passwordErrorMessages[0]"
+            @update:modelValue="password = $event"
+            @update:isError="this.v$.password.$reset()"
+            @update:validate="this.v$.password.$touch()"
+          />
         </div>
       </div>
       <div class="row mt-4">
         <div class="col-12">
-          <div class="d-flex align-items-center flex-column" style="gap: 1rem">
+          <div class="d-flex align-items-start flex-column" style="gap: 1rem">
             <SACheckbox
               :modelValue="readOrNot"
               binary
@@ -385,6 +392,7 @@ export default {
               :has-error="readOrNotHasError"
               :error-message="readOrNotErrorMessages[0]"
               :disabled="this.loading"
+              labelPosition="right"
               @update:model-value="this.updateReadOrNot($event)"
               @update:is-error="this.clearReadOrNotErrorMessages()"
             />
@@ -392,7 +400,7 @@ export default {
         </div>
       </div>
       <div class="row mt-4">
-        <div class="col">
+        <div class="col d-flex justify-content-center">
           <button :disabled="loading" type="button" class="btn btn-secondary" @click="submitForm">
             <i class="pi pi-plus mr-2" /> Submit
           </button>

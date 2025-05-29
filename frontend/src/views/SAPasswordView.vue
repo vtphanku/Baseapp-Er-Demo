@@ -1,4 +1,4 @@
-// Provides the SAPassword View. // @version 2.1.0_425_731639f_2025-05-29_12:23:22
+// Provides the SAPassword View. // @version 2.1.0_431_c419eef_2025-05-29_14:22:53
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -83,7 +83,6 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="${this.fieldID}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="${this.label}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}type="enter typeHere"` // Do I need this one TOOO?
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
