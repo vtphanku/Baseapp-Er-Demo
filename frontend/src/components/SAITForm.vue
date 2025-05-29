@@ -1,5 +1,5 @@
-// Provides the blank component view.
-// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// Provides the FormExample component.
+// @version 2.0.0_417_681562d_2025-05-29_10:10:40
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
 import Toast from 'primevue/toast'
