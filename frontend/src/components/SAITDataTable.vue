@@ -1,4 +1,4 @@
-// Provides the blank component view. // @version 2.0.0_299_625cca8_2025-04-22_14:30:45
+// Provides the SAITDataTable view. // @version 2.1.0_427_388c2d9_2025-05-29_12:36:26
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
