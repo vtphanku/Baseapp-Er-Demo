@@ -510,21 +510,27 @@ TODO CHANGE BACKGROUND COLOR TO DARK */
 }
 
 /* Dialog styles */
+.p-dialog-close-button.p-button:not(.p-highlight):not(.p-disabled),
 .p-dialog-close-button.p-button-secondary:not(.p-highlight):not(.p-disabled) {
     background: transparent;
     border-color: transparent;
     color: var(--vt-white);
 }
+.p-dialog-close-button.p-button:not(.p-highlight):not(.p-disabled):hover,
 .p-dialog-close-button.p-button-secondary:not(.p-highlight):not(.p-disabled):hover {
     background: transparent;
     border-color: var(--vt-white);
     border: 1px solid var(--vt-white);
     color: var(--vt-white);
 }
+.p-dialog-close-button.p-button:not(.p-highlight):not(.p-disabled):focus-within,
 .p-dialog-close-button.p-button-secondary:not(.p-highlight):not(.p-disabled):focus-within {
     outline: 2px dashed var(--vt-white);
     outline-offset: 2px;
     border: none;
+}
+.p-dialog-header-actions:focus-visible {
+    outline: 0 dashed var(--vt-white);
 }
 .p-dialog-footer .p-button:not(.p-highlight):not(.p-disabled):focus-within {
     outline: 2px dashed var(--vt-white);
