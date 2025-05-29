@@ -54,7 +54,7 @@
     color: var(--vt-white);
     border: 1px solid var(--primary);
     background: #20262e;
-    margin: 0.4em;
+    margin: 0.4em 0;
 }
 
 /* Adding Responsiveness and Vertically Stacked SelectButtons using container queries.

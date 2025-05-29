@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_404_778a376_2025-05-28_12:33:35
+// Provides a input field for alpha numerical. // * @version 2.0.0_416_81b9c29_2025-05-29_10:10:19
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import SelectButton from 'primevue/selectbutton'
@@ -66,6 +66,7 @@ export default {
     label: { type: String, default: '' },
     fullWidthLabel: { type: Boolean, default: false },
     allowVerticalLayout: { type: Boolean, default: false },
+    allowHorizontalScroll: { type: Boolean, default: false },
     /**
      * The following props come directly from the SelectButton component in PrimeVue.
      */
@@ -124,7 +125,7 @@ export default {
       let classes = ''
       if(this.allowVerticalLayout) {
         classes += ' select-button-wrapper_responsive'
-      } else {
+      } else if (this.allowHorizontalScroll) {
         classes += ' select-button-wrapper_scrollable'
       }
       return classes

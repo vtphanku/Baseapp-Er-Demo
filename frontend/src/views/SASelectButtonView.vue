@@ -1,4 +1,4 @@
-// Provides the SASelectButton View. // @version 2.0.0_404_778a376_2025-05-28_12:33:35
+// Provides the SASelectButton View. // @version 2.0.0_416_81b9c29_2025-05-29_10:10:19
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -38,6 +38,7 @@ export default {
       hasError: false,
       selectedCity: null,
       allowVerticalLayout: false,
+      allowHorizontalScroll: false,
       fullWidthLabel: false,
       cities: [
         { name: 'New York', id: 'NY' },
@@ -101,6 +102,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:fullWidthLabel="${this.fullWidthLabel}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:allowVerticalLayout="${this.allowVerticalLayout}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:allowHorizontalScroll="${this.allowHorizontalScroll}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
@@ -164,6 +166,26 @@ export default {
         .catch((err) => {
           console.error('Error copying code: ', err)
         })
+    },
+    /**
+     * Handles selecting the vertical layout option.
+     * @param {boolean} value - The value of the checkbox.
+     */
+    handleSelectingVerticalLayout(value) {
+      this.allowVerticalLayout = value
+      if (value) {
+        this.allowHorizontalScroll = false
+      }
+    },
+    /**
+     * Handles selecting the horizontal scroll option.
+     * @param {boolean} value - The value of the checkbox.
+     */
+    handleSelectingHorizontalScroll(value) {
+      this.allowHorizontalScroll = value
+      if (value) {
+        this.allowVerticalLayout = false
+      }
     }
   },
 
@@ -196,19 +218,6 @@ export default {
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="allowVerticalLayout"
-            label="Allow Vertical Layout on Small Screens?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="allowVerticalLayout"
-            name="allowVerticalLayout"
-            @update:modelValue="allowVerticalLayout = $event"
-          />
-        </div>
-      </div>
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
             :modelValue="fullWidthLabel"
             label="Full Width Label?"
             :hasWhiteBackground="true"
@@ -216,6 +225,38 @@ export default {
             fieldID="fullWidthLabel"
             name="fullWidthLabel"
             @update:modelValue="fullWidthLabel = $event"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12">
+        <p class="mb-2"><b>Select one of two options below for responsiveness but NOT both (or keep
+          both options unchecked):</b></p>
+      </div>
+      <div class="col-12">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="allowVerticalLayout"
+            label="1) Allow Vertical Layout on Small Screens?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="allowVerticalLayout"
+            name="allowVerticalLayout"
+            @update:modelValue="handleSelectingVerticalLayout($event)"
+          />
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="allowHorizontalScroll"
+            label="2) Allow Scrolling on Small Screens?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="allowHorizontalScroll"
+            name="allowHorizontalScroll"
+            @update:modelValue="handleSelectingHorizontalScroll($event)"
           />
         </div>
       </div>
@@ -232,6 +273,7 @@ export default {
               :fullWidthLabel="fullWidthLabel"
               :options="cities"
               :allowVerticalLayout="allowVerticalLayout"
+              :allowHorizontalScroll="allowHorizontalScroll"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(true)"
@@ -260,6 +302,7 @@ export default {
               :options="cities"
               :maxWidth="true"
               :allowVerticalLayout="allowVerticalLayout"
+              :allowHorizontalScroll="allowHorizontalScroll"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(false)"
@@ -274,6 +317,7 @@ export default {
               :options="cities"
               :maxWidth="true"
               :allowVerticalLayout="allowVerticalLayout"
+              :allowHorizontalScroll="allowHorizontalScroll"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(false)"
@@ -306,6 +350,7 @@ export default {
               :fullWidthLabel="fullWidthLabel"
               :hasWhiteBackground="false"
               :allowVerticalLayout="allowVerticalLayout"
+              :allowHorizontalScroll="allowHorizontalScroll"
               :options="cities"
               option-label="name"
               option-value="id"
