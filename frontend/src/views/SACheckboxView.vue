@@ -1,10 +1,8 @@
-// Provides the SACheckbox View. // @version 2.0.0_362_18a56e9_2025-05-12_17:00:03
+// Provides the SACheckbox View. // @version 2.1.0_439_8d65907_2025-05-30_13:38:39
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import PVTextarea from 'primevue/textarea'
-import FloatLabel from 'primevue/floatlabel'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import Card from 'primevue/card'
@@ -14,7 +12,7 @@ import SATextarea from '@/components/new/SATextarea.vue'
 
 export default {
   // Name of the component.
-  name: 'SACheckBoxView',
+  name: 'SACheckboxView',
 
   /** Setup **/
   setup() {},
