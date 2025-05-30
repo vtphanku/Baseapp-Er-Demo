@@ -1,8 +1,8 @@
 // Provides the component that will be displayed when a route is requested that does not exist.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
 
 <template>
-  <div class="container-fluid">
+  <Fluid>
     <div class="row">
       <div class="col-12">
         <H1>404 - Not Found</H1>
@@ -19,16 +19,18 @@
         <PVImage src="assets/HokieBird.gif" alt="Hokie Bird"/>
       </div>
     </div>
-  </div>
+  </Fluid>
 </template>
 
 <script>
 import PVImage from 'primevue/image';
+import Fluid from 'primevue/fluid';
 
 export default {
   name: 'NotFound',
   components: {
-    PVImage
+    PVImage,
+    Fluid
   }
 }
 </script>

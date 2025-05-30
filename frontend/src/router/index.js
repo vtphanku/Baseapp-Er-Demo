@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 2.0.0_393_b638201_2025-05-20_14:40:42
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -12,9 +12,42 @@ const ServerError = () => Promise.resolve(import('../views/system/ServerError.vu
 const FileUploadExample = () => Promise.resolve(import('../views/FileUploadExample.vue'))
 const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
+const componentRoutes = [
+    {path: '/SAAccordion', name: 'SAAccordion', component: () => import('../views/SAAccordionView.vue')},
+    {path: '/SAButton', name: 'SAButton', component: () => import('../views/SAButtonView.vue')},
+    {path: '/SACheckbox', name: 'SACheckbox', component: () => import('../views/SACheckboxView.vue')},
+    {path: '/SAConfirmDialog', name: 'SAConfirmDialog', component: () => import('../views/SAConfirmDialogView.vue')},
+    {path: '/SAConfirmPopup', name: 'SAConfirmPopup', component: () => import('../views/SAConfirmPopupView.vue')},
+    {path: '/SADataTable', name: 'SADataTable', component: () => import('../views/SADataTableView.vue')},
+    {path: '/SADatePicker', name: 'SADatePicker', component: () => import('../views/SADatePickerView.vue')},
+    {path: '/SADialog', name: 'SADialog', component: () => import('../views/SADialogView.vue')},
+    {path: '/SAEditor', name: 'SAEditor', component: () => import('../views/SAEditorView.vue')},
+    {path: '/SAFileUpload', name: 'SAFileUpload', component: () => import('../views/SAFileUploadView.vue')},
+    {path: '/SAForm', name: 'SAForm', component: () => import('../views/SAFormView.vue')},
+    {path: '/SAIconField', name: 'SAIconField', component: () => import('../views/SAIconFieldView.vue')},
+    {path: '/SAInputMask', name: 'SAInputMask', component: () => import('../views/SAInputMaskView.vue')},
+    {path: '/SAInputText', name: 'SAInputText', component: () => import('../views/SAInputTextView.vue')},
+    {path: '/SAInputNumber', name: 'SAInputNumber', component: () => import('../views/SAInputNumberView.vue')},
+    {path: '/SAListbox', name: 'SAListbox', component: () => import('../views/SAListboxView.vue')},
+    {path: '/SAMessage', name: 'SAMessage', component: () => import('../views/SAMessageView.vue')},
+    {path: '/SAMultiSelect', name: 'SAMultiSelect', component: () => import('../views/SAMultiSelectView.vue')},
+    {path: '/SAOrderList', name: 'SAOrderList', component: () => import('../views/SAOrderListView.vue')},
+    {path: '/SAPanel', name: 'SAPanel', component: () => import('../views/SAPanelView.vue')},
+    {path: '/SAPassword', name: 'SAPassword', component: () => import('../views/SAPasswordView.vue')},
+    {path: '/SAPaginator', name: 'SAPaginator', component: () => import('../views/SAPaginatorView.vue')},
+    {path: '/SAPickList', name: 'SAPickList', component: () => import('../views/SAPickListView.vue')},
+    {path: '/SARadioButton', name: 'SARadioButton', component: () => import('../views/SARadioButtonView.vue')},
+    {path: '/SASelect', name: 'SASelect', component: () => import('../views/SASelectView.vue')},
+    {path: '/SASelectButton', name: 'SASelectButton', component: () => import('../views/SASelectButtonView.vue')},
+    {path: '/SATabs', name: 'SATabs', component: () => import('../views/SATabsView.vue')},
+    {path: '/SATextarea', name: 'SATextarea', component: () => import('../views/SATextareaView.vue')},
+    {path: '/SAToast', name: 'SAToast', component: () => import('../views/SAToastView.vue')},
+];
+
 const router = createRouter({
     history: createWebHashHistory(import.meta.env.BASE_URL),
     routes: [
+        ...componentRoutes,
         {path: '/', name: 'Home', component: MainView},
         {path: '/ManageUsers', name: 'ManageUsers', component: ManageUsers},
         {path: '/ManageUserGroups', name: 'ManageUserGroups', component: ManageUserGroups},

@@ -1,0 +1,42 @@
+@import './brand-colors.css';
+/**
+ * Partial CSS RadioButton
+ * @version 2.0.0_324_99a2758_2025-05-01_09:49:07
+ * @since 3.0.0_250_3339292_2019-05-07_13:19:15
+ * @copyright Virginia Tech
+ */
+
+/*
+* The radio button icon from PrimeVue
+*/
+.p-radiobutton .p-radiobutton-box,
+.p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
+    background-color: var(--vt-white);
+    border-color: var(--primary);
+    background: var(--vt-white);
+}
+.p-radiobutton.p-radiobutton-checked .p-radiobutton-box,
+.p-radiobutton.p-radiobutton-checked .p-radiobutton-box .p-radiobutton-icon {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.p-radiobutton .p-radiobutton-box:hover {
+    background-color: var(--primary);
+    border-color: var(--white);
+    background: var(--primary);
+}
+
+.p-radiobutton.p-highlight .p-radiobutton-box {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+input[type="radio"]:checked + .p-radiobutton-box {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    background: var(--primary);
+    transition: none;
+}

@@ -1,0 +1,130 @@
+/**
+ * Provides the CSS file for over ridding the CSS themes provided by Primevue.
+ */
+@import './brand-colors.css';
+
+/*.p-selectbutton .p-button {*/
+/*    background: #20262e;*/
+/*}*/
+
+/*.p-selectbutton .p-button .p-button-icon-left,*/
+/*.p-selectbutton .p-button .p-button-icon-right {*/
+/*    color: var(--vt-white);*/
+/*}*/
+
+/*.p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover {*/
+/*    background: var(--vt-white);*/
+/*    border-color: var(--primary);*/
+/*    color: #000;*/
+/*}*/
+
+
+/*.p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover .p-button-icon-left,*/
+/*.p-selectbutton .p-button:not(.p-disabled):not(.p-highlight):hover .p-button-icon-right {*/
+/*    color: var(--vt-white);*/
+/*}*/
+
+/*.p-selectbutton .p-button.p-highlight {*/
+/*    background-color: #c64600;*/
+/*    border-color: #c64600;*/
+/*    color: var(--vt-white);*/
+/*}*/
+
+/*.p-selectbutton .p-button.p-highlight .p-button-icon-left,*/
+/*.p-selectbutton .p-button.p-highlight .p-button-icon-right {*/
+/*    color: var(--vt-white);*/
+/*}*/
+
+/*.p-selectbutton .p-button.p-highlight:hover {*/
+/*    background: var(--vt-white);*/
+/*    color: #c64600;*/
+/*    border-color: #c64600;*/
+/*}*/
+
+/*.p-selectbutton .p-button.p-highlight:hover .p-button-icon-left,*/
+/*.p-selectbutton .p-button.p-highlight:hover .p-button-icon-right {*/
+/*    color: var(--vt-white);*/
+/*}*/
+
+/*.p-selectbutton.p-invalid > .p-button {*/
+/*    border-color: #f19ea6;*/
+/*}*/
+
+.p-selectbutton  {
+    color: var(--vt-white);
+    border: 1px solid var(--primary);
+    background: #20262e;
+    margin: 0.4em 0;
+}
+
+/* Adding Responsiveness and Vertically Stacked SelectButtons using container queries.
+ * Works together with classes defined in SASelectButton component */
+
+/*noinspection CssUnusedSymbol*/
+.select-button-wrapper_responsive .p-selectbutton {
+    flex-direction: column;
+}
+
+/* If the container is larger than 576px */
+@container (min-width: 576px) {
+    /*noinspection CssUnusedSymbol*/
+    .select-button-wrapper_responsive .p-selectbutton {
+        flex-direction: row;
+    }
+}
+
+.p-selectbutton .p-togglebutton {
+    /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
+    border: none;
+}
+.p-selectbutton .p-togglebutton:not(:last-child) {
+    /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
+    border-right: 1px solid var(--primary);
+}
+.select-button-wrapper_responsive .p-selectbutton .p-togglebutton:not(:last-child) {
+    /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
+    border-right: none;
+    border-bottom: 1px solid var(--primary);
+}
+/* If the container is larger than 576px */
+@container (min-width: 576px) {
+    /*noinspection CssUnusedSymbol*/
+    .select-button-wrapper_responsive .p-selectbutton .p-togglebutton:not(:last-child) {
+        /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
+        border-right: 1px solid var(--primary);
+        border-bottom: none;
+    }
+}
+
+.p-togglebutton-label {
+    white-space: nowrap;
+}
+.max_width.p-selectbutton {
+    width: max-content!important;
+}
+.max_width.p-selectbutton .p-togglebutton {
+    width: 100%;
+}
+.p-selectbutton .p-togglebutton:focus-within {
+    outline: 2px dashed var(--vt-impactOrange-9s);
+    outline-offset: 4px;
+}
+.dark.p-selectbutton .p-togglebutton:focus-within {
+    outline: 2px dashed var(--vt-white);
+}
+.p-selectbutton .p-togglebutton:not(.p-disabled):not(.p-togglebutton-checked):hover {
+    background: var(--vt-white);
+    border-color:  var(--primary);
+    color: var(--text-color);
+}
+.p-selectbutton .p-togglebutton:not(.p-disabled):not(.p-togglebutton-checked):focus {
+    background: var(--vt-white);
+    border-color: #ffffff;
+    color: var(--primary);
+}
+.p-selectbutton .p-togglebutton-checked:not(.p-disabled):not(.p-highlight):hover {
+    background: var(--vt-white);
+    border-color: var(--primary);
+    color: #c64600;
+}
+

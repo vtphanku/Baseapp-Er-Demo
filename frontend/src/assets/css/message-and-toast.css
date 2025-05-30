@@ -1,0 +1,27 @@
+/**
+ * Provides the CSS file for overriding the CSS themes provided by Primevue for the Message and Toast components.
+ */
+
+@import './brand-colors.css';
+
+.p-message {
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+}
+.p-message .p-message-content .p-message-text {
+    font-size: 1rem;
+    font-weight: 500!important;
+    color: var(--text-color);
+}
+.p-message-info .p-message-content .p-message-text {
+    color: #004085;
+}
+.p-message-warn .p-message-content .p-message-text {
+    color: var(--vt-yellow-9s);
+}
+.p-message-error .p-message-content .p-message-text {
+    color: var(--vt-pink);
+}
+.p-message-contrast .p-message-content .p-message-text {
+    color: var(--vt-white);
+}
