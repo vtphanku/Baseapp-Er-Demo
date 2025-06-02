@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_403_5c3d8dd_2025-05-27_12:33:53
+// Provides a input field for alpha numerical. // * @version 2.1.0_440_2138772_2025-06-02_10:42:20
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -76,6 +76,7 @@ export default {
     name: String,
     options: { type: Array, default: () => [] },
     optionLabel: { type: String, default: 'id' },
+    optionValue: { type: String, default: 'id' },
     placeholder: String,
     fluid: Boolean,
     labelId: String,
@@ -169,6 +170,7 @@ export default {
       :name="name"
       :options="options"
       :option-label="optionLabel"
+      :option-value="optionValue"
       :disabled="disabled"
       :placeholder="placeholder"
       :invalid="isError"
