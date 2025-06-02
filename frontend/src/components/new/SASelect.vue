@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.1.0_440_2138772_2025-06-02_10:42:20
+// Provides a input field for alpha numerical. // * @version 2.1.0_442_b5b30a1_2025-06-02_16:02:06
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -65,6 +65,7 @@ export default {
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
+    helpText: { type: String, default: '' },
     /**
      * The following props come directly from the Select component in PrimeVue.
      */
@@ -193,6 +194,7 @@ export default {
     />
     <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
   </FloatLabel>
+  <span class="d-block" v-if="helpText !== ''">{{ helpText }}</span>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
 
