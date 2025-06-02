@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.0.0_393_b638201_2025-05-20_14:40:42
+// @version 2.1.0_444_c44e4d9_2025-06-02_16:45:26
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -42,6 +42,7 @@ const componentRoutes = [
     {path: '/SATabs', name: 'SATabs', component: () => import('../views/SATabsView.vue')},
     {path: '/SATextarea', name: 'SATextarea', component: () => import('../views/SATextareaView.vue')},
     {path: '/SAToast', name: 'SAToast', component: () => import('../views/SAToastView.vue')},
+    {path: '/SAYesNoSelectButton', name: 'SAYesNoSelectButton', component: () => import('../views/SAYesNoSelectButtonView.vue')},
 ];
 
 const router = createRouter({
