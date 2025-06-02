@@ -1,4 +1,4 @@
-// Provides the SAPassword View. // @version 2.1.0_431_c419eef_2025-05-29_14:22:53
+// Provides the SAPassword View. // @version 2.1.0_443_227850a_2025-06-02_16:21:26
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -217,20 +217,16 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
-            <div class="row">
-              <div class="col-12">
-                <SAPassword
-                  :label="this.label"
-                  :fieldID="this.fieldID + '2'"
-                  :type="this.inputType"
-                  :hasError="hasError"
-                  :hasWhiteBackground="false"
-                  @update:modelValue="() => handleClick(false)"
-                />
-              </div>
-            </div>
+            <SAPassword
+              :label="this.label"
+              :fieldID="this.fieldID + '2'"
+              :type="this.inputType"
+              :hasError="hasError"
+              :hasWhiteBackground="false"
+              @update:modelValue="() => handleClick(false)"
+            />
           </template>
         </Card>
         <button

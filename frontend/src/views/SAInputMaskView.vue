@@ -1,4 +1,4 @@
-// Provides the SAInputMask View. // @version 2.0.0_375_3cd7e2c_2025-05-15_11:37:52
+// Provides the SAInputMask View. // @version 2.1.0_443_227850a_2025-06-02_16:21:26
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -258,7 +258,7 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
             <SAInputMask
               :model-value="inputMask3"
