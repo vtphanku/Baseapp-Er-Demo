@@ -1,4 +1,4 @@
-// Provides the SAInputMask View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SAInputMask View. // @version 2.1.1_455_491ecec_2025-06-03_14:37:39
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -230,11 +230,12 @@ export default {
             <SAInputMask
               :model-value="inputMask2"
               :label="this.label"
-              :fieldID="this.fieldID + '1'"
+              :fieldID="this.fieldID + '2'"
               :hasError="this.v$.inputMask2.$error || this.hasError"
               :errorMessage="this.v$.inputMask2.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
               mask="999999999"
+              placeholder="999999999"
               @update:modelValue="inputMask2 = $event"
               @update:is-error="this.v$.inputMask2.$reset()"
               @update:validate="this.v$.inputMask2.$touch()"
@@ -263,7 +264,7 @@ export default {
             <SAInputMask
               :model-value="inputMask3"
               :label="this.label"
-              :fieldID="this.fieldID + '1'"
+              :fieldID="this.fieldID + '3'"
               :hasError="this.v$.inputMask3.$error || this.hasError"
               :errorMessage="this.v$.inputMask3.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
