@@ -1,8 +1,8 @@
-// Provides a Masked Input field. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides a Masked Input field. // * @version 2.1.1_455_491ecec_2025-06-03_14:37:39
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
-import InputMask from 'primevue/inputnumber'
+import InputMask from 'primevue/inputmask'
 
 /*
 Usage:
@@ -32,11 +32,11 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.label !== undefined) this.theLabel = this.label
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    if (this.label !== undefined) this.theLabel = this.label;
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -78,6 +78,7 @@ export default {
     id: { type: [String, null], default: null },
     invalid: { type: Boolean, default: false },
     mask: { type: [String, null], default: null },
+    maxWidth: {type: Boolean, default: true},
     modelValue: { type: [Number, null], default: null },
     name: { type: [String, null], default: null },
     placeholder: { type: [String, null], default: null },
@@ -146,7 +147,7 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     },
     /**
      * Watches for updates to the hasError prop.
@@ -170,7 +171,7 @@ export default {
         :autoClear="autoClear"
         :class="this.getClasses()"
         :disabled="disabled"
-        :fluid="fluid"
+        :fluid="fluid || maxWidth"
         :invalid="isError"
         :mask="mask"
         :name="name"
@@ -196,48 +197,48 @@ export default {
 .max_width {
   width: 100%;
 }
-
-.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper:has(input) ~ label {
+.floatlabel_white_background .p-inputmask ~ label {
   color: #fff;
   background-color: var(--p-inputtext-background);
+  min-width: 50%;
 }
-
-
-.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-focus:has(input) ~ label,
-.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-filled:has(input:focus) ~ label {
-  background-color: var(--p-inputtext-background);
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background .p-inputmask::placeholder {
+  color: transparent;
 }
-
-.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-filled:has(input) ~ label,
-.floatlabel_white_background.p-floatlabel span.p-inputnumber.p-inputwrapper-filled:has(input:focus) ~ label {
-  background-color: #fff;
+.floatlabel_white_background .p-inputmask.p-filled ~ label,
+.floatlabel_white_background .p-inputmask:focus-within ~ label {
   color: #000;
-}
-
-/*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input):not(.p-filled):not(.p-invalid):not(.p-disabled) input {
-  color: red !important;
-}
-
-/*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input.p-filled) ~ label,
-.floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input:focus) ~ label {
-  color: #000;
-  background-color: #fff;
-}
-.min_width {
-  min-width: 150px;
-}
-/*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input) ~ label{
-  color: #fff !important;
-  background-color: var(--p-inputtext-background);
-}
-/*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input.p-filled) ~ label,
-.floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input:focus) ~ label {
-  color: #fff !important;
   background-color: transparent;
 }
 
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background .p-inputmask.p-filled::placeholder,
+.floatlabel_white_background .p-inputmask:focus-within::placeholder {
+  color: var(--p-inputtext-placeholder-color);
+}
+
+/***** Dark background styles *****/
+
+.floatlabel_dark_background .p-inputmask ~ label {
+  color: #fff;
+  background-color: var(--p-inputtext-background);
+  min-width: 50%;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputmask::placeholder {
+  color: transparent;
+}
+
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputmask.p-filled ~ label,
+.floatlabel_dark_background .p-inputmask:focus-within ~ label {
+  color: #fff!important;
+  background-color: var(--card-bg)!important;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputmask.p-filled::placeholder,
+.floatlabel_dark_background .p-inputmask:focus-within::placeholder {
+  color: var(--p-inputtext-placeholder-color)!important;
+}
 </style>
