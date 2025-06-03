@@ -1,0 +1,479 @@
+@import './brand-colors.css';
+/**
+/* Partial CSS for Datatables style.*/
+/* @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+/* @since 3.0.0_250_3339292_2019-05-07_13:19:15*/
+/* @copyright Virginia Tech*/
+/*
+
+/*!***********************!*/
+/*!* Datable wrapper div *!*/
+/*!***********************!*/
+
+/* table.p-datatable-wrapper class handles the looks for the filter/search */
+table.p-datatable-wrapper .dataTables_filter {
+    /* Floats the search box right. */
+    float: right !important;
+}
+
+table.p-datatable-wrapper .dataTables_filter label {
+    display: flex;
+}
+
+/* Adds spacing between search label and input field. */
+table.p-datatable-wrapper .dataTables_filter input {
+    margin-left: 5px;
+}
+
+/* table.p-datatable-wrapper .dataTables_paginate .pagination class
+Other styles for .pagination inside .dataTables_paginate inside table.p-datatable-wrapper
+*/
+
+table.p-datatable-wrapper .dataTables_paginate .pagination .page-item.active .page-link {
+    background-color: var(--secondary);
+}
+
+table.p-datatable-wrapper .dataTables_paginate .pagination .page-item .page-link {
+    border: 1px solid var(--vt-white);
+}
+
+table.p-datatable-wrapper .bottom_pagination .dataTables_paginate {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+table.p-datatable-wrapper .top_pagination .dataTables_paginate {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 991.98px) {
+    table.p-datatable-wrapper .dataTables_filter {
+        float: none !important;
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    table.p-datatable-wrapper .dataTables_filter {
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    table.p-datatable-wrapper .dataTables_filter {
+        width: 60%;
+    }
+}
+
+@media screen and (min-width: 1700px) {
+    table.p-datatable-wrapper .dataTables_filter {
+        width: 50%;
+    }
+}
+
+@media screen and (max-width: 575.98px) {
+    table.p-datatable-wrapper .dataTables_filter label {
+        display: block;
+    }
+
+    table.p-datatable-wrapper .dataTables_filter input {
+        width: 100%;
+    }
+
+    table.p-datatable-wrapper .dataTables_paginate .pagination li.paginate_button:not(.previous):not(.next) {
+        display: none;
+    }
+}
+
+.sorting_direction_indicator {
+    position: absolute;
+    display: block;
+    top: 0.6em;
+    right: 0;
+    transform: rotate(180deg);
+}
+
+/***********************/
+/* Datatable table     */
+/***********************/
+table.dataTable {
+    border-top: 1px solid var(--vt-impactOrange-9s);
+}
+
+table.p-datatable thead th {
+    cursor: pointer;
+}
+
+table.p-datatable thead th, table.p-datatable tfoot th {
+    font-weight: bold;
+    position: relative;
+}
+
+table.p-datatable thead th, table.p-datatable thead td {
+    padding: 10px 18px 10px 10px;
+    border-bottom: 1px solid #000;
+}
+
+table.p-datatable thead .sorting::before,
+table.p-datatable thead .sorting_asc::before,
+table.p-datatable thead .sorting_desc::before,
+table.p-datatable thead .sorting_asc_disabled::before,
+table.p-datatable thead .sorting_desc_disabled::before {
+    position: absolute;
+    display: block;
+    top: 0.6em;
+    right: 0;
+    transform: rotate(180deg);
+    font-family: 'Font Awesome 5 Pro';
+    content: '\f161';
+}
+
+table.p-datatable thead .sorting::after,
+table.p-datatable thead .sorting_asc::after,
+table.p-datatable thead .sorting_desc::after,
+table.p-datatable thead .sorting_asc_disabled::after,
+table.p-datatable thead .sorting_desc_disabled::after {
+    position: absolute;
+    display: block;
+    top: 0.6em;
+    right: 0;
+    transform: rotate(180deg);
+    font-family: 'Font Awesome 5 Pro';
+    content: '\f160';
+}
+
+table.p-datatable thead .sorting_asc::before {
+    opacity: 0.5;
+}
+
+table.p-datatable thead .sorting_asc::after {
+    display: none;
+}
+
+table.p-datatable thead .sorting_asc::after,
+table.p-datatable thead .sorting_asc_disabled::after,
+table.p-datatable thead .sorting_desc::before,
+table.p-datatable thead .sorting_desc_disabled::before {
+    display: none;
+}
+
+table.p-datatable tbody th, table.p-datatable tbody td {
+    padding: 5px 5px 5px 10px;
+}
+
+table.p-datatable tbody td a.btn {
+    color: var(--vt-white);
+}
+
+table.p-datatable .button-column {
+    text-align: center;
+}
+
+table.p-datatable.stripe tbody tr.odd,
+table.p-datatable.display tbody tr.odd {
+    background-color: rgba(109, 106, 117, 0.9);
+    color: var(--vt-white);
+    /* //text-shadow: rgb(0, 0, 0) 1px 0px 0px,
+      //  rgb(0, 0, 0) 0.540302px 0.841471px 0px,
+      //  rgb(0, 0, 0) -0.416147px 0.909297px 0px,
+      //  rgb(0, 0, 0) -0.989992px 0.14112px 0px,
+      //  rgb(0, 0, 0) -0.653644px -0.756802px 0px,
+      //  rgb(0, 0, 0) 0.283662px -0.958924px 0px,
+      //  rgb(0, 0, 0) 0.96017px -0.279415px 0px; */
+}
+
+table.p-datatable.stripe tbody tr.odd.selected,
+table.p-datatable.display tbody tr.odd.selected {
+    background-color: #acbad4;
+}
+
+table.p-datatable.hover tbody tr:hover,
+table.p-datatable.display tbody tr:hover {
+    color: #000;
+    font-weight: 400;
+    background-color: rgba(139, 31, 65, 0.3);
+}
+
+table.p-datatable.hover tbody tr:hover.selected,
+table.p-datatable.display tbody tr:hover.selected {
+    background-color: #aab7d1;
+}
+
+table.p-datatable.order-column tbody tr > .sorting_1,
+table.p-datatable.order-column tbody tr > .sorting_2,
+table.p-datatable.order-column tbody tr > .sorting_3,
+table.p-datatable.display tbody tr > .sorting_1,
+table.p-datatable.display tbody tr > .sorting_2,
+table.p-datatable.display tbody tr > .sorting_3 {
+    background-color: rgba(139, 31, 65, 0.1);
+}
+
+table.p-datatable.order-column tbody tr.selected > .sorting_1,
+table.p-datatable.order-column tbody tr.selected > .sorting_2,
+table.p-datatable.order-column tbody tr.selected > .sorting_3,
+table.p-datatable.display tbody tr.selected > .sorting_1,
+table.p-datatable.display tbody tr.selected > .sorting_2,
+table.p-datatable.display tbody tr.selected > .sorting_3 {
+    background-color: #acbad5;
+}
+
+table.p-datatable.display tbody tr.odd > .sorting_1,
+table.p-datatable.order-column.stripe tbody tr.odd > .sorting_1,
+table.p-datatable.display tbody tr.odd > .sorting_2,
+table.p-datatable.order-column.stripe tbody tr.odd > .sorting_2,
+table.p-datatable.display tbody tr.odd > .sorting_3,
+table.p-datatable.order-column.stripe tbody tr.odd > .sorting_3 {
+    background-color: rgba(109, 106, 117, 0.1);
+}
+
+table.p-datatable.display tbody tr.odd.selected > .sorting_1,
+table.p-datatable.order-column.stripe tbody tr.odd.selected > .sorting_1 {
+    background-color: #a6b4cd;
+}
+
+table.p-datatable.display tbody tr.odd.selected > .sorting_2,
+table.p-datatable.order-column.stripe tbody tr.odd.selected > .sorting_2 {
+    background-color: #a8b5cf;
+}
+
+table.p-datatable.display tbody tr.odd.selected > .sorting_3,
+table.p-datatable.order-column.stripe tbody tr.odd.selected > .sorting_3 {
+    background-color: #a9b7d1;
+}
+
+table.p-datatable.display tbody tr.even > .sorting_1,
+table.p-datatable.order-column.stripe tbody tr.even > .sorting_1 {
+    background-color: rgba(139, 31, 65, 0.1);
+}
+
+table.p-datatable.display tbody tr.even > .sorting_2,
+table.p-datatable.order-column.stripe tbody tr.even > .sorting_2 {
+    background-color: rgba(139, 31, 65, 0.1);
+}
+
+table.p-datatable.display tbody tr.even > .sorting_3,
+table.p-datatable.order-column.stripe tbody tr.even > .sorting_3 {
+    background-color: rgba(139, 31, 65, 0.1);
+}
+
+table.p-datatable.display tbody tr.even.selected > .sorting_1,
+table.p-datatable.order-column.stripe tbody tr.even.selected > .sorting_1 {
+    background-color: #acbad5;
+}
+
+table.p-datatable.display tbody tr.even.selected > .sorting_2,
+table.p-datatable.order-column.stripe tbody tr.even.selected > .sorting_2 {
+    background-color: #aebcd6;
+}
+
+table.p-datatable.display tbody tr.even.selected > .sorting_3,
+table.p-datatable.order-column.stripe tbody tr.even.selected > .sorting_3 {
+    background-color: #afbdd8;
+}
+
+/* When datatable responsive module collapses due to small width. */
+/* Adding padding to the TD to make space for the unfold icon. */
+table.p-datatable.collapsed tbody tr[role='row'] td:first-child:before {
+    top: 15px;
+    width: 25px;
+    height: 25px;
+    line-height: 26px;
+}
+
+table.p-datatable > tbody > tr.child > td.child > ul.dtr-details {
+    width: 100%;
+    border: 1px solid black;
+}
+
+table.p-datatable > tbody > tr.child > td.child > ul.dtr-details li {
+    border-bottom: 1px solid black;
+}
+
+/* Datatable details control */
+table.p-datatable > tbody > tr.child > td.child > ul.dtr-details {
+    width: 100%;
+    border: 1px solid black;
+}
+
+table.p-datatable > tbody > tr.child > td.child > ul.dtr-details li {
+    border-bottom: 1px solid black;
+}
+
+table.p-datatable td.details-control-always {
+    position: relative;
+    width: 35px;
+}
+
+table.p-datatable td.details-control-always:before {
+    top: 15px;
+    width: 25px;
+    height: 25px;
+    line-height: 26px;
+    left: 4px;
+    display: block;
+    /* position: absolute */
+    color: white;
+    border: 2px solid white;
+    border-radius: 14px;
+    box-shadow: 0 0 3px #444;
+    box-sizing: content-box;
+    text-align: center;
+    text-indent: 0 !important;
+    font-family: 'Courier New', Courier, monospace;
+    content: '+';
+    background-color: #0275d8;
+}
+
+table.p-datatable td.details-control-always.syncing:before {
+    content: '\f110';
+    font-family: 'Font Awesome 5 Pro', serif;
+    animation: a 2s infinite linear;
+}
+.p-datatable-table-container {
+    scrollbar-color: #d1d1d1 #2c2c2c;
+}
+.p-datatable-table-container > table > tbody > tr > td:nth-child(1) {
+    padding-left: 10px;
+}
+/* For different background color of alternate rows in a DataTable*/
+.p-datatable-tbody>tr:nth-child(2n) {
+    background: #182238;
+}
+.p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+}
+.p-datatable-hoverable .p-datatable-tbody > tr:nth-child(2n):not(.p-datatable-row-selected):hover {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+}
+.p-datatable-row-selected {
+    background-color: var(--secondary)!important;
+    color: var(--vt-white);
+}
+.p-datatable-header .p-inputtext:enabled:focus {
+    outline-color: var(--vt-white)!important;
+}
+.p-datatable-table {
+    border-collapse: collapse!important;
+}
+.p-datatable .p-datatable-tbody>tr>td {
+    border: 1px solid var(--vt-white)!important;
+}
+/** Custom class for changing outline for any buttons in DataTable **/
+.p-datatable button:focus {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 4px;
+}
+/** Change background and text color on focus similar to what you see when hovering
+ a sortable column that is currently highlighted (has .p-highlight) class on it. **/
+/* noinspection CssUnusedSymbol */
+:deep(.p-datatable .p-sortable-column.p-highlight:focus-visible) {
+    background: var(--secondary);
+    color: #8dd0ff;
+}
+
+/** Change background and text color on focus similar to what you see when hovering
+ the column that is not highlighted but is sortable. **/
+/* noinspection CssUnusedSymbol */
+:deep(.p-datatable .p-sortable-column:not(.p-highlight):focus-visible) {
+    background: var(--secondary);
+    color: #ffffffde;
+}
+
+.p-datatable .p-link {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/** Custom class for removing box-shadow for any icons in DataTable **/
+/*noinspection CssUnusedSymbol*/
+.p-datatable .p-link:focus-visible {
+    box-shadow: none;
+}
+
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-tbody > tr > td {
+    border: 1px solid var(--vt-white);
+}
+
+.p-datatable .p-datatable-loading-overlay {
+    color: var(--vt-white);
+}
+
+.p-datatable .p-datatable-tbody > tr:not(:first-child) > td .p-datatable-row-editor-cancel.p-link,
+.p-datatable .p-datatable-tbody > tr:not(:first-child) > td .p-datatable-row-editor-init.p-link,
+.p-datatable .p-datatable-tbody > tr:not(:first-child) > td .p-datatable-row-editor-save,
+.p-datatable .p-datatable-tbody > tr:not(:first-child) > td .p-row-toggler {
+    color: hsla(0, 0%, 100%, 1);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.p-datatable .p-datatable-tbody > tr > td .p-datatable-row-editor-cancel:disabled,
+.p-datatable .p-datatable-tbody > tr > td .p-datatable-row-editor-init:disabled,
+.p-datatable .p-datatable-tbody > tr > td .p-datatable-row-editor-save:disabled,
+.p-datatable .p-datatable-tbody > tr > td .p-row-toggler:disabled {
+    color: hsla(0, 0%, 100%, .3);
+}
+
+/* Show header-cell background color when it has focus */
+.p-datatable-header-cell:focus-within {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+    border: 1px solid var(--secondary);
+}
+
+/* Change focus when tabbing over row */
+.p-datatable-tbody > tr:focus-visible, .p-datatable-tbody > tr.p-datatable-contextmenu-row-selected {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+    border: 1px solid var(--secondary);
+}
+
+/* Change focus when tabbing over JumpToPageInput in Paginator in DataTable */
+.p-datatable .p-paginator-content {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+@media (min-width: 576px) {
+    .p-datatable .p-paginator-content {
+        flex-wrap: nowrap;
+    }
+}
+
+.p-datatable .p-paginator-content .p-paginator-rpp-dropdown {
+    margin-left: 1em;
+    max-width: 150px!important;
+    min-width: 100px!important;
+}
+.p-paginator-rpp-dropdown:not(.p-disabled):not(.p-highlight):focus-within {
+    outline: 2px dashed var(--vt-white)!important;
+    outline-offset: 4px!important;
+}
+
+/* Change focus when tabbing over JumpToPageInput in Paginator in DataTable */
+.p-datatable .p-paginator-content .p-inputnumber {
+    justify-content: center;
+    margin-left: 1em;
+}
+/* Change focus when tabbing over JumpToPageInput in Paginator in DataTable */
+.p-datatable .p-paginator-content .p-inputtext:not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 3px;
+}
+/* Change color of icon within svg */
+.p-datatable-column-header-content span svg path {
+    fill: var(--vt-white);
+}
+.p-datatable-column-sorted .p-datatable-column-header-content span svg path {
+    fill: #8dd0ff;
+}
+.p-datatable-column-sorted .p-datatable-column-header-content {
+    color: #8dd0ff;
+}
+
+/* The styles for the Paginator are in paginator.css */
+/* The styles for the p-row-editor-button are in button.css */
+
+

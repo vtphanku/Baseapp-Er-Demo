@@ -1,5 +1,5 @@
 // Provides an example of using full calendar.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 // Note: The Primevue uses full calendar to display calendars.
@@ -213,7 +213,7 @@ export default {
       // Setting a temporary constant to reference the user ID upon confirmation.
       const id = event.currentTarget.getAttribute('data-id')
       let fcEvent = this.$refs.masterCalendar.getApi().getEventById(id)
-      console.log(fcEvent)
+      // console.log(fcEvent)
 
       this.editEvent = {
         id: fcEvent.id,

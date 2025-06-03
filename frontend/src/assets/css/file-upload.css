@@ -1,0 +1,64 @@
+@import './brand-colors.css';
+/**
+ * Partial FileUpload CSS
+ * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+ * @since 3.0.0_250_3339292_2019-05-07_13:19:15
+ * @copyright Virginia Tech
+ */
+
+/*
+* The FileUpload component from PrimeVue
+*/
+
+.p-fileupload-header {
+    flex-wrap: wrap;
+}
+
+/* Buttons inside the file upload header */
+.p-fileupload-choose-button,
+.p-fileupload-upload-button,
+.p-fileupload-cancel-button {
+    border: 1px solid var(--primary);
+    color: var(--vt-white);
+    background-color: var(--primary);
+    max-width: 150px;
+}
+.p-fileupload-choose-button:not(:disabled),
+.p-fileupload-upload-button:not(:disabled),
+.p-fileupload-cancel-button:not(:disabled) {
+    cursor: pointer;
+}
+.p-fileupload-choose-button:not(:disabled):hover,
+.p-fileupload-upload-button:not(:disabled):hover,
+.p-fileupload-cancel-button:not(:disabled):hover {
+    border: 1px solid var(--primary);
+    cursor: pointer;
+    color: var(--primary);
+    background-color: var(--vt-white);
+}
+.p-fileupload .p-fileupload-content {
+    border: 1px solid var(--vt-white);
+    border-left: 0;
+    border-right: 0;
+}
+.p-fileupload-file {
+    border: 1px solid #3f4b5b;
+}
+.p-fileupload-file-actions {
+    margin-left: auto;
+}
+.p-fileupload-file-remove-button:not(.p-disabled) {
+    border: 1px solid var(--primary);
+    color: var(--vt-white);
+    background-color: var(--primary);
+}
+.p-fileupload-file-remove-button:not(.p-disabled):hover {
+    border: 1px solid var(--primary);
+    cursor: pointer;
+    color: var(--primary);
+    background-color: var(--vt-white);
+}
+.p-fileupload-file-remove-button:not(.p-disabled):not(.p-highlight):focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 3px;
+}

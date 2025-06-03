@@ -1,0 +1,231 @@
+/**
+ * @file brand-colors.css
+ * @description This file contains the CSS variables for the brand colors used in the project.
+ * The colors are defined using CSS custom properties (variables) for easy reuse throughout the stylesheets.
+ * The colors are based on the Virginia Tech color palette, however the names have been changed to be meet the PrimeVue
+ * theming naming conventions.
+ */
+:root {
+    --vt-maroon-9t: #F3E8EC;
+    --vt-maroon-8t: #E7D2D9;
+    --vt-maroon-7t: #DABBC6;
+    --vt-maroon-6t: #CFA5B3;
+    --vt-maroon-5t: #C28FA0;
+    --vt-maroon-4t: #B6798D;
+    --vt-maroon-3t: #AB637A;
+    --vt-maroon-2t: #9E4C67;
+    --vt-maroon-1t: #923654;
+    --vt-maroon: #861F41;
+    --vt-maroon-1s: #791C3B;
+    --vt-maroon-2s: #6B1934;
+    --vt-maroon-3s: #5E162E;
+    --vt-maroon-4s: #501327;
+    --vt-maroon-5s: #431021;
+    --vt-maroon-6s: #360C1A;
+    --vt-maroon-7s: #280913;
+    --vt-maroon-8s: #1B060D;
+    --vt-maroon-9s: #0D0306;
+
+    --vt-burntOrange: #E5751F;
+    --vt-burntOrange-1s: #CD6921;
+    --vt-burntOrange-2s: #B65E1E;
+    --vt-burntOrange-3s: #A0521A;
+    --vt-burntOrange-4s: #894616;
+    --vt-burntOrange-5s: #723B13;
+    --vt-burntOrange-6s: #5B2F0F;
+    --vt-burntOrange-7s: #44230B;
+    --vt-burntOrange-8s: #2E1707;
+    --vt-burntOrange-9s: #170C04;
+
+    --vt-hokieStone-9t: #F1F1F2;
+    --vt-hokieStone-8t: #E3E4E5;
+    --vt-hokieStone-7t: #D5D6D7;
+    --vt-hokieStone-6t: #C8C9CA;
+    --vt-hokieStone-5t: #BABBBD;
+    --vt-hokieStone-4t: #ACAEB0;
+    --vt-hokieStone-3t: #9FA1A3;
+    --vt-hokieStone-2t: #919395;
+    --vt-hokieStone-1t: #838688;
+    --vt-hokieStone: #75787b;
+    --vt-hokieStone-1s: #696C6F;
+    --vt-hokieStone-2s: #5E6062;
+    --vt-hokieStone-3s: #525456;
+    --vt-hokieStone-4s: #46484A;
+    --vt-hokieStone-5s: #3B3C3E;
+    --vt-hokieStone-6s: #2F3031;
+    --vt-hokieStone-7s: #232425;
+    --vt-hokieStone-8s: #171819;
+    --vt-hokieStone-9s: #0C0C0C;
+
+    --vt-white: #FFFFFF;
+    --vt-white-1s: #E6E6E6;
+    --vt-white-2s: #CCCCCC;
+    --vt-white-3s: #B3B3B3;
+    --vt-white-4s: #999999;
+    --vt-white-5s: #808080;
+    --vt-white-6s: #666666;
+    --vt-white-7s: #4C4C4C;
+    --vt-white-8s: #333333;
+    --vt-white-9s: #191919;
+
+    --vt-purple-9t: #EFE9EF;
+    --vt-purple-8t: #E0D4E1;
+    --vt-purple-7t: #D0BDD1;
+    --vt-purple-6t: #C1A8C2;
+    --vt-purple-5t: #B192B3;
+    --vt-purple-4t: #A27DA4;
+    --vt-purple-3t: #936895;
+    --vt-purple-2t: #835185;
+    --vt-purple-1t: #743C76;
+    --vt-purple: #642667;
+    --vt-purple-1s: #5A225D;
+    --vt-purple-2s: #501E52;
+    --vt-purple-3s: #461B48;
+    --vt-purple-4s: #3C173E;
+    --vt-purple-5s: #321334;
+    --vt-purple-6s: #280F29;
+    --vt-purple-7s: #1E0B1F;
+    --vt-purple-8s: #140815;
+    --vt-purple-9s: #0A040A;
+
+    --vt-pink-9t: #FAE6EE;
+    --vt-pink-8t: #F5CCDE;
+    --vt-pink-7t: #F0B3CD;
+    --vt-pink-6t: #EB99BC;
+    --vt-pink-5t: #E780AC;
+    --vt-pink-4t: #E2669B;
+    --vt-pink-3t: #DD4D8A;
+    --vt-pink-2t: #D83379;
+    --vt-pink-1t: #D31A69;
+    --vt-pink: #CE0058;
+    --vt-pink-1s: #B9004F;
+    --vt-pink-2s: #A50046;
+    --vt-pink-3s: #90003E;
+    --vt-pink-4s: #7C0035;
+    --vt-pink-5s: #67002C;
+    --vt-pink-6s: #520023;
+    --vt-pink-7s: #3E001A;
+    --vt-pink-8s: #290012;
+    --vt-pink-9s: #150009;
+
+    --vt-yellow-9t: #FEFDEC;
+    --vt-yellow-8t: #FDFBDA;
+    --vt-yellow-7t: #FDF9C8;
+    --vt-yellow-6t: #FCF7B6;
+    --vt-yellow-5t: #FBF4A3;
+    --vt-yellow-4t: #FAF291;
+    --vt-yellow-3t: #F9F07F;
+    --vt-yellow-2t: #F9EE6D;
+    --vt-yellow-1t: #F8EC5B;
+    --vt-yellow: #F7EA48;
+    --vt-yellow-1s: #DED341;
+    --vt-yellow-2s: #C6BB3A;
+    --vt-yellow-3s: #ADA432;
+    --vt-yellow-4s: #948C2B;
+    --vt-yellow-5s: #7C7524;
+    --vt-yellow-6s: #635E1D;
+    --vt-yellow-7s: #4A4616;
+    --vt-yellow-8s: #312F0E;
+    --vt-yellow-9s: #191707;
+
+    --vt-teal-9t: #EDF3F4;
+    --vt-teal-8t: #DCE7E9;
+    --vt-teal-7t: #CADADD;
+    --vt-teal-6t: #B9CED3;
+    --vt-teal-5t: #A7C2C7;
+    --vt-teal-4t: #96B6BC;
+    --vt-teal-3t: #85AAB2;
+    --vt-teal-2t: #739DA6;
+    --vt-teal-1t: #62919B;
+    --vt-teal: #508590;
+    --vt-teal-1s: #487882;
+    --vt-teal-2s: #406A73;
+    --vt-teal-3s: #385D65;
+    --vt-teal-4s: #305056;
+    --vt-teal-5s: #284348;
+    --vt-teal-6s: #20353A;
+    --vt-teal-7s: #18282B;
+    --vt-teal-8s: #101B1D;
+    --vt-teal-9s: #080D0E;
+
+    --vt-turquoise-9t: #E9FBF9;
+    --vt-turquoise-8t: #D5F7F3;
+    --vt-turquoise-7t: #BFF2ED;
+    --vt-turquoise-6t: #ABEEE7;
+    --vt-turquoise-5t: #95EAE1;
+    --vt-turquoise-4t: #80E6DC;
+    --vt-turquoise-3t: #6CE2D6;
+    --vt-turquoise-2t: #56DDD0;
+    --vt-turquoise-1t: #42D9CA;
+    --vt-turquoise: #2CD5C4;
+    --vt-turquoise-1s: #28C0B0;
+    --vt-turquoise-2s: #23AA9D;
+    --vt-turquoise-3s: #1F9589;
+    --vt-turquoise-4s: #1A8076;
+    --vt-turquoise-5s: #166B62;
+    --vt-turquoise-6s: #12554E;
+    --vt-turquoise-7s: #0D403B;
+    --vt-turquoise-8s: #092B27;
+    --vt-turquoise-9s: #041514;
+
+    --vt-grey-9t: #FBFAFA;
+    --vt-grey-8t: #F7F6F5;
+    --vt-grey-7t: #F3F1EF;
+    --vt-grey-6t: #EFEDEA;
+    --vt-grey-5t: #EBE8E5;
+    --vt-grey-4t: #E7E4E0;
+    --vt-grey-3t: #E3E0DB;
+    --vt-grey-2t: #DFDBD5;
+    --vt-grey-1t: #DBD7D0;
+    --vt-grey: #D7D2CB;
+    --vt-grey-1s: #C2BDB7;
+    --vt-grey-2s: #ACA8A2;
+    --vt-grey-3s: #97938E;
+    --vt-grey-4s: #817E7A;
+    --vt-grey-5s: #6C6966;
+    --vt-grey-6s: #565451;
+    --vt-grey-7s: #403F3D;
+    --vt-grey-8s: #2B2A29;
+    --vt-grey-9s: #151514;
+
+    --vt-smoke-9t: #FAF9FA;
+    --vt-smoke-7t: #F2F0F2;
+    --vt-smoke: #E5E1E6;
+    --vt-smoke-1s: #CECBCF;
+    --vt-smoke-2s: #B7B4B8;
+    --vt-smoke-3s: #A09EA1;
+    --vt-smoke-4s: #89878A;
+    --vt-smoke-5s: #737173;
+    --vt-smoke-6s: #5C5A5C;
+    --vt-smoke-7s: #454345;
+    --vt-smoke-8s: #2E2D2E;
+    --vt-smoke-9s: #171617;
+
+    --vt-impactOrange-9t: #FAEDE6;
+    --vt-impactOrange-8t: #F4DCCC;
+    --vt-impactOrange-7t: #EFCAB3;
+    --vt-impactOrange-6t: #EAB999;
+    --vt-impactOrange-5t: #E5A780;
+    --vt-impactOrange-4t: #DF9566;
+    --vt-impactOrange-3t: #DA844D;
+    --vt-impactOrange-2t: #D57233;
+    --vt-impactOrange-1t: #CF611A;
+    --vt-impactOrange: #CA4F00;
+    --vt-impactOrange-1s: #B64700;
+    --vt-impactOrange-2s: #A23F00;
+    --vt-impactOrange-3s: #8D3700;
+    --vt-impactOrange-4s: #792F00;
+    --vt-impactOrange-5s: #652800;
+    --vt-impactOrange-6s: #512000;
+    --vt-impactOrange-7s: #3D1800;
+    --vt-impactOrange-8s: #281000;
+    --vt-impactOrange-9s: #140800;
+
+    /* Comes from older version*/
+    --hr-color: #000000;
+    --hr-thickness: 1px;
+    --border-white: #fff;
+    --card-bg: #2a323d;
+    /* The following comes off of CIDSAF root.css */
+    --text-color: rgb(0, 0, 0);
+}
