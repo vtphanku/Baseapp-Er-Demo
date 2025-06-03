@@ -1,8 +1,9 @@
-// Provides a input field for alpha numerical. // * @version 2.1.1_459_b441d1e_2025-06-03_15:46:06
+// Provides a input field for alpha numerical. // * @version 2.1.1_462_683e758_2025-06-03_16:59:38
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import PVSelect from 'primevue/select'
+import SAHelpText from '@/components/new/SAHelpText.vue'
 
 /*
 Usage:
@@ -67,6 +68,7 @@ export default {
     label: { type: String, default: '' },
     helpText: { type: String, default: '' },
     required: { type: [Boolean, null], default: null },
+    floatTheLabel: { type: Boolean, default: true },
     /**
      * The following props come directly from the Select component in PrimeVue.
      */
@@ -99,6 +101,7 @@ export default {
 
   /* Components */
   components: {
+    SAHelpText,
     FloatLabel,
     PVSelect
   },
@@ -130,6 +133,22 @@ export default {
         classes += ' floatlabel_white_background'
       } else {
         classes += ' floatlabel_dark_background'
+      }
+      if(this.helpText !== '') {
+        classes += ' mt-4'
+      }
+      return classes
+    },
+    /**
+     * Returns the classes for the non-float label.
+     * @returns {string}
+     */
+    getNonFloatLabelClasses() {
+      let classes = 'mb-0'
+      if (this.hasWhiteBackground) {
+        classes += ' not-floating-label'
+      } else {
+        classes += ' not-floating-label-dark'
       }
       return classes
     },
@@ -164,45 +183,84 @@ export default {
 </script>
 
 <template>
-  <FloatLabel :class="this.getFloatLabelClasses()">
-    <PVSelect
-      :id="theFieldID"
-      v-model="theValue"
-      :class="this.getClasses()"
-      :name="name"
-      :options="options"
-      :option-label="optionLabel"
-      :option-value="optionValue"
-      :disabled="disabled"
-      :placeholder="placeholder"
-      :invalid="isError"
-      :size="size"
-      :show-clear="false"
-      :fluid="fluid"
-      :labelId="labelId"
-      :labelClass="labelClass"
-      :labelStyle="labelStyle"
-      :overlay-class="overlayClass"
-      :overlay-style="overlayStyle"
-      :loading="loading"
-      :aria-label="ariaLabel"
-      :aria-labelledby="ariaLabelledby"
-      :pt="pt"
-      :ptOptions="ptOptions"
-      @blur="this.$emit('update:validate', $event.target.value)"
-      @focus="this.resetError()"
-      @update:model-value="this.$emit('update:model-value', $event)"
-    />
-    <label :for="theFieldID" class="mb-0">
-      <span
-        v-if="required"
-        class="required"
-      >*</span
-      >
-      {{ ' ' + theLabel }}
-    </label>
-  </FloatLabel>
-  <span class="d-block" v-if="helpText !== ''">{{ helpText }}</span>
+  <template v-if="floatTheLabel">
+    <FloatLabel :class="this.getFloatLabelClasses()">
+      <PVSelect
+        :id="theFieldID"
+        v-model="theValue"
+        :class="this.getClasses()"
+        :name="name"
+        :options="options"
+        :option-label="optionLabel"
+        :option-value="optionValue"
+        :disabled="disabled"
+        :placeholder="placeholder"
+        :invalid="isError"
+        :size="size"
+        :show-clear="false"
+        :fluid="fluid"
+        :labelId="labelId"
+        :labelClass="labelClass"
+        :labelStyle="labelStyle"
+        :overlay-class="overlayClass"
+        :overlay-style="overlayStyle"
+        :loading="loading"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :pt="pt"
+        :ptOptions="ptOptions"
+        @blur="this.$emit('update:validate', $event.target.value)"
+        @focus="this.resetError()"
+        @update:model-value="this.$emit('update:model-value', $event)"
+      />
+      <label :for="theFieldID" class="mb-0">
+        <span
+          v-if="required"
+          class="required"
+        >*</span
+        >
+        {{ ' ' + theLabel }}
+      </label>
+    </FloatLabel>
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground"
+                :helpText="helpText" />
+  </template>
+  <template v-else>
+      <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
+        <span v-if="required" class="required">*</span>
+        {{ ' ' + theLabel }}
+      </label>
+      <PVSelect
+        :id="theFieldID"
+        v-model="theValue"
+        :class="this.getClasses()"
+        :name="name"
+        :options="options"
+        :option-label="optionLabel"
+        :option-value="optionValue"
+        :disabled="disabled"
+        :placeholder="placeholder"
+        :invalid="isError"
+        :size="size"
+        :show-clear="false"
+        :fluid="fluid"
+        :labelId="labelId"
+        :labelClass="labelClass"
+        :labelStyle="labelStyle"
+        :overlay-class="overlayClass"
+        :overlay-style="overlayStyle"
+        :loading="loading"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :pt="pt"
+        :ptOptions="ptOptions"
+        @blur="this.$emit('update:validate', $event.target.value)"
+        @focus="this.resetError()"
+        @update:model-value="this.$emit('update:model-value', $event)"
+      />
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground"
+                :helpText="helpText" />
+  </template>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
 
@@ -243,6 +301,16 @@ export default {
 .floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-focus) label,
 .floatlabel_dark_background.p-floatlabel:has(.p-select-open) label {
   color: var(--vt-white)!important;
+}
+
+/*noinspection CssUnusedSymbol*/
+.not-floating-label {
+  color: #000;
+}
+
+/*noinspection CssUnusedSymbol*/
+.not-floating-label-dark {
+  color: var(--vt-white);
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color {
