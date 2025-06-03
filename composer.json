@@ -5,7 +5,9 @@
     "homepage": "https://code.vt.edu/VTStudentAffairs/baseapp",
     "license": "MIT",
     "require": {
-        "php": "^7.4 || ^8.0"
+        "php": "^8.2",
+        "ext-json": "*",
+        "ext-mysqli": "*"
     },
     "suggest": {
     },
@@ -19,7 +21,7 @@
         "./CIDSAF/vendor/autoload.php"
     ],
     "support": {
-        "forum": "http://forum.codeigniter.com/",
+        "forum": "https://forum.codeigniter.com/",
         "source": "https://github.com/codeigniter4/CodeIgniter4",
         "slack": "https://codeigniterchat.slack.com"
     }
