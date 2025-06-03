@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.0.0_379_aa74f33_2025-05-15_12:31:43
+// Provides the SAButton View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'

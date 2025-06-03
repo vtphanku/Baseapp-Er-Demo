@@ -1,5 +1,5 @@
 // Provides the component for a dropdown component
-// * @version 2.0.0_297_9297576_2025-04-18_17:09:16
+// * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 

@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.1.0_444_c44e4d9_2025-06-02_16:45:26
+// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 

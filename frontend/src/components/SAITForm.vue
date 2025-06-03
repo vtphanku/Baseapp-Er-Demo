@@ -1,5 +1,5 @@
 // Provides the FormExample component.
-// @version 2.0.0_417_681562d_2025-05-29_10:10:40
+// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
 import Toast from 'primevue/toast'

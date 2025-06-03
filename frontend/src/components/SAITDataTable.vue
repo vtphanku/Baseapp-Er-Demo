@@ -1,4 +1,4 @@
-// Provides the SAITDataTable view. // @version 2.1.0_427_388c2d9_2025-05-29_12:36:26
+// Provides the SAITDataTable view. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'

@@ -1,4 +1,4 @@
-// Provides the SASelectButton View. // @version 2.1.0_444_c44e4d9_2025-06-02_16:45:26
+// Provides the SASelectButton View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'

@@ -1,4 +1,4 @@
-// Provides the SATextarea View. // @version 2.1.0_443_227850a_2025-06-02_16:21:26
+// Provides the SATextarea View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'

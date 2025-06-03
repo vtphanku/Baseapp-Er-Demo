@@ -1,4 +1,4 @@
-// Provides the SAListbox View. // @version 2.0.0_360_27b8196_2025-05-12_12:30:36
+// Provides the SAListbox View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'

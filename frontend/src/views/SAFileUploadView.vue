@@ -1,4 +1,4 @@
-// Provides the SAFileUpload View. // @version 2.0.0_370_6ca18e8_2025-05-14_13:46:39
+// Provides the SAFileUpload View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'

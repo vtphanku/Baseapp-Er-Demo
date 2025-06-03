@@ -1,4 +1,4 @@
-// Provides an Panel. // * @version 2.0.0_392_752f6de_2025-05-20_10:04:36
+// Provides an Panel. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import Panel from 'primevue/panel'
 

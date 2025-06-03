@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 2.0.0_316_f205cbd_2025-04-29_15:12:12
+// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 export default {

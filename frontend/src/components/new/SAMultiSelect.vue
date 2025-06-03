@@ -1,4 +1,4 @@
-// Provides a dropdown with options for selecting multiple items. // * @version 2.0.0_363_cf2090d_2025-05-13_10:56:08
+// Provides a dropdown with options for selecting multiple items. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
