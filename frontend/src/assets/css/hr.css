@@ -1,0 +1,44 @@
+@import './brand-colors.css';
+/**
+ * HR partials
+ * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+ * @since
+ * @copyright Virginia Tech
+ */
+
+ hr {
+  content: '';
+  display: block;
+  width: 100%;
+  height: var(--hr-thickness);
+  border-top: var(--hr-thickness) solid var(--hr-color);
+}
+
+.bs_border_top {
+  border-top: 1px solid var(--hr-color) !important;
+}
+
+.bs_border_right {
+  border-right: 1px solid var(--hr-color) !important;
+}
+
+.bs_border_left {
+  border-left: 1px solid var(--hr-color) !important;
+}
+
+.hr_top_1_black::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 1px;
+  border-top: 1px solid var(--hr-color);
+}
+
+.hr_bottom_1_black::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 1px;
+  border-top: 1px solid var(--hr-color);
+}
+ 

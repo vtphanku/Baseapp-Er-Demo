@@ -1,8 +1,8 @@
 // Provides the component that will be displayed when the server throws a 500.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <template>
-  <div class="container-fluid">
+  <Fluid>
     <div class="row">
       <div class="col-12">
         <H1>500 - Server Error</H1>
@@ -19,16 +19,18 @@
         <PVImage src="assets/HokieBird.gif" alt="Hokie Bird"/>
       </div>
     </div>
-  </div>
+  </Fluid>
 </template>
 
 <script>
 import PVImage from 'primevue/image';
+import Fluid from 'primevue/fluid';
 
 export default {
   name: 'ServerError',
   components: {
-    PVImage
+    PVImage,
+    Fluid
   }
 }
 </script>

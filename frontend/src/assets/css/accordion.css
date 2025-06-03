@@ -1,0 +1,20 @@
+@import './brand-colors.css';
+/**
+ * Partial Accordion CSS
+ * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+ * @since 3.0.0_250_3339292_2019-05-07_13:19:15
+ * @copyright Virginia Tech
+ */
+
+/*
+* The Accordion component from PrimeVue
+*/
+.dark .p-accordioncontent-content {
+    background-color: var(--card-bg);
+    color: var(--vt-white);
+}
+.p-accordionheader:focus-within {
+    outline: 4px solid var(--vt-impactOrange-4t);
+    outline-offset: -4px;
+    z-index: 1;
+}
