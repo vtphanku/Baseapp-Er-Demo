@@ -1,5 +1,5 @@
 // Interface for managing user group permissions.
-// @version 1.7.2_229_d1df6d5_2025-03-28_09:38:44
+// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import { AppState } from '@/state/AppState'

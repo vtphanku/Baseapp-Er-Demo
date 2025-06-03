@@ -1,4 +1,4 @@
-// Provides the SAIconField View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
+// Provides the SAIconField View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -231,7 +231,7 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
             <SAIconField
               :label="this.label"

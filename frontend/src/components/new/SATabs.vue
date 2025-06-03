@@ -1,4 +1,4 @@
-// Provides tabs for use with TabViews. // * @version 2.0.0_366_fcd9303_2025-05-14_09:41:02
+// Provides tabs for use with TabViews. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Tabs from 'primevue/tabs'

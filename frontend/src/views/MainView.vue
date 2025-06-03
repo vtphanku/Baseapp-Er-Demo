@@ -1,5 +1,5 @@
 // Provides the main view for the application.
-// @version 2.0.0_298_9f321d9_2025-04-21_15:20:57
+// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <template>
   <div class="container-fluid">

@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.1.0_434_4fb24a4_2025-05-29_15:31:22
+// Provides the SAButton component. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PVButton from 'primevue/button'

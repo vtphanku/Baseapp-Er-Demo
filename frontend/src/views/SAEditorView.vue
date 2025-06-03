@@ -1,4 +1,4 @@
-// Provides the SAEditor View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
+// Provides the SAEditor View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'

@@ -1,5 +1,5 @@
 // Main JS file for the front end.
-// @version 2.0.0_387_1665092_2025-05-19_17:20:42
+// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 import '@/assets/css/base.css';
 
 import Introduction from '@/composables/Introduction'

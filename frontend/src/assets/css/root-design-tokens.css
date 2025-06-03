@@ -580,7 +580,7 @@
     /*--p-floatlabel-on-active-background:;*//*floatlabel.on.active.background,--p-floatlabel-on-active-background,Active background of on*/
     /*--p-floatlabel-on-active-padding:;*//*floatlabel.on.active.padding,--p-floatlabel-on-active-padding,Active padding of on*/
     /*--p-floatlabel-on-border-radius:;*//*floatlabel.on.border.radius,--p-floatlabel-on-border-radius,Border radius of on*/
-    --p-floatlabel-over-active-top: -1em;/*floatlabel.over.active.top,--p-floatlabel-over-active-top,Active top of over*/
+    --p-floatlabel-over-active-top: -1.4em;/*floatlabel.over.active.top,--p-floatlabel-over-active-top,Active top of over*/
     --p-floatlabel-position-x:0.75rem;/*floatlabel.position.x,--p-floatlabel-position-x,Position x of root*/
     --p-floatlabel-position-y: 0.5rem;/*floatlabel.position.y,--p-floatlabel-position-y,Position y of root*/
     --p-floatlabel-transition-duration:.1s;/*Transition duration of root*/

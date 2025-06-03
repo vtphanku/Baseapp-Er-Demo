@@ -1,4 +1,4 @@
-// Provides the SADataTable View. // @version 2.1.0_433_d7a871d_2025-05-29_14:33:11
+// Provides the SADataTable View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'

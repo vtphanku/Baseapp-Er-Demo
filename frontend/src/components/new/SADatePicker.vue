@@ -1,4 +1,4 @@
-// Provides the DatePicker element. // @version 2.0.0_305_18707b6_2025-04-25_15:47:11
+// Provides the DatePicker element. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import DatePicker from 'primevue/datepicker'
 import { getUID } from '@/composables/CI4Converters.js'

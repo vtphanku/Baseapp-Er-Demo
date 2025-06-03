@@ -1,4 +1,4 @@
-// Provides a Message component. // * @version 2.0.0_405_6085c17_2025-05-28_12:34:10
+// Provides a Message component. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Message from 'primevue/message'

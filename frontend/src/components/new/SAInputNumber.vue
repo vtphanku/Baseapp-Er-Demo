@@ -1,4 +1,4 @@
-// Provides a InputNumber field for numbers. // * @version 2.0.0_351_05dfb08_2025-05-07_17:43:43
+// Provides a InputNumber field for numbers. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'

@@ -1,4 +1,4 @@
-// Provides the SATextarea View. // @version 2.1.0_426_f7d0e86_2025-05-29_12:34:54
+// Provides the SATextarea View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -212,8 +212,8 @@ export default {
       </div>
     </div>
     <div class="row">
-      <div class="col-12 position-relative p-4 pl-0 pr-0">
-        <Card>
+      <div class="col-12 position-relative pl-0 pt-0 pr-0">
+        <Card class="p-4">
           <template #content>
             <SATextarea
               :label="this.label"

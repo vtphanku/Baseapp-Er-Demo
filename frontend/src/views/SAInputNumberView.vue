@@ -1,4 +1,4 @@
-// Provides the SAInputNumber View. // @version 2.0.0_375_3cd7e2c_2025-05-15_11:37:52
+// Provides the SAInputNumber View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -255,7 +255,7 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
             <SAInputNumber
               :model-value="inputNumberValue3"
@@ -265,7 +265,7 @@ export default {
               :errorMessage="this.v$.inputNumberValue3.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
               @update:modelValue="inputNumberValue3 = $event"
-              @update:is-error="this.v$.inputNumberValue3.$reset()"
+              @update:isError="this.v$.inputNumberValue3.$reset()"
               @update:validate="this.v$.inputNumberValue3.$touch()"
             />
           </template>

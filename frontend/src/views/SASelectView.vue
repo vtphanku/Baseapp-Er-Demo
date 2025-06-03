@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 2.0.0_362_18a56e9_2025-05-12_17:00:03
+// Provides the SASelect (Dropdown) View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -35,6 +35,8 @@ export default {
       fieldID: 'first_name',
       label: 'Please select a city',
       hasError: false,
+      showHelpText: false,
+      helpText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       selectedCity1: null,
       selectedCity2: null,
       selectedCity3: null,
@@ -180,6 +182,34 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="d-flex custom-width">
+            <SACheckbox
+              :modelValue="showHelpText"
+              label="Show Help Text?"
+              :hasWhiteBackground="true"
+              :binary="true"
+              fieldID="showHelpText"
+              name="showHelpText"
+              @update:modelValue="showHelpText = $event"
+            />
+          </div>
+        </div>
+    </div>
+    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
@@ -190,6 +220,7 @@ export default {
               :hasError="hasError"
               :hasWhiteBackground="true"
               :options="cities"
+              :helpText="showHelpText ? this.helpText : ''"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(true, $event, 1)"
@@ -216,6 +247,7 @@ export default {
               :fieldID="this.fieldID + '2'"
               :hasError="hasError"
               :options="cities"
+              :helpText="showHelpText ? this.helpText : ''"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(false, $event, 2)"
@@ -248,6 +280,7 @@ export default {
               :hasError="hasError"
               :hasWhiteBackground="false"
               :options="cities"
+              :helpText="showHelpText ? this.helpText : ''"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(false, $event, 3)"
@@ -262,21 +295,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
       </div>
     </div>
     <div class="row mt-4">

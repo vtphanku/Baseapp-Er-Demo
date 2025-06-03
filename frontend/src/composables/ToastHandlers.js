@@ -1,5 +1,5 @@
 // Provides the methods to handle displaying toast messages.
-// @version 2.0.0_301_17edc21_2025-04-24_12:13:43
+// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 /**
  * Handles displaying messages from an error object from a failed service call.

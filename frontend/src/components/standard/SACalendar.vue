@@ -1,5 +1,5 @@
 // Provides a calendar web control
-// * @version 2.0.0_287_6ebb6c3_2025-04-15_10:12:09
+// * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 
 import {getUID} from "@/composables/CI4Converters.js";

@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.0.0_305_18707b6_2025-04-25_15:47:11
+// Provides a input field for alpha numerical. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import OrderList from 'primevue/orderlist'
 

@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.1.0_437_0aa0f70_2025-05-29_15:37:54
+// Provides the DataTable Example component. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import Toast from 'primevue/toast'

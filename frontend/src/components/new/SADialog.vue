@@ -1,4 +1,4 @@
-// Provides an Dialog field. // * @version 2.0.0_408_a23a17a_2025-05-28_12:36:14
+// Provides an Dialog field. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import PVDialog from 'primevue/dialog'

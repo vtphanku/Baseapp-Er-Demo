@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.1.0_439_8d65907_2025-05-30_13:38:39
+// Provides the SACheckbox View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
