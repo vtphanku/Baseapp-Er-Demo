@@ -1,4 +1,4 @@
-// Provides an InputText field. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides an InputText field. // * @version 2.1.1_459_b441d1e_2025-06-03_15:46:06
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -88,6 +88,7 @@ export default {
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
     size: { type: null, default: null },
+    required: { type: [Boolean, null], default: null },
   },
 
   /* Emits */
@@ -177,7 +178,14 @@ export default {
       @focus="this.resetError()"
       @update:model-value="this.$emit('update:model-value', $event)"
     />
-    <label :for="theFieldID">{{ theLabel }}</label>
+    <label :for="theFieldID">
+      <span
+        v-if="required"
+        class="required"
+      >*</span
+      >
+      {{ theLabel }}
+    </label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>

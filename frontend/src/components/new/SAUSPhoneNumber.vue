@@ -1,4 +1,4 @@
-// Provides a Masked Input field for accepting US phone numbers. // * @version 2.1.1_456_9c17e5d_2025-06-03_14:38:26
+// Provides a Masked Input field for accepting US phone numbers. // * @version 2.1.1_459_b441d1e_2025-06-03_15:46:06
 <script>
 import {getUID} from "@/composables/CI4Converters.js";
 import FloatLabel from 'primevue/floatlabel';
@@ -87,6 +87,7 @@ export default {
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
     readonly: { type: Boolean, default: false },
+    required: { type: Boolean, default: false },
     size: { type: [String, null], default: null },
     slotChar: { type: String, default: '_' },
     unmask: { type: Boolean, default: false },
@@ -125,7 +126,7 @@ export default {
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ' '
+      let classes = ''
       if (this.hasWhiteBackground) {
         classes += ' floatlabel_white_background'
       } else {
@@ -181,6 +182,7 @@ export default {
         :pt="pt"
         :ptOptions="ptOptions"
         :readonly="readonly"
+      	:required="required"
         :size="size"
         :slotChar="slotChar"
         :unmask="unmask"
@@ -189,7 +191,14 @@ export default {
         @focus="this.resetError()"
         @update:model-value="this.$emit('update:model-value', $event)"
       />
-      <label :for="theFieldID" class="min_width">{{ theLabel }}</label>
+      <label :for="theFieldID" class="min_width">
+	      <span
+	        v-if="required"
+	        class="required"
+	      >*</span
+	      >
+	      {{ ' ' + theLabel }}
+      </label>
     </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
