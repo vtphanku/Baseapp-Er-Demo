@@ -1,5 +1,5 @@
 // Provides the navigation component
-// @version 2.1.1_457_f800989_2025-06-03_14:38:59
+// @version 2.1.1_458_c16146b_2025-06-03_15:44:33
 
 <template>
   <!-- Menu item with children example -->
@@ -158,6 +158,9 @@
       </li>
       <li class="nav-item">
         <router-link to="/SAUSPhoneNumber" v-on:click="closeNavigation">US Phone Number</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SAUSStateSelect" v-on:click="closeNavigation">US State Select</router-link>
       </li>
     </ul>
   </li>
