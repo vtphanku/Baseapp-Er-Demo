@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.1.1_462_683e758_2025-06-03_16:59:38
+// Provides a Select (aka Dropdown) component. // * @version 2.1.1_465_0da6de3_2025-06-04_09:34:16
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'

@@ -1,4 +1,4 @@
-// Provides a picklist component. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides a PickList component. // * @version 2.1.1_465_0da6de3_2025-06-04_09:34:16
 <script>
 import PickList from 'primevue/picklist'
 
