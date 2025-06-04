@@ -1,4 +1,4 @@
-// Provides the DatePicker element. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the DatePicker element. // @version 2.1.1_464_4df2f73_2025-06-04_09:32:38
 <script>
 import DatePicker from 'primevue/datepicker'
 import { getUID } from '@/composables/CI4Converters.js'
@@ -63,6 +63,7 @@ export default {
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
+    required: { type: [Boolean, null], default: null },
     /**
      * The following props come directly from the DatePicker component in PrimeVue.
      */
@@ -235,10 +236,9 @@ export default {
       :hour-format="hourFormat"
       :icon-display="iconDisplay"
       :icon="icon"
-      :id="theFieldID"
       :inline="inline"
-      :input-class="this.getInputClasses()"
-      :input-id="theFieldID"
+      :inputClass="this.getInputClasses()"
+      :inputId="theFieldID"
       :input-style="inputStyle"
       :invalid="invalid"
       :manual-input="manualInput"
@@ -279,7 +279,14 @@ export default {
       @focus="this.resetError()"
       @update:modelValue="this.$emit('update:model-value', $event)"
       v-model="theValue" />
-    <label :for="inputId">{{ label }}</label>
+    <label :for="theFieldID">
+      <span
+        v-if="required"
+        class="required"
+      >*</span
+      >
+      {{ theLabel }}
+    </label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ errorMessage }}</small>
 </template>
