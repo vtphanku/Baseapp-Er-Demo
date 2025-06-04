@@ -1,4 +1,4 @@
-// Provides a checkbox for boolean logic. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides a checkbox field. // * @version 2.1.1_463_7093336_2025-06-04_09:31:38
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Checkbox from 'primevue/checkbox'
@@ -212,7 +212,14 @@ export default {
       @focus="this.resetError()"
       @update:model-value="updateModelValue($event)"
       v-model="theValue" />
-    <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
+    <label :for="theFieldID" class="mb-0">
+      <span
+        v-if="required"
+        class="required"
+      >*</span
+      >
+      {{ theLabel }}
+    </label>
   </div>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
