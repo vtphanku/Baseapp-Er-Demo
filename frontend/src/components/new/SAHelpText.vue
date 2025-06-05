@@ -1,4 +1,4 @@
-// Provides help text that goes along with input fields and labels. // * @version 2.1.1_461_f0dcda7_2025-06-03_16:58:44
+// Provides help text that goes along with input fields and labels. // * @version 2.1.1_471_63a3d24_2025-06-05_12:37:57
 <script>
 
 /*
@@ -8,7 +8,7 @@ Usage:
 <SAHelpText :hasWhiteBackground="false" helpText="This is a help text for the field." />
 
 -- On white background
-<SAHelpText :hasWhiteBackground="false" helpText="This is a help text for the field." />
+<SAHelpText :hasWhiteBackground="true" helpText="This is a help text for the field." />
 */
 
 export default {
