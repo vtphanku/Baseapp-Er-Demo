@@ -1,4 +1,4 @@
-// Provides a radio button. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides a radio button. // * @version 2.1.1_473_8ac4a5a_2025-06-05_12:44:31
 <script>
 import RadioButton from 'primevue/radiobutton'
 
@@ -134,7 +134,7 @@ export default {
      * @returns {string}
      */
     getVerticalOrHorizontalClasses() {
-      let classes = 'd-flex'
+      let classes = 'd-flex flex-wrap'
       if (this.showRadioButtonsVertically) {
         classes += ' flex-column'
       } else {
@@ -220,7 +220,6 @@ export default {
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  flex-wrap: wrap;
   gap: 1em;
   width: fit-content;
   margin: 0.4em;

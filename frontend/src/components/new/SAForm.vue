@@ -1,4 +1,4 @@
-// Provides the Form component view. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the view for an example Form component. // @version 2.1.1_465_0da6de3_2025-06-04_09:34:16
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
 import Toast from 'primevue/toast'

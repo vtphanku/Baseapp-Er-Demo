@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SADatePicker View. // @version 2.1.1_469_8abba4b_2025-06-05_12:35:20
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,16 +7,22 @@ import SADatePicker from '@/components/new/SADatePicker.vue'
 import PVSelect from 'primevue/select'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
+import { between, required } from '@vuelidate/validators'
 import Card from 'primevue/card'
 import SACheckbox from '@/components/new/SACheckbox.vue'
 import SATextarea from '@/components/new/SATextarea.vue'
+import { useVuelidate } from '@vuelidate/core'
 
 export default {
   // Name of the component.
   name: 'SADatePickerView',
 
   /** Setup **/
-  setup() {},
+  setup() {
+    // Informing Vue that vuelidate is going to be used.
+    const v$ = useVuelidate()
+    return { v$ }
+  },
 
   /** Created **/
   created() {
@@ -48,13 +54,18 @@ export default {
         "''dd''", // Single quotes around the day
         'MM/dd/yyyy'
       ],
-      selectedDate1: new Date(),
-      selectedDate2: new Date(),
-      selectedDate3: new Date(),
+      selectedDate1: null,
+      selectedDate2: null,
+      selectedDate3: null,
       minDate: new Date(),
       selectedOnWhiteBackground: false,
       hasError: false,
-      errorMessage: 'Something went wrong'
+      errorMessage: 'Something went wrong',
+      showIcon: true,
+      showHelpText: false,
+      floatTheLabel: true,
+      helpText:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     }
   },
 
@@ -76,6 +87,34 @@ export default {
     SADatePicker,
     PVSelect,
     Card
+  },
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true,
+    $lazy: true
+  },
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      selectedDate1: {
+        required,
+        // must be within a week from today
+        between: between(new Date(), new Date(new Date().getTime() + 7 * 24 * 60 * 60 * 1000))
+      },
+      selectedDate2: {
+        required,
+        // at least two weeks ago till today
+        between: between(new Date(new Date().getTime() - 14 * 24 * 60 * 60 * 1000), new Date())
+      },
+      selectedDate3: {
+        required
+      }
+    }
   },
 
   /* Methods */
@@ -106,14 +145,17 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="someModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}dateFormat="${this.selectedDateFormat}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:minDate="enterDateHere"` // minDate is a Date object
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.someModelValueHere.$error"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="${this.errorMessage}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:showIcon="false"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="handleError"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:showIcon="${this.showIcon}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:helpText="${this.showHelpText ? this.helpText : ''}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.someModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.someModelValueHere.$touch()"`
       if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`
@@ -122,21 +164,6 @@ export default {
         codeString += `\n />`
       }
       this.code = codeString
-    },
-    /**
-     * Handles the click event for the DatePicker component.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
-    },
-    /**
-     * Handles the error state of the DatePicker component.
-     */
-    handleError(event) {
-      console.log('Error state changed:', event)
     },
     /**
      * Handles the click event for the copy button.
@@ -154,10 +181,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -181,10 +208,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -202,6 +229,69 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="floatTheLabel"
+            label="Float the label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="floatTheLabel"
+            name="floatTheLabel"
+            @update:modelValue="floatTheLabel = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showHelpText"
+            label="Show Help Text?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showHelpText"
+            name="showHelpText"
+            @update:modelValue="showHelpText = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showIcon"
+            label="Show Icon?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showIcon"
+            name="showIcon"
+            @update:modelValue="showIcon = $event"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <PVSelect
+          v-model="selectedDateFormat"
+          :options="dateFormatArray"
+          placeholder="Select a Date Format"
+        />
+      </div>
+    </div>
+    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
@@ -209,14 +299,17 @@ export default {
               :model-value="selectedDate1"
               dateFormat="mm/dd/yy"
               :minDate="minDate"
-              :hasError="hasError"
-              label="Date of birth"
+              label="Date of birth 1"
               :hasWhiteBackground="true"
-              :errorMessage="errorMessage"
-              fieldID="firstCalendar"
-              :showIcon="false"
-              @update:isError="handleError"
+              :hasError="this.v$.selectedDate1.$error || this.hasError"
+              :errorMessage="this.v$.selectedDate1.$errors[0]?.$message || 'An error occurred'"
+              fieldID="first_datepicker"
+              :showIcon="showIcon"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="selectedDate1 = $event"
+              @update:is-error="this.v$.selectedDate1.$reset()"
+              @update:validate="this.v$.selectedDate1.$touch()"
             />
           </div>
         </div>
@@ -238,14 +331,17 @@ export default {
               :model-value="selectedDate2"
               dateFormat="mm/dd/yy"
               :minDate="minDate"
-              :hasError="hasError"
-              label="Date of birth"
+              label="Date of birth 2"
               :hasWhiteBackground="false"
-              :errorMessage="errorMessage"
-              fieldID="2ndCalendar"
-              :showIcon="true"
-              @update:isError="handleError"
+              :hasError="this.v$.selectedDate2.$error || this.hasError"
+              :errorMessage="this.v$.selectedDate2.$errors[0]?.$message || 'An error occurred'"
+              fieldID="second_datepicker"
+              :showIcon="showIcon"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="selectedDate2 = $event"
+              @update:is-error="this.v$.selectedDate2.$reset()"
+              @update:validate="this.v$.selectedDate2.$touch()"
             />
           </div>
         </div>
@@ -266,19 +362,23 @@ export default {
     </div>
     <div class="row mt-4">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
             <SADatePicker
               :model-value="selectedDate3"
               dateFormat="mm/dd/yy"
               :minDate="minDate"
-              :hasError="hasError"
-              label="Date of birth"
+              label="Date of birth 3"
               :hasWhiteBackground="false"
-              fieldID="cardCalendar"
-              :errorMessage="errorMessage"
-              @update:isError="handleError"
+              fieldID="third_datepicker"
+              :hasError="this.v$.selectedDate3.$error || this.hasError"
+              :errorMessage="this.v$.selectedDate3.$errors[0]?.$message || 'An error occurred'"
+              :showIcon="showIcon"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="selectedDate3 = $event"
+              @update:is-error="this.v$.selectedDate3.$reset()"
+              @update:validate="this.v$.selectedDate3.$touch()"
             />
           </template>
         </Card>
@@ -290,30 +390,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-4">
-        <PVSelect
-          v-model="selectedDateFormat"
-          :options="dateFormatArray"
-          placeholder="Select a Date Format"
-        />
       </div>
     </div>
     <div class="row mt-4">
