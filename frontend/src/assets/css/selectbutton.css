@@ -61,14 +61,14 @@
  * Works together with classes defined in SASelectButton component */
 
 /*noinspection CssUnusedSymbol*/
-.select-button-wrapper_responsive .p-selectbutton {
+.select_button_wrapper_responsive .p-selectbutton {
     flex-direction: column;
 }
 
 /* If the container is larger than 576px */
 @container (min-width: 576px) {
     /*noinspection CssUnusedSymbol*/
-    .select-button-wrapper_responsive .p-selectbutton {
+    .select_button_wrapper_responsive .p-selectbutton {
         flex-direction: row;
     }
 }
@@ -77,19 +77,43 @@
     /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
     border: none;
 }
+/* Add border left (top and bottom) radius to last button */
+.p-selectbutton .p-togglebutton:first-child {
+    border-bottom-left-radius: 4px;
+    border-top-left-radius: 4px;
+}
+/* Add border right (top and bottom) radius to last button */
+.p-selectbutton .p-togglebutton:last-child {
+    border-bottom-right-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
 .p-selectbutton .p-togglebutton:not(:last-child) {
     /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
     border-right: 1px solid var(--primary);
 }
-.select-button-wrapper_responsive .p-selectbutton .p-togglebutton:not(:last-child) {
+.select_button_wrapper_responsive .p-selectbutton .p-togglebutton:not(:last-child) {
     /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
     border-right: none;
     border-bottom: 1px solid var(--primary);
 }
+/* Add border left (top and bottom) radius to last button */
+.select_button_wrapper_responsive .p-selectbutton .p-togglebutton:first-child {
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+/* Add border right (top and bottom) radius to last button */
+.select_button_wrapper_responsive .p-selectbutton .p-togglebutton:last-child {
+    border-bottom-right-radius: 4px;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 4px;
+}
+
 /* If the container is larger than 576px */
 @container (min-width: 576px) {
     /*noinspection CssUnusedSymbol*/
-    .select-button-wrapper_responsive .p-selectbutton .p-togglebutton:not(:last-child) {
+    .select_button_wrapper_responsive .p-selectbutton .p-togglebutton:not(:last-child) {
         /* Must do this otherwise selectbutton and togglebutton border adds up to 2px */
         border-right: 1px solid var(--primary);
         border-bottom: none;

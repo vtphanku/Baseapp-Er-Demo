@@ -1,4 +1,4 @@
-// Provides the SASelectButton View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SASelectButton View. // @version 2.1.2_476_e9ee1e6_2025-06-05_13:27:01
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -267,7 +267,7 @@ export default {
           <div class="col-12 col-md-6">
             <SASelectButton
               :label="this.label"
-              :fieldID="this.fieldID"
+              :fieldID="this.fieldID + '1'"
               :hasError="hasError"
               :hasWhiteBackground="true"
               :fullWidthLabel="fullWidthLabel"
@@ -296,7 +296,7 @@ export default {
           <div class="col-12 col-md-6">
             <SASelectButton
               :label="this.label"
-              :fieldID="this.fieldID + '1'"
+              :fieldID="this.fieldID + '2'"
               :hasError="hasError"
               :fullWidthLabel="fullWidthLabel"
               :options="cities"
@@ -311,7 +311,7 @@ export default {
           <div class="col-12 col-md-6 mt-4 mt-md-0">
             <SASelectButton
               :label="this.label"
-              :fieldID="this.fieldID + '4'"
+              :fieldID="this.fieldID + '3'"
               :hasError="hasError"
               :fullWidthLabel="fullWidthLabel"
               :options="cities"
@@ -345,7 +345,7 @@ export default {
           <template #content>
             <SASelectButton
               :label="this.label"
-              :fieldID="this.fieldID + '2'"
+              :fieldID="this.fieldID + '4'"
               :hasError="hasError"
               :fullWidthLabel="fullWidthLabel"
               :hasWhiteBackground="false"
