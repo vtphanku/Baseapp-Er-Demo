@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.1.1_465_0da6de3_2025-06-04_09:34:16
+// Provides a Select (aka Dropdown) component. // * @version 2.1.1_472_a10506c_2025-06-05_12:43:37
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -134,9 +134,6 @@ export default {
       } else {
         classes += ' floatlabel_dark_background'
       }
-      if(this.helpText !== '') {
-        classes += ' mt-4'
-      }
       return classes
     },
     /**
@@ -173,10 +170,11 @@ export default {
 
     /**
      * Watches for the changes in the has error prop.
-     * @param newVal
+     * @param newValue The new value.
      */
-    hasError(newVal) {
-      this.isError = newVal
+    hasError(newValue) {
+      this.isError = newValue
+      this.theErrorMessage = this.$props.errorMessage
     }
   }
 }
@@ -214,16 +212,11 @@ export default {
         @update:model-value="this.$emit('update:model-value', $event)"
       />
       <label :for="theFieldID" class="mb-0">
-        <span
-          v-if="required"
-          class="required"
-        >*</span
-        >
+        <span v-if="required" class="required">*</span>
         {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground"
-                :helpText="helpText" />
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
   </template>
   <template v-else>
       <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
@@ -258,10 +251,11 @@ export default {
         @focus="this.resetError()"
         @update:model-value="this.$emit('update:model-value', $event)"
       />
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground"
-                :helpText="helpText" />
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
   </template>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+  <small v-if="isError" class="p-error" :class="helpText !== '' ? 'mt-2' : ''">
+    {{ theErrorMessage }}
+  </small>
 </template>
 
 <style scoped>
