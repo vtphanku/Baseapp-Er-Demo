@@ -1,8 +1,9 @@
-// Provides a InputNumber field for numbers. // * @version 2.1.1_459_b441d1e_2025-06-03_15:46:06
+// Provides a InputNumber field for numbers. // * @version 2.1.1_469_8abba4b_2025-06-05_12:35:20
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import InputNumber from 'primevue/inputnumber'
+import SAHelpText from '@/components/new/SAHelpText.vue'
 
 /*
 Usage:
@@ -78,6 +79,8 @@ export default {
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
+    helpText: { type: String, default: '' },
+    floatTheLabel: { type: Boolean, default: true },
     required: { type: [Boolean, null], default: null },
     /**
      * The following props come directly from the InputNumber component in PrimeVue.
@@ -102,7 +105,7 @@ export default {
     readonly: { type: Boolean, default: false },
     showButtons: { type: Boolean, default: false },
     size: { type: [String, null], default: null },
-    step: { type:  [Number, null], default: 1 },
+    step: { type: [Number, null], default: 1 }
   },
 
   /* Emits */
@@ -113,6 +116,7 @@ export default {
 
   /* Components */
   components: {
+    SAHelpText,
     FloatLabel,
     InputNumber
   },
@@ -161,6 +165,19 @@ export default {
       return classes
     },
     /**
+     * Returns the classes for the non-float label.
+     * @returns {string}
+     */
+    getNonFloatLabelClasses() {
+      let classes = ''
+      if (this.hasWhiteBackground) {
+        classes += ' not-floating-label'
+      } else {
+        classes += ' not-floating-label-dark'
+      }
+      return classes
+    },
+    /**
      * Resets the error state.
      */
     resetError() {
@@ -179,18 +196,19 @@ export default {
       this.theValue = newValue
     },
     /**
-     * Watches for updates to the hasError prop.
+     * Watches for the changes in the hasError prop.
      * @param newValue The new value.
      */
     hasError(newValue) {
       this.isError = newValue
       this.theErrorMessage = this.$props.errorMessage
-    }
+    },
   }
 }
 </script>
 
 <template>
+  <template v-if="floatTheLabel">
   <FloatLabel :class="this.getFloatLabelClasses()">
     <InputNumber
       :inputId="theFieldID"
@@ -217,20 +235,56 @@ export default {
       :aria-labelledby="ariaLabelledby"
       :pt="pt"
       :ptOptions="ptOptions"
-      @blur="this.$emit('update:validate', $event.target.value)"
+        @blur="this.$emit('update:validate', $event.value)"
       @focus="this.resetError()"
       @update:model-value="this.$emit('update:model-value', $event)"
     />
     <label :for="theFieldID">
-      <span
-        v-if="required"
-        class="required"
-      >*</span
-      >
-      {{ theLabel }}
+        <span v-if="required" class="required">*</span>
+        {{ ' ' + theLabel }}
     </label>
   </FloatLabel>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
+  <template v-else>
+    <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
+      <span v-if="required" class="required">*</span>
+      {{ ' ' + theLabel }}
+    </label>
+    <InputNumber
+      :inputId="theFieldID"
+      v-model="theValue"
+      :default-value="defaultValue"
+      :class="this.getClasses()"
+      :input-class="this.getInputClasses()"
+      :name="name"
+      :format="format"
+      :showButtons="showButtons"
+      :buttonLayout="buttonLayout"
+      :locale="locale || 'en-US'"
+      :mode="mode"
+      :min="min"
+      :max="max"
+      :step="step"
+      :disabled="disabled"
+      :fluid="fluid"
+      :readonly="readonly"
+      :placeholder="placeholder"
+      :size="size"
+      :invalid="isError"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
+      :pt="pt"
+      :ptOptions="ptOptions"
+      @blur="this.$emit('update:validate', $event.value)"
+      @focus="this.resetError()"
+      @update:model-value="this.$emit('update:model-value', $event)"
+    />
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
+  <small v-if="isError" class="p-error" :class="helpText !== '' ? 'mt-2' : ''">
+    {{ theErrorMessage }}
+  </small>
 </template>
 
 <style scoped>
@@ -269,6 +323,14 @@ export default {
 .floatlabel_dark_background.p-floatlabel span.p-inputnumber:has(input:focus) ~ label {
   color: #fff !important;
   background-color: var(--card-bg);
+}
+/*noinspection CssUnusedSymbol*/
+.not-floating-label {
+  color: #000;
+}
+/*noinspection CssUnusedSymbol*/
+.not-floating-label-dark {
+  color: var(--vt-white);
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within span {

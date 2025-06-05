@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides an IconField component. // * @version 2.1.1_465_0da6de3_2025-06-04_09:34:16
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'

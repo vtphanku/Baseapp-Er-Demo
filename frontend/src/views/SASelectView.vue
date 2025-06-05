@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SASelect (Dropdown) View. // @version 2.1.1_462_683e758_2025-06-03_16:59:38
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -32,11 +32,13 @@ export default {
       pageTitle: 'SA Select (Dropdown) View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldID: 'first_name',
+      fieldID: 'selected_city_',
       label: 'Please select a city',
       hasError: false,
+      floatTheLabel: true,
       showHelpText: false,
-      helpText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      helpText:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       selectedCity1: null,
       selectedCity2: null,
       selectedCity3: null,
@@ -66,7 +68,7 @@ export default {
     Toast,
     Fluid,
     SASelect,
-    Card,
+    Card
   },
 
   /* Methods */
@@ -98,6 +100,8 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterTheQuestionLabelHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
@@ -195,19 +199,32 @@ export default {
           />
         </div>
       </div>
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="d-flex custom-width">
-            <SACheckbox
-              :modelValue="showHelpText"
-              label="Show Help Text?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="showHelpText"
-              name="showHelpText"
-              @update:modelValue="showHelpText = $event"
-            />
-          </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="floatTheLabel"
+            label="Float the label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="floatTheLabel"
+            name="floatTheLabel"
+            @update:modelValue="floatTheLabel = $event"
+          />
         </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showHelpText"
+            label="Show Help Text?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showHelpText"
+            name="showHelpText"
+            @update:modelValue="showHelpText = $event"
+          />
+        </div>
+      </div>
     </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
@@ -221,6 +238,7 @@ export default {
               :hasWhiteBackground="true"
               :options="cities"
               :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(true, $event, 1)"
@@ -248,6 +266,7 @@ export default {
               :hasError="hasError"
               :options="cities"
               :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(false, $event, 2)"
@@ -271,7 +290,7 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
             <SASelect
               :model-value="selectedCity3"
@@ -281,6 +300,7 @@ export default {
               :hasWhiteBackground="false"
               :options="cities"
               :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               option-label="name"
               option-value="id"
               @update:modelValue="() => handleClick(false, $event, 3)"

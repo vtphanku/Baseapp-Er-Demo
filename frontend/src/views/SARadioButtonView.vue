@@ -1,4 +1,4 @@
-// Provides the SARadioButton View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SARadioButton View. // @version 2.1.1_473_8ac4a5a_2025-06-05_12:44:31
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -34,6 +34,7 @@ export default {
       selectedOnWhiteBackground: false,
       fieldID: 'radio_button',
       hasError: false,
+      showRadioButtonsVertically: true,
       selectedIngredientForPizza: null,
       selectedIngredientForPizza2: null,
       selectedIngredientForPizza3: null,
@@ -57,7 +58,7 @@ export default {
     Toast,
     Fluid,
     SARadioButton,
-    Card,
+    Card
   },
 
   /* Methods */
@@ -85,7 +86,7 @@ export default {
       codeString += `\n${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}:hasError="false"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}:showRadioButtonsVertically="false"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:showRadioButtonsVertically="${this.showRadioButtonsVertically}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}:radioOptions="[`
       codeString += `\n${'\t'.repeat(numTabsToUse + 1)}{ label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'enterFieldIDHere' },`
       codeString += `\n${'\t'.repeat(numTabsToUse + 1)}{ label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'enterFieldIDHere' },`
@@ -170,20 +171,56 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showRadioButtonsVertically"
+            label="Show RadioButtons Vertically?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showRadioButtonsVertically"
+            name="showRadioButtonsVertically"
+            @update:modelValue="showRadioButtonsVertically = $event"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
-        <div class="d-flex">
+        <div class="row mt-4 mb-4">
+          <div class="col-12">
           <SARadioButton
             :modelValue="selectedIngredientForPizza"
             :hasError="hasError"
             :hasWhiteBackground="true"
+            :showRadioButtonsVertically="showRadioButtonsVertically"
             :radioOptions="[
               { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese' },
               { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom' },
               { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper' },
-              { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion' }
+              {
+                label: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+                value: 'Onion',
+                name: 'pizza',
+                fieldID: 'Onion'
+              }
             ]"
             @update:modelValue="selectedIngredientForPizza = $event"
           />
+          </div>
       </div>
       <button
         class="copy-icon"
@@ -203,12 +240,17 @@ export default {
               :modelValue="selectedIngredientForPizza2"
               :hasError="hasError"
               :hasWhiteBackground="false"
-              :showRadioButtonsVertically="true"
+              :showRadioButtonsVertically="showRadioButtonsVertically"
               :radioOptions="[
                 { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese2' },
                 { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom2' },
                 { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper2' },
-                { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion2' }
+                {
+                  label: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+                  value: 'Onion',
+                  name: 'pizza',
+                  fieldID: 'Onion2'
+                }
               ]"
               @update:modelValue="selectedIngredientForPizza2 = $event"
             />
@@ -231,23 +273,26 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
-            <div class="col-12 col-md-6 col-lg-3">
               <SARadioButton
                 :modelValue="selectedIngredientForPizza3"
                 :hasError="hasError"
                 :hasWhiteBackground="false"
-                :showRadioButtonsVertically="true"
+              :showRadioButtonsVertically="showRadioButtonsVertically"
                 :radioOptions="[
                   { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese3' },
                   { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom3' },
                   { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper3' },
-                  { label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'Onion3' }
+                {
+                  label: 'Works with longer labels',
+                  value: 'Onion',
+                  name: 'pizza',
+                  fieldID: 'Onion3'
+                }
                 ]"
                 @update:modelValue="selectedIngredientForPizza3 = $event"
               />
-            </div>
           </template>
         </Card>
         <button
@@ -258,21 +303,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
       </div>
     </div>
     <div class="row mt-4">
