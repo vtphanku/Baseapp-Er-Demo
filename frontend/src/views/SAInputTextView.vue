@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SAInputText View. // @version 2.1.1_470_86c3809_2025-06-05_12:37:29
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -42,6 +42,10 @@ export default {
       label: 'Please enter your first name',
       inputType: 'text',
       hasError: false,
+      floatTheLabel: true,
+      showHelpText: false,
+      helpText:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       inputTextValue1: '',
       inputTextValue2: '',
       inputTextValue3: ''
