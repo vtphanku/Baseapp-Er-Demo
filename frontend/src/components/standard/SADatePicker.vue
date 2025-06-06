@@ -1,9 +1,9 @@
-// Provides the DatePicker element. // @version 2.1.1_469_8abba4b_2025-06-05_12:35:20
+// Provides the DatePicker element. // @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import DatePicker from 'primevue/datepicker'
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
-import SAHelpText from '@/components/new/SAHelpText.vue'
+import SAHelpText from '@/components/standard/SAHelpText.vue'
 /*
 Usage:
 

@@ -1,4 +1,4 @@
-// Provides a radio button. // * @version 2.1.1_473_8ac4a5a_2025-06-05_12:44:31
+// Provides a radio button. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import RadioButton from 'primevue/radiobutton'
 

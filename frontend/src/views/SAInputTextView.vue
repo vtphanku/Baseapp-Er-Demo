@@ -1,11 +1,11 @@
-// Provides the SAInputText View. // @version 2.1.1_470_86c3809_2025-06-05_12:37:29
+// Provides the SAInputText View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import SAInputText from '@/components/new/SAInputText.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
-import SACheckbox from '@/components/new/SACheckbox.vue'
+import SAInputText from '@/components/standard/SAInputText.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'

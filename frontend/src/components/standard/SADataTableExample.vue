@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the DataTable Example component. // @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 
 <script>
 import Toast from 'primevue/toast'
@@ -11,10 +11,10 @@ import useVuelidate from '@vuelidate/core'
 import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
 import { toastError, toastSuccess, toastUserError } from '@/composables/ToastHandlers.js'
 import { alpha } from '@vuelidate/validators'
-import SAIconField from '@/components/new/SAIconField.vue'
-import SAInputText from '@/components/new/SAInputText.vue'
-import SAButton from '@/components/new/SAButton.vue'
-import SADialog from '@/components/new/SADialog.vue'
+import SAIconField from '@/components/standard/SAIconField.vue'
+import SAInputText from '@/components/standard/SAInputText.vue'
+import SAButton from '@/components/standard/SAButton.vue'
+import SADialog from '@/components/standard/SADialog.vue'
 
 export default {
   // Name of the component.

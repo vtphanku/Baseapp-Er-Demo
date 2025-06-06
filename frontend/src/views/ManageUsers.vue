@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the Manage Users Page. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -18,12 +18,12 @@ import PageTitleManager from '@/composables/PageTitleManager'
 import SelectButton from 'primevue/selectbutton'
 import Popover from 'primevue/popover'
 import Fluid from 'primevue/fluid'
-import SASelect from '@/components/new/SASelect.vue'
-import SAIconField from '@/components/new/SAIconField.vue'
-import SAMessage from '@/components/new/SAMessage.vue'
-import SAButton from '@/components/new/SAButton.vue'
-import SADialog from '@/components/new/SADialog.vue'
-import SAInputText from "@/components/new/SAInputText.vue";
+import SASelect from '@/components/standard/SASelect.vue'
+import SAIconField from '@/components/standard/SAIconField.vue'
+import SAMessage from '@/components/standard/SAMessage.vue'
+import SAButton from '@/components/standard/SAButton.vue'
+import SADialog from '@/components/standard/SADialog.vue'
+import SAInputText from "@/components/standard/SAInputText.vue";
 
 /**
  * Provides the manage users view.

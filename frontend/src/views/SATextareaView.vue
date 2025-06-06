@@ -1,10 +1,10 @@
-// Provides the SATextarea View. // @version 2.1.3_480_054035b_2025-06-06_11:48:13
+// Provides the SATextarea View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import SATextarea from '@/components/new/SATextarea.vue'
-import SACheckbox from '@/components/new/SACheckbox.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'

@@ -1,4 +1,4 @@
-// Provides the Tabs View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the Tabs View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,8 +6,8 @@ import Fluid from 'primevue/fluid'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SATextarea from '@/components/new/SATextarea.vue'
-import SATabs from '@/components/new/SATabs.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
+import SATabs from '@/components/standard/SATabs.vue'
 import TabList from 'primevue/tablist'
 import Tab from 'primevue/tab'
 import TabPanels from 'primevue/tabpanels'

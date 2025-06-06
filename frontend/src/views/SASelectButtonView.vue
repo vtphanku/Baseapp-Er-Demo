@@ -1,14 +1,14 @@
-// Provides the SASelectButton View. // @version 2.1.2_476_e9ee1e6_2025-06-05_13:27:01
+// Provides the SASelectButton View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import SASelectButton from '@/components/new/SASelectButton.vue'
+import SASelectButton from '@/components/standard/SASelectButton.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SACheckbox from '@/components/new/SACheckbox.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
 
 export default {
   // Name of the component.

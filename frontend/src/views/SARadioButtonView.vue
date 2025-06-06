@@ -1,14 +1,14 @@
-// Provides the SARadioButton View. // @version 2.1.1_473_8ac4a5a_2025-06-05_12:44:31
+// Provides the SARadioButton View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import SARadioButton from '@/components/new/SARadioButton.vue'
+import SARadioButton from '@/components/standard/SARadioButton.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SACheckbox from '@/components/new/SACheckbox.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
 
 export default {
   // Name of the component.

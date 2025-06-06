@@ -1,14 +1,14 @@
-// Provides the SASelect (Dropdown) View. // @version 2.1.1_462_683e758_2025-06-03_16:59:38
+// Provides the SASelect (Dropdown) View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import SASelect from '@/components/new/SASelect.vue'
+import SASelect from '@/components/standard/SASelect.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SACheckbox from '@/components/new/SACheckbox.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
 
 export default {
   // Name of the component.

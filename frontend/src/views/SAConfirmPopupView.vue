@@ -1,13 +1,13 @@
-// Provides the ConfirmPopup View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the ConfirmPopup View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
 import { toastMessage } from '@/composables/ToastHandlers.js'
-import SAButton from '@/components/new/SAButton.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmPopup from 'primevue/confirmpopup'
-import SATextarea from '@/components/new/SATextarea.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
 
 export default {
   // Name of the component.
