@@ -1,4 +1,4 @@
-// Provides help text that goes along with input fields and labels. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides help text that goes along with input fields and labels. // * @version 2.2.0_488_c1e7502_2025-06-06_15:32:28
 <script>
 
 /*
@@ -35,6 +35,7 @@ export default {
   props: {
     hasWhiteBackground: { type: Boolean, default: false },
     helpText: { type: String, default: '' },
+    customStyle: { type: String, default: '' },
   },
 
   /* Emits */
@@ -53,7 +54,7 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = 'd-block'
+      let classes = 'd-block sa-help-text'
       if (this.hasWhiteBackground) {
         classes += ' text-dark'
       } else {
@@ -70,8 +71,15 @@ export default {
 </script>
 
 <template>
-	  <span :class="this.getClasses()">{{ helpText }}</span>
+	  <span :class="this.getClasses()"
+          :style="customStyle">
+      {{ helpText }}
+    </span>
 </template>
 
 <style scoped>
+/*noinspection CssUnusedSymbol*/
+.sa-help-text {
+  font-style: italic;
+}
 </style>
