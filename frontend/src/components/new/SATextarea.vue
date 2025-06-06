@@ -1,4 +1,4 @@
-// Provides a Textarea field. // * @version 2.1.2_478_ef0f3dd_2025-06-06_11:45:01
+// Provides a Textarea field. // * @version 2.1.3_482_f89b3c1_2025-06-06_12:53:17
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -213,7 +213,7 @@ export default {
         :variant="variant"
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
-        @update:valueChange="this.$emit('update:model-value', $event)"
+        @valueChange="this.$emit('update:model-value', $event)"
       />
       <label :for="theFieldID">
         <span v-if="required" class="required">*</span>
