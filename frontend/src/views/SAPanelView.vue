@@ -1,10 +1,10 @@
-// Provides the SAPanel View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SAPanel View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import SAPanel from '@/components/new/SAPanel.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
+import SAPanel from '@/components/standard/SAPanel.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
