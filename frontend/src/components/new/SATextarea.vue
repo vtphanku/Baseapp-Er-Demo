@@ -1,8 +1,9 @@
-// Provides a input field for alpha numerical. // * @version 2.1.1_459_b441d1e_2025-06-03_15:46:06
+// Provides a Textarea field. // * @version 2.1.2_478_ef0f3dd_2025-06-06_11:45:01
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import PVTextarea from 'primevue/textarea'
+import SAHelpText from '@/components/new/SAHelpText.vue'
 
 /*
 Usage:
@@ -55,18 +56,28 @@ export default {
 
   /* Props */
   props: {
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: { type: String, default: 'An error occurred' },
+    fieldID: { type: String, default: '' },
+    hasError: { type: Boolean, default: false },
+    hasWhiteBackground: { type: Boolean, default: false },
+    label: { type: String, default: '' },
+    helpText: { type: String, default: '' },
+    floatTheLabel: { type: Boolean, default: true },
+    /**
+     * The following props come directly from the Textarea component in PrimeVue.
+     */
     ariaLabel: { type: [String, null], default: null },
     ariaLabelledby: { type: [String, null], default: null },
     autoResize: { type: Boolean, default: false },
     cols: { type: Number, default: 30 },
     disabled: Boolean,
     dt: { type: [null, Object], default: null },
-    errorMessage: { type: String, default: 'Something went wrong' },
-    fieldID: String,
     fluid: { type: [Boolean, null], default: null },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: Boolean,
-    label: String,
     maxLength: Number,
     minLength: Number,
     modelValue: { type: [null, String], default: null },
@@ -80,7 +91,10 @@ export default {
     size: { type: null, default: null },
     style: { type: [null, String], default: null },
     unstyled: { type: Boolean, default: false },
-    valueChange: { type: Function, default: () => {} },
+    valueChange: {
+      type: Function,
+      default: () => {}
+    },
     variant: { type: String, default: null }
   },
 
@@ -92,6 +106,7 @@ export default {
 
   /* Components */
   components: {
+    SAHelpText,
     FloatLabel,
     PVTextarea
   },
@@ -126,12 +141,25 @@ export default {
       return classes
     },
     /**
+     * Returns the classes for the non-float label.
+     * @returns {string}
+     */
+    getNonFloatLabelClasses() {
+      let classes = ''
+      if (this.hasWhiteBackground) {
+        classes += ' not-floating-label'
+      } else {
+        classes += ' not-floating-label-dark'
+      }
+      return classes
+    },
+    /**
      * Resets the error state.
      */
     resetError() {
       this.isError = false
       this.$emit('update:is-error')
-    }
+    },
   },
 
   /** Watch **/
@@ -141,10 +169,10 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue;
+      this.theValue = newValue
     },
     /**
-     * Watches for the changes in the has error prop.
+     * Watches for the changes in the hasError prop.
      * @param newValue The new value.
      */
     hasError(newValue) {
@@ -156,7 +184,49 @@ export default {
 </script>
 
 <template>
-  <FloatLabel :class="this.getFloatLabelClasses()">
+  <template v-if="floatTheLabel">
+    <FloatLabel :class="this.getFloatLabelClasses()">
+      <PVTextarea
+        v-model="theValue"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :auto-resize="autoResize"
+        :class="this.getClasses()"
+        :cols="cols"
+        :disabled="disabled"
+        :fluid="fluid"
+        :id="theFieldID"
+        :invalid="isError"
+        :name="name"
+        :dt="dt"
+        :maxlength="maxLength"
+        :minlength="minLength"
+        :placeholder="placeholder"
+        :pt="pt"
+        :ptOptions="ptOptions"
+        :readonly="readOnly"
+        :required="required"
+        :rows="rows"
+        :size="size"
+        :style="style"
+        :unstyled="unstyled"
+        :variant="variant"
+        @blur="this.$emit('update:validate', $event.target.value)"
+        @focus="this.resetError()"
+        @update:valueChange="this.$emit('update:model-value', $event)"
+      />
+      <label :for="theFieldID">
+        <span v-if="required" class="required">*</span>
+        {{ ' ' + theLabel }}
+      </label>
+    </FloatLabel>
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
+  <template v-else>
+    <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
+      <span v-if="required" class="required">*</span>
+      {{ ' ' + theLabel }}
+    </label>
     <PVTextarea
       v-model="theValue"
       :aria-label="ariaLabel"
@@ -186,16 +256,11 @@ export default {
       @focus="this.resetError()"
       @update:valueChange="this.$emit('update:model-value', $event)"
     />
-    <label :for="theFieldID">
-      <span
-        v-if="required"
-        class="required"
-      >*</span
-      >
-      {{ ' ' + theLabel }}
-    </label>
-  </FloatLabel>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
+  <small v-if="isError" class="p-error" :class="helpText !== '' ? 'mt-2' : ''">
+    {{ theErrorMessage }}
+  </small>
 </template>
 
 <style scoped>
@@ -213,16 +278,29 @@ export default {
 .floatlabel_dark_background.p-floatlabel textarea:focus ~ label {
   color: #fff !important;
 }
+
+/*noinspection CssUnusedSymbol*/
+.not-floating-label {
+  color: #000;
+}
+
+/*noinspection CssUnusedSymbol*/
+.not-floating-label-dark {
+  color: var(--vt-white);
+}
+
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-impactOrange-9s);
   outline-offset: 3px;
 }
+
 /*noinspection CssUnusedSymbol*/
 .outline-color-for-dark:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-white);
   outline-offset: 3px;
 }
+
 /*noinspection CssUnusedSymbol*/
 .outline-color.p-invalid,
 .outline-color-for-dark.p-invalid {
