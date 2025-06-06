@@ -1,4 +1,4 @@
-// Provides the SATextarea View. // @version 2.1.2_478_ef0f3dd_2025-06-06_11:45:01
+// Provides the SATextarea View. // @version 2.1.3_480_054035b_2025-06-06_11:48:13
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -10,7 +10,6 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
 import { minLength, required } from '@vuelidate/validators'
-import SAInputNumber from '@/components/new/SAInputNumber.vue'
 
 export default {
   // Name of the component.
@@ -62,7 +61,6 @@ export default {
 
   /* Components */
   components: {
-    SAInputNumber,
     Toast,
     Fluid,
     SATextarea,
