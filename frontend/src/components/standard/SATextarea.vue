@@ -1,4 +1,4 @@
-// Provides a Textarea field. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Textarea field. // * @version 2.2.0_489_b600b1c_2025-06-06_15:33:12
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -119,6 +119,9 @@ export default {
      */
     getClasses() {
       let classes = ''
+      if(!this.floatTheLabel) {
+        classes += 'mt-2'
+      }
       if (this.hasWhiteBackground) {
         classes += ' outline-color'
       } else {
@@ -227,6 +230,7 @@ export default {
       <span v-if="required" class="required">*</span>
       {{ ' ' + theLabel }}
     </label>
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
     <PVTextarea
       v-model="theValue"
       :aria-label="ariaLabel"
@@ -256,9 +260,8 @@ export default {
       @focus="this.resetError()"
       @update:valueChange="this.$emit('update:model-value', $event)"
     />
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
   </template>
-  <small v-if="isError" class="p-error" :class="helpText !== '' ? 'mt-2' : ''">
+  <small v-if="isError" class="p-error" :class="helpText !== '' && floatTheLabel ? 'mt-2' : ''">
     {{ theErrorMessage }}
   </small>
 </template>
@@ -278,7 +281,6 @@ export default {
 .floatlabel_dark_background.p-floatlabel textarea:focus ~ label {
   color: #fff !important;
 }
-
 /*noinspection CssUnusedSymbol*/
 .not-floating-label {
   color: #000;
