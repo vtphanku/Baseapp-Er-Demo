@@ -1,9 +1,9 @@
-// Provides a Textarea field. // * @version 2.1.3_482_f89b3c1_2025-06-06_12:53:17
+// Provides a Textarea field. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import PVTextarea from 'primevue/textarea'
-import SAHelpText from '@/components/new/SAHelpText.vue'
+import SAHelpText from '@/components/standard/SAHelpText.vue'
 
 /*
 Usage:

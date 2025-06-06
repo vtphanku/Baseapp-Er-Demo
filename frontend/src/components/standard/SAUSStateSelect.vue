@@ -1,21 +1,22 @@
-// Provides a dropdown with options for selecting multiple items. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides a dropdown (select) element for selecting a US State. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
-import MultiSelect from 'primevue/multiselect'
+import PVSelect from 'primevue/select'
+import {USStates} from "@/composables/CommonOptions.js";
 
 /*
 Usage:
 
 -- On dark background
-<SAMultiSelect v-model="this.newEmployee.preferred_name"
+<SASelect v-model="this.newEmployee.preferred_name"
              :hasError="this.v$.newEmployee.preferred_name.$error"
              :disabled="this.pageLoading"
              label="Preferred name"
              @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 
 -- On white background
-<SAMultiSelect v-model="this.newEmployee.preferred_name"
+<SASelect v-model="this.newEmployee.preferred_name"
              :hasError="this.v$.newEmployee.preferred_name.$error"
              :disabled="this.pageLoading"
              label="Preferred name"
@@ -25,18 +26,18 @@ Usage:
 
 export default {
   // Name of the component.
-  name: 'SAMultiSelect',
+  name: 'SAUSStateSelect',
 
   /** Setup **/
   setup() {},
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.label !== undefined) this.theLabel = this.label
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    if (this.label !== undefined) this.theLabel = this.label;
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -46,11 +47,12 @@ export default {
   data() {
     return {
       theFieldID: '',
-      theLabel: 'Text Label',
+      theLabel: 'Select an option',
       theValue: '',
       isError: false,
-      theErrorMessage: 'required',
-    }
+      theErrorMessage: "Please select an option.",
+      USStates
+    };
   },
 
   /* Props */
@@ -65,36 +67,31 @@ export default {
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
+    helpText: { type: String, default: '' },
     /**
-     * The following props come directly from the MultiSelect component in PrimeVue.
+     * The following props come directly from the Select component in PrimeVue.
      */
-    clearIcon: { type: String, default: null },
+    modelValue: { type: [null, String], default: null },
+    size: { type: null, default: null },
+    pt: { type: [null, Object], default: null },
+    ptOptions: { type: [null, Object], default: null },
     disabled: Boolean,
     name: String,
     options: { type: Array, default: () => [] },
     optionLabel: { type: String, default: 'id' },
     optionValue: { type: String, default: 'id' },
-    optionDisabled: { type: String, default: null },
-    optionGroupLabel: { type: String, default: null },
-    optionGroupChildren: { type: String, default: null },
     placeholder: String,
     fluid: Boolean,
     labelId: String,
     labelClass: { type: [String, Object], default: null },
     labelStyle: Object,
-    maxSelectedLabels: { type: Number, default: 3 },
     overlayClass: { type: [String, Object], default: null },
     overlayStyle: Object,
     loading: Boolean,
-    scrollHeight: { type: String, default: '14rem' },
-    showClear: { type: Boolean, default: false },
-    size: { type: null, default: null },
-    dt: { type: [null, Object], default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
+    maxWidth: {type: Boolean, default: true},
     ariaLabel: String,
     ariaLabelledby: String,
-    variant: { type: String, default: null }
+    required: { type: Boolean, default: false },
   },
 
   /* Emits */
@@ -106,17 +103,31 @@ export default {
   /* Components */
   components: {
     FloatLabel,
-    MultiSelect
+    PVSelect
   },
 
   /* Methods */
   methods: {
     /**
+     * Returns the classes for the helpText.
+     * @returns {string}
+     */
+    getHelpTextClasses() {
+      let classes = ''
+      if (this.maxWidth) classes += ' d-block mb-4'
+      if (this.hasWhiteBackground) {
+        classes += ' text-dark'
+      } else {
+        classes += ' text-white'
+      }
+      return classes
+    },
+    /**
      * Returns the classes for the button.
      * @returns {string}
      */
     getClasses() {
-      let classes = 'min_width'
+      let classes = ''
       if (this.maxWidth) classes += ' max_width'
       if (this.hasWhiteBackground) {
         classes += ' outline-color'
@@ -131,7 +142,7 @@ export default {
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ''
+      let classes = 'mt-4'
       if (this.hasWhiteBackground) {
         classes += ' floatlabel_white_background'
       } else {
@@ -155,127 +166,121 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     },
 
     /**
-     * Watches for the changes in the has error prop.
+     * Watches for updates to the hasError prop.
      * @param newVal
      */
-    hasError(newVal) {
-      this.isError = newVal
+    hasError(newValue) {
+      this.isError = newValue
+      this.theErrorMessage = this.$props.errorMessage
     }
   }
 }
 </script>
 
 <template>
+  <span :class="this.getHelpTextClasses()" v-if="helpText !== ''">{{ helpText }}</span>
   <FloatLabel :class="this.getFloatLabelClasses()">
-    <MultiSelect
+    <PVSelect
+      :id="theFieldID"
       v-model="theValue"
       :class="this.getClasses()"
       :name="name"
-      :options="options"
-      :option-label="optionLabel"
-      :option-value="optionValue"
-      :option-disabled="optionDisabled"
-      :option-group-label="optionGroupLabel"
-      :option-group-children="optionGroupChildren"
+      :options="USStates"
+      optionLabel="label"
+      optionValue="id"
       :disabled="disabled"
+      :placeholder="placeholder"
       :invalid="isError"
       :size="size"
       :show-clear="false"
-      :fluid="fluid"
-      :input-id="theFieldID"
+      :fluid="fluid || maxWidth"
       :labelId="labelId"
       :labelClass="labelClass"
       :labelStyle="labelStyle"
-      :max-selected-labels="maxSelectedLabels"
       :overlay-class="overlayClass"
       :overlay-style="overlayStyle"
       :loading="loading"
       :aria-label="ariaLabel"
       :aria-labelledby="ariaLabelledby"
-      :placeholder="placeholder"
-      :dt="dt"
       :pt="pt"
       :ptOptions="ptOptions"
-      :showClear="showClear"
-      clear-icon="clearIcon"
-      :scroll-height="scrollHeight"
-      :variant="variant"
       @blur="this.$emit('update:validate', $event.target.value)"
       @focus="this.resetError()"
       @update:model-value="this.$emit('update:model-value', $event)"
     />
-    <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
+    <label :for="theFieldID" class="mb-0">
+     <span
+	        v-if="required"
+	        class="required"
+	      >*</span
+	      >
+	      {{ ' ' + theLabel }}
+    </label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
 
 <style scoped>
 /*noinspection CssUnusedSymbol*/
-.min_width {
-  min-width: max(300px, 100%);
-}
-/*noinspection CssUnusedSymbol*/
 .max_width {
   width: 100%;
 }
 
-.floatlabel_white_background.p-floatlabel .p-multiselect ~ label {
+.floatlabel_white_background.p-floatlabel .p-select.p-inputwrapper ~ label {
   color: #fff;
+  top: 1.9em;
 }
-/*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled.p-invalid ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus.p-invalid ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled:has(.p-invalid) ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus:has(.p-invalid) ~ label{
+
+.floatlabel_white_background.p-floatlabel .p-select.p-inputwrapper-filled ~ label,
+.floatlabel_white_background.p-floatlabel .p-select:has(:focus) ~ label {
   color: #000;
-  top: -1.6em;
+  top: -1.2em;
 }
+
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-invalid:not(.p-inputwrapper-filled) ~ label {
-  top: 1.4em;
-}
-/*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled) ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus) ~ label{
-  top: 0.9em!important;
-  color: #fff!important;
-}
-/*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel .p-multiselect ~ label {
+.floatlabel_dark_background.p-floatlabel input ~ label,
+.floatlabel_dark_background.p-floatlabel input.p-filled ~ label,
+.floatlabel_dark_background.p-floatlabel input:focus ~ label,
+.floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-filled) label {
   color: #fff !important;
 }
+
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled.p-invalid ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus.p-invalid ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled:has(.p-invalid) ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus:has(.p-invalid) ~ label{
-  color: #fff;
-  top: -1.6em;
+.floatlabel_dark_background.p-floatlabel:has(.p-select-open) label {
+  color: #fff !important;
+}
+
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background.p-floatlabel:has(input.p-filled) label,
+.floatlabel_dark_background.p-floatlabel:has(textarea.p-filled) label,
+.floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-filled) label,
+.floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-focus) label,
+.floatlabel_dark_background.p-floatlabel:has(.p-select-open) label {
+  color: var(--vt-white)!important;
 }
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-invalid:not(.p-inputwrapper-filled) ~ label{
-  top: 1.4em;
+.outline-color {
+  outline: 1px solid var(--vt-impactOrange-9s);
+  outline-offset: 0;
 }
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled) ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus) ~ label{
-  top: 0.9em!important;
+.outline-color-for-dark {
+  outline: 1px solid var(--vt-white);
+  outline-offset: 0;
 }
 /*noinspection CssUnusedSymbol*/
-.outline-color:not(.p-disabled):focus-within {
+.outline-color:not(.p-disabled):focus-within,
+.p-select-open.outline-color:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-impactOrange-9s);
   outline-offset: 3px;
 }
 /*noinspection CssUnusedSymbol*/
-.outline-color-for-dark:not(.p-disabled):focus-within {
+.outline-color-for-dark:not(.p-disabled):focus-within,
+.p-select-open.outline-color-for-dark:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-white);
   outline-offset: 3px;
 }

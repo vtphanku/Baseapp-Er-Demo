@@ -1,9 +1,9 @@
-// Provides an InputText field. // * @version 2.1.1_470_86c3809_2025-06-05_12:37:29
+// Provides an InputText field. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import InputText from 'primevue/inputtext'
-import SAHelpText from '@/components/new/SAHelpText.vue'
+import SAHelpText from '@/components/standard/SAHelpText.vue'
 
 /*
 Usage:

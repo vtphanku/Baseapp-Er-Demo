@@ -1,9 +1,9 @@
-// Provides a InputNumber field for numbers. // * @version 2.1.2_479_5d528a6_2025-06-06_11:45:47
+// Provides a InputNumber field for numbers. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import InputNumber from 'primevue/inputnumber'
-import SAHelpText from '@/components/new/SAHelpText.vue'
+import SAHelpText from '@/components/standard/SAHelpText.vue'
 
 /*
 Usage:

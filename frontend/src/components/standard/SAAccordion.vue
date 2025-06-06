@@ -1,4 +1,4 @@
-// Provides an Accordion. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides an Accordion. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Accordion from 'primevue/accordion'
@@ -8,7 +8,7 @@ import AccordionContent from 'primevue/accordioncontent'
 
 /*
 Usage:
-import SAAccordion from '@/components/new/SAAccordion.vue'
+import SAAccordion from '@/components/standard/SAAccordion.vue'
 
 <SAAccordion
   :panels="[
