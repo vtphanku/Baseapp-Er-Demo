@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.1.1_459_b441d1e_2025-06-03_15:46:06
+// Provides a input field for alpha numerical. // * @version 2.1.2_476_e9ee1e6_2025-06-05_13:27:01
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import SelectButton from 'primevue/selectbutton'
@@ -125,9 +125,9 @@ export default {
     getWrapperClasses() {
       let classes = ''
       if(this.allowVerticalLayout) {
-        classes += ' select-button-wrapper_responsive'
+        classes += ' select_button_wrapper_responsive'
       } else if (this.allowHorizontalScroll) {
-        classes += ' select-button-wrapper_scrollable'
+        classes += ' select_button_wrapper_scrollable'
       }
       return classes
     },
@@ -208,13 +208,13 @@ export default {
 
 <style scoped>
 /*noinspection CssUnusedSymbol*/
-.select-button-wrapper_scrollable {
+.select_button_wrapper_scrollable {
   overflow-x: auto;
   scrollbar-color: #d1d1d1 #2c2c2c;
   padding: 0.5rem 0;
 }
 /*noinspection CssUnusedSymbol*/
-.select-button-wrapper_responsive {
+.select_button_wrapper_responsive {
   container-type: inline-size;
 }
 /*noinspection CssUnusedSymbol*/

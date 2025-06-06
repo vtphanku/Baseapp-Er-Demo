@@ -1,4 +1,4 @@
-// Provides the SATextarea View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SATextarea View. // @version 2.1.3_480_054035b_2025-06-06_11:48:13
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -8,13 +8,19 @@ import SACheckbox from '@/components/new/SACheckbox.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
+import { useVuelidate } from '@vuelidate/core'
+import { minLength, required } from '@vuelidate/validators'
 
 export default {
   // Name of the component.
   name: 'SATextareaView',
 
   /** Setup **/
-  setup() {},
+  setup() {
+    // Informing Vue that vuelidate is going to be used.
+    const v$ = useVuelidate()
+    return { v$ }
+  },
 
   /** Created **/
   created() {
@@ -33,7 +39,14 @@ export default {
       selectedOnWhiteBackground: false,
       fieldID: 'first_name',
       label: 'Please enter your first name',
-      hasError: false
+      hasError: false,
+      floatTheLabel: true,
+      showHelpText: false,
+      helpText:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      textareaValue1: '',
+      textareaValue2: '',
+      textareaValue3: ''
     }
   },
 
@@ -52,7 +65,36 @@ export default {
     Fluid,
     SATextarea,
     SACheckbox,
-    Card,
+    Card
+  },
+
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true,
+    $lazy: true
+  },
+
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      textareaValue1: {
+        required,
+        minLength: minLength(3)
+      },
+      textareaValue2: {
+        required,
+        minLength: minLength(3)
+      },
+      textareaValue3: {
+        required,
+        minLength: minLength(3)
+      }
+    }
   },
 
   /* Methods */
@@ -82,9 +124,10 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:rows="enterRowsHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:cols="enterColsHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="enterHasErrorHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="enterErrorMessageHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
@@ -96,15 +139,6 @@ export default {
         codeString += `\n />`
       }
       this.code = codeString
-    },
-    /**
-     * Handles the click event for the primary button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
     },
     /**
      * Handles the click event for the copy button.
@@ -161,15 +195,62 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="floatTheLabel"
+            label="Float the label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="floatTheLabel"
+            name="floatTheLabel"
+            @update:modelValue="floatTheLabel = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showHelpText"
+            label="Show Help Text?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showHelpText"
+            name="showHelpText"
+            @update:modelValue="showHelpText = $event"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SATextarea
+              :modelValue="textareaValue1"
               :label="this.label"
-              :fieldID="this.fieldID"
-              :hasError="hasError"
+              :fieldID="this.fieldID + '1'"
+              :hasError="this.v$.textareaValue1.$error || this.hasError"
+              :errorMessage="this.v$.textareaValue1.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="true"
-              @update:modelValue="() => handleClick(true)"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
+              @update:modelValue="textareaValue1 = $event"
+              @update:isError="this.v$.textareaValue1.$reset()"
+              @update:validate="this.v$.textareaValue1.$touch()"
             />
           </div>
         </div>
@@ -188,11 +269,17 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SATextarea
-              :label="this.label"
-              :fieldID="this.fieldID + '1'"
-              :hasError="hasError"
+              :modelValue="textareaValue2"
+              label="Shorter Label Yay!"
+              :fieldID="this.fieldID + '2'"
+              :hasError="this.v$.textareaValue2.$error || this.hasError"
+              :errorMessage="this.v$.textareaValue2.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
+              @update:modelValue="textareaValue2 = $event"
+              @update:isError="this.v$.textareaValue2.$reset()"
+              @update:validate="this.v$.textareaValue2.$touch()"
             />
           </div>
         </div>
@@ -216,11 +303,17 @@ export default {
         <Card class="p-4">
           <template #content>
             <SATextarea
+              :modelValue="textareaValue3"
               :label="this.label"
-              :fieldID="this.fieldID + '2'"
-              :hasError="hasError"
+              :fieldID="this.fieldID + '3'"
+              :hasError="this.v$.textareaValue3.$error || this.hasError"
+              :errorMessage="this.v$.textareaValue3.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
+              @update:modelValue="textareaValue3 = $event"
+              @update:isError="this.v$.textareaValue3.$reset()"
+              @update:validate="this.v$.textareaValue3.$touch()"
             />
           </template>
         </Card>
@@ -235,31 +328,18 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
-      </div>
-    </div>
-    <div class="row mt-4">
       <div class="col-12">
         <h2>Usage</h2>
       </div>
     </div>
     <div class="row">
       <div class="col-12 pt-4 pb-4">
-          <SATextarea :modelValue="code"
-                      fieldID="code_output"
-                      label="Code Output"
-                      :hasWhiteBackground="true" />
+        <SATextarea
+          :modelValue="code"
+          fieldID="code_output"
+          label="Code Output"
+          :hasWhiteBackground="true"
+        />
       </div>
     </div>
     <div class="row">
