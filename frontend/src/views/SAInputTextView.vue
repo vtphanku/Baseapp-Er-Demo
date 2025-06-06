@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAInputText View. // @version 2.2.0_486_80fcf00_2025-06-06_13:20:08
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -130,6 +130,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
@@ -158,10 +159,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -198,19 +199,62 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="floatTheLabel"
+            label="Float the label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="floatTheLabel"
+            name="floatTheLabel"
+            @update:modelValue="floatTheLabel = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showHelpText"
+            label="Show Help Text?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showHelpText"
+            name="showHelpText"
+            @update:modelValue="showHelpText = $event"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputText
-              :model-value="inputTextValue1"
+              :modelValue="inputTextValue1"
               :label="this.label"
-              :fieldID="this.fieldID"
+              :fieldID="this.fieldID + '1'"
               :type="this.inputType"
               :hasError="this.v$.inputTextValue1.$error || this.hasError"
               :errorMessage="this.v$.inputTextValue1.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="true"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="inputTextValue1 = $event"
-              @update:is-error="this.v$.inputTextValue1.$reset()"
+              @update:isError="this.v$.inputTextValue1.$reset()"
               @update:validate="this.v$.inputTextValue1.$touch()"
             />
           </div>
@@ -230,15 +274,17 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputText
-              :model-value="inputTextValue2"
-              :label="this.label"
-              :fieldID="this.fieldID + '1'"
+              :modelValue="inputTextValue2"
+              label="Short Label Awesome!"
+              :fieldID="this.fieldID + '2'"
               :type="this.inputType"
               :hasError="this.v$.inputTextValue2.$error || this.hasError"
               :errorMessage="this.v$.inputTextValue2.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="inputTextValue2 = $event"
-              @update:is-error="this.v$.inputTextValue2.$reset()"
+              @update:isError="this.v$.inputTextValue2.$reset()"
               @update:validate="this.v$.inputTextValue2.$touch()"
             />
           </div>
@@ -263,15 +309,17 @@ export default {
         <Card class="p-4">
           <template #content>
             <SAInputText
-              :model-value="inputTextValue3"
+              :modelValue="inputTextValue3"
               :label="this.label"
-              :fieldID="this.fieldID + '2'"
+              :fieldID="this.fieldID + '3'"
               :type="this.inputType"
               :hasError="this.v$.inputTextValue3.$error || this.hasError"
               :errorMessage="this.v$.inputTextValue3.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="inputTextValue3 = $event"
-              @update:is-error="this.v$.inputTextValue3.$reset()"
+              @update:isError="this.v$.inputTextValue3.$reset()"
               @update:validate="this.v$.inputTextValue3.$touch()"
             />
           </template>
@@ -287,21 +335,6 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
-      </div>
-    </div>
-    <div class="row mt-4">
       <div class="col-12">
         <h2>Usage</h2>
       </div>
@@ -309,7 +342,7 @@ export default {
     <div class="row">
       <div class="col-12 pt-4 pb-4">
         <SATextarea
-          :model-value="code"
+          :modelValue="code"
           label="Code Output"
           fieldID="code_output"
           :hasWhiteBackground="true"
