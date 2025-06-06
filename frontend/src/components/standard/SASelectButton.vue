@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides a input field for alpha numerical. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import SelectButton from 'primevue/selectbutton'
@@ -24,7 +24,7 @@ Usage:
 
 export default {
   // Name of the component.
-  name: 'SAYesNoSelectButton',
+  name: 'SASelectButton',
 
   /** Setup **/
   setup() {},
@@ -67,6 +67,7 @@ export default {
     fullWidthLabel: { type: Boolean, default: false },
     allowVerticalLayout: { type: Boolean, default: false },
     allowHorizontalScroll: { type: Boolean, default: false },
+    required: { type: [Boolean, null], default: null },
     /**
      * The following props come directly from the SelectButton component in PrimeVue.
      */
@@ -124,9 +125,9 @@ export default {
     getWrapperClasses() {
       let classes = ''
       if(this.allowVerticalLayout) {
-        classes += ' select-button-wrapper_responsive'
+        classes += ' select_button_wrapper_responsive'
       } else if (this.allowHorizontalScroll) {
-        classes += ' select-button-wrapper_scrollable'
+        classes += ' select_button_wrapper_scrollable'
       }
       return classes
     },
@@ -175,7 +176,9 @@ export default {
 </script>
 
 <template>
-  <label :for="theFieldID" :class="this.getLabelClasses()">{{ theLabel }}</label>
+  <label :for="theFieldID" :class="this.getLabelClasses()">
+     <span v-if="required" class="required">*</span>{{ ' ' + theLabel }}
+  </label>
   <div :class="this.getWrapperClasses()">
     <SelectButton
       :id="theFieldID"
@@ -205,13 +208,13 @@ export default {
 
 <style scoped>
 /*noinspection CssUnusedSymbol*/
-.select-button-wrapper_scrollable {
+.select_button_wrapper_scrollable {
   overflow-x: auto;
   scrollbar-color: #d1d1d1 #2c2c2c;
   padding: 0.5rem 0;
 }
 /*noinspection CssUnusedSymbol*/
-.select-button-wrapper_responsive {
+.select_button_wrapper_responsive {
   container-type: inline-size;
 }
 /*noinspection CssUnusedSymbol*/

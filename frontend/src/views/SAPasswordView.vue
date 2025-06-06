@@ -1,4 +1,4 @@
-// Provides the SAPassword View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SAPassword View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,9 +6,9 @@ import Fluid from 'primevue/fluid'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SAPassword from '@/components/new/SAPassword.vue'
-import SACheckbox from '@/components/new/SACheckbox.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
+import SAPassword from '@/components/standard/SAPassword.vue'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
 
 export default {
   // Name of the component.

@@ -1,15 +1,15 @@
-// Provides the view for an example Form component. // @version 2.1.1_465_0da6de3_2025-06-04_09:34:16
+// Provides the view for an example Form component. // @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js'
 import Toast from 'primevue/toast'
-import SAInputText from '@/components/new/SAInputText.vue'
+import SAInputText from '@/components/standard/SAInputText.vue'
 import Card from 'primevue/card'
-import SACheckbox from '@/components/new/SACheckbox.vue'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
 import useVuelidate from '@vuelidate/core'
 import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
 import { toastSuccess, toastError, toastUserError } from '@/composables/ToastHandlers'
-import SAPassword from '@/components/new/SAPassword.vue'
-import SASelectButton from '@/components/new/SASelectButton.vue'
+import SAPassword from '@/components/standard/SAPassword.vue'
+import SASelectButton from '@/components/standard/SASelectButton.vue'
 import { email } from '@vuelidate/validators'
 export default {
   // Name of the component.

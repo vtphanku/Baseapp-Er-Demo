@@ -1,19 +1,19 @@
-// Provides an OrderList component. // * @version 2.1.1_465_0da6de3_2025-06-04_09:34:16
+// Provides a Listbox component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
-import OrderList from 'primevue/orderlist'
+import Listbox from 'primevue/listbox'
 
 /*
 Usage:
 
 -- On dark background
-<SAOrderList v-model="this.newEmployee.preferred_name"
+<SAListbox v-model="this.newEmployee.preferred_name"
              :hasError="this.v$.newEmployee.preferred_name.$error"
              :disabled="this.pageLoading"
              label="Preferred name"
              @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 
 -- On white background
-<SAOrderList v-model="this.newEmployee.preferred_name"
+<SAListbox v-model="this.newEmployee.preferred_name"
              :hasError="this.v$.newEmployee.preferred_name.$error"
              :disabled="this.pageLoading"
              label="Preferred name"
@@ -23,7 +23,7 @@ Usage:
 
 export default {
   // Name of the component.
-  name: 'SAOrderList',
+  name: 'SAListbox',
 
   /** Setup **/
   setup() {},
@@ -43,15 +43,7 @@ export default {
     return {
       theValue: '',
       isError: false,
-      theErrorMessage: 'required',
-      selectedItems: null,
-      allItems: [
-        { name: 'New York', id: 'NY' },
-        { name: 'Rome', id: 'RM' },
-        { name: 'London', id: 'LDN' },
-        { name: 'Istanbul', id: 'IST' },
-        { name: 'Paris', id: 'PRS' }
-      ],
+      theErrorMessage: 'required'
     }
   },
 
@@ -67,33 +59,36 @@ export default {
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
-    loading: Boolean,
-    withSecondaryColors: { type: Boolean, default: false },
+    maxWidth: { type: Boolean, default: false },
+    loading: { type: Boolean, default: false },
     /**
      * The props below are used for the listbox component.
      */
     ariaLabel: { type: [null, String], default: null },
     ariaLabelledby: { type: [null, String], default: null },
-    autoOptionFocus: { type: Boolean, default: true },
-    breakpoint: { type: [null, String], default: '960px' },
-    buttonProps: { type: [null, Object], default: null },
     dataKey: { type: [null, String], default: null },
-    focusOnHover: { type: Boolean, default: true },
+    disabled: { type: Boolean, default: false },
+    filter: { type: Boolean, default: false },
+    filterFields: { type: [null, Array], default: null },
+    filterLocale: { type: [null, String], default: null },
+    filterMatchMode: { type: [null, String], default: 'contains' },
+    filterPlaceholder: { type: [null, String], default: null },
     listStyle: { type: [null, String], default: null },
     metaKeySelection: { type: Boolean, default: false },
-    modelValue: { type: [null, Array], default: null },
-    moveBottomButtonProps: { type: [null, Object], default: null },
-    moveDownButtonProps: { type: [null, Object], default: null },
-    moveTopButtonProps: { type: [null, Object], default: null },
-    moveUpButtonProps: { type: [null, Object], default: null },
+    modelValue: { type: [null, String], default: null },
+    multiple: { type: Boolean, default: false },
+    name: String,
+    optionDisabled: { type: [String, Function], default: null },
+    optionGroupChildren: { type: [String, Function, null], default: null },
+    optionGroupLabel: { type: [String, Function, null], default: null },
+    optionLabel: { type: [String, Function], default: 'label' },
+    optionValue: { type: [String, Function], default: 'value' },
+    options: { type: Array, required: true },
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
-    responsive: { type: Boolean, default: true },
     scrollHeight: { type: String, default: '14rem' },
-    selection: { type: [null, Array], default: null },
     striped: { type: Boolean, default: false },
-    tabindex: { type: [null, String, Number], default: null },
-    unstyled: { type: Boolean, default: false },
+    tabIndex: { type: [null, Number], default: 1 },
   },
 
   /* Emits */
@@ -104,11 +99,31 @@ export default {
 
   /* Components */
   components: {
-    OrderList
+    Listbox
   },
 
   /* Methods */
   methods: {
+    /**
+     * Returns the classes for the button.
+     * @returns {string}
+     */
+    getClasses() {
+      let classes = ''
+      if (this.maxWidth) classes += ' max_width'
+      if (!this.hasWhiteBackground) {
+        classes += ' dark'
+      }
+      if (this.hasError) classes += ' p-invalid'
+      return classes
+    },
+    /**
+     * Resets the error state.
+     */
+    resetError() {
+      this.isError = false
+      this.$emit('update:is-error')
+    }
   },
 
   /** Watch **/
@@ -133,38 +148,40 @@ export default {
 </script>
 
 <template>
-  <OrderList
+  <Listbox
     v-model="theValue"
-    :data-key="dataKey"
-    :selection="selection"
-    :meta-key-selection="metaKeySelection"
-    :auto-option-focus="autoOptionFocus"
-    :focus-on-hover="focusOnHover"
-    :listStyle="listStyle"
-    :responsive="responsive"
-    :breakpoint="breakpoint"
-    :striped="striped"
-    :tabindex="tabindex"
-    :scroll-height="scrollHeight"
-    :button-props="{ class: this.withSecondaryColors ? 'btn-secondary' : '' }"
-    :move-up-button-props="moveUpButtonProps"
-    :move-top-button-props="moveTopButtonProps"
-    :move-down-button-props="moveDownButtonProps"
-    :move-bottom-button-props="moveBottomButtonProps"
     :aria-label="ariaLabel"
     :aria-labelledby="ariaLabelledby"
-    :disabled="loading"
+    :class="this.getClasses()"
+    :data-key="dataKey"
+    :disabled="loading || disabled"
+    :invalid="isError"
+    :filter="filter"
+    :filter-placeholder="filterPlaceholder"
+    :filter-match-mode="filterMatchMode"
+    :filter-fields="filterFields"
+    :list-style="listStyle"
+    :multiple="multiple"
+    :name="name"
+    :optionDisabled="optionDisabled"
+    :optionGroupChildren="optionGroupChildren"
+    :optionGroupLabel="optionGroupLabel"
+    :optionLabel="optionLabel"
+    :optionValue="optionValue"
+    :options="options"
     :pt="pt"
     :ptOptions="ptOptions"
-    :unstyled="unstyled"
-  >
-    <template #option="slotProps">
-      <div>
-        <span>{{ slotProps.option.name }}</span>
-      </div>
-    </template>
-  </OrderList>
+    :scroll-height="scrollHeight"
+    :striped="striped"
+    :tabindex="tabIndex"
+    @blur="this.$emit('update:model-value', $event.target.value)"
+    @focus="this.resetError()"
+  />
 </template>
 
 <style scoped>
+/*noinspection CssUnusedSymbol*/
+.max_width {
+  width: 100%;
+}
 </style>

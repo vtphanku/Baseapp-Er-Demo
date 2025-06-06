@@ -1,4 +1,4 @@
-// Provides a rich text editor. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides a rich text editor. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Editor from 'primevue/editor';

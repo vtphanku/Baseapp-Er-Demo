@@ -1,9 +1,9 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.1.1_472_a10506c_2025-06-05_12:43:37
+// Provides a Select (aka Dropdown) component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import PVSelect from 'primevue/select'
-import SAHelpText from '@/components/new/SAHelpText.vue'
+import SAHelpText from '@/components/standard/SAHelpText.vue'
 
 /*
 Usage:

@@ -1,12 +1,12 @@
-// Provides the SAEditor View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SAEditor View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import SAEditor from '@/components/new/SAEditor.vue'
+import SAEditor from '@/components/standard/SAEditor.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
-import SATextarea from '@/components/new/SATextarea.vue'
+import SATextarea from '@/components/standard/SATextarea.vue'
 import { toastError } from '@/composables/ToastHandlers.js'
 
 export default {

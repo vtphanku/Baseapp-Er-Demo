@@ -1,35 +1,34 @@
-// Provides a Masked Input field for accepting US phone numbers. // * @version 2.1.1_459_b441d1e_2025-06-03_15:46:06
+// Provides a Masked Input field. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
-import {getUID} from "@/composables/CI4Converters.js";
-import FloatLabel from 'primevue/floatlabel';
-import InputMask from "primevue/inputmask";
+import { getUID } from '@/composables/CI4Converters.js'
+import FloatLabel from 'primevue/floatlabel'
+import InputMask from 'primevue/inputmask'
 
 /*
 Usage:
 
 -- On dark background
-<SAUSPhoneNumber v-model="this.newEmployee.phone_number"
-               :hasError="this.v$.newEmployee.phone_number.$error"
-               :is-loading="this.pageLoading"
-               label="Employee phone number"
-               @update:isError="this.v$.newEmployee.phone_number.$reset()"/>
+<SAInputMask v-model="this.newEmployee.preferred_name"
+             :hasError="this.v$.newEmployee.preferred_name.$error"
+             :disabled="this.pageLoading"
+             label="Preferred name"
+             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 
 -- On white background
-<SAUSPhoneNumber v-model="this.newEmployee.phone_number"
-               :hasError="this.v$.newEmployee.phone_number.$error"
-               :is-loading="this.pageLoading"
-               :onWhiteBackground="true"
-               label="Employee phone number"
-               @update:isError="this.v$.newEmployee.phone_number.$reset()"/>
+<SAInputMask v-model="this.newEmployee.preferred_name"
+             :hasError="this.v$.newEmployee.preferred_name.$error"
+             :disabled="this.pageLoading"
+             label="Preferred name"
+             :hasWhiteBackground="true"
+             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 */
 
 export default {
   // Name of the component.
-  name: 'SAUSPhoneNumber',
+  name: 'SAInputMask',
 
   /** Setup **/
-  setup() {
-  },
+  setup() {},
 
   /** Created **/
   created() {
@@ -47,11 +46,10 @@ export default {
   data() {
     return {
       theFieldID: '',
-      theLabel: 'Phone number',
+      theLabel: '',
       theValue: '',
       isError: false,
-      theErrorMessage: "Phone number is required.",
-      phoneMask: "(999) 999-9999",
+      theErrorMessage: ''
     }
   },
 
@@ -87,7 +85,6 @@ export default {
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
     readonly: { type: Boolean, default: false },
-    required: { type: Boolean, default: false },
     size: { type: [String, null], default: null },
     slotChar: { type: String, default: '_' },
     unmask: { type: Boolean, default: false },
@@ -126,7 +123,7 @@ export default {
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ''
+      let classes = ' '
       if (this.hasWhiteBackground) {
         classes += ' floatlabel_white_background'
       } else {
@@ -176,13 +173,12 @@ export default {
         :disabled="disabled"
         :fluid="fluid || maxWidth"
         :invalid="isError"
-        :mask="phoneMask"
+        :mask="mask"
         :name="name"
         :placeholder="placeholder"
         :pt="pt"
         :ptOptions="ptOptions"
         :readonly="readonly"
-      	:required="required"
         :size="size"
         :slotChar="slotChar"
         :unmask="unmask"
@@ -191,14 +187,7 @@ export default {
         @focus="this.resetError()"
         @update:model-value="this.$emit('update:model-value', $event)"
       />
-      <label :for="theFieldID" class="min_width">
-	      <span
-	        v-if="required"
-	        class="required"
-	      >*</span
-	      >
-	      {{ ' ' + theLabel }}
-      </label>
+      <label :for="theFieldID" class="min_width">{{ theLabel }}</label>
     </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>

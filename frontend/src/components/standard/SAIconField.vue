@@ -1,4 +1,4 @@
-// Provides an IconField component. // * @version 2.1.1_465_0da6de3_2025-06-04_09:34:16
+// Provides an IconField component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'

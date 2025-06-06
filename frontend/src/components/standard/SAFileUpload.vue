@@ -1,4 +1,4 @@
-// Provides a file upload field. // * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides a file upload field. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
 <script>
 import FileUpload from 'primevue/fileupload'
 
