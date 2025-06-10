@@ -1,4 +1,4 @@
-// Provides a Listbox component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Listbox component. // * @version 2.2.0_490_dca24f2_2025-06-10_15:45:23
 <script>
 import Listbox from 'primevue/listbox'
 
@@ -62,7 +62,7 @@ export default {
     maxWidth: { type: Boolean, default: false },
     loading: { type: Boolean, default: false },
     /**
-     * The props below are used for the listbox component.
+     * The props below are used for the Listbox component.
      */
     ariaLabel: { type: [null, String], default: null },
     ariaLabelledby: { type: [null, String], default: null },
@@ -135,13 +135,13 @@ export default {
     modelValue(newValue) {
       this.theValue = newValue
     },
-
     /**
-     * Watches for the changes in the has error prop.
-     * @param newVal
+     * Watches for the changes in the hasError prop.
+     * @param newValue The new value.
      */
-    hasError(newVal) {
-      this.isError = newVal
+    hasError(newValue) {
+      this.isError = newValue
+      this.theErrorMessage = this.$props.errorMessage
     }
   }
 }
@@ -174,8 +174,9 @@ export default {
     :scroll-height="scrollHeight"
     :striped="striped"
     :tabindex="tabIndex"
-    @blur="this.$emit('update:model-value', $event.target.value)"
+    @blur="this.$emit('update:validate', $event.target.value)"
     @focus="this.resetError()"
+    @update:modelValue="this.$emit('update:model-value', $event)"
   />
 </template>
 
