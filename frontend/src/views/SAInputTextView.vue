@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.2.0_486_80fcf00_2025-06-06_13:20:08
+// Provides the SAInputText View. // @version 2.2.0_492_8828dfd_2025-06-10_15:46:29
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -247,7 +247,7 @@ export default {
               :modelValue="inputTextValue1"
               :label="this.label"
               :fieldID="this.fieldID + '1'"
-              :type="this.inputType"
+              :inputType="this.inputType"
               :hasError="this.v$.inputTextValue1.$error || this.hasError"
               :errorMessage="this.v$.inputTextValue1.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="true"
@@ -277,7 +277,7 @@ export default {
               :modelValue="inputTextValue2"
               label="Short Label Awesome!"
               :fieldID="this.fieldID + '2'"
-              :type="this.inputType"
+              :inputType="this.inputType"
               :hasError="this.v$.inputTextValue2.$error || this.hasError"
               :errorMessage="this.v$.inputTextValue2.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
@@ -312,7 +312,7 @@ export default {
               :modelValue="inputTextValue3"
               :label="this.label"
               :fieldID="this.fieldID + '3'"
-              :type="this.inputType"
+              :inputType="this.inputType"
               :hasError="this.v$.inputTextValue3.$error || this.hasError"
               :errorMessage="this.v$.inputTextValue3.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"

@@ -1,4 +1,4 @@
-// Provides the SAListbox View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAListbox View. // @version 2.2.0_494_6544f4e_2025-06-11_09:58:13
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -7,6 +7,7 @@ import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import SACheckbox from "@/components/standard/SACheckbox.vue";
 
 export default {
   // Name of the component.
@@ -31,7 +32,9 @@ export default {
       code: '',
       selectedOnWhiteBackground: false,
       hasError: false,
-      selectedCity: null,
+      selectedCity1: null,
+      selectedCity2: null,
+      selectedCity3: null,
       cities: [
         { name: 'New York', id: 'NY' },
         { name: 'Rome', id: 'RM' },
@@ -53,11 +56,18 @@ export default {
 
   /* Components */
   components: {
+    SACheckbox,
     SATextarea,
     Toast,
     Fluid,
     SAListbox,
-    Card,
+    Card
+  },
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true,
+    $lazy: true
   },
 
   /* Methods */
@@ -82,12 +92,14 @@ export default {
         codeString = `<SAListbox `
       }
       let numTabsToUse = withCard ? 3 : 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="options"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="optionLabelHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="optionValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="someFieldIdHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`
@@ -98,22 +110,13 @@ export default {
       this.code = codeString
     },
     /**
-     * Handles the click event for the primary button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
-    },
-    /**
      * Handles the click event for the copy button.
-     * @param {boolean} whiteBackground - Indicates if the button is on a white background.
+     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
      * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(whiteBackground = false, withCard = false) {
-      this.selectedOnWhiteBackground = whiteBackground
+    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground
       if (withCard) {
         this.buildCode(true)
       } else {
@@ -122,10 +125,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -134,18 +137,16 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
-        inputtext.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that Listbox.`)
         return
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -163,11 +164,26 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+              :modelValue="hasError"
+              label="Has Error?"
+              :hasWhiteBackground="true"
+              :binary="true"
+              fieldID="hasErrorCheckbox"
+              name="hasErrorCheckbox"
+              @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+    </div>
+      <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAListbox
-              :model-value="selectedCity"
+              :model-value="selectedCity1"
               :options="cities"
               option-label="name"
               option-value="id"
@@ -175,8 +191,12 @@ export default {
               name="city"
               :hasError="hasError"
               :hasWhiteBackground="true"
-              @update:model-value="() => handleClick(true)"
-            />
+              @update:model-value="selectedCity1 = $event"
+            >
+              <template #option="slotProps">
+                {{ slotProps.option.name + ' ' + '(' + slotProps.option.id + ')' }}
+              </template>
+            </SAListbox>
           </div>
         </div>
         <button
@@ -194,12 +214,16 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAListbox
+              :model-value="selectedCity2"
               :options="cities"
               option-label="name"
               option-value="id"
+              data-key="id"
+              name="city"
               :hasError="hasError"
               :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="selectedCity2 = $event"
+              @update:isError="this.v$.selectedCity2.$reset()"
             />
           </div>
         </div>
@@ -220,15 +244,19 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
             <SAListbox
+              :modelValue="selectedCity3"
               :options="cities"
               option-label="name"
               option-value="id"
+              data-key="id"
+              name="city"
               :hasError="hasError"
               :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="selectedCity3 = $event"
+              @update:isError="this.v$.selectedCity3.$reset()"
             />
           </template>
         </Card>
