@@ -1,4 +1,4 @@
-// Provides a PickList component. // * @version 2.2.0_495_b8b7635_2025-06-11_09:59:21
+// Provides a PickList component. // * @version 2.2.0_496_0a369eb_2025-06-11_11:50:40
 <script>
 import PickList from 'primevue/picklist'
 
@@ -157,7 +157,7 @@ export default {
     :striped="striped"
     :tabindex="tabindex"
     :scroll-height="scrollHeight"
-    :button-props="{ class: this.withSecondaryColors ? 'btn-secondary' : '' }"
+    :button-props="{ class: this.withSecondaryColors ? 'p-button-secondary' : '' }"
     :move-up-button-props="moveUpButtonProps"
     :move-top-button-props="moveTopButtonProps"
     :move-down-button-props="moveDownButtonProps"
