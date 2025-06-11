@@ -1,4 +1,4 @@
-// Provides a PickList component. // * @version 2.2.0_496_0a369eb_2025-06-11_11:50:40
+// Provides a PickList component. // * @version 2.2.0_497_1c5a09d_2025-06-11_12:20:31
 <script>
 import PickList from 'primevue/picklist'
 
@@ -62,7 +62,6 @@ export default {
     sourceHeader: { type: String, default: 'Available' },
     showTargetHeader: { type: Boolean, default: true },
     targetHeader: { type: String, default: 'Selected' },
-    whatToShow: { type: String, default: 'name' },
     withSecondaryColors: { type: Boolean, default: false },
     /**
      * The props below are used for the listbox component.

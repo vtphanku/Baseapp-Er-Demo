@@ -1,4 +1,4 @@
-// Provides the SAPickList View. // @version 2.2.0_496_0a369eb_2025-06-11_11:50:40
+// Provides the SAPickList View. // @version 2.2.0_497_1c5a09d_2025-06-11_12:20:31
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -101,7 +101,6 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:showTargetHeader="${this.showTargetHeader}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:showTargetControls="${this.showTargetControls}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:withSecondaryColors="${this.withSecondaryColors}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:whatToShow="name"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="() => handleClick(${this.selectedOnWhiteBackground})">`
       if (this.showSourceHeader) {
         codeString += `\n\t\t<template #sourceheader>`
@@ -235,7 +234,6 @@ export default {
               :show-target-header="showTargetHeader"
               :show-target-controls="showTargetControls"
               :with-secondary-colors="withSecondaryColors"
-              whatToShow="name"
               @update:model-value="() => handleClick(true)"
             >
               <template #sourceheader>
@@ -245,7 +243,7 @@ export default {
                 Assigned
               </template>
               <template #option="slotProps">
-                {{ slotProps.item.name + ' (' + slotProps.item.id + ')' }}
+                {{ slotProps.option.name + ' (' + slotProps.option.id + ')' }}
               </template>
             </SAPickList>
           </div>
@@ -273,7 +271,6 @@ export default {
               :show-target-header="showTargetHeader"
               :show-target-controls="showTargetControls"
               :with-secondary-colors="withSecondaryColors"
-              whatToShow="name"
               @update:modelValue="() => handleClick(false)"
             >
               <template #sourceheader>
@@ -283,7 +280,7 @@ export default {
                 Assigned
               </template>
               <template #option="slotProps">
-                {{ slotProps.item.id + ') ' + slotProps.item.name }}
+                {{ slotProps.option.id + ') ' + slotProps.option.name }}
               </template>
             </SAPickList>
           </div>
@@ -316,7 +313,6 @@ export default {
               :show-target-header="showTargetHeader"
               :show-target-controls="showTargetControls"
               :with-secondary-colors="withSecondaryColors"
-              whatToShow="name"
               @update:modelValue="() => handleClick(false)"
             >
               <template #sourceheader>
@@ -326,7 +322,7 @@ export default {
                 Assigned
               </template>
               <template #option="slotProps">
-                {{ slotProps.item.name }}
+                {{ slotProps.option.name }}
               </template>
             </SAPickList>
           </template>
