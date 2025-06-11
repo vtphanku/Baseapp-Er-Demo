@@ -1,4 +1,4 @@
-// Provides a Listbox component. // * @version 2.2.0_490_dca24f2_2025-06-10_15:45:23
+// Provides a Listbox component. // * @version 2.2.0_493_00ea67e_2025-06-11_09:00:07
 <script>
 import Listbox from 'primevue/listbox'
 
@@ -178,11 +178,19 @@ export default {
     @focus="this.resetError()"
     @update:modelValue="this.$emit('update:model-value', $event)"
   />
+  <small v-if="isError" class="p-error">
+    {{ theErrorMessage }}
+  </small>
 </template>
 
 <style scoped>
 /*noinspection CssUnusedSymbol*/
 .max_width {
   width: 100%;
+}
+.p-listbox.p-invalid {
+  outline: 3px dotted red;
+  outline-offset: 3px;
+  margin-bottom: 0.8rem;
 }
 </style>
