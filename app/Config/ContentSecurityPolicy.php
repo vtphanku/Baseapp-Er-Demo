@@ -184,6 +184,9 @@ class ContentSecurityPolicy extends BaseConfig
 
     /**
      * Replace nonce tag automatically
+     *
+     * This feature was disabled for security reasons.
+     * @see https://codeigniter.com/user_guide/outgoing/response.html#content-security-policy
      */
     public bool $autoNonce = false;
 }
