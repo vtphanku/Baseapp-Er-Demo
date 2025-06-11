@@ -1,4 +1,4 @@
-// Provides the SAPickList View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAPickList View. // @version 2.2.0_497_1c5a09d_2025-06-11_12:20:31
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -101,13 +101,26 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:showTargetHeader="${this.showTargetHeader}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:showTargetControls="${this.showTargetControls}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:withSecondaryColors="${this.withSecondaryColors}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:whatToShow="name"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="() => handleClick(${this.selectedOnWhiteBackground})">`
+      if (this.showSourceHeader) {
+        codeString += `\n\t\t<template #sourceheader>`
+        codeString += `\n\t\t\tAvailable`
+        codeString += `\n\t\t</template>`
+      }
+      if (this.showTargetHeader) {
+        codeString += `\n\t\t<template #targetheader>`
+        codeString += `\n\t\t\tAssigned`
+        codeString += `\n\t\t</template>`
+      }
+      codeString += `\n\t\t<template #option="slotProps">`
+      codeString += `\n\t\t\t{{ slotProps.item.name }}`
+      codeString += `\n\t\t</template>`
       if (withCard) {
-        codeString += `\n\t\t />`
+        codeString += `\n\t\t </SAPickList>`
         codeString += `\n\t</template>`
         codeString += `\n </Card>`
       } else {
-        codeString += `\n />`
+        codeString += `\n </SAPickList>`
       }
       this.code = codeString
     },
@@ -221,9 +234,18 @@ export default {
               :show-target-header="showTargetHeader"
               :show-target-controls="showTargetControls"
               :with-secondary-colors="withSecondaryColors"
-              what-to-show="name"
               @update:model-value="() => handleClick(true)"
-            />
+            >
+              <template #sourceheader>
+                Available
+              </template>
+              <template #targetheader>
+                Assigned
+              </template>
+              <template #option="slotProps">
+                {{ slotProps.option.name + ' (' + slotProps.option.id + ')' }}
+              </template>
+            </SAPickList>
           </div>
         </div>
         <button
@@ -249,9 +271,18 @@ export default {
               :show-target-header="showTargetHeader"
               :show-target-controls="showTargetControls"
               :with-secondary-colors="withSecondaryColors"
-              what-to-show="name"
               @update:modelValue="() => handleClick(false)"
-            />
+            >
+              <template #sourceheader>
+                Available
+              </template>
+              <template #targetheader>
+                Assigned
+              </template>
+              <template #option="slotProps">
+                {{ slotProps.option.id + ') ' + slotProps.option.name }}
+              </template>
+            </SAPickList>
           </div>
         </div>
         <button
@@ -271,7 +302,7 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
             <SAPickList
               :model-value="items"
@@ -282,9 +313,18 @@ export default {
               :show-target-header="showTargetHeader"
               :show-target-controls="showTargetControls"
               :with-secondary-colors="withSecondaryColors"
-              what-to-show="name"
               @update:modelValue="() => handleClick(false)"
-            />
+            >
+              <template #sourceheader>
+                Available
+              </template>
+              <template #targetheader>
+                Assigned
+              </template>
+              <template #option="slotProps">
+                {{ slotProps.option.name }}
+              </template>
+            </SAPickList>
           </template>
         </Card>
         <button
@@ -302,7 +342,7 @@ export default {
         <h2>Usage</h2>
       </div>
     </div>
-    <div class="row">
+    <div class="row mt-4">
       <div class="col-12 pt-4 pb-4">
         <SATextarea
           :model-value="code"
