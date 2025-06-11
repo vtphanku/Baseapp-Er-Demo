@@ -1,4 +1,4 @@
-// Provides the SAListbox View. // @version 2.2.0_493_00ea67e_2025-06-11_09:00:07
+// Provides the SAListbox View. // @version 2.2.0_494_6544f4e_2025-06-11_09:58:13
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -192,7 +192,11 @@ export default {
               :hasError="hasError"
               :hasWhiteBackground="true"
               @update:model-value="selectedCity1 = $event"
-            />
+            >
+              <template #option="slotProps">
+                {{ slotProps.option.name + ' ' + '(' + slotProps.option.id + ')' }}
+              </template>
+            </SAListbox>
           </div>
         </div>
         <button

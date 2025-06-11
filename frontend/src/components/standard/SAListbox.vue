@@ -1,4 +1,4 @@
-// Provides a Listbox component. // * @version 2.2.0_493_00ea67e_2025-06-11_09:00:07
+// Provides a Listbox component. // * @version 2.2.0_494_6544f4e_2025-06-11_09:58:13
 <script>
 import Listbox from 'primevue/listbox'
 
@@ -177,7 +177,11 @@ export default {
     @blur="this.$emit('update:validate', $event.target.value)"
     @focus="this.resetError()"
     @update:modelValue="this.$emit('update:model-value', $event)"
-  />
+  >
+    <template v-if="$slots.option" #option="slotProps">
+      <slot name="option" v-bind="slotProps"></slot>
+    </template>
+  </Listbox>
   <small v-if="isError" class="p-error">
     {{ theErrorMessage }}
   </small>
