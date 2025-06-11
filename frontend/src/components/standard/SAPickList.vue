@@ -1,4 +1,4 @@
-// Provides a PickList component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a PickList component. // * @version 2.2.0_495_b8b7635_2025-06-11_09:59:21
 <script>
 import PickList from 'primevue/picklist'
 
@@ -51,13 +51,10 @@ export default {
   /* Props */
   props: {
     /**
-     * The props below are used for error messages and labels mainly
-     * but also for styling outlines and float labels on both white
-     * and dark background.
+     * The props below are used for labels mainly but also for styling
+     * outlines and float labels on both white and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
     fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
     loading: Boolean,
@@ -123,7 +120,7 @@ export default {
   },
 
   /* Emits */
-  emits: ['update:is-error', 'update:model-value'],
+  emits: ['update:model-value'],
 
   /* Directives */
   directives: {},
@@ -141,13 +138,6 @@ export default {
      */
     modelValue(newValue) {
       this.theValue = newValue
-    },
-    /**
-     * Watches for the changes in the has error prop.
-     * @param newVal
-     */
-    hasError(newVal) {
-      this.isError = newVal
     }
   }
 }
@@ -185,10 +175,16 @@ export default {
     :show-target-controls="showTargetControls"
     :unstyled="unstyled"
   >
-    <template v-if="showSourceHeader" #sourceheader> Available </template>
-    <template v-if="showTargetHeader" #targetheader> Assigned </template>
-    <template #option="slotProps">
-      {{ slotProps.item[whatToShow] }}
+    <template v-if="showSourceHeader" #sourceheader>
+      <slot name="sourceheader">
+      </slot>
+    </template>
+    <template v-if="showTargetHeader" #targetheader>
+      <slot name="targetheader">
+      </slot>
+    </template>
+    <template v-if="$slots.option" #option="slotProps">
+      <slot name="option" v-bind="slotProps"></slot>
     </template>
   </PickList>
 </template>
