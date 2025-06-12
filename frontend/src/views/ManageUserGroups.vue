@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.2.0_508_cfb26b9_2025-06-11_18:54:33
+// Interface for managing user group permissions. // @version 2.2.0_509_d837f84_2025-06-12_08:53:25
 
 <script>
 import { AppState } from '@/state/AppState'
@@ -587,7 +587,7 @@ export default {
                   :showSourceControls="false"
                   :showTargetHeader="true"
                   :showTargetControls="false"
-                  :withSecondaryColors="false"
+                  :withSecondaryColors="true"
                   @update:modelValue="selectedUserGroupPermissions = $event"
                 >
                   <template #sourceheader> Available</template>
