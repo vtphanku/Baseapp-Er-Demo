@@ -1,23 +1,23 @@
-// Interface for managing user group permissions.
-// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Interface for managing user group permissions. // @version 2.2.0_508_cfb26b9_2025-06-11_18:54:33
 
 <script>
 import { AppState } from '@/state/AppState'
 import useVuelidate from '@vuelidate/core'
 import Toast from 'primevue/toast'
 import SALoadingOverlay from '@/components/SALoadingOverlay.vue'
-import PickList from 'primevue/picklist'
 import UserGroupsService from '@/services/UserGroupsService'
 import UserGroupPermissionsService from '@/services/UserGroupPermissionsService'
 import PermissionsService from '@/services/PermissionsService'
 import Card from 'primevue/card'
-import Listbox from 'primevue/listbox'
-import PVDialog from 'primevue/dialog'
-import InputText from 'primevue/inputtext'
+import SAListbox from '@/components/standard/SAListbox.vue'
+import SADialog from '@/components/standard/SADialog.vue'
+import SAInputText from '@/components/standard/SAInputText.vue'
+import SAPickList from '@/components/standard/SAPickList.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmPopup from 'primevue/confirmpopup'
 import PageTitleManager from '@/composables/PageTitleManager'
-import {required} from '@vuelidate/validators'
-import Fluid from 'primevue/fluid';
+import { required } from '@vuelidate/validators'
+import Fluid from 'primevue/fluid'
 
 /**
  * Provides the manage users view.
@@ -34,14 +34,15 @@ export default {
 
   // Registering the other components used in this component.
   components: {
-    PickList,
+    SAPickList,
     Toast,
     SALoadingOverlay,
     ConfirmPopup,
     Card,
-    Listbox,
-    PVDialog,
-    InputText,
+    SAListbox,
+    SADialog,
+    SAInputText,
+    SAButton,
     Fluid
   },
   // Setting up data points for this component.
@@ -397,6 +398,7 @@ export default {
      * @param userGroup
      */
     userGroupSelected(userGroup) {
+      console.log('User Group Selected:', userGroup)
       this.listUpdated = true
       this.deleteDisabled = true
       if (!userGroup) {
@@ -437,6 +439,7 @@ export default {
 
       this.selectedUserGroupAssignedCount = assigned.length
       this.selectedUserGroupPermissions = [available, assigned]
+      console.log('Selected User Group Permissions:', this.selectedUserGroupPermissions)
     }
   },
 
@@ -517,7 +520,7 @@ export default {
 </script>
 
 <template>
-  <SALoadingOverlay v-show="isLoading"/>
+  <SALoadingOverlay v-show="isLoading" />
   <Fluid>
     <div class="row">
       <div class="col-12">
@@ -527,64 +530,101 @@ export default {
     <div class="row">
       <div class="col-12">
         <Card>
-          <template #title>
-            <button
-              @click="showNewUserGroupDialog"
-              class="btn btn-primary"
-              v-if="
-                AppState.currentUser.hasPermissions([
-                  'admin.user.group.manage',
-                  'admin.user.group.read'
-                ])
-              "
-            >
-              New User Group
-            </button>
+          <template
+            #title
+            v-if="
+              AppState.currentUser.hasPermissions([
+                'admin.user.group.manage',
+                'admin.user.group.read'
+              ])
+            "
+          >
+            <div class="row">
+              <div class="col-12">
+                <SAButton
+                  label="New User Group"
+                  fieldID="new_user_group_btn"
+                  buttonType="button"
+                  severity="primary"
+                  :fullWidth="false"
+                  :hasWhiteBackground="false"
+                  @click="showNewUserGroupDialog"
+                  icon="pi pi-plus"
+                  iconPos="left"
+                  customStyle="font-size: 1rem; max-width: 215px;"
+                />
+              </div>
+            </div>
           </template>
           <template #content>
             <div class="row">
               <div class="col-md-4 col-12">
                 <h2 class="white_hr">User Group</h2>
-                <Listbox v-model="selectedUserGroup" :options="userGroups" optionLabel="name">
+                <SAListbox
+                  :modelValue="selectedUserGroup"
+                  :options="userGroups"
+                  optionLabel="name"
+                  :optionValue="(option) => option"
+                  dataKey="id"
+                  :hasWhiteBackground="false"
+                  @update:modelValue="selectedUserGroup = $event"
+                >
                   <template #option="slotProps">
                     <!--suppress JSUnresolvedReference -->
                     <div v-if="slotProps.option.name">
                       {{ slotProps.option.name }} ({{ slotProps.option.user_count }})
                     </div>
                   </template>
-                </Listbox>
+                </SAListbox>
               </div>
-              <div class="col-md-8 col-12">
+              <div class="col-md-8 col-12 mt-4 mt-md-0">
                 <h2 class="white_hr">Permissions</h2>
-                <PickList
-                  v-model="selectedUserGroupPermissions"
-                  :class="{ access_denied_update: true }"
+                <SAPickList
+                  :modelValue="selectedUserGroupPermissions"
                   dataKey="id"
-                  :pt="pickListPT"
+                  :hasWhiteBackground="false"
+                  :showSourceHeader="true"
+                  :showSourceControls="false"
+                  :showTargetHeader="true"
+                  :showTargetControls="false"
+                  :withSecondaryColors="false"
+                  @update:modelValue="selectedUserGroupPermissions = $event"
                 >
-                  <template #sourceheader> Available </template>
-                  <template #targetheader> Assigned </template>
-                  <template #item="slotProps">
-                    {{ slotProps.item.label }}
+                  <template #sourceheader> Available</template>
+                  <template #targetheader> Assigned</template>
+                  <template #option="slotProps">
+                    {{ slotProps.option.label }}
                   </template>
-                </PickList>
+                </SAPickList>
               </div>
             </div>
           </template>
-          <template #footer>
-            <button
-              @click="deleteUserGroup"
-              class="btn btn-primary"
-              :disabled="deleteDisabled"
-              v-if="
-                AppState.currentUser.hasPermissions([
-                  'admin.user.group.manage',
-                  'admin.user.group.delete'
-                ])
-              "
-            >
-              Delete User Group
-            </button>
+          <template
+            #footer
+            v-if="
+              AppState.currentUser.hasPermissions([
+                'admin.user.group.manage',
+                'admin.user.group.delete'
+              ])
+            "
+          >
+            <div class="row mt-4">
+              <div class="col-12">
+                <SAButton
+                  label="Delete User Group"
+                  fieldID="deleteNewUserGroupButton"
+                  buttonType="button"
+                  severity="primary"
+                  :fullWidth="false"
+                  :hasWhiteBackground="false"
+                  @click="deleteUserGroup"
+                  :disabled="deleteDisabled"
+                  icon="pi pi-trash"
+                  iconPos="left"
+                  customStyle="max-width: 215px; font-size: 1rem;"
+                />
+              </div>
+            </div>
           </template>
         </Card>
       </div>
@@ -592,69 +632,66 @@ export default {
   </Fluid>
 
   <!-- Sadly I am a fan of the dirty state.  -->
-  <PVDialog
+  <SADialog
     v-model:visible="createUserGroupDialog"
     header="New User Group"
     :modal="true"
-    class="p-fluid"
     :breakpoints="dialogBreakpoints"
-    @closed="v$.$reset()">
+    @closed="v$.$reset()"
+  >
     <Fluid>
       <div class="row">
         <div class="col-12 field mt-4">
-          <span class="p-float-label">
-            <InputText
-              id="newUserGroupName"
-              type="text"
-              v-model.trim="newUserGroup.name"
-              :class="{
-                'p-invalid': isSubmitted && (v$.newUserGroup.name.$error || userGroupAlreadyExists)
-              }"
-              @focus="v$.newUserGroup.name.$reset() && resetCustomValidations"
-            />
-            <label for="newUserGroupName">Name</label>
-          </span>
-          <small v-if="userGroupAlreadyExists" class="p-error"
-            >The user group already exists.
-          </small>
-          <small class="p-error" v-if="isSubmitted && v$.newUserGroup.name.$error"
-            >User group name is required.</small
-          >
+          <SAInputText
+            :modelValue="newUserGroup.name"
+            fieldID="newUserGroupName"
+            label="Name"
+            inputType="text"
+            :hasWhiteBackground="false"
+            :disabled="isSubmitting"
+            :float-the-label="true"
+            :hasError="isSubmitted && (v$.newUserGroup.name.$error || userGroupAlreadyExists)"
+            :autofocus="true"
+            @update:modelValue="newUserGroup.name = $event"
+            @update:isError="v$.newUserGroup.name.$reset() && resetCustomValidations"
+            @update:validate="this.v$.newUserGroup.name.$touch()"
+          />
         </div>
       </div>
     </Fluid>
     <template #footer>
-      <button
-        class="pi pi-times btn btn-primary"
+      <SAButton
+        label="Cancel"
+        fieldID="cancelNewUserGroupButton"
+        buttonType="button"
+        severity="primary"
+        :fullWidth="false"
+        :hasWhiteBackground="false"
         @click="hideNewUserGroupDialog"
         :disabled="isSubmitting"
-      >
-        Cancel
-      </button>
-      <button
-        class="pi pi-check btn btn-primary"
+        icon="pi pi-times"
+        iconPos="left"
+        customStyle="max-width: 180px;"
+      />
+      <SAButton
+        label="Save"
+        fieldID="saveNewUserGroupButton"
+        buttonType="button"
+        severity="primary"
+        :fullWidth="false"
+        :hasWhiteBackground="false"
         @click="createNewUserGroup"
         :disabled="isSubmitting"
-      >
-        Save
-      </button>
+        icon="pi pi-save"
+        iconPos="left"
+        customStyle="max-width: 180px;"
+      />
     </template>
-  </PVDialog>
+  </SADialog>
 
-  <ConfirmPopup></ConfirmPopup>
+  <ConfirmPopup />
   <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-/*noinspection CssUnusedSymbol*/
-.p-datatable .p-sortable-column:not(.p-highlight):hover {
-  background: #861f41;
-  color: rgba(255, 255, 255, 0.87);
-}
-
-::v-deep(.editable-cells-table td.p-cell-editing) {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-</style>
+<style scoped></style>

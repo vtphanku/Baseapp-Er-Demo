@@ -536,3 +536,8 @@ TODO CHANGE BACKGROUND COLOR TO DARK */
     outline-offset: 2px;
     border: none;
 }
+
+/* Listbox scroll background colors */
+.p-listbox-list-container {
+    scrollbar-color: #d1d1d1 #2c2c2c;
+}
