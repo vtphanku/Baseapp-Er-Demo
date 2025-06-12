@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.2.0_509_d837f84_2025-06-12_08:53:25
+// Interface for managing user group permissions. // @version 2.2.1_511_5244ba7_2025-06-12_09:32:47
 
 <script>
 import { AppState } from '@/state/AppState'
@@ -398,7 +398,6 @@ export default {
      * @param userGroup
      */
     userGroupSelected(userGroup) {
-      console.log('User Group Selected:', userGroup)
       this.listUpdated = true
       this.deleteDisabled = true
       if (!userGroup) {
@@ -439,7 +438,6 @@ export default {
 
       this.selectedUserGroupAssignedCount = assigned.length
       this.selectedUserGroupPermissions = [available, assigned]
-      console.log('Selected User Group Permissions:', this.selectedUserGroupPermissions)
     }
   },
 
