@@ -1,4 +1,4 @@
-// Provides an InputText field. // * @version 2.2.0_491_c1ac201_2025-06-10_15:46:00
+// Provides an InputText field. // * @version 2.2.0_507_e732e9d_2025-06-11_18:53:55
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -86,6 +86,7 @@ export default {
     /**
      * The following props come directly from the InputText component in PrimeVue.
      */
+    autofocus: { type: Boolean, default: null },
     disabled: { type: Boolean, default: false },
     fluid: { type: [Boolean, null], default: null },
     inputmode: { type: String, default: null },
@@ -199,6 +200,7 @@ export default {
         :id="theFieldID"
         v-model="theValue"
         :class="this.getClasses()"
+        :autofocus="autofocus"
         :disabled="disabled"
         :fluid="fluid"
         :inputmode="inputmode"

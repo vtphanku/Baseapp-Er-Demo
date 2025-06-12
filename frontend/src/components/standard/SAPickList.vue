@@ -1,4 +1,4 @@
-// Provides a PickList component. // * @version 2.2.0_497_1c5a09d_2025-06-11_12:20:31
+// Provides a PickList component. // * @version 2.2.0_504_64405a5_2025-06-11_17:59:53
 <script>
 import PickList from 'primevue/picklist'
 
@@ -43,8 +43,7 @@ export default {
     return {
       theValue: '',
       isError: false,
-      theErrorMessage: 'required',
-      selectedItems: null,
+      theErrorMessage: 'required'
     }
   },
 
@@ -173,14 +172,13 @@ export default {
     :show-source-controls="showSourceControls"
     :show-target-controls="showTargetControls"
     :unstyled="unstyled"
+    @update:modelValue="this.$emit('update:model-value', $event)"
   >
     <template v-if="showSourceHeader" #sourceheader>
-      <slot name="sourceheader">
-      </slot>
+      <slot name="sourceheader"></slot>
     </template>
     <template v-if="showTargetHeader" #targetheader>
-      <slot name="targetheader">
-      </slot>
+      <slot name="targetheader"></slot>
     </template>
     <template v-if="$slots.option" #option="slotProps">
       <slot name="option" v-bind="slotProps"></slot>

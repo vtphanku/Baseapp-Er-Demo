@@ -610,9 +610,9 @@
     --p-inputtext-color:var(--vt-white);/*inputtext.color,--p-inputtext-color,Color of root*/
     --p-inputtext-disabled-background: #20262e;/*inputtext.disabled.background,--p-inputtext-disabled-background,Disabled background of root*/
     --p-inputtext-disabled-color: var(--vt-white);/*inputtext.disabled.color,--p-inputtext-disabled-color,Disabled color of root*/
-    /*--p-inputtext-filled-background:;*//*inputtext.filled.background,--p-inputtext-filled-background,Filled background of root*/
-    /*--p-inputtext-filled-focus-background:;*//*inputtext.filled.focus.background,--p-inputtext-filled-focus-background,Filled focus background of root*/
-    /*--p-inputtext-filled-hover-background:;*//*inputtext.filled.hover.background,--p-inputtext-filled-hover-background,Filled hover background of root*/
+    --p-inputtext-filled-background:#20262e;/*inputtext.filled.background,--p-inputtext-filled-background,Filled background of root*/
+    --p-inputtext-filled-focus-background:#20262e;/*inputtext.filled.focus.background,--p-inputtext-filled-focus-background,Filled focus background of root*/
+    --p-inputtext-filled-hover-background:#20262e;/*inputtext.filled.hover.background,--p-inputtext-filled-hover-background,Filled hover background of root*/
     --p-inputtext-focus-border-color:var(--vt-white);/*inputtext.focus.border.color,--p-inputtext-focus-border-color,Focus border color of root*/
     --p-inputtext-focus-ring-color:var(--vt-impactOrange-9s);;/*inputtext.focus.ring.color,--p-inputtext-focus-ring-color,Focus ring color of root*/
     --p-inputtext-focus-ring-offset:3px;/*inputtext.focus.ring.offset,--p-inputtext-focus-ring-offset,Focus ring offset of root*/
