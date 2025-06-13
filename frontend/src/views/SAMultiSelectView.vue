@@ -1,4 +1,4 @@
-// Provides the SAMultiSelect (Dropdown) View. // @version 2.2.1_514_2ad21c0_2025-06-13_12:28:22
+// Provides the SAMultiSelect (Dropdown) View. // @version 2.2.1_516_01680ec_2025-06-13_16:10:20
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -37,14 +37,18 @@ export default {
       pageTitle: 'SA MultiSelect (Dropdown) View',
       code: '',
       selectedOnWhiteBackground: false,
-      fieldID: 'cities_multiselect_',
+      fieldID: 'allCities_multiselect_',
       label: 'Please select a city',
       hasError: false,
-      selectedCity1: ['NY', 'RM', 'LDN'],
-      selectedCity2: null,
-      selectedCity3: null,
+      selectedCities1: [
+        { name: 'New York', id: 'NY' },
+        { name: 'Rome', id: 'RM' },
+        { name: 'London', id: 'LDN' },
+      ],
+      selectedCities2: null,
+      selectedCities3: null,
       displayAsChip: true,
-      cities: [
+      allCities: [
         { name: 'New York', id: 'NY' },
         { name: 'Rome', id: 'RM' },
         { name: 'London', id: 'LDN' },
@@ -60,7 +64,19 @@ export default {
         { name: 'Vienna', id: 'VIE' },
         { name: 'Zurich', id: 'ZUR' },
         { name: 'Copenhagen', id: 'CPH' }
-      ]
+      ],
+      pcFilterOptionsForMultiSelect: {
+        pcFilterContainer: {
+          root: {
+            style: 'display: none;'
+          }
+        },
+        pcHeaderCheckbox: {
+          root: {
+            style: 'display: none;'
+          }
+        }
+      }
     }
   },
 
@@ -95,13 +111,13 @@ export default {
     // @see https://vuelidate-next.netlify.app/
     // Returning the validation rules for Vuelidate
     return {
-      selectedCity1: {
+      selectedCities1: {
         requiredWithFieldName: requiredWithFieldName("Selecting a city is required 1"),
       },
-      selectedCity2: {
+      selectedCities2: {
         requiredWithFieldName: requiredWithFieldName('Selecting a city is required 3')
       },
-      selectedCity3: {
+      selectedCities3: {
         requiredWithFieldName: requiredWithFieldName('Selecting a city is required 3')
       }
     }
@@ -132,11 +148,13 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="enterOptionsHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="id"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:optionValue="val => val"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterTheQuestionLabelHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:display="${this.displayAsChip ? 'chip' : 'comma'}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:pt="pcFilterOptionsForMultiSelect"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
@@ -158,11 +176,11 @@ export default {
      */
     handleClick(isOnWhiteBackground = false, event, id) {
       if (id === 1) {
-        this.selectedCity1 = event
+        this.selectedCities1 = event
       } else if (id === 2) {
-        this.selectedCity2 = event
+        this.selectedCities2 = event
       } else if (id === 3) {
-        this.selectedCity3 = event
+        this.selectedCities3 = event
       }
       this.selectedOnWhiteBackground = isOnWhiteBackground
     },
@@ -253,18 +271,20 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAMultiSelect
-              :model-value="selectedCity1"
+              :model-value="selectedCities1"
               :label="this.label"
-              :fieldID="this.fieldID + '2'"
+              :fieldID="this.fieldID + '1'"
               :hasError="hasError"
-              :options="cities"
+              :options="allCities"
               option-label="name"
-              option-value="id"
+              :optionValue="(val) => val"
               :hasWhiteBackground="true"
               :display="displayAsChip ? 'chip' : 'comma'"
-              @update:modelValue="selectedCity1 = $event"
-              @update:isError="this.v$.selectedCity1.$reset()"
-              @update:validate="this.v$.selectedCity1.$touch()"
+	            :pt="pcFilterOptionsForMultiSelect"
+              :showFilter="true"
+              @update:modelValue="selectedCities1 = $event"
+              @update:isError="this.v$.selectedCities1.$reset()"
+              @update:validate="this.v$.selectedCities1.$touch()"
             />
           </div>
         </div>
@@ -283,17 +303,19 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAMultiSelect
-              :model-value="selectedCity2"
+              :model-value="selectedCities2"
               :label="this.label"
               :fieldID="this.fieldID + '2'"
               :hasError="hasError"
-              :options="cities"
+              :options="allCities"
               option-label="name"
-              option-value="id"
+              :optionValue="(val) => val"
               :display="displayAsChip ? 'chip' : 'comma'"
-              @update:modelValue="selectedCity2 = $event"
-              @update:isError="this.v$.selectedCity2.$reset()"
-              @update:validate="this.v$.selectedCity2.$touch()"
+	            :pt="pcFilterOptionsForMultiSelect"
+              :showFilter="true"
+              @update:modelValue="selectedCities2 = $event"
+              @update:isError="this.v$.selectedCities2.$reset()"
+              @update:validate="this.v$.selectedCities2.$touch()"
             />
           </div>
         </div>
@@ -317,18 +339,20 @@ export default {
         <Card class="p-4">
           <template #content>
             <SAMultiSelect
-              :model-value="selectedCity3"
+              :model-value="selectedCities3"
               :label="this.label"
               :fieldID="this.fieldID + '3'"
               :hasError="hasError"
               :hasWhiteBackground="false"
-              :options="cities"
+              :options="allCities"
               option-label="name"
-              option-value="id"
+              :optionValue="(val) => val"
               :display="displayAsChip ? 'chip' : 'comma'"
-              @update:modelValue="selectedCity3 = $event"
-              @update:isError="this.v$.selectedCity3.$reset()"
-              @update:validate="this.v$.selectedCity3.$touch()"
+	            :pt="pcFilterOptionsForMultiSelect"
+              :showFilter="true"
+              @update:modelValue="selectedCities3 = $event"
+              @update:isError="this.v$.selectedCities3.$reset()"
+              @update:validate="this.v$.selectedCities3.$touch()"
             />
           </template>
         </Card>
