@@ -1,8 +1,9 @@
-// Provides a dropdown with options for selecting multiple items. // * @version 2.2.1_513_2354a4b_2025-06-13_12:01:41
+// Provides a dropdown with options for selecting multiple items. // * @version 2.2.1_515_507dddd_2025-06-13_15:22:18
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import MultiSelect from 'primevue/multiselect'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
 
 /*
 Usage:
@@ -50,6 +51,19 @@ export default {
       theValue: '',
       isError: false,
       theErrorMessage: 'required',
+      selectAll: false,
+      pcFilterOptionsForMultiSelect: {
+        pcFilterContainer: {
+          root: {
+            style: 'display: none;'
+          }
+        },
+        pcHeaderCheckbox: {
+          root: {
+            style: 'display: none;'
+          }
+        }
+      }
     }
   },
 
@@ -65,15 +79,17 @@ export default {
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
+    showFilter: { type: Boolean, default: false },
     /**
      * The following props come directly from the MultiSelect component in PrimeVue.
      */
     clearIcon: { type: String, default: null },
     disabled: Boolean,
+    display: { type: String, default: 'comma' }, // can also use 'chip'
     name: String,
     options: { type: Array, default: () => [] },
     optionLabel: { type: String, default: 'id' },
-    optionValue: { type: String, default: 'id' },
+    optionValue: { type: [String, Function, null], default: null },
     optionDisabled: { type: String, default: null },
     optionGroupLabel: { type: String, default: null },
     optionGroupChildren: { type: String, default: null },
@@ -106,6 +122,7 @@ export default {
 
   /* Components */
   components: {
+    SACheckbox,
     FloatLabel,
     MultiSelect
   },
@@ -146,6 +163,17 @@ export default {
     resetError() {
       this.isError = false
       this.$emit('update:is-error')
+    },
+    /**
+     * Selects all options in the MultiSelect component.
+     */
+    selectAllMethod(value) {
+      if(value) {
+        this.theValue = this.options
+      } else {
+        this.theValue = []
+      }
+      this.$emit('update:model-value', this.theValue)
     }
   },
 
@@ -157,6 +185,10 @@ export default {
      */
     modelValue(newValue) {
       this.theValue = newValue
+      // if all options are selected, set selectAll to true
+      if(typeof newValue === 'object' && newValue.length > 0) {
+        this.selectAll = newValue.length === this.options.length
+      }
     },
 
     /**
@@ -175,6 +207,7 @@ export default {
     <MultiSelect
       v-model="theValue"
       :class="this.getClasses()"
+      :display="display"
       :name="name"
       :options="options"
       :option-label="optionLabel"
@@ -183,6 +216,7 @@ export default {
       :option-group-label="optionGroupLabel"
       :option-group-children="optionGroupChildren"
       :disabled="disabled"
+      :filter="showFilter"
       :invalid="isError"
       :size="size"
       :show-clear="false"
@@ -208,7 +242,27 @@ export default {
       @blur="this.$emit('update:validate', $event.target.value)"
       @focus="this.resetError()"
       @update:model-value="this.$emit('update:model-value', $event)"
+    >
+      <template #header>
+        <div class="row mt-4">
+          <div class="col-12">
+            <SACheckbox
+              :modelValue="selectAll"
+              :hasError="false"
+              label="Select All/None"
+              :hasWhiteBackground="false"
+              errorMessage=""
+              :binary="true"
+              fieldID="selectAll"
+              name="selectAll"
+              label-position="right"
+              @update:modelValue="selectAllMethod"
     />
+          </div>
+        </div>
+      </template>
+      <slot></slot>
+    </MultiSelect>
     <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
   </FloatLabel>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
@@ -232,18 +286,28 @@ export default {
 .floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
 .floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled.p-invalid ~ label,
 .floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus.p-invalid ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled:has(.p-invalid) ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus:has(.p-invalid) ~ label{
+.floatlabel_white_background.p-floatlabel
+  .p-multiselect.p-inputwrapper-filled:has(.p-invalid)
+  ~ label,
+.floatlabel_white_background.p-floatlabel
+  .p-multiselect.p-inputwrapper-focus:has(.p-invalid)
+  ~ label {
   color: #000;
   top: -1.6em;
 }
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-invalid:not(.p-inputwrapper-filled) ~ label {
+.floatlabel_white_background.p-floatlabel
+  .p-multiselect.p-invalid:not(.p-inputwrapper-filled)
+  ~ label {
   top: 1.4em;
 }
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled) ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus) ~ label{
+.floatlabel_white_background.p-floatlabel
+  .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled)
+  ~ label,
+.floatlabel_white_background.p-floatlabel
+  .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus)
+  ~ label {
   top: 0.9em!important;
   color: #fff!important;
 }
@@ -256,18 +320,28 @@ export default {
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled.p-invalid ~ label,
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus.p-invalid ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled:has(.p-invalid) ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus:has(.p-invalid) ~ label{
+.floatlabel_dark_background.p-floatlabel
+  .p-multiselect.p-inputwrapper-filled:has(.p-invalid)
+  ~ label,
+.floatlabel_dark_background.p-floatlabel
+  .p-multiselect.p-inputwrapper-focus:has(.p-invalid)
+  ~ label {
   color: #fff;
   top: -1.6em;
 }
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-invalid:not(.p-inputwrapper-filled) ~ label{
+.floatlabel_dark_background.p-floatlabel
+  .p-multiselect.p-invalid:not(.p-inputwrapper-filled)
+  ~ label {
   top: 1.4em;
 }
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled) ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus) ~ label{
+.floatlabel_dark_background.p-floatlabel
+  .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled)
+  ~ label,
+.floatlabel_dark_background.p-floatlabel
+  .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus)
+  ~ label {
   top: 0.9em!important;
 }
 /*noinspection CssUnusedSymbol*/
