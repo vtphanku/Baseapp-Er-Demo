@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SACheckbox View. // @version 2.2.1_515_507dddd_2025-06-13_15:22:18
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -146,7 +146,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Pleaseclick on the clipboard icons to generate code for that checkbox.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that checkbox.`)
         return
       }
       navigator.clipboard
@@ -164,7 +164,7 @@ export default {
      * @returns {void}
      */
     updateLabelPosition(newValue) {
-      this.selectedLabelPosition = newValue.id
+      this.selectedLabelPosition = newValue
     }
   },
 
@@ -193,6 +193,20 @@ export default {
           placeholder="Select label position"
           @update:modelValue="updateLabelPosition"
         />
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="d-flex custom-width">
+          <SACheckbox
+              :model-value="hasError"
+              :hasError="false"
+              label="Has Error?"
+              :hasWhiteBackground="true"
+              :binary="true"
+              fieldID="hasErrorCheckbox"
+              name="hasErrorCheckbox"
+              @update:modelValue="hasError = $event"
+          />
+        </div>
       </div>
     </div>
     <div class="row mt-4">
@@ -286,22 +300,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :model-value="hasError"
-            :hasError="false"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
       </div>
     </div>
     <div class="row mt-4">
