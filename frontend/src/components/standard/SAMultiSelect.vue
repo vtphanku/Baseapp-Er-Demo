@@ -1,4 +1,5 @@
-// Provides a dropdown with options for selecting multiple items. // * @version 2.2.1_515_507dddd_2025-06-13_15:22:18
+// Provides a dropdown with options for selecting multiple items. // * @version 2.2.1_516_01680ec_2025-06-13_16:10:20
+2.2.1_515_507dddd_2025-06-13_15:22:18
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -168,7 +169,7 @@ export default {
      * Selects all options in the MultiSelect component.
      */
     selectAllMethod(value) {
-      if(value) {
+      if (value) {
         this.theValue = this.options
       } else {
         this.theValue = []
@@ -186,7 +187,7 @@ export default {
     modelValue(newValue) {
       this.theValue = newValue
       // if all options are selected, set selectAll to true
-      if(typeof newValue === 'object' && newValue.length > 0) {
+      if (typeof newValue === 'object' && newValue.length > 0) {
         this.selectAll = newValue.length === this.options.length
       }
     },
@@ -257,7 +258,7 @@ export default {
               name="selectAll"
               label-position="right"
               @update:modelValue="selectAllMethod"
-    />
+            />
           </div>
         </div>
       </template>
@@ -273,6 +274,7 @@ export default {
 .min_width {
   min-width: max(300px, 100%);
 }
+
 /*noinspection CssUnusedSymbol*/
 .max_width {
   width: 100%;
@@ -281,6 +283,7 @@ export default {
 .floatlabel_white_background.p-floatlabel .p-multiselect ~ label {
   color: #fff;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled ~ label,
 .floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
@@ -295,12 +298,14 @@ export default {
   color: #000;
   top: -1.6em;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_white_background.p-floatlabel
   .p-multiselect.p-invalid:not(.p-inputwrapper-filled)
   ~ label {
   top: 1.4em;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_white_background.p-floatlabel
   .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled)
@@ -308,13 +313,15 @@ export default {
 .floatlabel_white_background.p-floatlabel
   .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus)
   ~ label {
-  top: 0.9em!important;
-  color: #fff!important;
+  top: 0.9em !important;
+  color: #fff !important;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background.p-floatlabel .p-multiselect ~ label {
   color: #fff !important;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled ~ label,
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
@@ -329,12 +336,14 @@ export default {
   color: #fff;
   top: -1.6em;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background.p-floatlabel
   .p-multiselect.p-invalid:not(.p-inputwrapper-filled)
   ~ label {
   top: 1.4em;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background.p-floatlabel
   .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled)
@@ -342,18 +351,21 @@ export default {
 .floatlabel_dark_background.p-floatlabel
   .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus)
   ~ label {
-  top: 0.9em!important;
+  top: 0.9em !important;
 }
+
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-impactOrange-9s);
   outline-offset: 3px;
 }
+
 /*noinspection CssUnusedSymbol*/
 .outline-color-for-dark:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-white);
   outline-offset: 3px;
 }
+
 /*noinspection CssUnusedSymbol*/
 .outline-color.p-invalid,
 .outline-color-for-dark.p-invalid {
@@ -361,11 +373,13 @@ export default {
   outline-offset: 3px;
   margin-bottom: 0.8rem;
 }
+
 /*noinspection CssUnusedSymbol*/
-.outline-color.p-invalid:not(>:has(.p-inputwrapper-filled)) ~ label{
-  color: var(--vt-white)!important;
+.outline-color.p-invalid:not(> :has(.p-inputwrapper-filled)) ~ label {
+  color: var(--vt-white) !important;
 }
+
 .outline-color-for-dark.p-invalid ~ label {
-  color: var(--vt-white)!important;
+  color: var(--vt-white) !important;
 }
 </style>
