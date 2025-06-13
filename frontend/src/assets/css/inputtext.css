@@ -74,8 +74,3 @@
 .p-password-toggle-mask-icon {
     top: 40%;
 }
-/*!* Overriding some of the primevue styles *!*/
-/*.p-inputtext.p-variant-filled,*/
-/*.p-inputtext.p-variant-filled:enabled:focus {*/
-/*     background: var(--p-inputtext-filled-background);*/
-/*}*/
