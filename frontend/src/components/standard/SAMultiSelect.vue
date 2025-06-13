@@ -1,4 +1,4 @@
-// Provides a dropdown with options for selecting multiple items. // * @version 2.2.1_513_2354a4b_2025-06-13_12:01:41
+// Provides a dropdown with options for selecting multiple items. // * @version 2.2.1_514_2ad21c0_2025-06-13_12:28:22
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -70,6 +70,7 @@ export default {
      */
     clearIcon: { type: String, default: null },
     disabled: Boolean,
+    display: { type: String, default: 'comma' }, // can also use 'chip'
     name: String,
     options: { type: Array, default: () => [] },
     optionLabel: { type: String, default: 'id' },
@@ -175,6 +176,7 @@ export default {
     <MultiSelect
       v-model="theValue"
       :class="this.getClasses()"
+      :display="display"
       :name="name"
       :options="options"
       :option-label="optionLabel"

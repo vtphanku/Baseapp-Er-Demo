@@ -1,4 +1,4 @@
-// Provides the SAMultiSelect (Dropdown) View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAMultiSelect (Dropdown) View. // @version 2.2.1_514_2ad21c0_2025-06-13_12:28:22
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -40,9 +40,10 @@ export default {
       fieldID: 'cities_multiselect_',
       label: 'Please select a city',
       hasError: false,
-      selectedCity1: null,
+      selectedCity1: ['NY', 'RM', 'LDN'],
       selectedCity2: null,
       selectedCity3: null,
+      displayAsChip: true,
       cities: [
         { name: 'New York', id: 'NY' },
         { name: 'Rome', id: 'RM' },
@@ -128,13 +129,14 @@ export default {
         codeString = `<SAMultiSelect `
       }
       let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="enterOptionsHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="id"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterTheQuestionLabelHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:display="${this.displayAsChip ? 'chip' : 'comma'}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
@@ -219,6 +221,34 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="displayAsChip"
+            label="Display as chip?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="displayAsChip"
+            name="displayAsChip"
+            @update:modelValue="displayAsChip = $event"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
@@ -231,6 +261,7 @@ export default {
               option-label="name"
               option-value="id"
               :hasWhiteBackground="true"
+              :display="displayAsChip ? 'chip' : 'comma'"
               @update:modelValue="selectedCity1 = $event"
               @update:isError="this.v$.selectedCity1.$reset()"
               @update:validate="this.v$.selectedCity1.$touch()"
@@ -259,6 +290,7 @@ export default {
               :options="cities"
               option-label="name"
               option-value="id"
+              :display="displayAsChip ? 'chip' : 'comma'"
               @update:modelValue="selectedCity2 = $event"
               @update:isError="this.v$.selectedCity2.$reset()"
               @update:validate="this.v$.selectedCity2.$touch()"
@@ -282,7 +314,7 @@ export default {
     </div>
     <div class="row">
       <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
+        <Card class="p-4">
           <template #content>
             <SAMultiSelect
               :model-value="selectedCity3"
@@ -293,6 +325,7 @@ export default {
               :options="cities"
               option-label="name"
               option-value="id"
+              :display="displayAsChip ? 'chip' : 'comma'"
               @update:modelValue="selectedCity3 = $event"
               @update:isError="this.v$.selectedCity3.$reset()"
               @update:validate="this.v$.selectedCity3.$touch()"
@@ -307,21 +340,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
       </div>
     </div>
     <div class="row mt-4">
