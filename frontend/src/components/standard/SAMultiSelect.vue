@@ -1,4 +1,4 @@
-// Provides a dropdown with options for selecting multiple items. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a dropdown with options for selecting multiple items. // * @version 2.2.1_513_2354a4b_2025-06-13_12:01:41
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -83,6 +83,7 @@ export default {
     labelClass: { type: [String, Object], default: null },
     labelStyle: Object,
     maxSelectedLabels: { type: Number, default: 3 },
+    modelValue: { type: Array, default: null },
     overlayClass: { type: [String, Object], default: null },
     overlayStyle: Object,
     loading: Boolean,
