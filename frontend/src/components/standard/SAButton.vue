@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides the SAButton component. // @version 2.2.1_518_dba95de_2025-06-24_17:06:37
 
 <script>
 import PVButton from 'primevue/button'
@@ -65,7 +65,8 @@ export default {
      * the important ones are included below.
      */
     ariaLabel: { type: String, default: '' },
-    as: { type: [String, Object], default: 'Button' },
+    as: { type: [String, Object], default: PVButton },
+    asChild: { type: Boolean, default: false }, // to allow link button as child element. See PrimeVue docs.
     autofocus: { type: [Boolean, null], default: null },
     badge: { type: String, default: null },
     badgeSeverity: { type: String, default: null },
@@ -130,6 +131,7 @@ export default {
   <PVButton
     :aria-label="ariaLabel ? ariaLabel : label"
     :as="as"
+    :asChild="asChild"
     :autofocus="autofocus"
     :badge="badge"
     :badge-severity="badgeSeverity"

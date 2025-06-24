@@ -541,3 +541,14 @@ TODO CHANGE BACKGROUND COLOR TO DARK */
 .p-listbox-list-container {
     scrollbar-color: #d1d1d1 #2c2c2c;
 }
+
+/* Fix location of select (dropdown) clear icon */
+.p-select:has(.p-select-clear-icon) {
+    grid-template-columns: 10fr 1fr 16px;
+}
+.p-select:has(.p-select-clear-icon) .p-select-clear-icon {
+    position: absolute;
+    right: 4rem;
+    transform: translateY(-50%);
+    color: var(--vt-white);
+}

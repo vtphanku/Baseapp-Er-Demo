@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAButton View. // @version 2.2.1_519_18ea4e4_2025-06-24_17:07:08
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -9,7 +9,8 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SASelect from '@/components/standard/SASelect.vue'
 import { useVuelidate } from '@vuelidate/core'
-import { required } from '@vuelidate/validators'
+import { required, requiredIf } from '@vuelidate/validators'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
 
 export default {
   // Name of the component.
@@ -41,14 +42,38 @@ export default {
       selectedFullWidth: false,
       selectedOnWhiteBackground: false,
       hasOutline: false,
-      hasLabel: false,
-      hasIcon: false,
-      iconPosition: null,
+      hasLabel: true,
+      hasIcon: true,
+      iconPosition: 'left',
       iconPositionOptions: [
         { name: 'Left', id: 'left' },
         { name: 'Right', id: 'right' },
         { name: 'Top', id: 'top' },
         { name: 'Bottom', id: 'bottom' }
+      ],
+      variant: null,
+      variantOptions: [
+        { name: 'Outlined', id: 'outlined' },
+        { name: 'Text', id: 'text' },
+        { name: 'Link', id: 'link' },
+      ],
+      asChild: false,
+      severity: 'primary',
+      severityOptions: [
+        { name: 'Primary', id: 'primary' },
+        { name: 'Secondary', id: 'secondary' },
+        { name: 'Success', id: 'success' },
+        { name: 'Info', id: 'info' },
+        { name: 'Warn', id: 'warn' },
+        { name: 'Help', id: 'help' },
+        { name: 'Danger', id: 'danger' },
+        { name: 'Contrast', id: 'contrast' }
+      ],
+      buttonType: 'button',
+      buttonTypeOptions: [
+        { name: 'Button', id: 'button' },
+        { name: 'Submit', id: 'submit' },
+        { name: 'Reset', id: 'reset' }
       ]
     }
   },
@@ -64,6 +89,7 @@ export default {
 
   /* Components */
   components: {
+    SACheckbox,
     SASelect,
     Toast,
     Fluid,
@@ -86,8 +112,14 @@ export default {
     // Returning the validation rules for Vuelidate
     return {
       iconPosition: {
+        requiredIf: requiredIf(this.hasIcon)
+      },
+      severity: {
         required
-      }
+      },
+      buttonType: {
+        required
+      },
     }
   },
 
@@ -230,71 +262,128 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 d-flex flex-row flex-wrap justify-content-between" style="gap: 1rem">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasOutline"
+            label="Outlined button?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasOutline"
+            name="hasOutline"
+            @update:modelValue="hasOutline = $event"
+          />
+        </div>
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasIcon"
+            label="Has icon?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasIcon"
+            name="hasIcon"
+            @update:modelValue="hasIcon = $event"
+          />
+        </div>
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasLabel"
+            label="Has label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasLabel"
+            name="hasLabel"
+            @update:modelValue="hasLabel = $event"
+          />
+        </div>
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="asChild"
+            label="Show As Child?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="asChild"
+            name="asChild"
+            @update:modelValue="asChild = $event"
+          />
+        </div>
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="selectedOnWhiteBackground"
+            label="On White Background?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="selectedOnWhiteBackground"
+            name="selectedOnWhiteBackground"
+            @update:modelValue="selectedOnWhiteBackground = $event"
+          />
+        </div>
+      </div>
+    </div>
+    <br />
+    <div class="row mt-4">
+      <div class="col-12 col-sm-6 col-md-4">
+        <SASelect
+          :model-value="severity"
+          :options="severityOptions"
+          optionLabel="name"
+          optionValue="id"
+          label="Select a severity"
+          :hasWhiteBackground="true"
+          :hasError="this.v$.severity.$error"
+          @update:modelValue="severity = $event"
+          @update:is-error="this.v$.severity.$reset()"
+          @update:validate="this.v$.severity.$touch()"
+        />
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <SASelect
+          :model-value="buttonType"
+          :options="buttonTypeOptions"
+          optionLabel="name"
+          optionValue="id"
+          label="Select button type"
+          :hasWhiteBackground="true"
+          :hasError="this.v$.buttonType.$error"
+          @update:modelValue="buttonType = $event"
+          @update:is-error="this.v$.buttonType.$reset()"
+          @update:validate="this.v$.buttonType.$touch()"
+        />
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <SASelect
+          :model-value="variant"
+          :options="variantOptions"
+          optionLabel="name"
+          optionValue="id"
+          label="Select a variant (optional)"
+          :hasWhiteBackground="true"
+          :hasError="false"
+          :showClear="true"
+          @update:modelValue="variant = $event"
+        />
+      </div>
+    </div>
+    <div class="row mt-4">
       <div class="col-12 white-background p-4">
         <div class="row">
           <div class="col-12 d-flex flex-wrap" style="gap: 1rem">
-            <SAButton
-              label="Primary color"
-              buttonType="button"
-              :hasWhiteBackground="true"
-              @click="() => handlePrimaryClick(true)"
-            />
-            <SAButton
-              label="Secondary color"
-              buttonType="button"
-              severity="secondary"
-              :hasWhiteBackground="true"
-              :fullWidth="true"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Severity success"
-              buttonType="button"
-              severity="success"
-              :hasWhiteBackground="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Severity info"
-              buttonType="button"
-              severity="info"
-              :hasWhiteBackground="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Severity warn"
-              buttonType="button"
-              severity="warn"
-              :hasWhiteBackground="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Severity help"
-              buttonType="button"
-              severity="help"
-              :hasWhiteBackground="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Severity danger"
-              buttonType="button"
-              severity="danger"
-              :hasWhiteBackground="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Severity contrast"
-              buttonType="button"
-              severity="contrast"
-              :hasWhiteBackground="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
+            <template v-for="severityOption in severityOptions" :key="severityOption.id">
+              <template v-if="severity === severityOption.id">
+                <SAButton
+                  :label="hasLabel ? severityOption.name : ''"
+                  :buttonType="buttonType"
+                  :severity="severityOption.id"
+                  :hasWhiteBackground="true"
+                  :outlined="hasOutline"
+                  :asChild="asChild"
+                  :variant="variant"
+                  :icon="hasIcon ? 'pi pi-send' : ''"
+                  :iconPos="hasIcon ? (iconPosition?.id || 'left') : ''"
+                  @click="() => handleSecondaryClick(true)"
+                />
+              </template>
+            </template>
           </div>
         </div>
       </div>
@@ -302,21 +391,23 @@ export default {
     <div class="row mt-4">
       <div class="col-12 dark-background p-4">
         <div class="row">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAButton
-              label="Primary color"
-              buttonType="button"
-              @click="() => handlePrimaryClick(false)"
-            />
-          </div>
-          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
-            <SAButton
-              label="Secondary color"
-              buttonType="button"
-              severity="secondary"
-              :fullWidth="true"
-              @click="() => handleSecondaryClick(false)"
-            />
+          <div class="col-12 d-flex flex-wrap" style="gap: 1rem">
+            <template v-for="severityOption in severityOptions" :key="severityOption.id">
+              <template v-if="severity === severityOption.id">
+                <SAButton
+                  :label="hasLabel ? severityOption.name : ''"
+                  :buttonType="buttonType"
+                  :severity="severityOption.id"
+                  :hasWhiteBackground="false"
+                  :outlined="hasOutline"
+                  :asChild="asChild"
+                  :variant="variant"
+                  :icon="hasIcon ? 'pi pi-send' : ''"
+                  :iconPos="hasIcon ? (iconPosition?.id || 'left') : ''"
+                  @click="() => handleSecondaryClick(false)"
+                />
+              </template>
+            </template>
           </div>
         </div>
       </div>
@@ -414,7 +505,7 @@ export default {
           <div class="col-12 col-md-6">
             <h3 class="no-after text-white">"Icon only" or "with icon" buttons</h3>
           </div>
-          <div class="col-12 col-md-6 mt-4 mt-md-0">
+          <div class="col-12 col-md-6 mt-4 mt-md-0" v-if="hasIcon">
             <SASelect
               :model-value="iconPosition"
               :options="iconPositionOptions"

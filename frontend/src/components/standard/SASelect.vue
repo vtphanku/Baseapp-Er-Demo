@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Select (aka Dropdown) component. // * @version 2.2.1_517_fb5f158_2025-06-24_17:06:09
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -90,7 +90,9 @@ export default {
     overlayStyle: Object,
     loading: Boolean,
     ariaLabel: String,
-    ariaLabelledby: String
+    ariaLabelledby: String,
+    clearIcon: { type: String, default: null },
+    showClear: { type: Boolean, default: false },
   },
 
   /* Emits */
@@ -187,6 +189,7 @@ export default {
         :id="theFieldID"
         v-model="theValue"
         :class="this.getClasses()"
+        :clearIcon="clearIcon"
         :name="name"
         :options="options"
         :option-label="optionLabel"
@@ -195,7 +198,7 @@ export default {
         :placeholder="placeholder"
         :invalid="isError"
         :size="size"
-        :show-clear="false"
+        :showClear="showClear"
         :fluid="fluid"
         :labelId="labelId"
         :labelClass="labelClass"
