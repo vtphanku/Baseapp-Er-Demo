@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.2.1_521_e8f5c33_2025-06-25_09:50:48
+// Provides the SAButton View. // @version 2.2.1_523_ea3f8eb_2025-06-25_10:11:07
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -179,55 +179,14 @@ export default {
         })
     },
     /**
-     * Handles the click event for the secondary button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a dark background.
+     * Handles the click event for a button.
      * @returns {void}
      */
-    handleSecondaryClick(isOnWhiteBackground) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.selectedSeverity = 'secondary'
-      this.hasOutline = false
-      this.hasLabel = true
-      this.hasIcon = false
-      this.buildCode()
-    },
-    /**
-     * Handles the click event for the secondary button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a dark background.
-     * @returns {void}
-     */
-    handleOutlinedButtonClick(isOnWhiteBackground) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.selectedSeverity = 'secondary'
-      this.hasOutline = true
-      this.hasLabel = true
-      this.hasIcon = false
-      this.buildCode()
-    },
-    /**
-     * Handles the click event for the button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleIconOnlyButtonClick(isOnWhiteBackground) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.selectedSeverity = 'primary'
-      this.hasOutline = false
-      this.hasLabel = false
-      this.hasIcon = true
-      this.buildCode()
-    },
-    /**
-     * Handles the click event for the button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleIconWithTextButtonClick(isOnWhiteBackground) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.selectedSeverity = 'primary'
-      this.hasOutline = false
-      this.hasLabel = true
-      this.hasIcon = true
+    handleButtonClick() {
+      if (!this.code) {
+        this.toastError('Please click on the clipboard icon to generate code')
+        return
+      }
       this.buildCode()
     },
     /**
@@ -396,6 +355,7 @@ export default {
                   :variant="variant"
                   :icon="hasIcon ? 'pi pi-send' : ''"
                   :iconPos="iconPosition"
+                  @click="handleButtonClick"
                 />
               </template>
             </template>
@@ -427,6 +387,7 @@ export default {
                   :variant="variant"
                   :icon="hasIcon ? 'pi pi-send' : ''"
                   :iconPos="iconPosition"
+                  @click="handleButtonClick"
                 />
               </template>
             </template>
