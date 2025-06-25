@@ -1,4 +1,4 @@
-// Provides an InputText field. // * @version 2.2.0_507_e732e9d_2025-06-11_18:53:55
+// Provides an InputText field. // * @version 2.2.2_527_7512fb6_2025-06-25_14:21:18
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -123,12 +123,12 @@ export default {
   /* Methods */
   methods: {
     /**
-     * Returns the classes for the button.
+     * Returns the classes for the InputText.
      * @returns {string}
      */
-    getClasses() {
+    getInputTextClasses() {
       let classes = ''
-      if (this.maxWidth) classes += ' max_width'
+      if (this.fluid) classes += ' max_width'
       if (this.hasWhiteBackground) {
         classes += ' outline-color'
       } else {
@@ -199,7 +199,7 @@ export default {
       <InputText
         :id="theFieldID"
         v-model="theValue"
-        :class="this.getClasses()"
+        :class="this.getInputTextClasses()"
         :autofocus="autofocus"
         :disabled="disabled"
         :fluid="fluid"
@@ -239,7 +239,7 @@ export default {
     <InputText
       :id="theFieldID"
       v-model="theValue"
-      :class="this.getClasses()"
+      :class="this.getInputTextClasses()"
       :disabled="disabled"
       :fluid="fluid"
       :inputmode="inputmode"
@@ -284,11 +284,32 @@ export default {
 .floatlabel_white_background.p-floatlabel input:focus ~ label {
   color: #000;
 }
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background .p-inputtext::placeholder {
+  color: transparent;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background .p-inputtext.p-filled::placeholder,
+.floatlabel_white_background .p-inputtext:focus-within::placeholder {
+  color: var(--p-inputtext-placeholder-color);
+}
+
+
+/***** Dark background styles *****/
 
 .floatlabel_dark_background.p-floatlabel input ~ label,
 .floatlabel_dark_background.p-floatlabel input.p-filled ~ label,
 .floatlabel_dark_background.p-floatlabel input:focus ~ label {
   color: #fff !important;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputtext::placeholder {
+  color: transparent;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputtext.p-filled::placeholder,
+.floatlabel_dark_background .p-inputtext:focus-within::placeholder {
+  color: var(--p-inputtext-placeholder-color)!important;
 }
 
 /*noinspection CssUnusedSymbol*/
