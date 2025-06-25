@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.2.1_518_dba95de_2025-06-24_17:06:37
+// Provides the SAButton component. // @version 2.2.1_522_db45a1a_2025-06-25_09:51:15
 
 <script>
 import PVButton from 'primevue/button'
@@ -77,7 +77,7 @@ export default {
     fullWidth: { type: Boolean, default: false },
     icon: { type: String, default: null },
     iconClass: { type: [String, Object], default: null },
-    iconPos: { type: String, default: null },
+    iconPos: { type: String, default: "left" },
     loading: { type: Boolean, default: false },
     loadingIcon: { type: String, default: null },
     name: { type: [String, null], default: null },
