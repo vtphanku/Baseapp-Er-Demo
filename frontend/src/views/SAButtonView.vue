@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.2.1_519_18ea4e4_2025-06-24_17:07:08
+// Provides the SAButton View. // @version 2.2.1_521_e8f5c33_2025-06-25_09:50:48
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -131,51 +131,52 @@ export default {
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
      */
-    codeBuilder() {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
       codeString = `<SAButton `
       if (this.hasLabel) {
-        codeString += `\n\t label="enter button text here"`
+        codeString += `\n\t label="enter button text/label here"`
       }
-      codeString += `\n\t fieldID="enterFieldIDHere"`
+      codeString += `\n\t fieldID="enterIDHere"`
       codeString += `\n\t buttonType="${this.selectedButtonType}"`
       codeString += `\n\t severity="${this.selectedSeverity}"`
+      if (this.variant) {
+        codeString += `\n\t variant="${this.variant}"`
+      }
+      if(this.asChild) {
+        codeString += `\n\t asChild="${this.asChild}"`
+      }
       codeString += `\n\t :fullWidth="${this.selectedFullWidth}"`
       codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       if (this.hasOutline) {
         codeString += `\n\t :outlined="true"`
       }
       codeString += `\n\t @click="console.log('Button clicked!')"`
-      if (!this.hasLabel) {
-        codeString += `\n\t ariaLabel="enter aria label here"`
-      } else {
-        codeString += `\n\t :ariaLabel="''"`
-      }
       if (this.hasIcon) {
         codeString += `\n\t icon="pi pi-send"`
-        if (this.iconPosition && this.iconPosition.id) {
-          codeString += `\n\t iconPos="${this.iconPosition.id}"`
-        } else {
-          codeString += `\n\t iconPos="left"`
-        }
+        codeString += `\n\t iconPos="${this.iconPosition}"`
       }
-      codeString += `\n\t:customStyle=""`
+      codeString += `\n\tcustomStyle=""`
       codeString += `\n/>`
       this.code = codeString
     },
     /**
-     * Handles the click event for the primary button.
+     * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
      * @returns {void}
      */
-    handlePrimaryClick(isOnWhiteBackground) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.selectedSeverity = 'primary'
-      this.hasOutline = false
-      this.hasLabel = true
-      this.hasIcon = false
-      this.codeBuilder()
+      this.buildCode()
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
+        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        })
     },
     /**
      * Handles the click event for the secondary button.
@@ -188,7 +189,7 @@ export default {
       this.hasOutline = false
       this.hasLabel = true
       this.hasIcon = false
-      this.codeBuilder()
+      this.buildCode()
     },
     /**
      * Handles the click event for the secondary button.
@@ -201,7 +202,7 @@ export default {
       this.hasOutline = true
       this.hasLabel = true
       this.hasIcon = false
-      this.codeBuilder()
+      this.buildCode()
     },
     /**
      * Handles the click event for the button.
@@ -214,7 +215,7 @@ export default {
       this.hasOutline = false
       this.hasLabel = false
       this.hasIcon = true
-      this.codeBuilder()
+      this.buildCode()
     },
     /**
      * Handles the click event for the button.
@@ -227,7 +228,7 @@ export default {
       this.hasOutline = false
       this.hasLabel = true
       this.hasIcon = true
-      this.codeBuilder()
+      this.buildCode()
     },
     /**
      * Copies the code to the clipboard.
@@ -322,7 +323,7 @@ export default {
     </div>
     <br />
     <div class="row mt-4">
-      <div class="col-12 col-sm-6 col-md-4">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4">
         <SASelect
           :model-value="severity"
           :options="severityOptions"
@@ -336,7 +337,7 @@ export default {
           @update:validate="this.v$.severity.$touch()"
         />
       </div>
-      <div class="col-12 col-sm-6 col-md-4">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4">
         <SASelect
           :model-value="buttonType"
           :options="buttonTypeOptions"
@@ -350,7 +351,7 @@ export default {
           @update:validate="this.v$.buttonType.$touch()"
         />
       </div>
-      <div class="col-12 col-sm-6 col-md-4">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4">
         <SASelect
           :model-value="variant"
           :options="variantOptions"
@@ -363,9 +364,24 @@ export default {
           @update:modelValue="variant = $event"
         />
       </div>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4" v-if="hasIcon">
+        <SASelect
+          :model-value="iconPosition"
+          :options="iconPositionOptions"
+          optionLabel="name"
+          optionValue="id"
+          label="Select icon position"
+          :hasWhiteBackground="true"
+          :hasError="false"
+          @update:modelValue="iconPosition = $event"
+          @update:is-error="this.v$.iconPosition.$reset()"
+          @update:validate="this.v$.iconPosition.$touch()"
+        />
+      </div>
     </div>
+    <br/>
     <div class="row mt-4">
-      <div class="col-12 white-background p-4">
+      <div class="col-12 white-background p-4 position-relative">
         <div class="row">
           <div class="col-12 d-flex flex-wrap" style="gap: 1rem">
             <template v-for="severityOption in severityOptions" :key="severityOption.id">
@@ -379,17 +395,24 @@ export default {
                   :asChild="asChild"
                   :variant="variant"
                   :icon="hasIcon ? 'pi pi-send' : ''"
-                  :iconPos="hasIcon ? (iconPosition?.id || 'left') : ''"
-                  @click="() => handleSecondaryClick(true)"
+                  :iconPos="iconPosition"
                 />
               </template>
             </template>
           </div>
         </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-white-button"
+          title="Copy on white background"
+          @click="() => handleCopyToClipboard(true)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12 dark-background p-4">
+      <div class="col-12 dark-background p-4 position-relative">
         <div class="row">
           <div class="col-12 d-flex flex-wrap" style="gap: 1rem">
             <template v-for="severityOption in severityOptions" :key="severityOption.id">
@@ -403,160 +426,22 @@ export default {
                   :asChild="asChild"
                   :variant="variant"
                   :icon="hasIcon ? 'pi pi-send' : ''"
-                  :iconPos="hasIcon ? (iconPosition?.id || 'left') : ''"
-                  @click="() => handleSecondaryClick(false)"
+                  :iconPos="iconPosition"
                 />
               </template>
             </template>
           </div>
         </div>
+        <button
+          class="copy-icon"
+          id="copy-to-clipboard-white-button"
+          title="Copy on white background"
+          @click="() => handleCopyToClipboard(false)"
+        >
+          <i class="pi pi-clipboard"></i>
+        </button>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4">
-        <div class="row">
-          <div class="col-12">
-            <h3 class="no-after">Outlined buttons</h3>
-          </div>
-        </div>
-        <div class="row mt-4">
-          <div class="col-12 d-flex flex-wrap" style="gap: 1rem">
-            <SAButton
-              label="Outlined primary"
-              buttonType="button"
-              :hasWhiteBackground="true"
-              :outlined="true"
-              @click="() => handleOutlinedButtonClick(true)"
-            />
-            <SAButton
-              label="Outlined secondary"
-              buttonType="button"
-              severity="secondary"
-              :hasWhiteBackground="true"
-              :outlined="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Outlined success"
-              buttonType="button"
-              severity="success"
-              :hasWhiteBackground="true"
-              :outlined="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Outlined info"
-              buttonType="button"
-              severity="info"
-              :hasWhiteBackground="true"
-              :outlined="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-          </div>
-        </div>
-        <div class="row mt-4">
-          <div class="col-12 d-flex flex-wrap dark-background p-4" style="gap: 1rem">
-            <SAButton
-              label="Outlined warn"
-              buttonType="button"
-              severity="warn"
-              :hasWhiteBackground="false"
-              :outlined="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Outlined help"
-              buttonType="button"
-              severity="help"
-              :hasWhiteBackground="false"
-              :outlined="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Outlined danger"
-              buttonType="button"
-              severity="danger"
-              :hasWhiteBackground="false"
-              :outlined="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-            <SAButton
-              label="Outlined contrast"
-              buttonType="button"
-              severity="contrast"
-              :hasWhiteBackground="false"
-              :outlined="true"
-              :fullWidth="false"
-              @click="() => handleSecondaryClick(true)"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4">
-        <div class="row">
-          <div class="col-12 col-md-6">
-            <h3 class="no-after text-white">"Icon only" or "with icon" buttons</h3>
-          </div>
-          <div class="col-12 col-md-6 mt-4 mt-md-0" v-if="hasIcon">
-            <SASelect
-              :model-value="iconPosition"
-              :options="iconPositionOptions"
-              optionLabel="name"
-              optionValue="id"
-              label="Select icon position"
-              :hasWhiteBackground="false"
-              :hasError="false"
-              @update:modelValue="iconPosition = $event"
-              @update:is-error="this.v$.iconPosition.$reset()"
-              @update:validate="this.v$.iconPosition.$touch()"
-            />
-          </div>
-        </div>
-        <div class="row mt-4">
-          <div class="col-12 col-md-6 col-lg-3 d-flex flex-wrap" style="gap: 1rem">
-            <SAButton
-              icon="pi pi-send"
-              :iconPos="iconPosition?.id || 'left'"
-              buttonType="button"
-              aria-label="Send"
-              @click="() => handleIconOnlyButtonClick(false)"
-            />
-            <SAButton
-              icon="pi pi-send"
-              :iconPos="iconPosition?.id || 'left'"
-              label="Send it"
-              buttonType="button"
-              severity="success"
-              customStyle="width: 150px;"
-              aria-label="Send"
-              @click="() => handleIconWithTextButtonClick(false)"
-            />
-          </div>
-          <div class="col-12 col-md-6 col-lg-3 mt-4 mt-md-0">
-            <SAButton
-              icon="pi pi-send"
-              :iconPos="iconPosition?.id || 'left'"
-              label="Send it"
-              buttonType="button"
-              severity="secondary"
-              :fullWidth="false"
-              customStyle="width: 150px;"
-              aria-label="Send"
-              @click="() => handleIconWithTextButtonClick(false)"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="row mt-4">
       <div class="col-12">
         <h2>Usage</h2>
@@ -590,6 +475,22 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
+}
+
+.custom-width {
+  width: fit-content;
+  padding: 0.5rem;
+}
+
+.copy-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--secondary);
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--vt-white);
 }
 h3 {
   text-decoration: underline;
