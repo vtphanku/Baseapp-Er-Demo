@@ -1,4 +1,4 @@
-// Provides an IconField component. // * @version 2.2.2_526_0036f92_2025-06-25_14:20:54
+// Provides an IconField component. // * @version 2.2.2_532_0bd603b_2025-06-25_15:16:52
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -70,6 +70,7 @@ export default {
     helpText: { type: String, default: '' },
     floatTheLabel: { type: Boolean, default: true },
     inputType: { type: String, default: null },
+    showLabel: { type: Boolean, default: true },
     /**
      * The following props come directly from the InputText component in PrimeVue.
      */
@@ -105,7 +106,7 @@ export default {
     icon: { type: [String, null], default: 'pi pi-search' },
     inputIconPt: { type: [null, Object], default: null },
     inputIconPtOptions: { type: [null, Object], default: null },
-    inputIconUnstyled: { type: Boolean, default: false },
+    inputIconUnstyled: { type: Boolean, default: false }
   },
 
   /* Emits */
@@ -181,6 +182,13 @@ export default {
     resetError() {
       this.isError = false
       this.$emit('update:is-error')
+    },
+    /**
+     * Returns the classes that whether to show the label.
+     * @returns {string}
+     */
+    getShowLabelClasses() {
+      return this.showLabel ? 'show_label' : 'dont_show_label'
     }
   },
 
@@ -202,6 +210,7 @@ export default {
       this.theErrorMessage = this.$props.errorMessage
     }
   },
+  /** Computed Properties **/
   computed: {
     computedInputIconPt() {
       return {
@@ -260,12 +269,12 @@ export default {
           @update:modelValue="this.$emit('update:model-value', $event)"
         />
       </IconField>
-      <label :for="theFieldID">{{ theLabel }}</label>
+      <label :for="theFieldID" :class="getShowLabelClasses()">{{ theLabel }}</label>
     </FloatLabel>
     <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
   </template>
   <template v-else>
-    <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
+    <label :for="theFieldID" :class="[getNonFloatLabelClasses(), getShowLabelClasses()]">
       <span v-if="required" class="required">*</span>
       {{ ' ' + theLabel }}
     </label>
@@ -400,5 +409,13 @@ export default {
 /*noinspection CssUnusedSymbol*/
 .extra_padding_left {
   padding-left: 2.5rem!important;
+}
+/*noinspection CssUnusedSymbol*/
+.show_label {
+  display: inline-block;
+}
+/*noinspection CssUnusedSymbol*/
+.dont_show_label {
+  display: none;
 }
 </style>
