@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.2.0_492_8828dfd_2025-06-10_15:46:29
+// Provides the SAInputText View. // @version 2.2.2_528_920c3a4_2025-06-25_14:21:32
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -48,7 +48,8 @@ export default {
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       inputTextValue1: '',
       inputTextValue2: '',
-      inputTextValue3: ''
+      inputTextValue3: '',
+      showPlaceholder: true,
     }
   },
 
@@ -131,6 +132,12 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
+      if (this.showHelpText) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}helpText="Add some help text here"`
+      }
+      if (this.showPlaceholder) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}placeholder="Hello"`
+      }
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
@@ -238,6 +245,19 @@ export default {
           />
         </div>
       </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showPlaceholder"
+            label="Show Placeholder?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showPlaceholder"
+            name="showPlaceholder"
+            @update:modelValue="showPlaceholder = $event"
+          />
+        </div>
+      </div>
     </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
@@ -253,6 +273,7 @@ export default {
               :hasWhiteBackground="true"
               :helpText="showHelpText ? this.helpText : ''"
               :floatTheLabel="floatTheLabel"
+              :placeholder="showPlaceholder ? 'Hello' : ''"
               @update:modelValue="inputTextValue1 = $event"
               @update:isError="this.v$.inputTextValue1.$reset()"
               @update:validate="this.v$.inputTextValue1.$touch()"
@@ -283,6 +304,7 @@ export default {
               :hasWhiteBackground="false"
               :helpText="showHelpText ? this.helpText : ''"
               :floatTheLabel="floatTheLabel"
+              :placeholder="showPlaceholder ? 'Hello' : ''"
               @update:modelValue="inputTextValue2 = $event"
               @update:isError="this.v$.inputTextValue2.$reset()"
               @update:validate="this.v$.inputTextValue2.$touch()"
@@ -318,6 +340,7 @@ export default {
               :hasWhiteBackground="false"
               :helpText="showHelpText ? this.helpText : ''"
               :floatTheLabel="floatTheLabel"
+              :placeholder="showPlaceholder ? 'Hello' : ''"
               @update:modelValue="inputTextValue3 = $event"
               @update:isError="this.v$.inputTextValue3.$reset()"
               @update:validate="this.v$.inputTextValue3.$touch()"
