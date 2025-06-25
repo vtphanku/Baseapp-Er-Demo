@@ -1,11 +1,11 @@
-// Provides an IconField component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides an IconField component. // * @version 2.2.2_526_0036f92_2025-06-25_14:20:54
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import InputText from 'primevue/inputtext'
 import IconField from 'primevue/iconfield'
 import InputIcon from 'primevue/inputicon'
-
+import SAHelpText from '@/components/standard/SAHelpText.vue'
 /*
 Usage:
 
@@ -51,7 +51,7 @@ export default {
       theLabel: '',
       theValue: '',
       isError: false,
-      theErrorMessage: 'required'
+      theErrorMessage: ''
     }
   },
 
@@ -67,21 +67,38 @@ export default {
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
+    helpText: { type: String, default: '' },
+    floatTheLabel: { type: Boolean, default: true },
+    inputType: { type: String, default: null },
     /**
-     * The following props come directly from the DatePicker component in PrimeVue.
+     * The following props come directly from the InputText component in PrimeVue.
      */
-    disabled: Boolean,
-    maxWidth: { type: Boolean, default: true },
-    modelValue: { type: [null, Date], default: null }, // Value binding of the checkbox.
-    placeholder: { type: [String, null], default: null },
-    size: { type: null, default: null },
+    autofocus: { type: Boolean, default: null },
+    disabled: { type: Boolean, default: false },
+    fluid: { type: [Boolean, null], default: null },
+    inputmode: { type: String, default: null },
+    max: { type: [Number, null], default: null },
+    maxlength: { type: [Number, null], default: null },
+    min: { type: [Number, null], default: null },
+    minlength: { type: [Number, null], default: null },
+    modelValue: { type: [null, String], default: null },
+    pattern: { type: [String, null], default: null },
+    placeholder: { type: String, default: null },
+    pt: { type: [null, Object], default: null },
+    ptOptions: { type: [null, Object], default: null },
+    readonly: { type: Boolean, default: false },
+    required: { type: [Boolean, null], default: null },
+    size: { type: null, default: 'base' }, // can be 'small', 'base', 'large'
+    step: { type: [Number, null], default: 1 },
+    unstyled: { type: Boolean, default: false },
+    variant: { type: String, default: 'filled' },
     /**
      * The following props are passed to the IconField component
      */
     // Provides props for IconField component
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    unstyled: { type: Boolean, default: false },
+    iconFieldPt: { type: [null, Object], default: null },
+    iconFieldPtOptions: { type: [null, Object], default: null },
+    iconFieldUnstyled: { type: Boolean, default: false },
     /**
      * The following props are for the InputIcon component
      */
@@ -92,7 +109,7 @@ export default {
   },
 
   /* Emits */
-  emits: ['update:is-error', 'update:model-value'],
+  emits: ['update:is-error', 'update:model-value', 'update:validate'],
 
   /* Directives */
   directives: {},
@@ -102,18 +119,19 @@ export default {
     FloatLabel,
     InputText,
     IconField,
-    InputIcon
+    InputIcon,
+    SAHelpText
   },
 
   /* Methods */
   methods: {
     /**
-     * Returns the classes for the input text.
+     * Returns the classes for the InputText.
      * @returns {string}
      */
     getInputTextClasses() {
       let classes = 'extra_padding_left'
-      if (this.maxWidth) classes += ' max_width'
+      if (this.fluid) classes += ' max_width'
       if (this.hasWhiteBackground) {
         classes += ' outline-color'
       } else {
@@ -138,9 +156,22 @@ export default {
     getFloatLabelClasses() {
       let classes = ''
       if (this.hasWhiteBackground) {
-        classes += ` floatlabel_white_background`
+        classes += ' floatlabel_white_background'
       } else {
         classes += ' floatlabel_dark_background'
+      }
+      return classes
+    },
+    /**
+     * Returns the classes for the non-float label.
+     * @returns {string}
+     */
+    getNonFloatLabelClasses() {
+      let classes = 'mb-0'
+      if (this.hasWhiteBackground) {
+        classes += ' not-floating-label'
+      } else {
+        classes += ' not-floating-label-dark'
       }
       return classes
     },
@@ -162,37 +193,124 @@ export default {
     modelValue(newValue) {
       this.theValue = newValue
     },
-
     /**
-     * Watches for the changes in the has error prop.
-     * @param newVal
+     * Watches for the changes in the hasError prop.
+     * @param newValue The new value.
      */
-    hasError(newVal) {
-      this.isError = newVal
+    hasError(newValue) {
+      this.isError = newValue
+      this.theErrorMessage = this.$props.errorMessage
+    }
+  },
+  computed: {
+    computedInputIconPt() {
+      return {
+        root: {
+          class: 'pb-4',
+          style: {
+            color: this.floatTheLabel ? '#fff' : 'var(--p-iconfield-icon-color)'
+          }
+        }
+      }
     }
   }
 }
 </script>
 
 <template>
-  <FloatLabel :class="this.getFloatLabelClasses()">
-    <IconField>
-      <InputIcon :class="this.getIconClasses()" :pt="{ root: { 'class' : 'pb-4'} }" />
+  <template v-if="floatTheLabel">
+    <FloatLabel :class="this.getFloatLabelClasses()">
+      <IconField
+        :pt="iconFieldPt"
+        :ptOptions="iconFieldPtOptions"
+        :unstyled="iconFieldUnstyled"
+      >
+        <InputIcon
+          :class="this.getIconClasses()"
+          :pt="computedInputIconPt"
+          :ptOptions="inputIconPtOptions"
+          :unstyled="inputIconUnstyled"
+        />
+        <InputText
+          :id="theFieldID"
+          v-model="theValue"
+          :class="this.getInputTextClasses()"
+          :autofocus="autofocus"
+          :disabled="disabled"
+          :fluid="fluid"
+          :inputmode="inputmode"
+          :invalid="isError"
+          :max="max"
+          :maxlength="maxlength"
+          :min="min"
+          :minlength="minlength"
+          :pattern="pattern"
+          :placeholder="placeholder"
+          :pt="pt"
+          :ptOptions="ptOptions"
+          :readonly="readonly"
+          :required="required"
+          :size="size"
+          :step="step"
+          :type="inputType"
+          :unstyled="unstyled"
+          :variant="variant"
+          @blur="this.$emit('update:validate', $event.target.value)"
+          @focus="this.resetError()"
+          @update:modelValue="this.$emit('update:model-value', $event)"
+        />
+      </IconField>
+      <label :for="theFieldID">{{ theLabel }}</label>
+    </FloatLabel>
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
+  <template v-else>
+    <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
+      <span v-if="required" class="required">*</span>
+      {{ ' ' + theLabel }}
+    </label>
+    <IconField
+      :pt="iconFieldPt"
+      :ptOptions="iconFieldPtOptions"
+      :unstyled="iconFieldUnstyled"
+    >
+      <InputIcon
+        :class="this.getIconClasses()"
+        :pt="computedInputIconPt"
+        :ptOptions="inputIconPtOptions"
+        :unstyled="inputIconUnstyled"
+      />
       <InputText
-        :class="this.getInputTextClasses()"
-        :disabled="disabled"
         :id="theFieldID"
+        v-model="theValue"
+        :class="this.getInputTextClasses()"
+        :autofocus="autofocus"
+        :disabled="disabled"
+        :fluid="fluid"
+        :inputmode="inputmode"
         :invalid="isError"
+        :max="max"
+        :maxlength="maxlength"
+        :min="min"
+        :minlength="minlength"
+        :pattern="pattern"
+        :placeholder="placeholder"
         :pt="pt"
         :ptOptions="ptOptions"
+        :readonly="readonly"
+        :required="required"
         :size="size"
-        @blur="this.$emit('update:model-value', $event.target.value)"
+        :step="step"
+        :type="inputType"
+        :unstyled="unstyled"
+        :variant="variant"
+        @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
-        v-model="theValue"
+        @update:modelValue="this.$emit('update:model-value', $event)"
       />
     </IconField>
-    <label :for="theFieldID">{{ theLabel }}</label>
-  </FloatLabel>
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
   <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
 </template>
 
@@ -210,22 +328,56 @@ export default {
 .floatlabel_white_background.p-floatlabel div:has(input:focus) ~ label {
   color: #000;
 }
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background .p-inputtext::placeholder {
+  color: transparent;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background .p-inputtext.p-filled::placeholder,
+.floatlabel_white_background .p-inputtext:focus-within::placeholder {
+  color: var(--p-inputtext-placeholder-color);
+}
 
-.floatlabel_dark_background.p-floatlabel div:has(input) ~ label,
-.floatlabel_dark_background.p-floatlabel div:has(input.p-filled) ~ label,
-.floatlabel_dark_background.p-floatlabel div:has(input:focus) ~ label {
+
+/***** Dark background styles *****/
+
+.floatlabel_dark_background.p-floatlabel input ~ label,
+.floatlabel_dark_background.p-floatlabel input.p-filled ~ label,
+.floatlabel_dark_background.p-floatlabel input:focus ~ label {
   color: #fff !important;
 }
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputtext::placeholder {
+  color: transparent;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputtext.p-filled::placeholder,
+.floatlabel_dark_background .p-inputtext:focus-within::placeholder {
+  color: var(--p-inputtext-placeholder-color)!important;
+}
+
+/*noinspection CssUnusedSymbol*/
+.not-floating-label {
+  color: #000;
+}
+
+/*noinspection CssUnusedSymbol*/
+.not-floating-label-dark {
+  color: var(--vt-white);
+}
+
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-impactOrange-9s);
   outline-offset: 3px;
 }
+
 /*noinspection CssUnusedSymbol*/
 .outline-color-for-dark:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-white);
   outline-offset: 3px;
 }
+
 /*noinspection CssUnusedSymbol*/
 .outline-color.p-invalid,
 .outline-color-for-dark.p-invalid {
@@ -233,6 +385,8 @@ export default {
   outline-offset: 3px;
   margin-bottom: 0.8rem;
 }
+
+/*noinspection CssUnusedSymbol*/
 .p-inputicon {
   position: absolute;
   top: 1.4rem;
@@ -243,6 +397,7 @@ export default {
   color: var(--vt-white);
   width: min-content;
 }
+/*noinspection CssUnusedSymbol*/
 .extra_padding_left {
   padding-left: 2.5rem!important;
 }
