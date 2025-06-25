@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
  * Partial MultiSelect CSS
- * @version 2.2.1_514_2ad21c0_2025-06-13_12:28:22
+ * @version 2.2.2_532_0bd603b_2025-06-25_15:16:52
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -35,4 +35,7 @@
 }
 .p-chip-remove-icon {
     color: var(--vt-white);
+}
+.p-multiselect-list-container {
+    scrollbar-color: #d1d1d1 #2c2c2c;
 }

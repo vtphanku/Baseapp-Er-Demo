@@ -542,10 +542,6 @@ TODO CHANGE BACKGROUND COLOR TO DARK */
     scrollbar-color: #d1d1d1 #2c2c2c;
 }
 
-.p-multiselect-list-container {
-    scrollbar-color: #d1d1d1 #2c2c2c;
-}
-
 /* Fix location of select (dropdown) clear icon */
 .p-select:has(.p-select-clear-icon) {
     grid-template-columns: 10fr 1fr 16px;
