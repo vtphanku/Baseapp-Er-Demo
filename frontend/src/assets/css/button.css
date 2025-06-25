@@ -23,7 +23,7 @@
 /*}*/
 
 /* Primary button background */
-/*.btn-primary:not(.p-disabled):not(.p-highlight),*/
+.btn-primary:not(.p-disabled):not(.p-highlight),
 .p-button-primary:not(.p-disabled):not(.p-highlight),
 .p-button-primary:not(.p-disabled):not(.p-highlight):active {
     background-color: var(--primary);
@@ -31,20 +31,20 @@
     border-color: var(--primary);
 }
 /* Primary button background Hover excluding disabled buttons */
-/*.btn-primary:not(.p-disabled):not(.p-highlight):hover,*/
+.btn-primary:not(.p-disabled):not(.p-highlight):hover,
 .p-button-primary:not(.p-disabled):not(.p-highlight):hover {
     background-color: var(--vt-white);
     color: var(--primary);
     border-color: var(--primary);
 }
 /* TODO: might need to remove this one Primary button background */
-/*.btn-primary:not(.p-disabled):not(.p-highlight):active,*/
+.btn-primary:not(.p-disabled):not(.p-highlight):active,
 .p-button-primary:not(.p-disabled):not(.p-highlight):active {
     box-shadow: 0 0 0 0 rgba(202, 79, 0, 0.5);
 }
 
 /* Secondary button background */
-/*.btn-secondary:not(.p-disabled):not(.p-highlight),*/
+.btn-secondary:not(.p-disabled):not(.p-highlight),
 .p-button-secondary:not(.p-disabled):not(.p-highlight),
 .p-button-secondary:not(.p-disabled):not(.p-highlight):active {
     background-color: var(--secondary);
@@ -52,14 +52,14 @@
     border-color: var(--secondary);
 }
 /* Secondary button background Hover excluding disabled buttons */
-/*.btn-secondary:not(.p-disabled):not(.p-highlight):hover,*/
+.btn-secondary:not(.p-disabled):not(.p-highlight):hover,
 .p-button-secondary:not(.p-disabled):not(.p-highlight):hover  {
     background-color: var(--vt-white);
     color: var(--secondary);
     border-color: var(--secondary);
 }
 /* TODO: might need to remove this one Secondary button background */
-/*.btn-secondary:not(.p-disabled):not(.p-highlight):active,*/
+.btn-secondary:not(.p-disabled):not(.p-highlight):active,
 .p-button-secondary:not(.p-disabled):not(.p-highlight):active {
     box-shadow: 0 0 0 0 rgba(152, 65, 94, 0.5);
 }
@@ -164,23 +164,29 @@ button:focus {
 .p-button-outlined:not(.p-disabled):not(.p-highlight) .p-button-label {
     font-weight: 600;
 }
+.btn-primary.p-button-outlined:not(.p-disabled):not(.p-highlight),
+.btn-primary.p-button-outlined:not(.p-disabled):not(.p-highlight):active,
 .p-button-primary.p-button-outlined:not(.p-disabled):not(.p-highlight),
 .p-button-primary.p-button-outlined:not(.p-disabled):not(.p-highlight):active {
     background-color: var(--vt-white);
     color: var(--primary);
     border-color: var(--primary);
 }
+.btn-primary.p-button-outlined:not(.p-disabled):not(.p-highlight):hover,
 .p-button-primary.p-button-outlined:not(.p-disabled):not(.p-highlight):hover {
     background-color: var(--primary);
     color: var(--vt-white);
     border-color: var(--primary);
 }
+.btn-secondary.p-button-outlined:not(.p-disabled):not(.p-highlight),
+.btn-secondary.p-button-outlined:not(.p-disabled):not(.p-highlight):active,
 .p-button-secondary.p-button-outlined:not(.p-disabled):not(.p-highlight),
 .p-button-secondary.p-button-outlined:not(.p-disabled):not(.p-highlight):active {
     background-color: var(--vt-white);
     color: var(--secondary);
     border-color: var(--secondary);
 }
+.btn-secondary.p-button-outlined:not(.p-disabled):not(.p-highlight):hover,
 .p-button-secondary.p-button-outlined:not(.p-disabled):not(.p-highlight):hover {
     background-color: var(--secondary);
     color: var(--vt-white);

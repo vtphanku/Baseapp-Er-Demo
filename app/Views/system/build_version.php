@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the active build number of the application to the front end.
- * @version 2.2.1_510_d5f0193_2025-06-12_08:55:55
+ * @version 2.2.2_525_0b4cdf7_2025-06-25_10:16:15
  * @copyright Virginia Tech
  * @package App\Views
  */
@@ -10,7 +10,7 @@
 $charlist = '@' . 'version';
 
 $build_version_parts = explode('_', ltrim(trim('
-    @version 2.2.1_510_d5f0193_2025-06-12_08:55:55
+    @version 2.2.2_525_0b4cdf7_2025-06-25_10:16:15
 '), $charlist));
 
 unset($build_version_parts[4], $build_version_parts[3]);
