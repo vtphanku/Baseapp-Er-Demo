@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.2.1_522_db45a1a_2025-06-25_09:51:15
+// Provides the SAButton component. // @version 2.2.2_529_566d239_2025-06-25_14:35:33
 
 <script>
 import PVButton from 'primevue/button'
@@ -50,7 +50,7 @@ export default {
     /**
      * The props below are used for error messages and labels mainly
      * but also for styling outlines and float labels on both white
-     * and dark background.
+     * and dark background. Included any other custom properties.
      */
     errorMessage: { type: String, default: 'An error occurred' },
     fieldID: { type: String, default: '' },
