@@ -1,4 +1,4 @@
-// Provides the SAIconField View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAIconField View. // @version 2.2.2_528_920c3a4_2025-06-25_14:21:32
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -9,13 +9,19 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import { minLength, required } from '@vuelidate/validators'
+import useVuelidate from '@vuelidate/core'
 
 export default {
   // Name of the component.
   name: 'SAIconFieldView',
 
   /** Setup **/
-  setup() {},
+  setup() {
+    // Informing Vue that vuelidate is going to be used.
+    const v$ = useVuelidate()
+    return { v$ }
+  },
 
   /** Created **/
   created() {
@@ -35,7 +41,15 @@ export default {
       fieldID: 'first_name',
       label: 'Please enter your first name',
       inputType: 'text',
-      hasError: false
+      hasError: false,
+      floatTheLabel: true,
+      showHelpText: false,
+      helpText:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      inputTextValue1: '',
+      inputTextValue2: '',
+      inputTextValue3: '',
+      showPlaceholder: true,
     }
   },
 
@@ -55,7 +69,36 @@ export default {
     Toast,
     Fluid,
     SAIconField,
-    Card,
+    Card
+  },
+
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true,
+    $lazy: true
+  },
+
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      inputTextValue1: {
+        required,
+        minLength: minLength(3)
+      },
+      inputTextValue2: {
+        required,
+        minLength: minLength(3)
+      },
+      inputTextValue3: {
+        required,
+        minLength: minLength(3)
+      }
+    }
   },
 
   /* Methods */
@@ -80,12 +123,25 @@ export default {
         codeString = `<SAIconField `
       }
       let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n${'\t'.repeat(numTabsToUse)}fieldID="${this.fieldID}"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}label="${this.label}"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}type="${this.inputType}"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}type="${this.inputType}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}icon="pi pi-search"`
+      if (this.showHelpText) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}helpText="Add some help text here"`
+      }
+      if (this.showPlaceholder) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}placeholder="Hello"`
+      }
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       if (withCard) {
         codeString += `\n\t\t />`
         codeString += `\n\t </template>`
@@ -94,15 +150,6 @@ export default {
         codeString += `\n />`
       }
       this.code = codeString
-    },
-    /**
-     * Handles the click event for the primary button.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
     },
     /**
      * Handles the click event for the copy button.
@@ -120,10 +167,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -132,18 +179,16 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
-        inputtext.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that InputText.`)
         return
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -174,18 +219,64 @@ export default {
           />
         </div>
       </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="floatTheLabel"
+            label="Float the label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="floatTheLabel"
+            name="floatTheLabel"
+            @update:modelValue="floatTheLabel = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showHelpText"
+            label="Show Help Text?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showHelpText"
+            name="showHelpText"
+            @update:modelValue="showHelpText = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showPlaceholder"
+            label="Show Placeholder?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showPlaceholder"
+            name="showPlaceholder"
+            @update:modelValue="showPlaceholder = $event"
+          />
+        </div>
+      </div>
     </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAIconField
+              :modelValue="inputTextValue1"
               :label="this.label"
-              :fieldID="this.fieldID"
-              :type="this.inputType"
-              :hasError="hasError"
+              :fieldID="this.fieldID + '1'"
+              :inputType="this.inputType"
+              :hasError="this.v$.inputTextValue1.$error || this.hasError"
+              :errorMessage="this.v$.inputTextValue1.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="true"
-              @update:modelValue="() => handleClick(true)"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
+              :placeholder="showPlaceholder ? 'Search' : ''"
+              @update:modelValue="inputTextValue1 = $event"
+              @update:isError="this.v$.inputTextValue1.$reset()"
+              @update:validate="this.v$.inputTextValue1.$touch()"
             />
           </div>
         </div>
@@ -204,13 +295,20 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAIconField
-              :label="this.label"
-              :fieldID="this.fieldID + '1'"
-              :type="this.inputType"
-              :hasError="hasError"
+              :modelValue="inputTextValue2"
+              label="Short Label Awesome!"
+              :fieldID="this.fieldID + '2'"
+              :inputType="this.inputType"
+              :hasError="this.v$.inputTextValue2.$error || this.hasError"
+              :errorMessage="this.v$.inputTextValue2.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
+              :placeholder="showPlaceholder ? 'Username' : ''"
               icon="pi pi-user"
-              @update:modelValue="() => handleClick(false)"
+              @update:modelValue="inputTextValue2 = $event"
+              @update:isError="this.v$.inputTextValue2.$reset()"
+              @update:validate="this.v$.inputTextValue2.$touch()"
             />
           </div>
         </div>
@@ -234,12 +332,20 @@ export default {
         <Card class="p-4">
           <template #content>
             <SAIconField
+              :modelValue="inputTextValue3"
               :label="this.label"
-              :fieldID="this.fieldID + '2'"
-              :type="this.inputType"
-              :hasError="hasError"
+              :fieldID="this.fieldID + '3'"
+              :inputType="this.inputType"
+              :hasError="this.v$.inputTextValue3.$error || this.hasError"
+              :errorMessage="this.v$.inputTextValue3.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
+              icon="pi pi-search"
+              :placeholder="showPlaceholder ? 'Hello' : ''"
+              @update:modelValue="inputTextValue3 = $event"
+              @update:isError="this.v$.inputTextValue3.$reset()"
+              @update:validate="this.v$.inputTextValue3.$touch()"
             />
           </template>
         </Card>
@@ -261,7 +367,7 @@ export default {
     <div class="row">
       <div class="col-12 pt-4 pb-4">
         <SATextarea
-          :model-value="code"
+          :modelValue="code"
           label="Code Output"
           fieldID="code_output"
           :hasWhiteBackground="true"
