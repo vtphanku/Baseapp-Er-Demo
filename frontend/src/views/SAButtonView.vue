@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.2.2_535_05192d0_2025-06-27_08:47:33
+// Provides the SAButton View. // @version 2.2.2_536_8a5c40a_2025-06-27_08:48:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -221,7 +221,7 @@ export default {
     </div>
     <div class="row">
       <div class="col-12">
-        <p>Note: If you want a button that takes you to a frontend page, use SARouterLink component instead.</p>
+        <p class="mb-1">Note: If you want a button that takes you to a frontend page, use SARouterLink component instead.</p>
       </div>
     </div>
     <div class="row mt-4">
