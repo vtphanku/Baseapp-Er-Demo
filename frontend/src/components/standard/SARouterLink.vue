@@ -1,7 +1,8 @@
-// Provides the SAInternalLink component. // @version 2.2.2_533_969aa67_2025-06-27_08:41:48
+// Provides the SAInternalLink component. // @version 2.2.2_537_c191347_2025-06-27_10:18:49
 
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
+import { AppState } from '@/state/AppState.js'
 
 /*
 Usage:
@@ -28,7 +29,8 @@ export default {
   data() {
     return {
       theFieldID: '',
-      isFocused: false
+      isFocused: false,
+      AppState
     }
   },
 
@@ -46,7 +48,7 @@ export default {
      * Custom props for router-link.
      */
     customClass: { type: [String], default: null },
-    customStyle: { type: String, default: '' },
+    customStyle: { type: Object, default: null },
     disabled: { type: [Boolean, null], default: null },
     fullWidth: { type: Boolean, default: false },
     icon: { type: String, default: null },
@@ -147,7 +149,7 @@ export default {
   >
     <a
       :id="theFieldID"
-      :href="href"
+      :href="AppState.baseUrl.url + href"
       @click="onClick"
       @focus="handleFocus"
       @blur="handleBlur"
@@ -201,7 +203,7 @@ export default {
 .sa-router-link-white:focus-visible,
 .sa-router-link-white:focus-within {
   outline: 2px dashed var(--vt-impactOrange-9s);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /*noinspection CssUnusedSymbol*/
