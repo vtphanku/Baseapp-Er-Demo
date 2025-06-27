@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.2.2_534_f2fbff0_2025-06-27_08:46:13
+// Provides the SAButton View. // @version 2.2.2_535_05192d0_2025-06-27_08:47:33
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -455,12 +455,5 @@ export default {
   cursor: pointer;
   font-size: 1.2rem;
   color: var(--vt-white);
-}
-h3 {
-  text-decoration: underline;
-  text-underline-offset: 0.5rem;
-}
-.no-after::after {
-  display: none;
 }
 </style>
