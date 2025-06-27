@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.1.1_458_c16146b_2025-06-03_15:44:33
+// @version 2.2.2_533_969aa67_2025-06-27_08:41:48
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -28,6 +28,7 @@ const componentRoutes = [
     {path: '/SAInputMask', name: 'SAInputMask', component: () => import('../views/SAInputMaskView.vue')},
     {path: '/SAInputText', name: 'SAInputText', component: () => import('../views/SAInputTextView.vue')},
     {path: '/SAInputNumber', name: 'SAInputNumber', component: () => import('../views/SAInputNumberView.vue')},
+    {path: '/SARouterLink', name: 'SARouterLink', component: () => import('../views/SARouterLinkView.vue')},
     {path: '/SAListbox', name: 'SAListbox', component: () => import('../views/SAListboxView.vue')},
     {path: '/SAMessage', name: 'SAMessage', component: () => import('../views/SAMessageView.vue')},
     {path: '/SAMultiSelect', name: 'SAMultiSelect', component: () => import('../views/SAMultiSelectView.vue')},

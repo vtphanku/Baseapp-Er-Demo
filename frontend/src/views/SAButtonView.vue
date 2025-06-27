@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.2.1_524_5991c9a_2025-06-25_10:12:07
+// Provides the SAButton View. // @version 2.2.2_536_8a5c40a_2025-06-27_08:48:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -217,6 +217,11 @@ export default {
     <div class="row">
       <div class="col-12 mt-2">
         <h2>PrimeVue Button component</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <p class="mb-1">Note: If you want a button that takes you to a frontend page, use SARouterLink component instead.</p>
       </div>
     </div>
     <div class="row mt-4">
@@ -450,12 +455,5 @@ export default {
   cursor: pointer;
   font-size: 1.2rem;
   color: var(--vt-white);
-}
-h3 {
-  text-decoration: underline;
-  text-underline-offset: 0.5rem;
-}
-.no-after::after {
-  display: none;
 }
 </style>
