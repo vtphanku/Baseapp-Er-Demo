@@ -1,4 +1,4 @@
-// Provides tabs for use with TabViews. // * @version 2.2.2_539_5a2ec60_2025-06-30_08:30:23
+// Provides tabs for use with TabViews. // * @version 2.2.2_540_a025842_2025-06-30_12:26:44
 <script>
 import Tabs from 'primevue/tabs'
 
@@ -15,7 +15,9 @@ export default {
   setup() {},
 
   /** Created **/
-  created() {},
+  created() {
+      if (this.modelValue) this.theValue = this.modelValue
+  },
 
   /** Mounted **/
   mounted() {},
@@ -23,16 +25,18 @@ export default {
   /** Data **/
   data() {
     return {
-      theFieldID: ''
+      theValue: '',
     }
   },
 
   /* Props */
   props: {
+    hasWhiteBackground: { type: Boolean, default: false },
+    tabId: { type: String, default: '' },
+    modelValue: { type: [null, String], default: null },
     /**
      * The following props come directly from the Tabs component in PrimeVue.
      */
-    value: { type: [null, String,Number], default: null },
     scrollable: { type: Boolean, default: true },
     lazy: { type: Boolean, default: false },
     showNavigators: { type: Boolean, default: true },
@@ -57,15 +61,36 @@ export default {
 
   /* Methods */
   methods: {
+    /**
+     * Returns the classes for the component based on the props.
+     * @returns {string} The classes to be applied to the component.
+     */
+    getClasses() {
+      let classes = []
+      if (this.hasWhiteBackground) {
+        classes.push('tabs_on_white_background')
+      } else {
+        classes.push('tabs_on_dark_background')
+      }
+      return classes.join(' ')
+    }
   },
 
   /** Watch **/
-  watch: {}
+  watch: {
+    /**
+     * Watches for updates to the model value prop.
+     * @param newValue The new value.
+     */
+    modelValue(newValue) {
+      this.theValue = newValue
+    },
+  }
 }
 </script>
 
 <template>
-  <Tabs :value="value"
+  <Tabs v-model:value="theValue"
         :scrollable="scrollable"
         :lazy="lazy"
         :show-navigators="showNavigators"
@@ -73,124 +98,33 @@ export default {
         :select-on-focus="selectOnFocus"
         :dt="dt"
         :pt="pt"
-        :pt-options="ptOptions"
+        :ptOptions="ptOptions"
         :unstyled="unstyled"
-        @update:value="this.$emit('value')">
+        :class="getClasses()"
+        :id="tabId">
     <slot></slot>
   </Tabs>
 </template>
 
 <style scoped>
 /*noinspection CssUnusedSymbol*/
-.min_width {
-  min-width: max(300px, 100%);
+.tabs_on_white_background {
+  background-color: var(--card-bg);
 }
-
 /*noinspection CssUnusedSymbol*/
-.max_width {
-  width: 100%;
+.tabs_on_dark_background {
+  background-color: var(--card-bg);
 }
-
-.floatlabel_white_background.p-floatlabel .p-multiselect ~ label {
-  color: #fff;
-}
-
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled.p-invalid ~ label,
-.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus.p-invalid ~ label,
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect.p-inputwrapper-filled:has(.p-invalid)
-  ~ label,
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect.p-inputwrapper-focus:has(.p-invalid)
-  ~ label {
-  color: #000;
-  top: -1.6em;
+:deep(.p-tablist-tab-list) {
+  border-bottom: 1px solid #3f4b5b!important;
 }
-
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect.p-invalid:not(.p-inputwrapper-filled)
-  ~ label {
-  top: 1.4em;
+:deep(.p-tab) {
+  border: none;
 }
-
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled)
-  ~ label,
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus)
-  ~ label {
-  top: 0.9em !important;
-  color: #fff !important;
-}
-
-/*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel .p-multiselect ~ label {
-  color: #fff !important;
-}
-
-/*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled.p-invalid ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus.p-invalid ~ label,
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect.p-inputwrapper-filled:has(.p-invalid)
-  ~ label,
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect.p-inputwrapper-focus:has(.p-invalid)
-  ~ label {
-  color: #fff;
-  top: -1.6em;
-}
-
-/*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect.p-invalid:not(.p-inputwrapper-filled)
-  ~ label {
-  top: 1.4em;
-}
-
-/*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled)
-  ~ label,
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus)
-  ~ label {
-  top: 0.9em !important;
-}
-
-/*noinspection CssUnusedSymbol*/
-.outline-color:not(.p-disabled):focus-within {
-  outline: 2px dashed var(--vt-impactOrange-9s);
-  outline-offset: 3px;
-}
-
-/*noinspection CssUnusedSymbol*/
-.outline-color-for-dark:not(.p-disabled):focus-within {
-  outline: 2px dashed var(--vt-white);
-  outline-offset: 3px;
-}
-
-/*noinspection CssUnusedSymbol*/
-.outline-color.p-invalid,
-.outline-color-for-dark.p-invalid {
-  outline: 3px dotted red;
-  outline-offset: 3px;
-  margin-bottom: 0.8rem;
-}
-
-/*noinspection CssUnusedSymbol*/
-.outline-color.p-invalid:not(> :has(.p-inputwrapper-filled)) ~ label {
-  color: var(--vt-white) !important;
-}
-
-.outline-color-for-dark.p-invalid ~ label {
-  color: var(--vt-white) !important;
+:deep(.p-tab-active) {
+  border-bottom: 1px solid #fff;
 }
 </style>
