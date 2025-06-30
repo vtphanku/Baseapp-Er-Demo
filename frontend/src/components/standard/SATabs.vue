@@ -1,11 +1,6 @@
-// Provides tabs for use with TabViews. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides tabs for use with TabViews. // * @version 2.2.2_539_5a2ec60_2025-06-30_08:30:23
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
 import Tabs from 'primevue/tabs'
-import TabList from 'primevue/tablist'
-import Tab from 'primevue/tab'
-import TabPanels from 'primevue/tabpanels'
-import TabPanel from 'primevue/tabpanel'
 
 /*
 Usage:
@@ -57,11 +52,7 @@ export default {
 
   /* Components */
   components: {
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel
+    Tabs
   },
 
   /* Methods */
@@ -74,7 +65,8 @@ export default {
 </script>
 
 <template>
-  <Tabs :scrollable="scrollable"
+  <Tabs :value="value"
+        :scrollable="scrollable"
         :lazy="lazy"
         :show-navigators="showNavigators"
         :tabindex="tabindex"
