@@ -245,7 +245,7 @@
     /*--p-card-caption-gap:;*//*card.caption.gap,--p-card-caption-gap,Gap of caption*/
     --p-card-color:#ffffffde;/*card.color,--p-card-color,Color of root*/
     --p-card-shadow:0 2px 1px -1px #0003,0 1px 1px #00000024,0 1px 3px #0000001f;/*card.shadow,--p-card-shadow,Shadow of root*/
-    /*--p-card-subtitle-color:;*//*card.subtitle.color,--p-card-subtitle-color,Color of subtitle*/
+    --p-card-subtitle-color:var(--vt-teal-4t);/*card.subtitle.color,--p-card-subtitle-color,Color of subtitle*/
     /*--p-card-title-font-size:;*//*card.title.font.size,--p-card-title-font-size,Font size of title*/
     /*--p-card-title-font-weight:;*//*card.title.font.weight,--p-card-title-font-weight,Font weight of title*/
     --p-checkbox-background:#20262e;/*checkbox.background,--p-checkbox-background,Background of root*/
