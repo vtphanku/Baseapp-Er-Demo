@@ -1,11 +1,10 @@
-// Provides the SACheckbox View. // @version 2.2.1_515_507dddd_2025-06-13_15:22:18
+// Provides the SACheckbox View. // @version 2.2.2_543_e6fec43_2025-07-22_15:18:28
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import Card from 'primevue/card'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SASelect from '@/components/standard/SASelect.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
@@ -62,7 +61,6 @@ export default {
     SACheckbox,
     Toast,
     Fluid,
-    Card
   },
 
   /* Methods */
@@ -71,22 +69,14 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SACheckbox `
-      } else {
-        // start with the checkbox component
-        codeString = `<SACheckbox `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      // start with the checkbox component
+      codeString = `<SACheckbox `
+      let numTabsToUse = 1
       codeString += `\n${'\t'.repeat(numTabsToUse)}:modelValue="someModelValue"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}label="provideLabelValueHere"`
@@ -97,13 +87,7 @@ export default {
       codeString += `\n${'\t'.repeat(numTabsToUse)}name="provideNameHere"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}label-position="${this.selectedLabelPosition}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValue = $event"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
@@ -121,16 +105,11 @@ export default {
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -260,43 +239,6 @@ export default {
           id="copy-to-clipboard-dark-button"
           title="Copy on dark background"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
-          <template #content>
-            <div class="row mt-4 mb-4">
-              <div class="col-12 col-md-6 col-lg-3">
-                <SACheckbox
-                  :model-value="thirdDateOfBirthValue"
-                  :hasError="hasError"
-                  errorMessage="thirdDateOfBirthValue is incorrect"
-                  label="3rd Date of birth"
-                  :hasWhiteBackground="false"
-                  :binary="true"
-                  fieldID="thirdDateOfBirthValue"
-                  name="thirdDateOfBirthValue"
-                  :label-position="selectedLabelPosition"
-                  @update:modelValue="thirdDateOfBirthValue = $event"
-                />
-              </div>
-            </div>
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
         >
           <i class="pi pi-clipboard"></i>
         </button>
