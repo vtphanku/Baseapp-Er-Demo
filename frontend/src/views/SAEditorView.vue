@@ -1,10 +1,9 @@
-// Provides the SAEditor View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAEditor View. // @version 2.2.2_544_b756de5_2025-07-22_15:37:52
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAEditor from '@/components/standard/SAEditor.vue'
-import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import SATextarea from '@/components/standard/SATextarea.vue'
 import { toastError } from '@/composables/ToastHandlers.js'
@@ -51,7 +50,6 @@ export default {
     Toast,
     Fluid,
     SAEditor,
-    Card,
     SATextarea
   },
 
@@ -61,34 +59,20 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the Editor.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t <SAEditor `
-      } else {
-        // start with the input text component
-        codeString = `<SAEditor `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      // start with the input text component
+      codeString = `<SAEditor `
+      let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}name="enterNameHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
@@ -103,16 +87,11 @@ export default {
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -193,33 +172,6 @@ export default {
           id="copy-to-clipboard-dark-button"
           title="Copy on dark background"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
-          <template #content>
-            <SAEditor
-              :fieldID="this.fieldID + '2'"
-              :name="this.fieldID + '2'"
-              :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
-            />
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
         >
           <i class="pi pi-clipboard"></i>
         </button>
