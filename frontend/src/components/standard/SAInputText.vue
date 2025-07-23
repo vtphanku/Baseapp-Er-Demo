@@ -1,4 +1,4 @@
-// Provides an InputText field. // * @version 2.2.2_527_7512fb6_2025-06-25_14:21:18
+// Provides an InputText field. // * @version 2.2.2_549_30d3a28_2025-07-23_17:17:20
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -86,6 +86,8 @@ export default {
     /**
      * The following props come directly from the InputText component in PrimeVue.
      */
+    ariaLabel: { type: [String, null], default: null },
+    ariaLabelledby: { type: [String, null], default: null },
     autofocus: { type: Boolean, default: null },
     disabled: { type: Boolean, default: false },
     fluid: { type: [Boolean, null], default: null },
@@ -220,6 +222,8 @@ export default {
         :type="inputType"
         :unstyled="unstyled"
         :variant="variant"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
         @update:modelValue="this.$emit('update:model-value', $event)"
@@ -259,6 +263,8 @@ export default {
       :type="inputType"
       :unstyled="unstyled"
       :variant="variant"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
       @blur="this.$emit('update:validate', $event.target.value)"
       @focus="this.resetError()"
       @update:model-value="this.$emit('update:model-value', $event)"
@@ -284,16 +290,17 @@ export default {
 .floatlabel_white_background.p-floatlabel input:focus ~ label {
   color: #000;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_white_background .p-inputtext::placeholder {
   color: transparent;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_white_background .p-inputtext.p-filled::placeholder,
 .floatlabel_white_background .p-inputtext:focus-within::placeholder {
   color: var(--p-inputtext-placeholder-color);
 }
-
 
 /***** Dark background styles *****/
 
@@ -302,14 +309,16 @@ export default {
 .floatlabel_dark_background.p-floatlabel input:focus ~ label {
   color: #fff !important;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background .p-inputtext::placeholder {
   color: transparent;
 }
+
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background .p-inputtext.p-filled::placeholder,
 .floatlabel_dark_background .p-inputtext:focus-within::placeholder {
-  color: var(--p-inputtext-placeholder-color)!important;
+  color: var(--p-inputtext-placeholder-color) !important;
 }
 
 /*noinspection CssUnusedSymbol*/
