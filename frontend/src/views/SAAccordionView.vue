@@ -1,11 +1,10 @@
-// Provides the SAAccordion View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAAccordion View. // @version 2.2.2_542_c021930_2025-07-22_15:12:24
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAAccordion from '@/components/standard/SAAccordion.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
-import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
@@ -86,7 +85,6 @@ export default {
     Fluid,
     SAAccordion,
     SATextarea,
-    Card,
   },
 
   // Configurations for Vuelidate.
@@ -112,50 +110,31 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = '// If content has HTML, set hasHTML property of the panel to true.\n'
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString += `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SAAccordion `
-      } else {
-        // start with the input text component
-        codeString += `<SAAccordion `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      // start with the input text component
+      codeString += `<SAAccordion `
+      let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:panels="[`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Home Panel',  hasHTML: true, content: \`<p>SAAccordion component!</p>\`, value: '0' },`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'About Panel',  hasHTML: true, content: \`<p>About content.</p>\`, value: '1' },`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Contact Panel',  hasHTML: true, content: \`<p>Contact content.</p>\`, value: '2' }`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}]"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -233,31 +212,6 @@ export default {
           id="copy-to-clipboard-dark-button"
           title="Copy on dark background"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
-          <template #content>
-            <SAAccordion
-              :panels="panels"
-              :hasWhiteBackground="false"
-            />
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
         >
           <i class="pi pi-clipboard"></i>
         </button>
