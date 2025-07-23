@@ -1,10 +1,9 @@
-// Provides the SAMultiSelect (Dropdown) View. // @version 2.2.1_516_01680ec_2025-06-13_16:10:20
+// Provides the SAMultiSelect (Dropdown) View. // @version 2.2.2_548_4ec6efd_2025-07-22_16:46:16
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAMultiSelect from '@/components/standard/SAMultiSelect.vue'
-import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
@@ -96,7 +95,6 @@ export default {
     Toast,
     Fluid,
     SAMultiSelect,
-    Card
   },
   // Configurations for Vuelidate.
   // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
@@ -129,22 +127,14 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SAMultiSelect `
-      } else {
-        // start with the input text component
-        codeString = `<SAMultiSelect `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      // start with the input text component
+      codeString = `<SAMultiSelect `
+      let numTabsToUse = 1;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="enterOptionsHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`
@@ -158,13 +148,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
@@ -187,16 +171,11 @@ export default {
     /**
      * Handles the click event for the copy button.
      * @param {boolean} whiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(whiteBackground = false, withCard = false) {
+    handleCopyToClipboard(whiteBackground = false) {
       this.selectedOnWhiteBackground = whiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -324,43 +303,6 @@ export default {
           id="copy-to-clipboard-dark-button"
           title="Copy on dark background"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card class="p-4">
-          <template #content>
-            <SAMultiSelect
-              :model-value="selectedCities3"
-              :label="this.label"
-              :fieldID="this.fieldID + '3'"
-              :hasError="hasError"
-              :hasWhiteBackground="false"
-              :options="allCities"
-              option-label="name"
-              :optionValue="(val) => val"
-              :display="displayAsChip ? 'chip' : 'comma'"
-	            :pt="pcFilterOptionsForMultiSelect"
-              :showFilter="true"
-              @update:modelValue="selectedCities3 = $event"
-              @update:isError="this.v$.selectedCities3.$reset()"
-              @update:validate="this.v$.selectedCities3.$touch()"
-            />
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
         >
           <i class="pi pi-clipboard"></i>
         </button>

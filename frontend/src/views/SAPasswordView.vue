@@ -1,9 +1,8 @@
-// Provides the SAPassword View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAPassword View. // @version 2.2.2_548_4ec6efd_2025-07-22_16:46:16
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
-import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SAPassword from '@/components/standard/SAPassword.vue'
@@ -55,7 +54,6 @@ export default {
     Toast,
     Fluid,
     SAPassword,
-    Card
   },
 
   /* Methods */
@@ -64,22 +62,14 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n <template #content>`
-        codeString += `<SAPassword `
-      } else {
-        // start with the input text component
-        codeString = `<SAPassword `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      // start with the input text component
+      codeString = `<SAPassword `
+      let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="${this.fieldID}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="${this.label}"`
@@ -88,13 +78,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
@@ -109,16 +93,11 @@ export default {
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -160,6 +139,21 @@ export default {
     <div class="row">
       <div class="col-12 mt-2">
         <h2>Password component</h2>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
       </div>
     </div>
     <div class="row mt-4">
@@ -208,50 +202,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card class="p-4">
-          <template #content>
-            <SAPassword
-              :label="this.label"
-              :fieldID="this.fieldID + '2'"
-              :type="this.inputType"
-              :hasError="hasError"
-              :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
-            />
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
       </div>
     </div>
     <div class="row mt-4">

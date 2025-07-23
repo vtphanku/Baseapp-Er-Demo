@@ -1,10 +1,9 @@
-// Provides the SAIconField View. // @version 2.2.2_528_920c3a4_2025-06-25_14:21:32
+// Provides the SAIconField View. // @version 2.2.2_545_b1bc6bb_2025-07-22_15:42:35
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAIconField from '@/components/standard/SAIconField.vue'
-import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
@@ -69,7 +68,6 @@ export default {
     Toast,
     Fluid,
     SAIconField,
-    Card
   },
 
   // Configurations for Vuelidate.
@@ -107,22 +105,14 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t<template #content>`
-        codeString += `\n\t\t<SAIconField `
-      } else {
-        // start with the input text component
-        codeString = `<SAIconField `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      // start with the input text component
+      codeString = `<SAIconField `
+      let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
@@ -142,28 +132,17 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -317,43 +296,6 @@ export default {
           id="copy-to-clipboard-dark-button"
           title="Copy on dark background"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card class="p-4">
-          <template #content>
-            <SAIconField
-              :modelValue="inputTextValue3"
-              :label="this.label"
-              :fieldID="this.fieldID + '3'"
-              :inputType="this.inputType"
-              :hasError="this.v$.inputTextValue3.$error || this.hasError"
-              :errorMessage="this.v$.inputTextValue3.$errors[0]?.$message || 'An error occurred'"
-              :hasWhiteBackground="false"
-              :helpText="showHelpText ? this.helpText : ''"
-              :floatTheLabel="floatTheLabel"
-              icon="pi pi-search"
-              :placeholder="showPlaceholder ? 'Hello' : ''"
-              @update:modelValue="inputTextValue3 = $event"
-              @update:isError="this.v$.inputTextValue3.$reset()"
-              @update:validate="this.v$.inputTextValue3.$touch()"
-            />
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
         >
           <i class="pi pi-clipboard"></i>
         </button>

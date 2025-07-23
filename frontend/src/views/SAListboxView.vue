@@ -1,9 +1,8 @@
-// Provides the SAListbox View. // @version 2.2.0_494_6544f4e_2025-06-11_09:58:13
+// Provides the SAListbox View. // @version 2.2.2_548_4ec6efd_2025-07-22_16:46:16
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAListbox from '@/components/standard/SAListbox.vue'
-import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SATextarea from '@/components/standard/SATextarea.vue'
@@ -61,7 +60,6 @@ export default {
     Toast,
     Fluid,
     SAListbox,
-    Card
   },
   // Configurations for Vuelidate.
   // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
@@ -76,22 +74,14 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SAListbox `
-      } else {
-        // start with the input text component
-        codeString = `<SAListbox `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      // start with the input text component
+      codeString = `<SAListbox `
+      let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="options"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="optionLabelHere"`
@@ -100,28 +90,17 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -232,39 +211,6 @@ export default {
           id="copy-to-clipboard-dark-button"
           title="Copy on dark background"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card class="p-4">
-          <template #content>
-            <SAListbox
-              :modelValue="selectedCity3"
-              :options="cities"
-              option-label="name"
-              option-value="id"
-              data-key="id"
-              name="city"
-              :hasError="hasError"
-              :hasWhiteBackground="false"
-              @update:modelValue="selectedCity3 = $event"
-              @update:isError="this.v$.selectedCity3.$reset()"
-            />
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
         >
           <i class="pi pi-clipboard"></i>
         </button>
