@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the Manage Users Page. // @version 2.2.2_550_58738b7_2025-07-24_10:41:53
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -715,7 +715,7 @@ export default {
             </template>
             <template #editor="{ data, field }">
               <SASelect
-                :v-model="data[field]"
+                :modelValue="data[field]"
                 :options="userGroups"
                 optionLabel="name"
                 optionValue="id"
