@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a input field for alpha numerical. // * @version 2.2.2_553_80b1d0d_2025-07-25_15:17:54
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import SelectButton from 'primevue/selectbutton'
@@ -68,6 +68,7 @@ export default {
     allowVerticalLayout: { type: Boolean, default: false },
     allowHorizontalScroll: { type: Boolean, default: false },
     required: { type: [Boolean, null], default: null },
+    showLabel: { type: Boolean, default: true },
     /**
      * The following props come directly from the SelectButton component in PrimeVue.
      */
@@ -145,6 +146,13 @@ export default {
       return classes
     },
     /**
+     * Returns the classes that whether to show the label.
+     * @returns {string}
+     */
+    getShowLabelClasses() {
+      return this.showLabel ? 'show_label' : 'dont_show_label'
+    },
+    /**
      * Resets the error state.
      */
     resetError() {
@@ -176,7 +184,7 @@ export default {
 </script>
 
 <template>
-  <label :for="theFieldID" :class="this.getLabelClasses()">
+  <label :for="theFieldID" :class="[getLabelClasses(), getShowLabelClasses()]">
      <span v-if="required" class="required">*</span>{{ ' ' + theLabel }}
   </label>
   <div :class="this.getWrapperClasses()">
@@ -236,5 +244,13 @@ export default {
 /*noinspection CssUnusedSymbol*/
 .label_dark_background {
   color: #fff;
+}
+/*noinspection CssUnusedSymbol*/
+.show_label {
+  display: inline-block;
+}
+/*noinspection CssUnusedSymbol*/
+.dont_show_label {
+  display: none;
 }
 </style>
