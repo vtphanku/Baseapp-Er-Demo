@@ -1,4 +1,4 @@
-// Provides an IconField component. // * @version 2.2.2_532_0bd603b_2025-06-25_15:16:52
+// Provides an IconField component. // * @version 2.2.2_551_7eb4380_2025-07-25_10:00:32
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -333,6 +333,7 @@ export default {
   color: #fff;
 }
 
+/*noinspection CssUnusedSymbol*/
 .floatlabel_white_background.p-floatlabel div:has(input.p-filled) ~ label,
 .floatlabel_white_background.p-floatlabel div:has(input:focus) ~ label {
   color: #000;
@@ -353,6 +354,15 @@ export default {
 .floatlabel_dark_background.p-floatlabel input ~ label,
 .floatlabel_dark_background.p-floatlabel input.p-filled ~ label,
 .floatlabel_dark_background.p-floatlabel input:focus ~ label {
+  color: #fff !important;
+}
+/* Override the PrimeVue styles for the float label */
+.floatlabel_dark_background:has(input:focus) label {
+  color: #fff!important;
+}
+/* Override the PrimeVue styles for the float label */
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background.p-floatlabel:has(input.p-filled) label {
   color: #fff !important;
 }
 /*noinspection CssUnusedSymbol*/
