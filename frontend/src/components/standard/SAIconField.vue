@@ -1,4 +1,4 @@
-// Provides an IconField component. // * @version 2.2.2_551_7eb4380_2025-07-25_10:00:32
+// Provides an IconField component. // * @version 2.2.2_552_0e45e09_2025-07-25_10:22:26
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -427,5 +427,9 @@ export default {
 /*noinspection CssUnusedSymbol*/
 .dont_show_label {
   display: none;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background:has(.dont_show_label) .p-inputtext::placeholder {
+  color: var(--p-inputtext-placeholder-color) !important;
 }
 </style>
