@@ -1,4 +1,4 @@
-// Provides a Dialog. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Dialog. // * @version 2.2.2_555_2e5f768_2025-07-30_11:50:38
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import PVDialog from 'primevue/dialog'
@@ -36,7 +36,7 @@ export default {
     return {
       theFieldID: '',
       theLabel: 'Text Label',
-      theValue: '',
+      theValue: false,
       isError: false,
       theErrorMessage: ''
     }
@@ -96,13 +96,18 @@ export default {
   },
 
   /** Watch **/
-  watch: {}
+  watch: {
+    visible(newValue) {
+      this.theValue = newValue
+    }
+  }
 }
 </script>
 
 <template>
   <PVDialog :id="theFieldID"
             v-bind="$props"
+            v-model:visible="theValue"
             @update:visible="this.$emit('update:visible', $event)">
     <template v-if="$slots.header" #header>
       <slot name="header"></slot>
