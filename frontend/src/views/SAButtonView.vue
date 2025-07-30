@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.2.2_536_8a5c40a_2025-06-27_08:48:44
+// Provides the SAButton View. // @version 2.2.2_554_299c6d9_2025-07-30_10:00:26
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -37,8 +37,6 @@ export default {
     return {
       pageTitle: 'SA Button View',
       code: '',
-      selectedButtonType: 'button',
-      selectedSeverity: 'primary',
       selectedFullWidth: false,
       selectedOnWhiteBackground: false,
       hasOutline: false,
@@ -139,8 +137,8 @@ export default {
         codeString += `\n\t label="enter button text/label here"`
       }
       codeString += `\n\t fieldID="enterIDHere"`
-      codeString += `\n\t buttonType="${this.selectedButtonType}"`
-      codeString += `\n\t severity="${this.selectedSeverity}"`
+      codeString += `\n\t buttonType="${this.buttonType}"`
+      codeString += `\n\t severity="${this.severity}"`
       if (this.variant) {
         codeString += `\n\t variant="${this.variant}"`
       }
@@ -287,7 +285,7 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4">
         <SASelect
-          :model-value="severity"
+          :modelValue="severity"
           :options="severityOptions"
           optionLabel="name"
           optionValue="id"
@@ -301,7 +299,7 @@ export default {
       </div>
       <div class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4">
         <SASelect
-          :model-value="buttonType"
+          :modelValue="buttonType"
           :options="buttonTypeOptions"
           optionLabel="name"
           optionValue="id"
@@ -315,7 +313,7 @@ export default {
       </div>
       <div class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4">
         <SASelect
-          :model-value="variant"
+          :modelValue="variant"
           :options="variantOptions"
           optionLabel="name"
           optionValue="id"
@@ -328,7 +326,7 @@ export default {
       </div>
       <div class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4" v-if="hasIcon">
         <SASelect
-          :model-value="iconPosition"
+          :modelValue="iconPosition"
           :options="iconPositionOptions"
           optionLabel="name"
           optionValue="id"
