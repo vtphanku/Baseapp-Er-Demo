@@ -1,4 +1,4 @@
-// Provides the Tabs View. // @version 2.2.2_540_a025842_2025-06-30_12:26:44
+// Provides the Tabs View. // @version 2.2.2_556_6960adb_2025-07-30_16:10:02
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -76,17 +76,11 @@ export default {
     buildCode(onWhiteBackground) {
       let codeString = `<SATabs `
       codeString += `\n\t:hasWhiteBackground="${onWhiteBackground}"`
-      codeString += `\n\t:modelValue="0"`
+      codeString += `\n\t:value="0"`
+      codeString += `\n\t:tabId="enterIDHere"`
       codeString += `\n\t:scrollable="true"`
-      codeString += `\n\t:lazy="lazy"`
       codeString += `\n\t:show-navigators="showNavigators"`
-      codeString += `\n\t:tabindex="tabindex"`
-      codeString += `\n\t:select-on-focus="selectOnFocus"`
-      codeString += `\n\t:dt="dt"`
-      codeString += `\n\t:pt="pt"`
-      codeString += `\n\t:pt-options="ptOptions"`
-      codeString += `\n\t:unstyled="unstyled"`
-      codeString += `\n\t@update:value="this.$emit('value')">`
+      codeString += `\n\t@update:value="youCanEnterAFunctionHereIfDesired">`
       codeString += `\n\t<TabList>
       <Tab value="0">Header I</Tab>
       <Tab value="1">Header II</Tab>
@@ -200,7 +194,7 @@ export default {
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SATabs :tabId="this.id + '1'" modelValue="0" :hasWhiteBackground="true">
+            <SATabs :tabId="this.id + '1'" value="0" :hasWhiteBackground="true">
               <TabList>
                 <Tab value="0">Header I</Tab>
                 <Tab value="1">Header II</Tab>
@@ -262,7 +256,7 @@ export default {
       <div class="col-12 dark-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SATabs :tabId="this.id + '2'" :hasWhiteBackground="false" modelValue="0">
+            <SATabs :tabId="this.id + '2'" :hasWhiteBackground="false" value="0">
               <TabList>
                 <Tab value="0">Header I</Tab>
                 <Tab value="1">Header II</Tab>
