@@ -1,4 +1,4 @@
-// Provides the SAInputNumber View. // @version 2.2.2_547_f9429e9_2025-07-22_16:08:21
+// Provides the SAInputNumber View. // @version 2.2.2_555_2e5f768_2025-07-30_11:50:38
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -48,7 +48,6 @@ export default {
       ariaLabelledby: 'quantity',
       inputNumberValue1: 0,
       inputNumberValue2: 0,
-      inputNumberValue3: 0
     }
   },
 
@@ -89,10 +88,6 @@ export default {
         minValue: minValue(10)
       },
       inputNumberValue2: {
-        required,
-        minValue: minValue(0)
-      },
-      inputNumberValue3: {
         required,
         minValue: minValue(0)
       }

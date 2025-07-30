@@ -1,15 +1,14 @@
-// Provides the SAInputMask View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAInputMask View. // @version 2.2.2_555_2e5f768_2025-07-30_11:50:38
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAInputMask from '@/components/standard/SAInputMask.vue'
-import Card from 'primevue/card'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
 import { minValue, required } from '@vuelidate/validators'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
 
 export default {
@@ -41,11 +40,14 @@ export default {
       fieldID: 'quantity',
       label: 'Quantity',
       hasError: false,
+      floatTheLabel: true,
+      showHelpText: false,
+      helpText:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       ariaLabel: 'Quantity',
       ariaLabelledby: 'quantity',
       inputMask1: '',
-      inputMask2: '',
-      inputMask3: ''
+      inputMask2: ''
     }
   },
 
@@ -61,11 +63,10 @@ export default {
   /* Components */
   components: {
     SATextarea,
-    SACheckbox,
     Toast,
     Fluid,
     SAInputMask,
-    Card,
+    SACheckbox,
   },
 
   // Configurations for Vuelidate.
@@ -89,10 +90,6 @@ export default {
       inputMask2: {
         required,
         minValue: minValue(0)
-      },
-      inputMask3: {
-        required,
-        minValue: minValue(0)
       }
     }
   },
@@ -103,56 +100,40 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SAInputMask `
-      } else {
-        // start with the input text component
-        codeString = `<SAInputMask `
-      }
-      let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      // start with the input text component
+      codeString = `<SAInputMask `
+      let numTabsToUse = 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="enterFieldIDHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}mask="999999999"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}placeholder="999999999"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:aria-label="enter aria label here"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:aria-labelledby="enter aria labelledby here"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -195,6 +176,47 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="floatTheLabel"
+            label="Float the label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="floatTheLabel"
+            name="floatTheLabel"
+            @update:modelValue="floatTheLabel = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showHelpText"
+            label="Show Help Text?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showHelpText"
+            name="showHelpText"
+            @update:modelValue="showHelpText = $event"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
@@ -207,6 +229,8 @@ export default {
               :hasError="this.v$.inputMask1.$error || this.hasError"
               :errorMessage="this.v$.inputMask1.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="true"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="inputMask1 = $event"
               @update:is-error="this.v$.inputMask1.$reset()"
               @update:validate="this.v$.inputMask1.$touch()"
@@ -236,6 +260,8 @@ export default {
               :hasWhiteBackground="false"
               mask="999999999"
               placeholder="999999999"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="inputMask2 = $event"
               @update:is-error="this.v$.inputMask2.$reset()"
               @update:validate="this.v$.inputMask2.$touch()"
@@ -250,54 +276,6 @@ export default {
         >
           <i class="pi pi-clipboard"></i>
         </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card class="p-4">
-          <template #content>
-            <SAInputMask
-              :model-value="inputMask3"
-              :label="this.label"
-              :fieldID="this.fieldID + '3'"
-              :hasError="this.v$.inputMask3.$error || this.hasError"
-              :errorMessage="this.v$.inputMask3.$errors[0]?.$message || 'An error occurred'"
-              :hasWhiteBackground="false"
-              mask="999999999"
-              @update:modelValue="inputMask3 = $event"
-              @update:is-error="this.v$.inputMask3.$reset()"
-              @update:validate="this.v$.inputMask3.$touch()"
-            />
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
       </div>
     </div>
     <div class="row mt-4">
