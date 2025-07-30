@@ -1,4 +1,4 @@
-// Provides tabs for use with TabViews. // * @version 2.2.2_540_a025842_2025-06-30_12:26:44
+// Provides tabs for use with TabViews. // * @version 2.2.2_556_6960adb_2025-07-30_16:10:02
 <script>
 import Tabs from 'primevue/tabs'
 
@@ -16,7 +16,7 @@ export default {
 
   /** Created **/
   created() {
-      if (this.modelValue) this.theValue = this.modelValue
+      if (this.value) this.theValue = this.value
   },
 
   /** Mounted **/
@@ -33,10 +33,10 @@ export default {
   props: {
     hasWhiteBackground: { type: Boolean, default: false },
     tabId: { type: String, default: '' },
-    modelValue: { type: [null, String], default: null },
     /**
      * The following props come directly from the Tabs component in PrimeVue.
      */
+    value: { type: [null, String], default: null },
     scrollable: { type: Boolean, default: true },
     lazy: { type: Boolean, default: false },
     showNavigators: { type: Boolean, default: true },
@@ -79,10 +79,10 @@ export default {
   /** Watch **/
   watch: {
     /**
-     * Watches for updates to the model value prop.
+     * Watches for updates to the value prop.
      * @param newValue The new value.
      */
-    modelValue(newValue) {
+    value(newValue) {
       this.theValue = newValue
     },
   }
@@ -101,7 +101,8 @@ export default {
         :ptOptions="ptOptions"
         :unstyled="unstyled"
         :class="getClasses()"
-        :id="tabId">
+        :id="tabId"
+        @update:value="this.$emit('value')">
     <slot></slot>
   </Tabs>
 </template>
