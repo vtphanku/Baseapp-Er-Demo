@@ -1,4 +1,4 @@
-// Provides the Tabs View. // @version 2.2.2_556_6960adb_2025-07-30_16:10:02
+// Provides the Tabs View. // @version 2.2.2_557_1d525f4_2025-07-30_16:13:20
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -11,7 +11,6 @@ import TabList from 'primevue/tablist'
 import Tab from 'primevue/tab'
 import TabPanels from 'primevue/tabpanels'
 import TabPanel from 'primevue/tabpanel'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
 
 export default {
   // Name of the component.
@@ -53,7 +52,6 @@ export default {
 
   /* Components */
   components: {
-    SACheckbox,
     SATabs,
     SATextarea,
     Toast,
@@ -70,12 +68,11 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} onWhiteBackground - Whether to generate code for white background tabs.
      * @returns {void}
      */
-    buildCode(onWhiteBackground) {
+    buildCode() {
       let codeString = `<SATabs `
-      codeString += `\n\t:hasWhiteBackground="${onWhiteBackground}"`
+      codeString += `\n\t:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n\t:value="0"`
       codeString += `\n\t:tabId="enterIDHere"`
       codeString += `\n\t:scrollable="true"`
@@ -131,7 +128,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(onWhiteBackground = false) {
-      this.buildCode(onWhiteBackground)
+      this.selectedOnWhiteBackground = onWhiteBackground
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -173,21 +171,6 @@ export default {
     <div class="row">
       <div class="col-12 mt-2">
         <h2>Tabs component</h2>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="selectedOnWhiteBackground"
-            label="On White Background?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="selectedOnWhiteBackground"
-            name="selectedOnWhiteBackground"
-            @update:modelValue="selectedOnWhiteBackground = $event"
-          />
-        </div>
       </div>
     </div>
     <div class="row mt-4">
@@ -349,11 +332,6 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
-}
-
-.custom-width {
-  width: fit-content;
-  padding: 0.5rem;
 }
 
 .copy-icon {
