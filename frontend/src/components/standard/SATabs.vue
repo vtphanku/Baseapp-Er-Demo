@@ -1,4 +1,4 @@
-// Provides tabs for use with TabViews. // * @version 2.2.2_556_6960adb_2025-07-30_16:10:02
+// For creating views that contain tabs. // * @version 2.2.2_558_68150e5_2025-07-30_16:18:45
 <script>
 import Tabs from 'primevue/tabs'
 
