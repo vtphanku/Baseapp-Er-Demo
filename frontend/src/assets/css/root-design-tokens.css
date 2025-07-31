@@ -385,16 +385,16 @@
     /*--p-datatable-row-selected-color:;*//*datatable.row.selected.color,--p-datatable-row-selected-color,Selected color of row*/
     /*--p-datatable-row-striped-background:;*//*datatable.row.striped.background,--p-datatable-row-striped-background,Striped background of row*/
     /*--p-datatable-row-toggle-button-border-radius:;*//*datatable.row.toggle.button.border.radius,--p-datatable-row-toggle-button-border-radius,Border radius of row toggle button*/
-    /*--p-datatable-row-toggle-button-color:;*//*datatable.row.toggle.button.color,--p-datatable-row-toggle-button-color,Color of row toggle button*/
+    --p-datatable-row-toggle-button-color:var(--vt-white);/*datatable.row.toggle.button.color,--p-datatable-row-toggle-button-color,Color of row toggle button*/
     /*--p-datatable-row-toggle-button-focus-ring-color:;*//*datatable.row.toggle.button.focus.ring.color,--p-datatable-row-toggle-button-focus-ring-color,Focus ring color of row toggle button*/
     /*--p-datatable-row-toggle-button-focus-ring-offset:;*//*datatable.row.toggle.button.focus.ring.offset,--p-datatable-row-toggle-button-focus-ring-offset,Focus ring offset of row toggle button*/
     /*--p-datatable-row-toggle-button-focus-ring-shadow:;*//*datatable.row.toggle.button.focus.ring.shadow,--p-datatable-row-toggle-button-focus-ring-shadow,Focus ring shadow of row toggle button*/
     /*--p-datatable-row-toggle-button-focus-ring-style:;*//*datatable.row.toggle.button.focus.ring.style,--p-datatable-row-toggle-button-focus-ring-style,Focus ring style of row toggle button*/
     /*--p-datatable-row-toggle-button-focus-ring-width:;*//*datatable.row.toggle.button.focus.ring.width,--p-datatable-row-toggle-button-focus-ring-width,Focus ring width of row toggle button*/
-    /*--p-datatable-row-toggle-button-hover-background:;*//*datatable.row.toggle.button.hover.background,--p-datatable-row-toggle-button-hover-background,Hover background of row toggle button*/
-    /*--p-datatable-row-toggle-button-hover-color:;*//*datatable.row.toggle.button.hover.color,--p-datatable-row-toggle-button-hover-color,Hover color of row toggle button*/
-    /*--p-datatable-row-toggle-button-selected-hover-background:;*//*datatable.row.toggle.button.selected.hover.background,--p-datatable-row-toggle-button-selected-hover-background,Selected hover background of row toggle button*/
-    /*--p-datatable-row-toggle-button-selected-hover-color:;*//*datatable.row.toggle.button.selected.hover.color,--p-datatable-row-toggle-button-selected-hover-color,Selected hover color of row toggle button*/
+    --p-datatable-row-toggle-button-hover-background:transparent;/*datatable.row.toggle.button.hover.background,--p-datatable-row-toggle-button-hover-background,Hover background of row toggle button*/
+    --p-datatable-row-toggle-button-hover-color:var(--vt-white);/*datatable.row.toggle.button.hover.color,--p-datatable-row-toggle-button-hover-color,Hover color of row toggle button*/
+    --p-datatable-row-toggle-button-selected-hover-background:transparent;/*datatable.row.toggle.button.selected.hover.background,--p-datatable-row-toggle-button-selected-hover-background,Selected hover background of row toggle button*/
+    --p-datatable-row-toggle-button-selected-hover-color:var(--vt-white);/*datatable.row.toggle.button.selected.hover.color,--p-datatable-row-toggle-button-selected-hover-color,Selected hover color of row toggle button*/
     /*--p-datatable-row-toggle-button-size:;*//*datatable.row.toggle.button.size,--p-datatable-row-toggle-button-size,Size of row toggle button*/
     /*--p-datatable-sort-icon-color:;*//*datatable.sort.icon.color,--p-datatable-sort-icon-color,Color of sort icon*/
     /*--p-datatable-sort-icon-hover-color:;*//*datatable.sort.icon.hover.color,--p-datatable-sort-icon-hover-color,Hover color of sort icon*/
