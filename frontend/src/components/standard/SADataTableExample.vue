@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides the DataTable Example component. // @version 2.2.2_561_9d5cfca_2025-08-01_14:52:17
 
 <script>
 import Toast from 'primevue/toast'
@@ -109,6 +109,7 @@ export default {
         default:
           'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
       },
+      expandedRows: {},
       theShowJumpToPageInput: false
     }
   },
@@ -179,7 +180,21 @@ export default {
      */
     closeTheDialog() {
       this.showDialog = false
-    }
+    },
+    /**
+     * Handles the row expansion event.
+     * @param {Object} event - The event object.
+     */
+    onRowExpand(event) {
+      this.$toast.add({ severity: 'info', summary: 'Product Expanded', detail: event.data.name, life: 3000 });
+    },
+    /**
+     * Handles the row collapse event.
+     * @param {Object} event - The event object.
+     */
+    onRowCollapse(event) {
+      this.$toast.add({ severity: 'success', summary: 'Product Collapsed', detail: event.data.name, life: 3000 });
+    },
   },
 
   /** Watch **/
@@ -222,6 +237,9 @@ export default {
       :value="users"
       v-model:filters="filters"
       v-model:selection="selectedUser"
+      v-model:expandedRows="expandedRows"
+      @rowExpand="onRowExpand"
+      @rowCollapse="onRowCollapse"
       :paginator="true"
       :rowsPerPageOptions="[25, 50, 100]"
       :paginatorTemplate="theShowJumpToPageInput ? { ...paginatorTemplateWithJumpToPageInput } :{ ...paginatorTemplate } "
@@ -260,10 +278,24 @@ export default {
         </div>
       </template>
       <template #empty> No users found.</template>
+      <Column expander style="width: 5rem;" />
       <Column field="id" header="ID" :sortable="true"></Column>
       <Column field="name" header="Name" :sortable="true"></Column>
       <Column field="email" header="Email" :sortable="true"></Column>
       <Column field="status" header="Status" :sortable="true"></Column>
+      <template #expansion="slotProps">
+        <SAButton
+          label="Send Email"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="false"
+          @click="console.log(slotProps.data)"
+          icon="pi pi-send"
+          iconPos="left"
+          :data-id="slotProps.data.id"
+        />
+      </template>
     </DataTable>
   </Fluid>
   <SADialog
