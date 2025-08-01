@@ -1,5 +1,5 @@
-// Provides a dropdown with options for selecting multiple items. // * @version 2.2.1_516_01680ec_2025-06-13_16:10:20
-2.2.1_515_507dddd_2025-06-13_15:22:18
+// Provides a dropdown with options for selecting multiple items. // * @version 2.2.2_562_913b0ea_2025-08-01_14:53:32
+2.2.1_516_01680ec_2025-06-13_16:10:20 2.2.1_515_507dddd_2025-06-13_15:22:18
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -355,9 +355,21 @@ export default {
 }
 
 /*noinspection CssUnusedSymbol*/
+.outline-color {
+  outline: 1px solid var(--vt-impactOrange-9s);
+  outline-offset: 0;
+}
+
+/*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-impactOrange-9s);
   outline-offset: 3px;
+}
+
+/*noinspection CssUnusedSymbol*/
+.outline-color-for-dark {
+  outline: 1px solid var(--vt-white);
+  outline-offset: 0;
 }
 
 /*noinspection CssUnusedSymbol*/
