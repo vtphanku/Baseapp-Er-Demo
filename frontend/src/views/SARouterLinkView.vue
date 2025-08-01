@@ -1,4 +1,4 @@
-// Provides the SARouterLink View. // @version 2.2.2_533_969aa67_2025-06-27_08:41:48
+// Provides the SARouterLink View. // @version 2.2.2_560_c8b8c72_2025-08-01_14:51:29
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -41,6 +41,7 @@ export default {
       selectedOnWhiteBackground: false,
       hasLabel: true,
       hasIcon: true,
+      openInNewTab: false,
       iconPosition: 'left',
       iconPositionOptions: [
         { name: 'Left', id: 'left' },
@@ -58,7 +59,7 @@ export default {
         { name: 'Help', id: 'help' },
         { name: 'Danger', id: 'danger' },
         { name: 'Contrast', id: 'contrast' }
-      ],
+      ]
     }
   },
 
@@ -128,7 +129,9 @@ export default {
         codeString += `\n\t iconPos="${this.iconPosition}"`
       }
       codeString += `\n\tto="/"`
-
+      if (this.openInNewTab) {
+        codeString += `\n\t :openInNewTab="true"`
+      }
       codeString += `\n/>`
       this.code = codeString
     },
@@ -225,6 +228,17 @@ export default {
             @update:modelValue="selectedOnWhiteBackground = $event"
           />
         </div>
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="openInNewTab"
+            label="Open In New Tab?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="openInNewTab"
+            name="openInNewTab"
+            @update:modelValue="openInNewTab = $event"
+          />
+        </div>
       </div>
     </div>
     <br />
@@ -258,7 +272,7 @@ export default {
         />
       </div>
     </div>
-    <br/>
+    <br />
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row">
@@ -269,7 +283,7 @@ export default {
                   :label="hasLabel ? severityOption.name : ''"
                   :severity="severityOption.id"
                   :hasWhiteBackground="true"
-                  :icon="hasIcon ? 'pi pi-send' : ''"
+                  :icon="hasIcon ? (openInNewTab ? 'pi pi-external-link' : 'pi pi-link') : ''"
                   :iconPos="iconPosition"
                   to="/SARouterLink"
                   :onClick="handleButtonClick"
@@ -298,7 +312,7 @@ export default {
                   :label="hasLabel ? severityOption.name : ''"
                   :severity="severityOption.id"
                   :hasWhiteBackground="false"
-                  :icon="hasIcon ? 'pi pi-send' : ''"
+                  :icon="hasIcon ? (openInNewTab ? 'pi pi-external-link' : 'pi pi-link') : ''"
                   :iconPos="iconPosition"
                   to="/SARouterLink"
                   :onClick="handleButtonClick"
