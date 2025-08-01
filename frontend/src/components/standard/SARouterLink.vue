@@ -1,4 +1,4 @@
-// Provides the SARouterLink component for use as internal links. // @version 2.2.2_538_81c600c_2025-06-30_08:29:36
+// Provides the SARouterLink component for use as internal links. // @version 2.2.2_560_c8b8c72_2025-08-01_14:51:29
 
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
@@ -12,7 +12,7 @@ Usage:
 
 export default {
   // Name of the component.
-  name: 'SAInternalLink',
+  name: 'SARouterLink',
 
   /** Setup **/
   setup() {},
@@ -44,6 +44,7 @@ export default {
     fieldID: { type: String, default: '' },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
+    openInNewTab: { type: Boolean, default: false },
     /**
      * Custom props for router-link.
      */
@@ -153,6 +154,8 @@ export default {
       @click="onClick"
       @focus="handleFocus"
       @blur="handleBlur"
+      :target="openInNewTab ? '_blank' : '_self'"
+      v-bind="openInNewTab ? { rel: 'noopener noreferrer' } : {}"
       :class="[
         'btn',
         `btn-${severity}`,
@@ -176,7 +179,7 @@ export default {
 .sa-router-link {
   display: flex;
   flex-direction: row;
-  gap: 0.5rem;
+  gap: 0.8rem;
 }
 
 /*noinspection CssUnusedSymbol*/
