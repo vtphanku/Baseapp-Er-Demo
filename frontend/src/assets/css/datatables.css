@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
 /* Partial CSS for Datatables style.*/
-/* @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+/* @version 2.2.2_563_b4eb380_2025-08-05_10:43:04
 /* @since 3.0.0_250_3339292_2019-05-07_13:19:15*/
 /* @copyright Virginia Tech*/
 /*
@@ -339,11 +339,11 @@ table.p-datatable td.details-control-always.syncing:before {
 .p-datatable-tbody>tr:nth-child(2n) {
     background: #182238;
 }
-.p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover {
+.p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected, .p-datatable-row-expansion):hover {
     background-color: var(--secondary);
     color: var(--vt-white);
 }
-.p-datatable-hoverable .p-datatable-tbody > tr:nth-child(2n):not(.p-datatable-row-selected):hover {
+.p-datatable-hoverable .p-datatable-tbody > tr:nth-child(2n):not(.p-datatable-row-selected, .p-datatable-row-expansion):hover {
     background-color: var(--secondary);
     color: var(--vt-white);
 }
