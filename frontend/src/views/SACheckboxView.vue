@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.2.2_543_e6fec43_2025-07-22_15:18:28
+// Provides the SACheckbox View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -8,6 +8,7 @@ import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SASelect from '@/components/standard/SASelect.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -56,11 +57,12 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
     SATextarea,
     SASelect,
     SACheckbox,
     Toast,
-    Fluid,
+    Fluid
   },
 
   /* Methods */
@@ -176,14 +178,14 @@ export default {
       <div class="col-12 col-md-6 col-lg-4">
         <div class="d-flex custom-width">
           <SACheckbox
-              :model-value="hasError"
-              :hasError="false"
-              label="Has Error?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="hasErrorCheckbox"
-              name="hasErrorCheckbox"
-              @update:modelValue="hasError = $event"
+            :model-value="hasError"
+            :hasError="false"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
           />
         </div>
       </div>
@@ -261,9 +263,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>

@@ -1,4 +1,4 @@
-// Provides the SAPaginator View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAPaginator View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,6 +6,7 @@ import Fluid from 'primevue/fluid'
 import SAPaginator from '@/components/standard/SAPaginator.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -53,10 +54,11 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
     SATextarea,
     SACheckbox,
     SAPaginator,
-    Fluid,
+    Fluid
   },
 
   /* Methods */
@@ -381,6 +383,19 @@ export default {
           label="Code Output"
           fieldID="code_output"
           :hasWhiteBackground="true"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
         />
       </div>
     </div>

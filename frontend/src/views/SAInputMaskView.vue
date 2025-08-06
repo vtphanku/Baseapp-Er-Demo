@@ -1,4 +1,4 @@
-// Provides the SAInputMask View. // @version 2.2.2_555_2e5f768_2025-07-30_11:50:38
+// Provides the SAInputMask View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -10,6 +10,7 @@ import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
 import { minValue, required } from '@vuelidate/validators'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -62,11 +63,12 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
     SATextarea,
     Toast,
     Fluid,
     SAInputMask,
-    SACheckbox,
+    SACheckbox
   },
 
   // Configurations for Vuelidate.
@@ -295,9 +297,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>

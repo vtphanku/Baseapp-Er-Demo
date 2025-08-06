@@ -1,10 +1,10 @@
-// Provides the ConfirmPopup View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the ConfirmPopup View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastMessage } from '@/composables/ToastHandlers.js'
+import { toastError, toastMessage } from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmPopup from 'primevue/confirmpopup'
 import SATextarea from '@/components/standard/SATextarea.vue'
@@ -67,6 +67,8 @@ export default {
 
   /* Methods */
   methods: {
+    /** @inheritDoc **/
+    toastError,
     /** @inheritDoc **/
     toastMessage,
     /**
@@ -176,6 +178,24 @@ export default {
           this.toastMessage('error', 'Cancelled', 'The action was cancelled.')
         }
       })
+    },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError(`Please click on the clipboard icons to generate code for that checkbox.`)
+        return
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          console.log('Code copied to clipboard')
+        })
+        .catch((err) => {
+          console.error('Error copying code: ', err)
+        })
     }
   },
 
@@ -255,6 +275,19 @@ export default {
           label="Code Output"
           fieldID="code_output"
           :hasWhiteBackground="true"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
         />
       </div>
     </div>

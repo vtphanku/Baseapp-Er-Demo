@@ -1,10 +1,10 @@
-// Provides the SADialog View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SADialog View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastMessage } from '@/composables/ToastHandlers.js'
+import { toastError, toastMessage } from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import SADialog from '@/components/standard/SADialog.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
@@ -70,6 +70,8 @@ export default {
 
   /* Methods */
   methods: {
+    /** @inheritDoc **/
+    toastError,
     /** @inheritDoc **/
     toastMessage,
     /**
@@ -170,6 +172,24 @@ export default {
       this.showDialog2 = false
       this.toastMessage('success', 'Success', 'The action was successful.')
     },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError(`Please click on the clipboard icons to generate code for the Dialog.`)
+        return
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          console.log('Code copied to clipboard')
+        })
+        .catch((err) => {
+          console.error('Error copying code: ', err)
+        })
+    }
   },
 
   /** Watch **/
@@ -252,6 +272,19 @@ export default {
         />
       </div>
     </div>
+    <div class="row">
+      <div class="col">
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
+      </div>
+    </div>
   </Fluid>
   <SADialog
     :visible="showDialog"
@@ -267,9 +300,7 @@ export default {
       </div>
       <div class="row">
         <div class="col-12">
-          <p>
-            This is a sample dialog. You can add any content you want here.
-          </p>
+          <p>This is a sample dialog. You can add any content you want here.</p>
         </div>
       </div>
       <div class="row">

@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.2.2_561_9d5cfca_2025-08-01_14:52:17
+// Provides the DataTable Example component. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import Toast from 'primevue/toast'
@@ -273,6 +273,7 @@ export default {
               fieldID="datatable_search_field_1"
               :hasWhiteBackground="false"
               :maxWidth="true"
+              :showLabel="false"
             />
           </div>
         </div>
@@ -281,7 +282,14 @@ export default {
       <Column expander style="width: 5rem;" />
       <Column field="id" header="ID" :sortable="true"></Column>
       <Column field="name" header="Name" :sortable="true"></Column>
-      <Column field="email" header="Email" :sortable="true"></Column>
+      <Column field="email" header="Email" :sortable="true">
+        <template #filter="{ filterModel, filterCallback }">
+          <SAInputText :modelValue="filterModel.value"
+                       type="text"
+                       @input="filterCallback()"
+                       placeholder="Search by email" />
+        </template>
+      </Column>
       <Column field="status" header="Status" :sortable="true"></Column>
       <template #expansion="slotProps">
         <SAButton
