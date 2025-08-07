@@ -1,4 +1,4 @@
-// Provides the ConfirmDialog View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
+// Provides the ConfirmDialog View. // @version 2.2.2_567_59206ac_2025-08-07_12:39:47
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -185,7 +185,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that checkbox.`)
+        this.toastError(`Please click on the clipboard icons to generate code for a ConfirmDialog component.`)
         return
       }
       navigator.clipboard

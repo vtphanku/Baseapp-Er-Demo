@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
+// Provides the SAButton View. // @version 2.2.2_567_59206ac_2025-08-07_12:39:47
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -182,7 +182,7 @@ export default {
      */
     handleButtonClick() {
       if (!this.code) {
-        this.toastError('Please click on the clipboard icon to generate code')
+        this.toastError('Please click on the clipboard icon to generate code for a button')
       }
     },
     /**
@@ -191,7 +191,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError('Please click a button to generate code')
+        this.toastError('Please click on the clipboard icon to generate code for a button')
         return
       }
       navigator.clipboard

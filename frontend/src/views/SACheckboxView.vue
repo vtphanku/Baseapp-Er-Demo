@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
+// Provides the SACheckbox View. // @version 2.2.2_567_59206ac_2025-08-07_12:39:47
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -175,7 +175,7 @@ export default {
           @update:modelValue="updateLabelPosition"
         />
       </div>
-      <div class="col-12 col-md-6 col-lg-4">
+      <div class="col-12 col-md-6 col-lg-4 mt-4">
         <div class="d-flex custom-width">
           <SACheckbox
             :model-value="hasError"
