@@ -1,14 +1,15 @@
-// Provides the SAPanel View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAPanel View. // @version 2.2.2_574_654e6fb_2025-08-07_14:59:01
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAPanel from '@/components/standard/SAPanel.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
 import { minLength, required } from '@vuelidate/validators'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -36,7 +37,7 @@ export default {
       pageTitle: 'SA Panel View',
       code: '',
       selectedOnWhiteBackground: false,
-      header: 'Hello',
+      header: 'Hello'
     }
   },
 
@@ -51,10 +52,11 @@ export default {
 
   /* Components */
   components: {
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     Toast,
     Fluid,
     SAPanel,
-    SATextarea,
   },
 
   // Configurations for Vuelidate.
@@ -185,25 +187,22 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAPanel :header="this.header" :toggleable="true" :collapsed="false">
-                <p>
-                  lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed
-                  sit amet ipsum mauris.
-                </p>
-                <p>
-                  Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et
-                  mollis dolor.
-                </p>
+              <p>
+                lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed
+                sit amet ipsum mauris.
+              </p>
+              <p>
+                Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et
+                mollis dolor.
+              </p>
             </SAPanel>
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
           @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -211,49 +210,25 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAPanel :header="this.header" :toggleable="true" :collapsed="true">
-                <p>
-                  lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed
-                  sit amet ipsum mauris.
-                </p>
-                <p>
-                  Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et
-                  mollis dolor.
-                </p>
+              <p>
+                lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed
+                sit amet ipsum mauris.
+              </p>
+              <p>
+                Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et
+                mollis dolor.
+              </p>
             </SAPanel>
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
         />
       </div>
     </div>
-    <div class="row">
-      <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
-      </div>
-    </div>
+    <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -267,17 +242,6 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/

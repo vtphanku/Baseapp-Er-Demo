@@ -1,4 +1,4 @@
-// Provides the SAInputMask View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
+// Provides the SAInputMask View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -9,8 +9,8 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
 import { minValue, required } from '@vuelidate/validators'
-import SATextarea from '@/components/standard/SATextarea.vue'
-import SAButton from '@/components/standard/SAButton.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -63,8 +63,8 @@ export default {
 
   /* Components */
   components: {
-    SAButton,
-    SATextarea,
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     Toast,
     Fluid,
     SAInputMask,
@@ -239,14 +239,10 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -270,44 +266,15 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <SAButton
-          label="Copy code"
-          fieldID="copy-code-button"
-          buttonType="button"
-          severity="secondary"
-          :fullWidth="false"
-          :hasWhiteBackground="true"
-          @click="copyCode"
-        />
-      </div>
-    </div>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -326,17 +293,6 @@ export default {
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/

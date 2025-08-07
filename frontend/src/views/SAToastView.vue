@@ -1,4 +1,4 @@
-// Provides the SAToast View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAToast View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -9,6 +9,7 @@ import { toastError, toastInfo, toastSuccess, toastMessage } from '@/composables
 import SAButton from '@/components/standard/SAButton.vue'
 import SAInputNumber from '@/components/standard/SAInputNumber.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 
 export default {
   // Name of the component.
@@ -54,6 +55,7 @@ export default {
 
   /* Components */
   components: {
+    CopyToClipBoardIconButton,
     SATextarea,
     SAButton,
     Toast,

@@ -1,4 +1,4 @@
-// Provides the SASelectButton View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SASelectButton View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -8,7 +8,8 @@ import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -61,12 +62,13 @@ export default {
 
   /* Components */
   components: {
-    SATextarea,
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     SACheckbox,
     Toast,
     Fluid,
     SASelectButton,
-    Card,
+    Card
   },
 
   /* Methods */
@@ -141,10 +143,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -161,10 +163,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -231,8 +233,12 @@ export default {
     </div>
     <div class="row mt-4">
       <div class="col-12">
-        <p class="mb-2"><b>Select one of two options below for responsiveness but NOT both (or keep
-          both options unchecked):</b></p>
+        <p class="mb-2">
+          <b
+            >Select one of two options below for responsiveness but NOT both (or keep both options
+            unchecked):</b
+          >
+        </p>
       </div>
       <div class="col-12">
         <div class="d-flex custom-width">
@@ -280,14 +286,11 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
           @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -324,14 +327,11 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -368,28 +368,7 @@ export default {
         </button>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
-      </div>
-    </div>
+    <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
