@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
+// Provides the SASelect (Dropdown) View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -8,8 +8,8 @@ import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -64,9 +64,8 @@ export default {
 
   /* Components */
   components: {
+    CodeOutputSection,
     CopyToClipBoardIconButton,
-    SAButton,
-    SATextarea,
     SACheckbox,
     Toast,
     Fluid,
@@ -251,7 +250,8 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
+          @click="() => handleCopyToClipboard(true)"
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -275,7 +275,8 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
+          @click="() => handleCopyToClipboard(false)"
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -312,34 +313,7 @@ export default {
         </button>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <SAButton
-          label="Copy Code"
-          fieldID="copy-code-button"
-          buttonType="button"
-          severity="secondary"
-          :fullWidth="false"
-          :hasWhiteBackground="true"
-          @click="copyCode"
-        />
-      </div>
-    </div>
+    <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

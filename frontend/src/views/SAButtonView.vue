@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
+// Provides the SAButton View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -12,6 +12,7 @@ import { useVuelidate } from '@vuelidate/core'
 import { required, requiredIf } from '@vuelidate/validators'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -54,7 +55,7 @@ export default {
       variantOptions: [
         { name: 'Outlined', id: 'outlined' },
         { name: 'Text', id: 'text' },
-        { name: 'Link', id: 'link' },
+        { name: 'Link', id: 'link' }
       ],
       asChild: false,
       severity: 'primary',
@@ -88,6 +89,7 @@ export default {
 
   /* Components */
   components: {
+    CodeOutputSection,
     CopyToClipBoardIconButton,
     SACheckbox,
     SASelect,
@@ -119,7 +121,7 @@ export default {
       },
       buttonType: {
         required
-      },
+      }
     }
   },
 
@@ -144,7 +146,7 @@ export default {
       if (this.variant) {
         codeString += `\n\t variant="${this.variant}"`
       }
-      if(this.asChild) {
+      if (this.asChild) {
         codeString += `\n\t asChild="${this.asChild}"`
       }
       codeString += `\n\t :fullWidth="${this.selectedFullWidth}"`
@@ -221,7 +223,10 @@ export default {
     </div>
     <div class="row">
       <div class="col-12">
-        <p class="mb-1">Note: If you want a button that takes you to a frontend page, use SARouterLink component instead.</p>
+        <p class="mb-1">
+          Note: If you want a button that takes you to a frontend page, use SARouterLink component
+          instead.
+        </p>
       </div>
     </div>
     <div class="row mt-4">
@@ -341,7 +346,7 @@ export default {
         />
       </div>
     </div>
-    <br/>
+    <br />
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row">
@@ -367,7 +372,8 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
+          @click="() => handleCopyToClipboard(true)"
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -395,37 +401,11 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(false)"
         />
       </div>
     </div>
-    <div class="row">
-      <div class="col">
-        <SAButton
-          label="Copy code"
-          fieldID="copy-code-button"
-          buttonType="button"
-          severity="secondary"
-          :fullWidth="false"
-          :hasWhiteBackground="true"
-          @click="copyCode"
-        />
-      </div>
-    </div>
+    <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

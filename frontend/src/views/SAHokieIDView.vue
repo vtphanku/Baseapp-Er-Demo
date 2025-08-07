@@ -1,4 +1,4 @@
-// Provides the SAHokieID View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
+// Provides the SAHokieID View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -13,6 +13,7 @@ import SATextarea from '@/components/standard/SATextarea.vue'
 import SAButton from '@/components/standard/SAButton.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -45,8 +46,7 @@ export default {
       hasError: false,
       floatTheLabel: true,
       showHelpText: false,
-      helpText:
-          'Please provide your Hokie ID number, aka "90" number.',
+      helpText: 'Please provide your Hokie ID number, aka "90" number.',
       ariaLabel: 'Hokie ID',
       ariaLabelledby: 'hokieID',
       hokieID1: '',
@@ -65,6 +65,7 @@ export default {
 
   /* Components */
   components: {
+    CodeOutputSection,
     CopyToClipBoardIconButton,
     SAButton,
     SATextarea,
@@ -140,13 +141,13 @@ export default {
       this.selectedOnWhiteBackground = isOnWhiteBackground
       this.buildCode()
       navigator.clipboard
-          .writeText(this.code)
-          .then(() => {
-            // console.log('Code copied to clipboard')
-          })
-          .catch(() => {
-            // console.error('Error copying code: ', err)
-          })
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
+        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        })
     },
     /**
      * Copies the code to the clipboard.
@@ -158,13 +159,13 @@ export default {
         return
       }
       navigator.clipboard
-          .writeText(this.code)
-          .then(() => {
-            // console.log('Code copied to clipboard')
-          })
-          .catch(() => {
-            // console.error('Error copying code: ', err)
-          })
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
+        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        })
     }
   },
 
@@ -184,39 +185,39 @@ export default {
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
           <SACheckbox
-              :modelValue="hasError"
-              label="Has Error?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="hasErrorCheckbox"
-              name="hasErrorCheckbox"
-              @update:modelValue="hasError = $event"
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
           />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
           <SACheckbox
-              :modelValue="floatTheLabel"
-              label="Float the label?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="floatTheLabel"
-              name="floatTheLabel"
-              @update:modelValue="floatTheLabel = $event"
+            :modelValue="floatTheLabel"
+            label="Float the label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="floatTheLabel"
+            name="floatTheLabel"
+            @update:modelValue="floatTheLabel = $event"
           />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
           <SACheckbox
-              :modelValue="showHelpText"
-              label="Show Help Text?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="showHelpText"
-              name="showHelpText"
-              @update:modelValue="showHelpText = $event"
+            :modelValue="showHelpText"
+            label="Show Help Text?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showHelpText"
+            name="showHelpText"
+            @update:modelValue="showHelpText = $event"
           />
         </div>
       </div>
@@ -226,26 +227,27 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputMask
-                :model-value="hokieID1"
-                :fieldID="this.fieldID + '1'"
-                mask="999999999"
-                placeholder="999999999"
-                :label="this.label"
-                :hasError="this.v$.hokieID1.$error || this.hasError"
-                :errorMessage="this.v$.hokieID1.$errors[0]?.$message || 'An error occurred'"
-                :hasWhiteBackground="true"
-                :helpText="showHelpText ? this.helpText : ''"
-                :floatTheLabel="floatTheLabel"
-                @update:modelValue="hokieID1 = $event"
-                @update:is-error="this.v$.hokieID1.$reset()"
-                @update:validate="this.v$.hokieID1.$touch()"
+              :model-value="hokieID1"
+              :fieldID="this.fieldID + '1'"
+              mask="999999999"
+              placeholder="999999999"
+              :label="this.label"
+              :hasError="this.v$.hokieID1.$error || this.hasError"
+              :errorMessage="this.v$.hokieID1.$errors[0]?.$message || 'An error occurred'"
+              :hasWhiteBackground="true"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
+              @update:modelValue="hokieID1 = $event"
+              @update:is-error="this.v$.hokieID1.$reset()"
+              @update:validate="this.v$.hokieID1.$touch()"
             />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
+          @click="() => handleCopyToClipboard(true)"
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -253,56 +255,30 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
             <SAInputMask
-                :model-value="hokieID2"
-                :label="this.label"
-                :fieldID="this.fieldID + '2'"
-                :hasError="this.v$.hokieID2.$error || this.hasError"
-                :errorMessage="this.v$.hokieID2.$errors[0]?.$message || 'An error occurred'"
-                :hasWhiteBackground="false"
-                mask="999999999"
-                placeholder="999999999"
-                :helpText="showHelpText ? this.helpText : ''"
-                :floatTheLabel="floatTheLabel"
-                @update:modelValue="hokieID2 = $event"
-                @update:is-error="this.v$.hokieID2.$reset()"
-                @update:validate="this.v$.hokieID2.$touch()"
+              :model-value="hokieID2"
+              :label="this.label"
+              :fieldID="this.fieldID + '2'"
+              :hasError="this.v$.hokieID2.$error || this.hasError"
+              :errorMessage="this.v$.hokieID2.$errors[0]?.$message || 'An error occurred'"
+              :hasWhiteBackground="false"
+              mask="999999999"
+              placeholder="999999999"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
+              @update:modelValue="hokieID2 = $event"
+              @update:is-error="this.v$.hokieID2.$reset()"
+              @update:validate="this.v$.hokieID2.$touch()"
             />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-            :model-value="code"
-            label="Code Output"
-            fieldID="code_output"
-            :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(false)"
         />
       </div>
     </div>
-    <div class="row">
-      <div class="col">
-        <SAButton
-            label="Copy code"
-            fieldID="copy-code-button"
-            buttonType="button"
-            severity="secondary"
-            :fullWidth="false"
-            :hasWhiteBackground="true"
-            @click="copyCode"
-        />
-      </div>
-    </div>
+    <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

@@ -1,4 +1,5 @@
-// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
+// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,9 +8,8 @@ import SAUSStateSelect from '@/components/standard/SAUSStateSelect.vue'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
-import SAButton from '@/components/standard/SAButton.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -37,9 +37,10 @@ export default {
       label: 'Please select a state',
       hasError: false,
       showHelpText: false,
-      helpText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      helpText:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       selectedState1: null,
-      selectedState2: null,
+      selectedState2: null
     }
   },
 
@@ -54,13 +55,12 @@ export default {
 
   /* Components */
   components: {
+    CodeOutputSection,
     CopyToClipBoardIconButton,
-    SAButton,
-    SATextarea,
     SACheckbox,
     Toast,
     Fluid,
-    SAUSStateSelect,
+    SAUSStateSelect
   },
 
   /* Methods */
@@ -187,19 +187,19 @@ export default {
           />
         </div>
       </div>
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="d-flex custom-width">
-            <SACheckbox
-              :modelValue="showHelpText"
-              label="Show Help Text?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="showHelpText"
-              name="showHelpText"
-              @update:modelValue="showHelpText = $event"
-            />
-          </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showHelpText"
+            label="Show Help Text?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showHelpText"
+            name="showHelpText"
+            @update:modelValue="showHelpText = $event"
+          />
         </div>
+      </div>
     </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
@@ -219,7 +219,8 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
+          @click="() => handleCopyToClipboard(true)"
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -239,37 +240,11 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(false)"
         />
       </div>
     </div>
-    <div class="row">
-      <div class="col">
-        <SAButton
-          label="Copy Code"
-          fieldID="copy-code-button"
-          buttonType="button"
-          severity="secondary"
-          :fullWidth="false"
-          :hasWhiteBackground="true"
-          @click="copyCode"
-        />
-      </div>
-    </div>
+    <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
