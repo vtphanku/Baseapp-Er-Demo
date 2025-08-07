@@ -1,4 +1,4 @@
-// Provides the ConfirmDialog View. // @version 2.2.2_567_59206ac_2025-08-07_12:39:47
+// Provides the ConfirmDialog View. // @version 2.2.2_573_855db19_2025-08-07_14:57:53
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,7 +7,8 @@ import Toast from 'primevue/toast'
 import { toastError, toastMessage } from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmDialog from 'primevue/confirmdialog'
-import SATextarea from '@/components/standard/SATextarea.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -58,7 +59,8 @@ export default {
 
   /* Components */
   components: {
-    SATextarea,
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     SAButton,
     Toast,
     Fluid,
@@ -132,10 +134,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -185,16 +187,18 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for a ConfirmDialog component.`)
+        this.toastError(
+          `Please click on the clipboard icons to generate code for a ConfirmDialog component.`
+        )
         return
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -227,14 +231,11 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
           @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -253,44 +254,14 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
         />
       </div>
     </div>
-    <div class="row">
-      <div class="col">
-        <SAButton
-          label="Copy code"
-          fieldID="copy-code-button"
-          buttonType="button"
-          severity="secondary"
-          :fullWidth="false"
-          :hasWhiteBackground="true"
-          @click="copyCode"
-        />
-      </div>
-    </div>
+    <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <ConfirmDialog />
   <Toast position="top-left" />
@@ -305,17 +276,6 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/

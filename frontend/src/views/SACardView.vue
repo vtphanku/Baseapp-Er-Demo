@@ -1,13 +1,14 @@
-// Provides the Card View. // @version 2.2.2_567_59206ac_2025-08-07_12:39:47
+// Provides the Card View. // @version 2.2.2_573_855db19_2025-08-07_14:57:53
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import SACard from '@/components/standard/SACard.vue'
 import SAButton from '@/components/standard/SAButton.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -48,11 +49,12 @@ export default {
 
   /* Components */
   components: {
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     SAButton,
     SACard,
-    SATextarea,
     Toast,
-    Fluid,
+    Fluid
   },
 
   /* Methods */
@@ -99,7 +101,7 @@ export default {
                             customStyle="width: 45%;"
                   />
                 </div>
-              </template>`;
+              </template>`
       codeString += `\n</SACard>`
 
       this.code = codeString
@@ -125,9 +127,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(
-          `Please click on the clipboard icons to generate code for a Card.`
-        )
+        this.toastError(`Please click on the clipboard icons to generate code for a Card.`)
         return
       }
       navigator.clipboard
@@ -157,15 +157,10 @@ export default {
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SACard :id="this.id + '1'"
-                    customStyle="width: 25rem;">
+            <SACard :id="this.id + '1'" customStyle="width: 25rem;">
               <template #header>
                 <div class="image-container">
-                  <img alt="HokieBird"
-                       src="../assets/HokieBird.gif"
-                       width="200"
-                       height="300"
-                  />
+                  <img alt="HokieBird" src="../assets/HokieBird.gif" width="200" height="300" />
                 </div>
               </template>
               <template #title>Advanced Card</template>
@@ -179,60 +174,27 @@ export default {
                 </p>
               </template>
               <template #footer>
-                <div class="d-flex flex-row justify-content-between flex-wrap" style="gap: 0.5rem;">
-                  <SAButton label="Cancel"
-                            severity="secondary"
-                            outlined
-                            customStyle="width: 45%;"
+                <div class="d-flex flex-row justify-content-between flex-wrap" style="gap: 0.5rem">
+                  <SAButton
+                    label="Cancel"
+                    severity="secondary"
+                    outlined
+                    customStyle="width: 45%;"
                   />
-                  <SAButton label="Save"
-                            severity="secondary"
-                            outlined
-                            customStyle="width: 45%;"
-                  />
+                  <SAButton label="Save" severity="secondary" outlined customStyle="width: 45%;" />
                 </div>
               </template>
             </SACard>
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(true)"
         />
       </div>
     </div>
-    <div class="row">
-      <div class="col">
-        <SAButton
-          label="Copy code"
-          fieldID="copy-code-button"
-          buttonType="button"
-          severity="secondary"
-          :fullWidth="false"
-          :hasWhiteBackground="true"
-          @click="copyCode"
-        />
-      </div>
-    </div>
+    <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -248,15 +210,5 @@ export default {
   justify-content: center;
   align-items: center;
   /* Add padding, background, or other styles as needed */
-}
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 </style>
