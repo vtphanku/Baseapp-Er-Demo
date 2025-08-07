@@ -1,21 +1,21 @@
-// Provides a Masked Input field for accepting US phone numbers. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Masked Input field for accepting US phone numbers. // * @version 2.3.0_578_d574d1a_2025-08-07_16:31:06
 <script>
 import {getUID} from "@/composables/CI4Converters.js";
 import FloatLabel from 'primevue/floatlabel';
 import InputMask from "primevue/inputmask";
-
+import SAHelpText from '@/components/standard/SAHelpText.vue'
 /*
 Usage:
 
 -- On dark background
-<SAUSPhoneNumber v-model="this.newEmployee.phone_number"
+<SAUSPhoneNumber modelValue="this.newEmployee.phone_number"
                :hasError="this.v$.newEmployee.phone_number.$error"
                :is-loading="this.pageLoading"
                label="Employee phone number"
                @update:isError="this.v$.newEmployee.phone_number.$reset()"/>
 
 -- On white background
-<SAUSPhoneNumber v-model="this.newEmployee.phone_number"
+<SAUSPhoneNumber modelValue="this.newEmployee.phone_number"
                :hasError="this.v$.newEmployee.phone_number.$error"
                :is-loading="this.pageLoading"
                :onWhiteBackground="true"
@@ -67,6 +67,9 @@ export default {
     hasError: { type: Boolean, default: false },
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
+    helpText: { type: String, default: '' },
+    floatTheLabel: { type: Boolean, default: true },
+    required: { type: [Boolean, null], default: null },
     /**
      * The following props come directly from the InputMask component in PrimeVue.
      */
@@ -80,14 +83,12 @@ export default {
     id: { type: [String, null], default: null },
     invalid: { type: Boolean, default: false },
     mask: { type: [String, null], default: null },
-    maxWidth: {type: Boolean, default: true},
     modelValue: { type: [Number, null], default: null },
     name: { type: [String, null], default: null },
     placeholder: { type: [String, null], default: null },
     pt: { type: [null, Object], default: null },
     ptOptions: { type: [null, Object], default: null },
     readonly: { type: Boolean, default: false },
-    required: { type: Boolean, default: false },
     size: { type: [String, null], default: null },
     slotChar: { type: String, default: '_' },
     unmask: { type: Boolean, default: false },
@@ -103,6 +104,7 @@ export default {
 
   /* Components */
   components: {
+    SAHelpText,
     FloatLabel,
     InputMask
   },
@@ -135,6 +137,19 @@ export default {
       return classes
     },
     /**
+     * Returns the classes for the non-float label.
+     * @returns {string}
+     */
+    getNonFloatLabelClasses() {
+      let classes = ''
+      if (this.hasWhiteBackground) {
+        classes += ' not-floating-label'
+      } else {
+        classes += ' not-floating-label-dark'
+      }
+      return classes
+    },
+    /**
      * Resets the error state.
      */
     resetError() {
@@ -153,7 +168,7 @@ export default {
       this.theValue = newValue;
     },
     /**
-     * Watches for updates to the hasError prop.
+     * Watches for the changes in the hasError prop.
      * @param newValue The new value.
      */
     hasError(newValue) {
@@ -165,6 +180,7 @@ export default {
 </script>
 
 <template>
+  <template v-if="floatTheLabel">
     <FloatLabel :class="this.getFloatLabelClasses()">
       <InputMask
         :id="theFieldID"
@@ -174,7 +190,7 @@ export default {
         :autoClear="autoClear"
         :class="this.getClasses()"
         :disabled="disabled"
-        :fluid="fluid || maxWidth"
+        :fluid="fluid"
         :invalid="isError"
         :mask="phoneMask"
         :name="name"
@@ -191,22 +207,63 @@ export default {
         @focus="this.resetError()"
         @update:model-value="this.$emit('update:model-value', $event)"
       />
-      <label :for="theFieldID" class="min_width">
-	      <span
-	        v-if="required"
-	        class="required"
-	      >*</span
-	      >
+      <label :for="theFieldID" class="min_width">{{ theLabel }}</label>
+      <label :for="theFieldID">
+        <span v-if="required" class="required">*</span>
 	      {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
+  <template v-else>
+    <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
+      <span v-if="required" class="required">*</span>
+      {{ ' ' + theLabel }}
+    </label>
+    <InputMask
+      :id="theFieldID"
+      v-model="theValue"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
+      :autoClear="autoClear"
+      :class="this.getClasses()"
+      :disabled="disabled"
+      :fluid="fluid"
+      :invalid="isError"
+      :mask="phoneMask"
+      :name="name"
+      :placeholder="placeholder"
+      :pt="pt"
+      :ptOptions="ptOptions"
+      :readonly="readonly"
+      :required="required"
+      :size="size"
+      :slotChar="slotChar"
+      :unmask="unmask"
+      :variant="variant"
+      @blur="this.$emit('update:validate', $event.target.value)"
+      @focus="this.resetError()"
+      @update:model-value="this.$emit('update:model-value', $event)"
+    />
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
+  <small v-if="isError" class="p-error" :class="helpText !== '' ? 'mt-2' : ''">
+    {{ theErrorMessage }}
+  </small>
 </template>
 
 <style scoped>
 /*noinspection CssUnusedSymbol*/
 .max_width {
   width: 100%;
+}
+/*noinspection CssUnusedSymbol*/
+.not-floating-label {
+  color: #000;
+}
+/*noinspection CssUnusedSymbol*/
+.not-floating-label-dark {
+  color: var(--vt-white);
 }
 .floatlabel_white_background .p-inputmask ~ label {
   color: #fff;
