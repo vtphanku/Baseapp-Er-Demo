@@ -1,4 +1,4 @@
-// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.3.0_579_91485dc_2025-08-07_16:32:10
 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
@@ -69,23 +69,14 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SASelect `
-      } else {
-        // start with the input text component
-        codeString = `<SASelect `
-      }
-      let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
+      codeString = `<SASelect `
+      let numTabsToUse = 1
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="enterOptionsHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="id"`
@@ -95,13 +86,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
@@ -122,23 +107,18 @@ export default {
     /**
      * Handles the click event for the copy button.
      * @param {boolean} whiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(whiteBackground = false, withCard = false) {
+    handleCopyToClipboard(whiteBackground = false) {
       this.selectedOnWhiteBackground = whiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          //console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          //console.error('Error copying code: ', err)
         })
     },
     /**
@@ -147,7 +127,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that dropdown.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that SAUSStateSelect component.`)
         return
       }
       navigator.clipboard
