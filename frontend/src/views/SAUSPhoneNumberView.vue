@@ -1,13 +1,13 @@
-// Provides the SAInputMask View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAInputMask View. // @version 2.3.0_580_631f305_2025-08-07_16:33:49
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAUSPhoneNumber from '@/components/standard/SAUSPhoneNumber.vue'
+import SACheckbox from '@/components/standard/SACheckbox.vue'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
 import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -41,6 +41,10 @@ export default {
       fieldID: 'phone_number',
       label: 'Phone Number',
       hasError: false,
+      floatTheLabel: true,
+      showHelpText: false,
+      helpText:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       ariaLabel: 'Phone Number',
       ariaLabelledby: 'phone_number',
       phoneNumber1: '',
@@ -104,33 +108,31 @@ export default {
       let codeString = '<SAUSPhoneNumber '
       let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="Phone Number"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="enterFieldIDHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}mask="(999) 999-9999"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}placeholder="(999) 999-9999"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="Phone Number"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:aria-label="enter aria label here"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:aria-labelledby="enter aria labelledby here"`
       codeString += `\n />`
       this.code = codeString
     },
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -146,7 +148,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that InputMask.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that
+        SAUSPhoneNumber component.`)
         return
       }
       navigator.clipboard
@@ -173,6 +176,47 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="floatTheLabel"
+            label="Float the label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="floatTheLabel"
+            name="floatTheLabel"
+            @update:modelValue="floatTheLabel = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showHelpText"
+            label="Show Help Text?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showHelpText"
+            name="showHelpText"
+            @update:modelValue="showHelpText = $event"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
@@ -185,6 +229,8 @@ export default {
               :hasError="this.v$.phoneNumber1.$error || this.hasError"
               :errorMessage="this.v$.phoneNumber1.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="true"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="phoneNumber1 = $event"
               @update:is-error="this.v$.phoneNumber1.$reset()"
               @update:validate="this.v$.phoneNumber1.$touch()"
@@ -204,13 +250,15 @@ export default {
           <div class="col-12 col-md-6 col-lg-3">
             <SAUSPhoneNumber
               :modelValue="phoneNumber2"
-              :fieldID="this.fieldID + '2'"
-              :mask="phoneMask"
-              :placeholder="phoneMask"
               :label="this.label"
+              :fieldID="this.fieldID + '2'"
               :hasError="this.v$.phoneNumber2.$error || this.hasError"
               :errorMessage="this.v$.phoneNumber2.$errors[0]?.$message || 'An error occurred'"
               :hasWhiteBackground="false"
+              :mask="phoneMask"
+              :placeholder="phoneMask"
+              :helpText="showHelpText ? this.helpText : ''"
+              :floatTheLabel="floatTheLabel"
               @update:modelValue="phoneNumber2 = $event"
               @update:is-error="this.v$.phoneNumber2.$reset()"
               @update:validate="this.v$.phoneNumber2.$touch()"
@@ -222,21 +270,6 @@ export default {
           :hasWhiteBackground="false"
           @click="() => handleCopyToClipboard(false)"
         />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="hasError"
-            label="Has Error?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="hasErrorCheckbox"
-            name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
-        </div>
       </div>
     </div>
     <CodeOutputSection :code="code" @click="copyCode" />
