@@ -1,5 +1,4 @@
-// Provides the navigation component
-// @version 2.2.2_541_6a6d835_2025-06-30_13:45:33
+// Provides the navigation component // @version 2.2.2_568_6908b1f_2025-08-07_12:43:02
 
 <template>
   <!-- Menu item with children example -->
@@ -72,16 +71,16 @@
       <li class="nav-item">
         <router-link to="/SAButton" v-on:click="closeNavigation">Button</router-link>
       </li>
-      <li class="nav-item" >
+      <li class="nav-item">
         <router-link to="/SACard" v-on:click="closeNavigation">Card</router-link>
       </li>
-      <li class="nav-item" >
+      <li class="nav-item">
         <router-link to="/SACheckbox" v-on:click="closeNavigation">Checkbox</router-link>
       </li>
-      <li class="nav-item" >
+      <li class="nav-item">
         <router-link to="/SAConfirmDialog" v-on:click="closeNavigation">ConfirmDialog</router-link>
       </li>
-      <li class="nav-item" >
+      <li class="nav-item">
         <router-link to="/SAConfirmPopup" v-on:click="closeNavigation">ConfirmPopup</router-link>
       </li>
       <li class="nav-item">
@@ -103,18 +102,20 @@
         <router-link to="/SAForm" v-on:click="closeNavigation">Form</router-link>
       </li>
       <li class="nav-item">
+        <router-link to="/SAHokieID" v-on:click="closeNavigation">Hokie ID</router-link>
+      </li>
+      <li class="nav-item">
         <router-link to="/SAIconField" v-on:click="closeNavigation">IconField</router-link>
+      </li>
+      <li class="nav-item">
+        <router-link to="/SAInputMask" v-on:click="closeNavigation">Input Mask</router-link>
       </li>
       <li class="nav-item">
         <router-link to="/SAInputText" v-on:click="closeNavigation">InputText</router-link>
       </li>
       <li class="nav-item">
-        <router-link to="/SAInputMask" v-on:click="closeNavigation">InputMask</router-link>
-      </li>
-      <li class="nav-item">
         <router-link to="/SAInputNumber" v-on:click="closeNavigation">InputNumber</router-link>
       </li>
-
       <li class="nav-item">
         <router-link to="/SAListbox" v-on:click="closeNavigation">Listbox</router-link>
       </li>
@@ -176,7 +177,7 @@
   <li class="nav-item"><div class="link-wrapper"><a href="#" tabindex="-1">Single Menu Item</a></div></li>
   <li class="nav-item">
     <div class="link-wrapper">
-    <router-link to="/" v-on:click="closeNavigation">Home</router-link>
+      <router-link to="/" v-on:click="closeNavigation">Home</router-link>
     </div>
   </li>
   <li class="nav-item" v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
@@ -227,25 +228,23 @@
 </template>
 
 <script>
-import {AppState} from "@/state/AppState";
+import { AppState } from '@/state/AppState'
 
 export default {
   name: 'AppNavigation',
-  created() {
-  },
+  created() {},
   data() {
     return {
-      AppState,
-    };
+      AppState
+    }
   },
   methods: {
     closeNavigation() {
-      window.navToggle();
+      window.navToggle()
     }
   }
 }
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style>
-</style>
+<style></style>

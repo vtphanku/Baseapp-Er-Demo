@@ -1,4 +1,4 @@
-// Provides the SAFileUpload View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAFileUpload View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -10,6 +10,7 @@ import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -18,8 +19,8 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate();
-    return { v$ };
+    const v$ = useVuelidate()
+    return { v$ }
   },
 
   /** Created **/
@@ -38,7 +39,7 @@ export default {
       code: '',
       selectedOnWhiteBackground: false,
       includeInstructionsAtTop: true,
-      includeInstructionsAtBottom: true,
+      includeInstructionsAtBottom: true
     }
   },
 
@@ -53,12 +54,13 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
     Toast,
     Fluid,
     SAFileUpload,
     SATextarea,
     SACheckbox,
-    Card,
+    Card
   },
 
   // Configurations for Vuelidate.
@@ -74,8 +76,7 @@ export default {
   validations() {
     // @see https://vuelidate-next.netlify.app/
     // Returning the validation rules for Vuelidate
-    return {
-    }
+    return {}
   },
 
   /* Methods */
@@ -140,8 +141,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please click on the clipboard icons to generate code for that FileUpload.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that FileUpload.`)
         return
       }
       navigator.clipboard
@@ -259,9 +259,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>

@@ -1,4 +1,4 @@
-// Provides the SAMessage View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAMessage View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -143,8 +143,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastMessage('error', 'Missing fields', `Please click on the
-        clipboard icons to generate code for the Message component`)
+        this.toastMessage('error', 'Missing fields', `Please click on the clipboard icons to generate code for the Message component`)
         return
       }
       navigator.clipboard
@@ -334,15 +333,13 @@ export default {
     <div class="row">
       <div class="col">
         <SAButton
-          label="Copy Code"
-          fieldID="copy-code-button"
-          buttonType="button"
-          severity="secondary"
-          :fullWidth="false"
-          :hasWhiteBackground="true"
-          @click="copyCode"
-          icon="pi pi-send"
-          iconPos="left"
+            label="Copy code"
+            fieldID="copy-code-button"
+            buttonType="button"
+            severity="secondary"
+            :fullWidth="false"
+            :hasWhiteBackground="true"
+            @click="copyCode"
         />
       </div>
     </div>

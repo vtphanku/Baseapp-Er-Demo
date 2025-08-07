@@ -1,4 +1,4 @@
-// Provides the Card View. // @version 2.2.2_541_6a6d835_2025-06-30_13:45:33
+// Provides the Card View. // @version 2.2.2_567_59206ac_2025-08-07_12:39:47
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -126,7 +126,7 @@ export default {
     copyCode() {
       if (!this.code) {
         this.toastError(
-          `Please click on the clipboard icons to generate code for that type of tabviews.`
+          `Please click on the clipboard icons to generate code for a Card.`
         )
         return
       }
@@ -222,9 +222,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>
