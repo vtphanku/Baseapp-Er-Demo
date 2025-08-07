@@ -1,4 +1,4 @@
-// Provides the SAOrderList View. // @version 2.2.2_548_4ec6efd_2025-07-22_16:46:16
+// Provides the SAOrderList View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -7,6 +7,7 @@ import Checkbox from 'primevue/checkbox'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -59,11 +60,12 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
     SATextarea,
     Toast,
     Fluid,
     SAOrderList,
-    Checkbox,
+    Checkbox
   },
 
   /* Methods */
@@ -78,7 +80,7 @@ export default {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
       // start with the input text component
-        codeString = `<SAOrderList `
+      codeString = `<SAOrderList `
       let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:dataKey="id"`
@@ -119,18 +121,16 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
-        inputtext.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that InputText.`)
         return
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -217,9 +217,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>

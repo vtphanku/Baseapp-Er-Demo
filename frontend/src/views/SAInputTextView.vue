@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.2.2_546_a70d5ab_2025-07-22_15:48:30
+// Provides the SAInputText View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -10,6 +10,7 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
 import { minLength, required } from '@vuelidate/validators'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -18,8 +19,8 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate();
-    return { v$ };
+    const v$ = useVuelidate()
+    return { v$ }
   },
 
   /** Created **/
@@ -48,7 +49,7 @@ export default {
       inputTextValue1: '',
       inputTextValue2: '',
       inputTextValue3: '',
-      showPlaceholder: true,
+      showPlaceholder: true
     }
   },
 
@@ -63,11 +64,12 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
     Toast,
     Fluid,
     SAInputText,
     SATextarea,
-    SACheckbox,
+    SACheckbox
   },
 
   // Configurations for Vuelidate.
@@ -112,7 +114,7 @@ export default {
       // noinspection VueMissingComponentImportInspection
 
       // start with the input text component
-        codeString = `<SAInputText `
+      codeString = `<SAInputText `
       let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
@@ -158,8 +160,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please click on the clipboard icons to generate code for that InputText.`)
+        this.toastError(`Please click on the clipboard icons to generate code for that InputText.`)
         return
       }
       navigator.clipboard
@@ -318,9 +319,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>

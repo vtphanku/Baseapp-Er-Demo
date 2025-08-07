@@ -1,4 +1,4 @@
-// Provides the SADataTable View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SADataTable View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,6 +6,8 @@ import Fluid from 'primevue/fluid'
 import SADataTableExample from '@/components/standard/SADataTableExample.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import SAButton from '@/components/standard/SAButton.vue'
+import { toastError } from '@/composables/ToastHandlers.js'
 
 export default {
   // Name of the component.
@@ -62,6 +64,7 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
     SATextarea,
     Fluid,
     SADataTableExample,
@@ -70,6 +73,8 @@ export default {
 
   /* Methods */
   methods: {
+    /** @inheritDoc **/
+    toastError,
     /**
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
@@ -199,8 +204,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please select a date or click on the clipboard icons to generate code for
-        that DatePicker.`)
+        this.toastError(`Please click on the clipboard icons to generate code for the DataTable.`)
         return
       }
       navigator.clipboard
@@ -284,9 +288,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>
@@ -311,6 +321,7 @@ export default {
   color: var(--vt-white);
 }
 
+/*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;
 }

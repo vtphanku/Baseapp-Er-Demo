@@ -1,4 +1,4 @@
-// Provides the SAListbox View. // @version 2.2.2_548_4ec6efd_2025-07-22_16:46:16
+// Provides the SAListbox View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -6,7 +6,8 @@ import SAListbox from '@/components/standard/SAListbox.vue'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SATextarea from '@/components/standard/SATextarea.vue'
-import SACheckbox from "@/components/standard/SACheckbox.vue";
+import SACheckbox from '@/components/standard/SACheckbox.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -55,11 +56,12 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
     SACheckbox,
     SATextarea,
     Toast,
     Fluid,
-    SAListbox,
+    SAListbox
   },
   // Configurations for Vuelidate.
   // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
@@ -146,18 +148,18 @@ export default {
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
           <SACheckbox
-              :modelValue="hasError"
-              label="Has Error?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="hasErrorCheckbox"
-              name="hasErrorCheckbox"
-              @update:modelValue="hasError = $event"
+            :modelValue="hasError"
+            label="Has Error?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="hasErrorCheckbox"
+            name="hasErrorCheckbox"
+            @update:modelValue="hasError = $event"
           />
         </div>
       </div>
     </div>
-      <div class="row mt-4">
+    <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6 col-lg-3">
@@ -233,9 +235,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>
