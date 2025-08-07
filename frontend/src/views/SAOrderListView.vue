@@ -1,4 +1,4 @@
-// Provides the SAOrderList View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAOrderList View. // @version 2.2.2_573_855db19_2025-08-07_14:57:53
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -6,8 +6,6 @@ import SAOrderList from '@/components/standard/SAOrderList.vue'
 import Checkbox from 'primevue/checkbox'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SATextarea from '@/components/standard/SATextarea.vue'
-import SAButton from '@/components/standard/SAButton.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
@@ -64,8 +62,6 @@ export default {
   components: {
     CodeOutputSection,
     CopyToClipBoardIconButton,
-    SAButton,
-    SATextarea,
     Toast,
     Fluid,
     SAOrderList,
