@@ -1,4 +1,4 @@
-// Provides the Card View. // @version 2.2.2_567_59206ac_2025-08-07_12:39:47
+// Provides the Card View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -8,6 +8,7 @@ import { toastError } from '@/composables/ToastHandlers.js'
 import SATextarea from '@/components/standard/SATextarea.vue'
 import SACard from '@/components/standard/SACard.vue'
 import SAButton from '@/components/standard/SAButton.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 
 export default {
   // Name of the component.
@@ -48,6 +49,7 @@ export default {
 
   /* Components */
   components: {
+    CopyToClipBoardIconButton,
     SAButton,
     SACard,
     SATextarea,
@@ -195,14 +197,10 @@ export default {
             </SACard>
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -248,15 +246,5 @@ export default {
   justify-content: center;
   align-items: center;
   /* Add padding, background, or other styles as needed */
-}
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 </style>

@@ -1,4 +1,4 @@
-// Provides the SAForm View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAForm View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,6 +6,7 @@ import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SAForm from '@/components/standard/SAForm.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 
 export default {
   // Name of the component.
@@ -44,6 +45,7 @@ export default {
 
   /* Components */
   components: {
+    CopyToClipBoardIconButton,
     SAForm,
     Toast,
     Fluid,
@@ -110,10 +112,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
   },
@@ -142,14 +144,10 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
   </Fluid>
@@ -161,16 +159,5 @@ export default {
 .white-background {
   background-color: white;
   box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 </style>

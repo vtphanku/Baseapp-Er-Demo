@@ -1,4 +1,4 @@
-// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -8,6 +8,8 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import SAButton from '@/components/standard/SAButton.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 
 export default {
   // Name of the component.
@@ -52,6 +54,8 @@ export default {
 
   /* Components */
   components: {
+    CopyToClipBoardIconButton,
+    SAButton,
     SATextarea,
     SACheckbox,
     Toast,
@@ -212,14 +216,10 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true, $event, 2)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -236,14 +236,10 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -263,9 +259,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy Code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>
@@ -286,17 +288,6 @@ export default {
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/

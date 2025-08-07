@@ -1,4 +1,4 @@
-// Provides the SAIconField View. // @version 2.2.2_566_13f8c8c_2025-08-06_16:49:12
+// Provides the SAIconField View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -11,6 +11,7 @@ import SATextarea from '@/components/standard/SATextarea.vue'
 import { minLength, required } from '@vuelidate/validators'
 import useVuelidate from '@vuelidate/core'
 import SAButton from "@/components/standard/SAButton.vue";
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 
 export default {
   // Name of the component.
@@ -64,6 +65,7 @@ export default {
 
   /* Components */
   components: {
+    CopyToClipBoardIconButton,
     SAButton,
     SATextarea,
     SACheckbox,
@@ -261,14 +263,10 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -293,14 +291,10 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -349,17 +343,6 @@ export default {
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/

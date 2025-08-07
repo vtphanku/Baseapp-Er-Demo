@@ -1,4 +1,4 @@
-// Provides the SAPickList View. // @version 2.2.0_497_1c5a09d_2025-06-11_12:20:31
+// Provides the SAPickList View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -8,6 +8,8 @@ import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -63,12 +65,14 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
+    CopyToClipBoardIconButton,
     SATextarea,
     Toast,
     Fluid,
     SAPickList,
     Checkbox,
-    Card,
+    Card
   },
 
   /* Methods */
@@ -149,10 +153,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -169,10 +173,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -236,26 +240,19 @@ export default {
               :with-secondary-colors="withSecondaryColors"
               @update:model-value="() => handleClick(true)"
             >
-              <template #sourceheader>
-                Available
-              </template>
-              <template #targetheader>
-                Assigned
-              </template>
+              <template #sourceheader> Available </template>
+              <template #targetheader> Assigned </template>
               <template #option="slotProps">
                 {{ slotProps.option.name + ' (' + slotProps.option.id + ')' }}
               </template>
             </SAPickList>
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
           @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -273,26 +270,18 @@ export default {
               :with-secondary-colors="withSecondaryColors"
               @update:modelValue="() => handleClick(false)"
             >
-              <template #sourceheader>
-                Available
-              </template>
-              <template #targetheader>
-                Assigned
-              </template>
+              <template #sourceheader> Available </template>
+              <template #targetheader> Assigned </template>
               <template #option="slotProps">
                 {{ slotProps.option.id + ') ' + slotProps.option.name }}
               </template>
             </SAPickList>
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+            fieldID="copy-to-clipboard-dark-button"
+            :hasWhiteBackground="false"
+            @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -315,26 +304,19 @@ export default {
               :with-secondary-colors="withSecondaryColors"
               @update:modelValue="() => handleClick(false)"
             >
-              <template #sourceheader>
-                Available
-              </template>
-              <template #targetheader>
-                Assigned
-              </template>
+              <template #sourceheader> Available </template>
+              <template #targetheader> Assigned </template>
               <template #option="slotProps">
                 {{ slotProps.option.name }}
               </template>
             </SAPickList>
           </template>
         </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="() => handleCopyToClipboard(false)"
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -354,9 +336,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy Code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>
@@ -377,17 +365,6 @@ export default {
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/

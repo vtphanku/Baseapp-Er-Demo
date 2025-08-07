@@ -1,4 +1,4 @@
-// Provides the SAInputMask View. // @version 2.2.2_570_14d5394_2025-08-07_13:44:08
+// Provides the SAInputMask View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -138,7 +138,6 @@ export default {
     handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
       this.buildCode()
-      console.log('i ran')
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -245,7 +244,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(false)" />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -293,7 +292,7 @@ export default {
     <div class="row">
       <div class="col">
         <SAButton
-          label="Copy code"
+          label="Copy Code"
           fieldID="copy-code-button"
           buttonType="button"
           severity="secondary"

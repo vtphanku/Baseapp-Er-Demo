@@ -1,4 +1,4 @@
-// Provides the SARadioButton View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SARadioButton View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -9,6 +9,8 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -53,6 +55,8 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
+    CopyToClipBoardIconButton,
     SATextarea,
     SACheckbox,
     Toast,
@@ -130,10 +134,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     },
     /**
@@ -150,10 +154,10 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          // console.error('Error copying code: ', err)
         })
     }
   },
@@ -202,34 +206,31 @@ export default {
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-          <SARadioButton
-            :modelValue="selectedIngredientForPizza"
-            :hasError="hasError"
-            :hasWhiteBackground="true"
-            :showRadioButtonsVertically="showRadioButtonsVertically"
-            :radioOptions="[
-              { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese' },
-              { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom' },
-              { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper' },
-              {
-                label: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-                value: 'Onion',
-                name: 'pizza',
-                fieldID: 'Onion'
-              }
-            ]"
-            @update:modelValue="selectedIngredientForPizza = $event"
-          />
+            <SARadioButton
+              :modelValue="selectedIngredientForPizza"
+              :hasError="hasError"
+              :hasWhiteBackground="true"
+              :showRadioButtonsVertically="showRadioButtonsVertically"
+              :radioOptions="[
+                { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese' },
+                { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom' },
+                { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper' },
+                {
+                  label: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+                  value: 'Onion',
+                  name: 'pizza',
+                  fieldID: 'Onion'
+                }
+              ]"
+              @update:modelValue="selectedIngredientForPizza = $event"
+            />
           </div>
-      </div>
-      <button
-        class="copy-icon"
-        id="copy-to-clipboard-white-button"
-        title="Copy on white background"
-        @click="() => handleCopyToClipboard(true)"
-      >
-        <i class="pi pi-clipboard"></i>
-      </button>
+        </div>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="() => handleCopyToClipboard(true)"
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -256,14 +257,11 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -275,34 +273,31 @@ export default {
       <div class="col-12 position-relative pl-0 pr-0">
         <Card class="p-4">
           <template #content>
-              <SARadioButton
-                :modelValue="selectedIngredientForPizza3"
-                :hasError="hasError"
-                :hasWhiteBackground="false"
+            <SARadioButton
+              :modelValue="selectedIngredientForPizza3"
+              :hasError="hasError"
+              :hasWhiteBackground="false"
               :showRadioButtonsVertically="showRadioButtonsVertically"
-                :radioOptions="[
-                  { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese3' },
-                  { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom3' },
-                  { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper3' },
+              :radioOptions="[
+                { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese3' },
+                { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom3' },
+                { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper3' },
                 {
                   label: 'Works with longer labels',
                   value: 'Onion',
                   name: 'pizza',
                   fieldID: 'Onion3'
                 }
-                ]"
-                @update:modelValue="selectedIngredientForPizza3 = $event"
-              />
+              ]"
+              @update:modelValue="selectedIngredientForPizza3 = $event"
+            />
           </template>
         </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="() => handleCopyToClipboard(false)"
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -322,9 +317,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy Code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>
@@ -345,17 +346,6 @@ export default {
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/

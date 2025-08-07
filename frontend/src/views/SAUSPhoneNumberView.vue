@@ -1,4 +1,4 @@
-// Provides the SAInputMask View. // @version 2.1.3_484_41fe276_2025-06-06_13:03:54
+// Provides the SAInputMask View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -10,6 +10,8 @@ import { useVuelidate } from '@vuelidate/core'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SATextarea from '@/components/standard/SATextarea.vue'
 import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import SAButton from '@/components/standard/SAButton.vue'
 
 export default {
   // Name of the component.
@@ -44,8 +46,8 @@ export default {
       ariaLabelledby: 'phone_number',
       phoneNumber1: '',
       phoneNumber2: '',
-      errorMessage: "Phone number is required.",
-      phoneMask: "(999) 999-9999",
+      errorMessage: 'Phone number is required.',
+      phoneMask: '(999) 999-9999'
     }
   },
 
@@ -60,11 +62,13 @@ export default {
 
   /* Components */
   components: {
+    SAButton,
+    CopyToClipBoardIconButton,
     SATextarea,
     SACheckbox,
     Toast,
     Fluid,
-    SAUSPhoneNumber,
+    SAUSPhoneNumber
   },
 
   // Configurations for Vuelidate.
@@ -82,11 +86,11 @@ export default {
     // Returning the validation rules for Vuelidate
     return {
       phoneNumber1: {
-        requiredWithFieldName: requiredWithFieldName("Phone Number 1"),
+        requiredWithFieldName: requiredWithFieldName('Phone Number 1')
       },
       phoneNumber2: {
-        requiredWithFieldName: requiredWithFieldName("Phone Number 2"),
-      },
+        requiredWithFieldName: requiredWithFieldName('Phone Number 2')
+      }
     }
   },
 
@@ -100,7 +104,7 @@ export default {
      */
     buildCode() {
       let codeString = '<SAUSPhoneNumber '
-      let numTabsToUse = 1;
+      let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="enterFieldIDHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}mask="(999) 999-9999"`
@@ -189,14 +193,11 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
           @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -218,14 +219,11 @@ export default {
             />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
           @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        />
       </div>
     </div>
     <div class="row mt-4">
@@ -260,9 +258,15 @@ export default {
     </div>
     <div class="row">
       <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+        <SAButton
+          label="Copy Code"
+          fieldID="copy-code-button"
+          buttonType="button"
+          severity="secondary"
+          :fullWidth="false"
+          :hasWhiteBackground="true"
+          @click="copyCode"
+        />
       </div>
     </div>
   </Fluid>
@@ -283,17 +287,6 @@ export default {
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/
