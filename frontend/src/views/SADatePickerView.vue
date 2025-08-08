@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SADatePicker View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -9,11 +9,9 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { between, required } from '@vuelidate/validators'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import { useVuelidate } from '@vuelidate/core'
-import SAButton from '@/components/standard/SAButton.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -82,10 +80,8 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
     CodeOutputSection,
-    CopyToClipBoardIconButton,
-    SAButton,
-    SATextarea,
     SACheckbox,
     Toast,
     Fluid,
@@ -276,64 +272,42 @@ export default {
         />
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SADatePicker
-              :model-value="selectedDate1"
-              dateFormat="mm/dd/yy"
-              :minDate="minDate"
-              label="Date of birth 1"
-              :hasWhiteBackground="true"
-              :hasError="this.v$.selectedDate1.$error || this.hasError"
-              :errorMessage="this.v$.selectedDate1.$errors[0]?.$message || 'An error occurred'"
-              fieldID="first_datepicker"
-              :showIcon="showIcon"
-              :helpText="showHelpText ? this.helpText : ''"
-              :floatTheLabel="floatTheLabel"
-              @update:modelValue="selectedDate1 = $event"
-              @update:is-error="this.v$.selectedDate1.$reset()"
-              @update:validate="this.v$.selectedDate1.$touch()"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SADatePicker
-              :model-value="selectedDate2"
-              dateFormat="mm/dd/yy"
-              :minDate="minDate"
-              label="Date of birth 2"
-              :hasWhiteBackground="false"
-              :hasError="this.v$.selectedDate2.$error || this.hasError"
-              :errorMessage="this.v$.selectedDate2.$errors[0]?.$message || 'An error occurred'"
-              fieldID="second_datepicker"
-              :showIcon="showIcon"
-              :helpText="showHelpText ? this.helpText : ''"
-              :floatTheLabel="floatTheLabel"
-              @update:modelValue="selectedDate2 = $event"
-              @update:is-error="this.v$.selectedDate2.$reset()"
-              @update:validate="this.v$.selectedDate2.$touch()"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+      <SADatePicker
+        :model-value="selectedDate1"
+        dateFormat="mm/dd/yy"
+        :minDate="minDate"
+        label="Date of birth 1"
+        :hasWhiteBackground="true"
+        :hasError="this.v$.selectedDate1.$error || this.hasError"
+        :errorMessage="this.v$.selectedDate1.$errors[0]?.$message || 'An error occurred'"
+        fieldID="first_datepicker"
+        :showIcon="showIcon"
+        :helpText="showHelpText ? this.helpText : ''"
+        :floatTheLabel="floatTheLabel"
+        @update:modelValue="selectedDate1 = $event"
+        @update:is-error="this.v$.selectedDate1.$reset()"
+        @update:validate="this.v$.selectedDate1.$touch()"
+      />
+    </BackgroundContainer>
+    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+      <SADatePicker
+        :model-value="selectedDate2"
+        dateFormat="mm/dd/yy"
+        :minDate="minDate"
+        label="Date of birth 2"
+        :hasWhiteBackground="false"
+        :hasError="this.v$.selectedDate2.$error || this.hasError"
+        :errorMessage="this.v$.selectedDate2.$errors[0]?.$message || 'An error occurred'"
+        fieldID="second_datepicker"
+        :showIcon="showIcon"
+        :helpText="showHelpText ? this.helpText : ''"
+        :floatTheLabel="floatTheLabel"
+        @update:modelValue="selectedDate2 = $event"
+        @update:is-error="this.v$.selectedDate2.$reset()"
+        @update:validate="this.v$.selectedDate2.$touch()"
+      />
+    </BackgroundContainer>
     <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
@@ -341,15 +315,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
