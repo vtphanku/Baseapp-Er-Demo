@@ -1,8 +1,9 @@
-// Provides a dropdown (select) element for selecting a US State. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Select (aka Dropdown) element for selecting a US State. // * @version 2.3.0_581_58436e3_2025-08-08_15:17:01
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
 import PVSelect from 'primevue/select'
+import SAHelpText from '@/components/standard/SAHelpText.vue'
 import {USStates} from "@/composables/CommonOptions.js";
 
 /*
@@ -68,6 +69,8 @@ export default {
     hasWhiteBackground: { type: Boolean, default: false },
     label: { type: String, default: '' },
     helpText: { type: String, default: '' },
+    required: { type: [Boolean, null], default: null },
+    floatTheLabel: { type: Boolean, default: true },
     /**
      * The following props come directly from the Select component in PrimeVue.
      */
@@ -88,10 +91,10 @@ export default {
     overlayClass: { type: [String, Object], default: null },
     overlayStyle: Object,
     loading: Boolean,
-    maxWidth: {type: Boolean, default: true},
     ariaLabel: String,
     ariaLabelledby: String,
-    required: { type: Boolean, default: false },
+    clearIcon: { type: String, default: null },
+    showClear: { type: Boolean, default: false },
   },
 
   /* Emits */
@@ -102,26 +105,13 @@ export default {
 
   /* Components */
   components: {
+    SAHelpText,
     FloatLabel,
     PVSelect
   },
 
   /* Methods */
   methods: {
-    /**
-     * Returns the classes for the helpText.
-     * @returns {string}
-     */
-    getHelpTextClasses() {
-      let classes = ''
-      if (this.maxWidth) classes += ' d-block mb-4'
-      if (this.hasWhiteBackground) {
-        classes += ' text-dark'
-      } else {
-        classes += ' text-white'
-      }
-      return classes
-    },
     /**
      * Returns the classes for the button.
      * @returns {string}
@@ -142,11 +132,24 @@ export default {
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = 'mt-4'
+      let classes = ''
       if (this.hasWhiteBackground) {
         classes += ' floatlabel_white_background'
       } else {
         classes += ' floatlabel_dark_background'
+      }
+      return classes
+    },
+    /**
+     * Returns the classes for the non-float label.
+     * @returns {string}
+     */
+    getNonFloatLabelClasses() {
+      let classes = 'mb-0'
+      if (this.hasWhiteBackground) {
+        classes += ' not-floating-label'
+      } else {
+        classes += ' not-floating-label-dark'
       }
       return classes
     },
@@ -170,8 +173,8 @@ export default {
     },
 
     /**
-     * Watches for updates to the hasError prop.
-     * @param newVal
+     * Watches for the changes in the hasError prop.
+     * @param newValue The new value.
      */
     hasError(newValue) {
       this.isError = newValue
@@ -182,12 +185,13 @@ export default {
 </script>
 
 <template>
-  <span :class="this.getHelpTextClasses()" v-if="helpText !== ''">{{ helpText }}</span>
+  <template v-if="floatTheLabel">
   <FloatLabel :class="this.getFloatLabelClasses()">
     <PVSelect
       :id="theFieldID"
       v-model="theValue"
       :class="this.getClasses()"
+      :clearIcon="clearIcon"
       :name="name"
       :options="USStates"
       optionLabel="label"
@@ -196,13 +200,13 @@ export default {
       :placeholder="placeholder"
       :invalid="isError"
       :size="size"
-      :show-clear="false"
-      :fluid="fluid || maxWidth"
+      :showClear="showClear"
+      :fluid="fluid"
       :labelId="labelId"
       :labelClass="labelClass"
       :labelStyle="labelStyle"
-      :overlay-class="overlayClass"
-      :overlay-style="overlayStyle"
+      :overlayClass="overlayClass"
+      :overlayStyle="overlayStyle"
       :loading="loading"
       :aria-label="ariaLabel"
       :aria-labelledby="ariaLabelledby"
@@ -213,15 +217,51 @@ export default {
       @update:model-value="this.$emit('update:model-value', $event)"
     />
     <label :for="theFieldID" class="mb-0">
-     <span
-	        v-if="required"
-	        class="required"
-	      >*</span
-	      >
+        <span v-if="required" class="required">*</span>
 	      {{ ' ' + theLabel }}
     </label>
   </FloatLabel>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
+  <template v-else>
+      <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
+        <span v-if="required" class="required">*</span>
+        {{ ' ' + theLabel }}
+      </label>
+      <PVSelect
+        :id="theFieldID"
+        v-model="theValue"
+        :class="this.getClasses()"
+	      :clearIcon="clearIcon"
+        :name="name"
+        :options="USStates"
+        optionLabel="label"
+      	optionValue="id"
+        :disabled="disabled"
+        :placeholder="placeholder"
+        :invalid="isError"
+        :size="size"
+        :showClear="false"
+        :fluid="fluid"
+        :labelId="labelId"
+        :labelClass="labelClass"
+        :labelStyle="labelStyle"
+      	:overlayClass="overlayClass"
+      	:overlayStyle="overlayStyle"
+        :loading="loading"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :pt="pt"
+        :ptOptions="ptOptions"
+        @blur="this.$emit('update:validate', $event.target.value)"
+        @focus="this.resetError()"
+        @update:model-value="this.$emit('update:model-value', $event)"
+      />
+    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+  </template>
+  <small v-if="isError" class="p-error" :class="helpText !== '' ? 'mt-2' : ''">
+    {{ theErrorMessage }}
+  </small>
 </template>
 
 <style scoped>
@@ -261,6 +301,14 @@ export default {
 .floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-focus) label,
 .floatlabel_dark_background.p-floatlabel:has(.p-select-open) label {
   color: var(--vt-white)!important;
+}
+/*noinspection CssUnusedSymbol*/
+.not-floating-label {
+  color: #000;
+}
+/*noinspection CssUnusedSymbol*/
+.not-floating-label-dark {
+  color: var(--vt-white);
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color {

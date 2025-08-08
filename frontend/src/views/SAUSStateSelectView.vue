@@ -1,4 +1,4 @@
-// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.3.0_579_91485dc_2025-08-07_16:32:10
+// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.3.0_581_58436e3_2025-08-08_15:17:01
 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
@@ -36,6 +36,7 @@ export default {
       fieldID: 'us_state_select',
       label: 'Please select a state',
       hasError: false,
+      floatTheLabel: true,
       showHelpText: false,
       helpText:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
@@ -74,14 +75,14 @@ export default {
     buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      codeString = `<SASelect `
+      codeString = `<SAUSStateSelect `
       let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="enterOptionsHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="id"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterTheQuestionLabelHere"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:helpText="${this.helpText}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
@@ -127,7 +128,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that SAUSStateSelect component.`)
+        this.toastError(`Please click on the clipboard icons to generate code for SAUSStateSelect component.`)
         return
       }
       navigator.clipboard
@@ -150,7 +151,7 @@ export default {
   <Fluid>
     <div class="row">
       <div class="col-12 mt-2">
-        <h2>US State Select (dropdown) component</h2>
+        <h2>US State Select (Dropdown) component</h2>
       </div>
     </div>
     <div class="row mt-4">
@@ -164,6 +165,19 @@ export default {
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
             @update:modelValue="hasError = $event"
+          />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="floatTheLabel"
+            label="Float the label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="floatTheLabel"
+            name="floatTheLabel"
+            @update:modelValue="floatTheLabel = $event"
           />
         </div>
       </div>
@@ -189,9 +203,10 @@ export default {
               :modelValue="selectedState1"
               :label="this.label"
               :fieldID="this.fieldID + '1'"
-              :hasError="hasError"
               :hasWhiteBackground="true"
+              :floatTheLabel="floatTheLabel"
               :helpText="showHelpText ? this.helpText : ''"
+              :hasError="hasError"
               @update:modelValue="() => handleClick(true, $event, 1)"
             />
           </div>
@@ -211,8 +226,10 @@ export default {
               :modelValue="selectedState2"
               :label="this.label"
               :fieldID="this.fieldID + '2'"
-              :hasError="hasError"
+              :hasWhiteBackground="false"
+              :floatTheLabel="floatTheLabel"
               :helpText="showHelpText ? this.helpText : ''"
+              :hasError="hasError"
               @update:modelValue="() => handleClick(false, $event, 2)"
             />
           </div>

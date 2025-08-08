@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.2.1_517_fb5f158_2025-06-24_17:06:09
+// Provides a Select (aka Dropdown) component. // * @version 2.3.0_581_58436e3_2025-08-08_15:17:01
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -33,11 +33,11 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.label !== undefined) this.theLabel = this.label
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    if (this.label !== undefined) this.theLabel = this.label;
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -167,11 +167,11 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     },
 
     /**
-     * Watches for the changes in the has error prop.
+     * Watches for the changes in the hasError prop.
      * @param newValue The new value.
      */
     hasError(newValue) {
@@ -192,8 +192,8 @@ export default {
         :clearIcon="clearIcon"
         :name="name"
         :options="options"
-        :option-label="optionLabel"
-        :option-value="optionValue"
+        :optionLabel="optionLabel"
+        :optionValue="optionValue"
         :disabled="disabled"
         :placeholder="placeholder"
         :invalid="isError"
@@ -230,21 +230,22 @@ export default {
         :id="theFieldID"
         v-model="theValue"
         :class="this.getClasses()"
+        :clearIcon="clearIcon"
         :name="name"
         :options="options"
-        :option-label="optionLabel"
-        :option-value="optionValue"
+        :optionLabel="optionLabel"
+        :optionValue="optionValue"
         :disabled="disabled"
         :placeholder="placeholder"
         :invalid="isError"
         :size="size"
-        :show-clear="false"
+        :showClear="false"
         :fluid="fluid"
         :labelId="labelId"
         :labelClass="labelClass"
         :labelStyle="labelStyle"
-        :overlay-class="overlayClass"
-        :overlay-style="overlayStyle"
+        :overlayClass="overlayClass"
+        :overlayStyle="overlayStyle"
         :loading="loading"
         :aria-label="ariaLabel"
         :aria-labelledby="ariaLabelledby"
