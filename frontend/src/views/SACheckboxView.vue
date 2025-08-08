@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SACheckbox View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,10 +7,8 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SASelect from '@/components/standard/SASelect.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
-import SAButton from '@/components/standard/SAButton.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -59,10 +57,8 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
     CodeOutputSection,
-    CopyToClipBoardIconButton,
-    SAButton,
-    SATextarea,
     SASelect,
     SACheckbox,
     Toast,
@@ -193,56 +189,34 @@ export default {
         </div>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SACheckbox
-              :model-value="firstDateOfBirthValue"
-              :hasError="hasError"
-              errorMessage="firstDateOfBirthValue is incorrect"
-              label="Date of birth"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="firstDateOfBirthValue"
-              name="firstDateOfBirthValue"
-              :label-position="selectedLabelPosition"
-              @update:modelValue="firstDateOfBirthValue = $event"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SACheckbox
-              :model-value="secondDateOfBirthValue"
-              :hasError="hasError"
-              errorMessage="secondDateOfBirthValue is incorrect"
-              label="2nd Date of birth"
-              :hasWhiteBackground="false"
-              :binary="true"
-              fieldID="secondDateOfBirthValue"
-              name="secondDateOfBirthValue"
-              :label-position="selectedLabelPosition"
-              @update:modelValue="secondDateOfBirthValue = $event"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+      <SACheckbox
+        :model-value="firstDateOfBirthValue"
+        :hasError="hasError"
+        errorMessage="firstDateOfBirthValue is incorrect"
+        label="Date of birth"
+        :hasWhiteBackground="true"
+        :binary="true"
+        fieldID="firstDateOfBirthValue"
+        name="firstDateOfBirthValue"
+        :label-position="selectedLabelPosition"
+        @update:modelValue="firstDateOfBirthValue = $event"
+      />
+    </BackgroundContainer>
+    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+      <SACheckbox
+        :model-value="secondDateOfBirthValue"
+        :hasError="hasError"
+        errorMessage="secondDateOfBirthValue is incorrect"
+        label="2nd Date of birth"
+        :hasWhiteBackground="false"
+        :binary="true"
+        fieldID="secondDateOfBirthValue"
+        name="secondDateOfBirthValue"
+        :label-position="selectedLabelPosition"
+        @update:modelValue="secondDateOfBirthValue = $event"
+      />
+    </BackgroundContainer>
     <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
@@ -250,15 +224,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
 .custom-width {
   width: fit-content;
   padding: 0.5rem;

@@ -1,4 +1,4 @@
-// Provides the SADialog View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SADialog View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,7 +7,6 @@ import Toast from 'primevue/toast'
 import { toastError, toastMessage } from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import SADialog from '@/components/standard/SADialog.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
@@ -65,7 +64,6 @@ export default {
   components: {
     CodeOutputSection,
     CopyToClipBoardIconButton,
-    SATextarea,
     SAButton,
     Toast,
     Fluid,
@@ -259,7 +257,7 @@ export default {
   </Fluid>
   <SADialog
     :visible="showDialog"
-    :fieldID="'dialog1'"
+    fieldID="dialog1"
     header="This is Dialog 1"
     @update:visible="handleCloseDialog1"
   >
@@ -292,7 +290,7 @@ export default {
   </SADialog>
   <SADialog
     :visible="showDialog2"
-    :fieldID="'dialog2'"
+    fieldID="dialog2"
     header="This is Dialog 2"
     @update:visible="handleCloseDialog2"
   >

@@ -1,4 +1,4 @@
-// Provides the ConfirmDialog View. // @version 2.2.2_573_855db19_2025-08-07_14:57:53
+// Provides the ConfirmDialog View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,8 +7,8 @@ import Toast from 'primevue/toast'
 import { toastError, toastMessage } from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmDialog from 'primevue/confirmdialog'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -59,8 +59,8 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
     CodeOutputSection,
-    CopyToClipBoardIconButton,
     SAButton,
     Toast,
     Fluid,
@@ -215,52 +215,30 @@ export default {
         <h2>ConfirmDialog component</h2>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background position-relative p-4">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAButton
-              label="Confirm"
-              buttonType="button"
-              severity="secondary"
-              :fullWidth="false"
-              :hasWhiteBackground="true"
-              :onClick="handleClick"
-              ariaLabel="Confirm Dialog button"
-              custom-style="width: 150px;"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background position-relative p-4">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAButton
-              label="Save"
-              buttonType="button"
-              severity="primary"
-              :fullWidth="false"
-              :hasWhiteBackground="false"
-              :onClick="showDialog2"
-              ariaLabel="Confirm Dialog button"
-              custom-style="width: 150px;"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="true" @close="() => handleCopyToClipboard(true)">
+      <SAButton
+        label="Confirm"
+        buttonType="button"
+        severity="secondary"
+        :fullWidth="false"
+        :hasWhiteBackground="true"
+        :onClick="handleClick"
+        ariaLabel="Confirm Dialog button"
+        custom-style="width: 150px;"
+      />
+    </BackgroundContainer>
+    <BackgroundContainer :hasWhiteBackground="false" @close="() => handleCopyToClipboard(false)">
+      <SAButton
+        label="Save"
+        buttonType="button"
+        severity="primary"
+        :fullWidth="false"
+        :hasWhiteBackground="false"
+        :onClick="showDialog2"
+        ariaLabel="Confirm Dialog button"
+        custom-style="width: 150px;"
+      />
+    </BackgroundContainer>
     <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <ConfirmDialog />
@@ -269,15 +247,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
 /*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;

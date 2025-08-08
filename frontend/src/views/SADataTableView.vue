@@ -1,12 +1,10 @@
-// Provides the SADataTable View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SADataTable View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SADataTableExample from '@/components/standard/SADataTableExample.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
-import SAButton from '@/components/standard/SAButton.vue'
 import { toastError } from '@/composables/ToastHandlers.js'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -68,8 +66,6 @@ export default {
   components: {
     CodeOutputSection,
     CopyToClipBoardIconButton,
-    SAButton,
-    SATextarea,
     Fluid,
     SADataTableExample,
     SACheckbox

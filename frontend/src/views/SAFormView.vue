@@ -1,4 +1,4 @@
-// Provides the SAForm View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
+// Provides the SAForm View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,7 +6,7 @@ import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SAForm from '@/components/standard/SAForm.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -30,7 +30,7 @@ export default {
       pageTitle: 'SA Form View',
       fieldID: 'first_name',
       label: 'Please enter your first name',
-      inputType: 'text',
+      inputType: 'text'
     }
   },
 
@@ -45,10 +45,10 @@ export default {
 
   /* Components */
   components: {
-    CopyToClipBoardIconButton,
+    BackgroundContainer,
     SAForm,
     Toast,
-    Fluid,
+    Fluid
   },
 
   /* Methods */
@@ -72,7 +72,7 @@ export default {
         // start with the input text component
         codeString = `<SAForm `
       }
-      let numTabsToUse = withCard ? 3 : 1;
+      let numTabsToUse = withCard ? 3 : 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:label="${this.label}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="${this.fieldID}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:type="${this.inputType}"`
@@ -117,7 +117,7 @@ export default {
         .catch(() => {
           // console.error('Error copying code: ', err)
         })
-    },
+    }
   },
 
   /** Watch **/
@@ -132,32 +132,18 @@ export default {
         <h2>SA Form component</h2>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAForm
-              :label="this.label"
-              :fieldID="this.fieldID + '0'"
-              :type="this.inputType"
-              @update:modelValue="() => handleClick(true)"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+      <SAForm
+        :label="this.label"
+        :fieldID="this.fieldID + '0'"
+        :type="this.inputType"
+        @update:modelValue="() => handleClick(true)"
+      />
+    </BackgroundContainer>
   </Fluid>
   <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
 </style>

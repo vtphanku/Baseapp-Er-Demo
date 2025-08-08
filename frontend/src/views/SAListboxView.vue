@@ -1,15 +1,13 @@
-// Provides the SAListbox View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAListbox View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAListbox from '@/components/standard/SAListbox.vue'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SAButton from '@/components/standard/SAButton.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -58,11 +56,9 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
     CodeOutputSection,
-    CopyToClipBoardIconButton,
-    SAButton,
     SACheckbox,
-    SATextarea,
     Toast,
     Fluid,
     SAListbox
@@ -163,59 +159,37 @@ export default {
         </div>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAListbox
-              :model-value="selectedCity1"
-              :options="cities"
-              option-label="name"
-              option-value="id"
-              data-key="id"
-              name="city"
-              :hasError="hasError"
-              :hasWhiteBackground="true"
-              @update:model-value="selectedCity1 = $event"
-            >
-              <template #option="slotProps">
-                {{ slotProps.option.name + ' ' + '(' + slotProps.option.id + ')' }}
-              </template>
-            </SAListbox>
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAListbox
-              :model-value="selectedCity2"
-              :options="cities"
-              option-label="name"
-              option-value="id"
-              data-key="id"
-              name="city"
-              :hasError="hasError"
-              :hasWhiteBackground="false"
-              @update:modelValue="selectedCity2 = $event"
-              @update:isError="this.v$.selectedCity2.$reset()"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+      <SAListbox
+        :model-value="selectedCity1"
+        :options="cities"
+        option-label="name"
+        option-value="id"
+        data-key="id"
+        name="city"
+        :hasError="hasError"
+        :hasWhiteBackground="true"
+        @update:model-value="selectedCity1 = $event"
+      >
+        <template #option="slotProps">
+          {{ slotProps.option.name + ' ' + '(' + slotProps.option.id + ')' }}
+        </template>
+      </SAListbox>
+    </BackgroundContainer>
+    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+      <SAListbox
+        :model-value="selectedCity2"
+        :options="cities"
+        option-label="name"
+        option-value="id"
+        data-key="id"
+        name="city"
+        :hasError="hasError"
+        :hasWhiteBackground="false"
+        @update:modelValue="selectedCity2 = $event"
+        @update:isError="this.v$.selectedCity2.$reset()"
+      />
+    </BackgroundContainer>
     <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
@@ -223,15 +197,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
 /*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;

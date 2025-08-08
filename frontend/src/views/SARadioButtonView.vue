@@ -1,4 +1,4 @@
-// Provides the SARadioButton View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SARadioButton View. // @version 2.3.0_586_ab867d7_2025-08-08_16:44:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -10,6 +10,7 @@ import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -54,6 +55,7 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
     CodeOutputSection,
     CopyToClipBoardIconButton,
     SACheckbox,
@@ -231,37 +233,26 @@ export default {
         />
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SARadioButton
-              :modelValue="selectedIngredientForPizza2"
-              :hasError="hasError"
-              :hasWhiteBackground="false"
-              :showRadioButtonsVertically="showRadioButtonsVertically"
-              :radioOptions="[
-                { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese2' },
-                { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom2' },
-                { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper2' },
-                {
-                  label: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-                  value: 'Onion',
-                  name: 'pizza',
-                  fieldID: 'Onion2'
-                }
-              ]"
-              @update:modelValue="selectedIngredientForPizza2 = $event"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+      <SARadioButton
+        :modelValue="selectedIngredientForPizza2"
+        :hasError="hasError"
+        :hasWhiteBackground="false"
+        :showRadioButtonsVertically="showRadioButtonsVertically"
+        :radioOptions="[
+          { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese2' },
+          { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom2' },
+          { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper2' },
+          {
+            label: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+            value: 'Onion',
+            name: 'pizza',
+            fieldID: 'Onion2'
+          }
+        ]"
+        @update:modelValue="selectedIngredientForPizza2 = $event"
+      />
+    </BackgroundContainer>
     <div class="row mt-4">
       <div class="col">
         <h3>Inside a Card component</h3>
@@ -308,10 +299,6 @@ export default {
 .white-background {
   background-color: white;
   box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
 }
 
 .custom-width {

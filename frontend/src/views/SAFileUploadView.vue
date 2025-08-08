@@ -1,16 +1,14 @@
-// Provides the SAFileUpload View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAFileUpload View. // @version 2.3.0_588_220bf00_2025-08-08_16:47:27
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAFileUpload from '@/components/standard/SAFileUpload.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
-import SAButton from '@/components/standard/SAButton.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
@@ -58,11 +56,9 @@ export default {
   components: {
     CodeOutputSection,
     CopyToClipBoardIconButton,
-    SAButton,
     Toast,
     Fluid,
     SAFileUpload,
-    SATextarea,
     SACheckbox,
     Card
   },
