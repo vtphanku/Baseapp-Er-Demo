@@ -1,10 +1,9 @@
-// Provides the SASelectButton View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SASelectButton View. // @version 2.3.0_588_220bf00_2025-08-08_16:47:27
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SASelectButton from '@/components/standard/SASelectButton.vue'
-import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
@@ -68,7 +67,6 @@ export default {
     Toast,
     Fluid,
     SASelectButton,
-    Card
   },
 
   /* Methods */
@@ -77,22 +75,13 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the Card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SASelectButton `
-      } else {
-        // start with the SelectButton component
-        codeString = `<SASelectButton `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      codeString = `<SASelectButton `
+      let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="cities"`
@@ -109,13 +98,7 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
@@ -130,16 +113,11 @@ export default {
     /**
      * Handles the click event for the copy button.
      * @param {boolean} whiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(whiteBackground = false, withCard = false) {
+    handleCopyToClipboard(whiteBackground = false) {
       this.selectedOnWhiteBackground = whiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -156,8 +134,8 @@ export default {
     copyCode() {
       if (!this.code) {
         this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
-        inputtext.`)
+          .toastError(`Please click on the clipboard icons to generate code for that
+        SelectButton component.`)
         return
       }
       navigator.clipboard
@@ -334,40 +312,6 @@ export default {
         />
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card class="pl-4">
-          <template #content>
-            <SASelectButton
-              :label="this.label"
-              :fieldID="this.fieldID + '4'"
-              :hasError="hasError"
-              :fullWidthLabel="fullWidthLabel"
-              :hasWhiteBackground="false"
-              :allowVerticalLayout="allowVerticalLayout"
-              :allowHorizontalScroll="allowHorizontalScroll"
-              :options="cities"
-              option-label="name"
-              option-value="id"
-              @update:modelValue="() => handleClick(false)"
-            />
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(false, true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
     <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
@@ -387,17 +331,6 @@ export default {
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/
