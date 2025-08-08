@@ -1,13 +1,11 @@
-// Provides the SAListbox View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAListbox View. // @version 2.3.0_582_8a66859_2025-08-08_15:17:27
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAListbox from '@/components/standard/SAListbox.vue'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SAButton from '@/components/standard/SAButton.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
@@ -60,9 +58,7 @@ export default {
   components: {
     CodeOutputSection,
     CopyToClipBoardIconButton,
-    SAButton,
     SACheckbox,
-    SATextarea,
     Toast,
     Fluid,
     SAListbox
