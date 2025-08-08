@@ -1,4 +1,4 @@
-// Provides the SAToast View. // @version 2.2.2_571_7eb7797_2025-08-07_14:26:34
+// Provides the SAToast View. // @version 2.3.0_588_220bf00_2025-08-08_16:47:27
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -8,8 +8,7 @@ import Toast from 'primevue/toast'
 import { toastError, toastInfo, toastSuccess, toastMessage } from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import SAInputNumber from '@/components/standard/SAInputNumber.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
   // Name of the component.
@@ -55,8 +54,7 @@ export default {
 
   /* Components */
   components: {
-    CopyToClipBoardIconButton,
-    SATextarea,
+    CodeOutputSection,
     SAButton,
     Toast,
     Fluid,
@@ -209,6 +207,24 @@ export default {
         this.messageSticky,
         this.messageLife
       )
+    },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError(`Please click on the buttons themselves to generate code for such toasts.`)
+        return
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
+        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        })
     }
   },
 
@@ -306,21 +322,7 @@ export default {
         </div>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
+    <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

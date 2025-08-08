@@ -1,4 +1,4 @@
-// Provides the SAPanel View. // @version 2.2.2_574_654e6fb_2025-08-07_14:59:01
+// Provides the SAPanel View. // @version 2.3.0_586_ab867d7_2025-08-08_16:44:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -8,8 +8,8 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
 import { minLength, required } from '@vuelidate/validators'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -52,11 +52,11 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
     CodeOutputSection,
-    CopyToClipBoardIconButton,
     Toast,
     Fluid,
-    SAPanel,
+    SAPanel
   },
 
   // Configurations for Vuelidate.
@@ -182,52 +182,30 @@ export default {
         <h2>Panel component</h2>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAPanel :header="this.header" :toggleable="true" :collapsed="false">
-              <p>
-                lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed
-                sit amet ipsum mauris.
-              </p>
-              <p>
-                Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et
-                mollis dolor.
-              </p>
-            </SAPanel>
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAPanel :header="this.header" :toggleable="true" :collapsed="true">
-              <p>
-                lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed
-                sit amet ipsum mauris.
-              </p>
-              <p>
-                Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et
-                mollis dolor.
-              </p>
-            </SAPanel>
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+      <SAPanel :header="this.header" :toggleable="true" :collapsed="false">
+        <p>
+          lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet
+          ipsum mauris.
+        </p>
+        <p>
+          Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis
+          dolor.
+        </p>
+      </SAPanel>
+    </BackgroundContainer>
+    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+      <SAPanel :header="this.header" :toggleable="true" :collapsed="true">
+        <p>
+          lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet
+          ipsum mauris.
+        </p>
+        <p>
+          Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis
+          dolor.
+        </p>
+      </SAPanel>
+    </BackgroundContainer>
     <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
@@ -235,15 +213,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
 /*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;

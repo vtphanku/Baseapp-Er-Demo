@@ -1,4 +1,4 @@
-// Provides the SAHokieID View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAHokieID View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -9,11 +9,9 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import { useVuelidate } from '@vuelidate/core'
 import { minValue } from '@vuelidate/validators'
-import SATextarea from '@/components/standard/SATextarea.vue'
-import SAButton from '@/components/standard/SAButton.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -65,10 +63,8 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
     CodeOutputSection,
-    CopyToClipBoardIconButton,
-    SAButton,
-    SATextarea,
     Toast,
     Fluid,
     SAInputMask,
@@ -222,62 +218,40 @@ export default {
         </div>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAInputMask
-              :model-value="hokieID1"
-              :fieldID="this.fieldID + '1'"
-              mask="999999999"
-              placeholder="999999999"
-              :label="this.label"
-              :hasError="this.v$.hokieID1.$error || this.hasError"
-              :errorMessage="this.v$.hokieID1.$errors[0]?.$message || 'An error occurred'"
-              :hasWhiteBackground="true"
-              :helpText="showHelpText ? this.helpText : ''"
-              :floatTheLabel="floatTheLabel"
-              @update:modelValue="hokieID1 = $event"
-              @update:is-error="this.v$.hokieID1.$reset()"
-              @update:validate="this.v$.hokieID1.$touch()"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAInputMask
-              :model-value="hokieID2"
-              :label="this.label"
-              :fieldID="this.fieldID + '2'"
-              :hasError="this.v$.hokieID2.$error || this.hasError"
-              :errorMessage="this.v$.hokieID2.$errors[0]?.$message || 'An error occurred'"
-              :hasWhiteBackground="false"
-              mask="999999999"
-              placeholder="999999999"
-              :helpText="showHelpText ? this.helpText : ''"
-              :floatTheLabel="floatTheLabel"
-              @update:modelValue="hokieID2 = $event"
-              @update:is-error="this.v$.hokieID2.$reset()"
-              @update:validate="this.v$.hokieID2.$touch()"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+      <SAInputMask
+        :model-value="hokieID1"
+        :fieldID="this.fieldID + '1'"
+        mask="999999999"
+        placeholder="999999999"
+        :label="this.label"
+        :hasError="this.v$.hokieID1.$error || this.hasError"
+        :errorMessage="this.v$.hokieID1.$errors[0]?.$message || 'An error occurred'"
+        :hasWhiteBackground="true"
+        :helpText="showHelpText ? this.helpText : ''"
+        :floatTheLabel="floatTheLabel"
+        @update:modelValue="hokieID1 = $event"
+        @update:is-error="this.v$.hokieID1.$reset()"
+        @update:validate="this.v$.hokieID1.$touch()"
+      />
+    </BackgroundContainer>
+    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+      <SAInputMask
+        :model-value="hokieID2"
+        :label="this.label"
+        :fieldID="this.fieldID + '2'"
+        :hasError="this.v$.hokieID2.$error || this.hasError"
+        :errorMessage="this.v$.hokieID2.$errors[0]?.$message || 'An error occurred'"
+        :hasWhiteBackground="false"
+        mask="999999999"
+        placeholder="999999999"
+        :helpText="showHelpText ? this.helpText : ''"
+        :floatTheLabel="floatTheLabel"
+        @update:modelValue="hokieID2 = $event"
+        @update:is-error="this.v$.hokieID2.$reset()"
+        @update:validate="this.v$.hokieID2.$touch()"
+      />
+    </BackgroundContainer>
     <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
@@ -285,15 +259,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
 .custom-width {
   width: fit-content;
   padding: 0.5rem;

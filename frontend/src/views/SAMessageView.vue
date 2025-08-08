@@ -1,4 +1,4 @@
-// Provides the SAMessage View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAMessage View. // @version 2.3.0_588_220bf00_2025-08-08_16:47:27
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,9 +6,7 @@ import Fluid from 'primevue/fluid'
 import Checkbox from 'primevue/checkbox'
 import SAMessage from '@/components/standard/SAMessage.vue'
 import SAInputNumber from '@/components/standard/SAInputNumber.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import SARadioButton from '@/components/standard/SARadioButton.vue'
-import SAButton from '@/components/standard/SAButton.vue'
 import { useVuelidate } from '@vuelidate/core'
 import { required } from '@vuelidate/validators'
 import { toastMessage } from '@/composables/ToastHandlers.js'
@@ -69,9 +67,7 @@ export default {
   components: {
     CodeOutputSection,
     CopyToClipBoardIconButton,
-    SAButton,
     SARadioButton,
-    SATextarea,
     SAMessage,
     Fluid,
     Checkbox,

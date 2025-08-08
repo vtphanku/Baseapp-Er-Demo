@@ -1,4 +1,4 @@
-// Provides the SAIconField View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAIconField View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,12 +7,10 @@ import SAIconField from '@/components/standard/SAIconField.vue'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import { minLength, required } from '@vuelidate/validators'
 import useVuelidate from '@vuelidate/core'
-import SAButton from "@/components/standard/SAButton.vue";
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -50,8 +48,7 @@ export default {
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       inputTextValue1: '',
       inputTextValue2: '',
-      inputTextValue3: '',
-      showPlaceholder: true,
+      showPlaceholder: true
     }
   },
 
@@ -66,14 +63,12 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
     CodeOutputSection,
-    CopyToClipBoardIconButton,
-    SAButton,
-    SATextarea,
     SACheckbox,
     Toast,
     Fluid,
-    SAIconField,
+    SAIconField
   },
 
   // Configurations for Vuelidate.
@@ -95,10 +90,6 @@ export default {
         minLength: minLength(3)
       },
       inputTextValue2: {
-        required,
-        minLength: minLength(3)
-      },
-      inputTextValue3: {
         required,
         minLength: minLength(3)
       }
@@ -244,61 +235,41 @@ export default {
         </div>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAIconField
-              :modelValue="inputTextValue1"
-              :label="this.label"
-              :fieldID="this.fieldID + '1'"
-              :inputType="this.inputType"
-              :hasError="this.v$.inputTextValue1.$error || this.hasError"
-              :errorMessage="this.v$.inputTextValue1.$errors[0]?.$message || 'An error occurred'"
-              :hasWhiteBackground="true"
-              :helpText="showHelpText ? this.helpText : ''"
-              :floatTheLabel="floatTheLabel"
-              :placeholder="showPlaceholder ? 'Search' : ''"
-              @update:modelValue="inputTextValue1 = $event"
-              @update:isError="this.v$.inputTextValue1.$reset()"
-              @update:validate="this.v$.inputTextValue1.$touch()"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAIconField
-              :modelValue="inputTextValue2"
-              label="Short Label Awesome!"
-              :fieldID="this.fieldID + '2'"
-              :inputType="this.inputType"
-              :hasError="this.v$.inputTextValue2.$error || this.hasError"
-              :errorMessage="this.v$.inputTextValue2.$errors[0]?.$message || 'An error occurred'"
-              :hasWhiteBackground="false"
-              :helpText="showHelpText ? this.helpText : ''"
-              :floatTheLabel="floatTheLabel"
-              :placeholder="showPlaceholder ? 'Username' : ''"
-              icon="pi pi-user"
-              @update:modelValue="inputTextValue2 = $event"
-              @update:isError="this.v$.inputTextValue2.$reset()"
-              @update:validate="this.v$.inputTextValue2.$touch()"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+      <SAIconField
+        :modelValue="inputTextValue1"
+        :label="this.label"
+        :fieldID="this.fieldID + '1'"
+        :inputType="this.inputType"
+        :hasError="this.v$.inputTextValue1.$error || this.hasError"
+        :errorMessage="this.v$.inputTextValue1.$errors[0]?.$message || 'An error occurred'"
+        :hasWhiteBackground="true"
+        :helpText="showHelpText ? this.helpText : ''"
+        :floatTheLabel="floatTheLabel"
+        :placeholder="showPlaceholder ? 'Search' : ''"
+        @update:modelValue="inputTextValue1 = $event"
+        @update:isError="this.v$.inputTextValue1.$reset()"
+        @update:validate="this.v$.inputTextValue1.$touch()"
+      />
+    </BackgroundContainer>
+    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+      <SAIconField
+        :modelValue="inputTextValue2"
+        label="Short Label Awesome!"
+        :fieldID="this.fieldID + '2'"
+        :inputType="this.inputType"
+        :hasError="this.v$.inputTextValue2.$error || this.hasError"
+        :errorMessage="this.v$.inputTextValue2.$errors[0]?.$message || 'An error occurred'"
+        :hasWhiteBackground="false"
+        :helpText="showHelpText ? this.helpText : ''"
+        :floatTheLabel="floatTheLabel"
+        :placeholder="showPlaceholder ? 'Username' : ''"
+        icon="pi pi-user"
+        @update:modelValue="inputTextValue2 = $event"
+        @update:isError="this.v$.inputTextValue2.$reset()"
+        @update:validate="this.v$.inputTextValue2.$touch()"
+      />
+    </BackgroundContainer>
     <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
@@ -306,15 +277,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
 .custom-width {
   width: fit-content;
   padding: 0.5rem;

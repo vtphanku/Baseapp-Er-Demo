@@ -1,15 +1,12 @@
-// Provides the SAPickList View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAPickList View. // @version 2.3.0_588_220bf00_2025-08-08_16:47:27
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAPickList from '@/components/standard/SAPickList.vue'
 import Checkbox from 'primevue/checkbox'
-import Card from 'primevue/card'
 import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
-import SATextarea from '@/components/standard/SATextarea.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import SAButton from '@/components/standard/SAButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
 export default {
@@ -67,14 +64,11 @@ export default {
   /* Components */
   components: {
     CodeOutputSection,
-    SAButton,
     CopyToClipBoardIconButton,
-    SATextarea,
     Toast,
     Fluid,
     SAPickList,
     Checkbox,
-    Card
   },
 
   /* Methods */
@@ -83,22 +77,13 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
       // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t<template #content>`
-        codeString += `\n\t\t<SAPickList `
-      } else {
-        // start with the input text component
-        codeString = `<SAPickList `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      codeString = `<SAPickList `
+      let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:dataKey="id"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
@@ -121,13 +106,7 @@ export default {
       codeString += `\n\t\t<template #option="slotProps">`
       codeString += `\n\t\t\t{{ slotProps.item.name }}`
       codeString += `\n\t\t</template>`
-      if (withCard) {
-        codeString += `\n\t\t </SAPickList>`
-        codeString += `\n\t</template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n </SAPickList>`
-      }
+      codeString += `\n </SAPickList>`
       this.code = codeString
     },
     /**
@@ -142,16 +121,11 @@ export default {
     /**
      * Handles the click event for the copy button.
      * @param {boolean} whiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(whiteBackground = false, withCard = false) {
+    handleCopyToClipboard(whiteBackground = false) {
       this.selectedOnWhiteBackground = whiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -280,41 +254,6 @@ export default {
             </SAPickList>
           </div>
         </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card class="p-4">
-          <template #content>
-            <SAPickList
-              :model-value="items"
-              data-key="id"
-              :hasWhiteBackground="false"
-              :show-source-header="showSourceHeader"
-              :show-source-controls="showSourceControls"
-              :show-target-header="showTargetHeader"
-              :show-target-controls="showTargetControls"
-              :with-secondary-colors="withSecondaryColors"
-              @update:modelValue="() => handleClick(false)"
-            >
-              <template #sourceheader> Available </template>
-              <template #targetheader> Assigned </template>
-              <template #option="slotProps">
-                {{ slotProps.option.name }}
-              </template>
-            </SAPickList>
-          </template>
-        </Card>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"

@@ -1,4 +1,4 @@
-// Provides the SAPaginator View. // @version 2.2.2_573_855db19_2025-08-07_14:57:53
+// Provides the SAPaginator View. // @version 2.3.0_589_1ed1841_2025-08-08_16:48:07
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,6 +7,7 @@ import SAPaginator from '@/components/standard/SAPaginator.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import {toastError} from "@/composables/ToastHandlers.js";
 
 export default {
   // Name of the component.
@@ -63,6 +64,8 @@ export default {
 
   /* Methods */
   methods: {
+    /** @inheritDoc **/
+    toastError,
     /**
      * Builds the template for the Paginator component.
      */
@@ -127,11 +130,29 @@ export default {
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          //console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          //console.error('Error copying code: ', err)
         })
+    },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError(`Please click on the clipboard icons to generate code for that Paginator.`)
+        return
+      }
+      navigator.clipboard
+          .writeText(this.code)
+          .then(() => {
+            // console.log('Code copied to clipboard')
+          })
+          .catch(() => {
+            // console.error('Error copying code: ', err)
+          })
     }
   },
 

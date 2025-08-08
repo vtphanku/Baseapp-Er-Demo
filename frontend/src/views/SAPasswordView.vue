@@ -1,4 +1,4 @@
-// Provides the SAPassword View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SAPassword View. // @version 2.3.0_586_ab867d7_2025-08-08_16:44:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,10 +7,8 @@ import Toast from 'primevue/toast'
 import { toastError } from '@/composables/ToastHandlers.js'
 import SAPassword from '@/components/standard/SAPassword.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import SAButton from '@/components/standard/SAButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
 export default {
   // Name of the component.
@@ -52,10 +50,8 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
     CodeOutputSection,
-    SAButton,
-    CopyToClipBoardIconButton,
-    SATextarea,
     SACheckbox,
     Toast,
     Fluid,
@@ -162,48 +158,26 @@ export default {
         </div>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAPassword
-              :label="this.label"
-              :fieldID="this.fieldID"
-              :type="this.inputType"
-              :hasError="hasError"
-              :hasWhiteBackground="true"
-              @update:modelValue="() => handleClick(true)"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAPassword
-              :label="this.label"
-              :fieldID="this.fieldID + '1'"
-              :type="this.inputType"
-              :hasError="hasError"
-              :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
-            />
-          </div>
-        </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
+    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+      <SAPassword
+        :label="this.label"
+        :fieldID="this.fieldID"
+        :type="this.inputType"
+        :hasError="hasError"
+        :hasWhiteBackground="true"
+        @update:modelValue="() => handleClick(true)"
+      />
+    </BackgroundContainer>
+    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+      <SAPassword
+        :label="this.label"
+        :fieldID="this.fieldID + '1'"
+        :type="this.inputType"
+        :hasError="hasError"
+        :hasWhiteBackground="false"
+        @update:modelValue="() => handleClick(false)"
+      />
+    </BackgroundContainer>
     <CodeOutputSection :code="code" @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
@@ -211,15 +185,6 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
