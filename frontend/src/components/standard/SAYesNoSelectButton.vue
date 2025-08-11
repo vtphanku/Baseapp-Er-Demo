@@ -1,4 +1,4 @@
-// Provides a input field for alpha numerical. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Yes/No SelectButton component. // * @version 2.3.1_594_f9a131f_2025-08-11_10:38:18
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import SelectButton from 'primevue/selectbutton'

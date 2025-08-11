@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.2.1_511_5244ba7_2025-06-12_09:32:47
+// Interface for managing user group permissions. // @version 2.3.1_593_0cd2436_2025-08-11_10:37:32
 
 <script>
 import { AppState } from '@/state/AppState'
@@ -17,7 +17,7 @@ import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmPopup from 'primevue/confirmpopup'
 import PageTitleManager from '@/composables/PageTitleManager'
 import { required } from '@vuelidate/validators'
-import Fluid from 'primevue/fluid'
+import Fluid from 'primevue/fluid';
 
 /**
  * Provides the manage users view.
