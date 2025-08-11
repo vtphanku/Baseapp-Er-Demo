@@ -1,4 +1,4 @@
-// Provides a dropdown with options for selecting multiple items. // * @version 2.2.2_562_913b0ea_2025-08-01_14:53:32
+// Provides a dropdown with options for selecting multiple items. // * @version 2.3.1_592_dba7f13_2025-08-11_10:37:07
 2.2.1_516_01680ec_2025-06-13_16:10:20 2.2.1_515_507dddd_2025-06-13_15:22:18
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
@@ -289,30 +289,20 @@ export default {
 .floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
 .floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled.p-invalid ~ label,
 .floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus.p-invalid ~ label,
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect.p-inputwrapper-filled:has(.p-invalid)
-  ~ label,
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect.p-inputwrapper-focus:has(.p-invalid)
-  ~ label {
+.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-filled:has(.p-invalid) ~ label,
+.floatlabel_white_background.p-floatlabel .p-multiselect.p-inputwrapper-focus:has(.p-invalid) ~ label {
   color: #000;
   top: -1.6em;
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect.p-invalid:not(.p-inputwrapper-filled)
-  ~ label {
+.floatlabel_white_background.p-floatlabel .p-multiselect.p-invalid:not(.p-inputwrapper-filled) ~ label {
   top: 1.4em;
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled)
-  ~ label,
-.floatlabel_white_background.p-floatlabel
-  .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus)
-  ~ label {
+.floatlabel_white_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled) ~ label,
+.floatlabel_white_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus) ~ label {
   top: 0.9em !important;
   color: #fff !important;
 }
@@ -327,30 +317,21 @@ export default {
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus ~ label,
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled.p-invalid ~ label,
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus.p-invalid ~ label,
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect.p-inputwrapper-filled:has(.p-invalid)
-  ~ label,
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect.p-inputwrapper-focus:has(.p-invalid)
+.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled:has(.p-invalid) ~ label,
+.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus:has(.p-invalid)
   ~ label {
   color: #fff;
   top: -1.6em;
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect.p-invalid:not(.p-inputwrapper-filled)
-  ~ label {
+.floatlabel_dark_background.p-floatlabel .p-multiselect.p-invalid:not(.p-inputwrapper-filled) ~ label {
   top: 1.4em;
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled)
-  ~ label,
-.floatlabel_dark_background.p-floatlabel
-  .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus)
-  ~ label {
+.floatlabel_dark_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-filled) ~ label,
+.floatlabel_dark_background.p-floatlabel .p-multiselect-open.p-invalid:not(.p-inputwrapper-focus) ~ label {
   top: 0.9em !important;
 }
 
