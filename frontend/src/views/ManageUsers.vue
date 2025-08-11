@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.2.2_550_58738b7_2025-07-24_10:41:53
+// Provides the Manage Users Page. // @version 2.3.1_591_58e3abe_2025-08-11_10:36:38
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -15,7 +15,6 @@ import Column from 'primevue/column'
 import { formatCI4Timestamps, formatNA } from '@/composables/CI4Converters'
 import SALoadingOverlay from '@/components/SALoadingOverlay.vue'
 import PageTitleManager from '@/composables/PageTitleManager'
-import SelectButton from 'primevue/selectbutton'
 import Popover from 'primevue/popover'
 import Fluid from 'primevue/fluid'
 import SASelect from '@/components/standard/SASelect.vue'
@@ -24,6 +23,7 @@ import SAMessage from '@/components/standard/SAMessage.vue'
 import SAButton from '@/components/standard/SAButton.vue'
 import SADialog from '@/components/standard/SADialog.vue'
 import SAInputText from "@/components/standard/SAInputText.vue";
+import SASelectButton from '@/components/standard/SASelectButton.vue'
 
 /**
  * Provides the manage users view.
@@ -49,7 +49,6 @@ export default {
     ConfirmPopup,
     Toast,
     SASelect,
-    SelectButton,
     SAIconField,
     SALoadingOverlay,
     Popover,
@@ -57,7 +56,8 @@ export default {
     SAButton,
     SAMessage,
     SADialog,
-    SAInputText
+    SAInputText,
+    SASelectButton,
   },
 
   // Setting up data points for this component.
@@ -656,8 +656,7 @@ export default {
         >
           <template #empty> No users found. </template>
           <template #header>
-            <div class="table-header">
-              <div class="row d-flex align-items-center justify-content-between" style="gap: 1rem">
+              <div class="row d-flex align-items-center justify-content-between mt-4 mt-sm-0" style="gap: 2rem">
                 <div v-if=" AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.create'])">
                   <SAButton
                     label="New user"
@@ -677,13 +676,12 @@ export default {
                     :modelValue="dataTablesFilters['global'].value"
                     fieldID="search_field"
                     label="Keyword Search"
-                    type="text"
+                    inputType="text"
                     :hasWhiteBackground="false"
                     :hasError="false"
                     icon="pi pi-search"
                     placeholder="Keyword Search"
                   />
-                </div>
               </div>
             </div>
           </template>
@@ -728,15 +726,16 @@ export default {
           </Column>
           <Column field="enabled" header="Enabled" :sortable="true">
             <template #body="slotProps">
-              <SelectButton
+              <SASelectButton
+                :modelValue="slotProps.data.enabled"
                 :data-id="slotProps.data.id"
                 :data-previous-state="slotProps.data.enabled"
                 @change="enableDisableUser($event)"
-                v-model="slotProps.data.enabled"
                 :options="labelEnabledOptions"
                 optionLabel="label"
                 class="enableDisableButton"
                 optionValue="value"
+                :showLabel="false"
                 v-if="AppState.currentUser.hasPermission('admin.user.update')"
               />
               <div v-else>
@@ -771,17 +770,20 @@ export default {
             v-if="AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.delete'])"
           >
             <template #body="slotProps">
-              <button
-                label="Delete"
-                class="p-row-editor-init"
-                variant="link"
-                type="button"
+              <SAButton
+                buttonType="button"
+                severity="secondary"
+                :fullWidth="false"
+                :hasWhiteBackground="false"
                 @click="userDeleteConfirm($event)"
+                icon="pi pi-trash"
+                iconPos="left"
+                customStyle="background-color: transparent; color: white;"
+                customClass="p-row-editor-init"
                 :data-id="slotProps.data.id"
                 v-if="currentUserID !== slotProps.data.id"
-              >
-                <i class="pi pi-trash"></i>
-              </button>
+                variant="outlined"
+              />
             </template>
           </Column>
         </DataTable>
