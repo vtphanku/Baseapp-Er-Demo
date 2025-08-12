@@ -1,12 +1,12 @@
-// Provides the SAAccordion View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
+// Provides the SAAccordion View. // @version 2.3.1_596_fbb162e_2025-08-12_13:20:51
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAAccordion from '@/components/standard/SAAccordion.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
-import { useVuelidate } from '@vuelidate/core'
+import {toastError} from '@/composables/ToastHandlers.js'
+import {useVuelidate} from '@vuelidate/core'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
@@ -18,7 +18,7 @@ export default {
   setup() {
     // Informing Vue that vuelidate is going to be used.
     const v$ = useVuelidate()
-    return { v$ }
+    return {v$}
   },
 
   /** Created **/
@@ -177,15 +177,20 @@ export default {
         <h2>Accordion component</h2>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
-      <SAAccordion :panels="panels" :hasWhiteBackground="true" />
+    <BackgroundContainer :hasWhiteBackground="true"
+                         @click="() => handleCopyToClipboard(true)">
+      <SAAccordion :panels="panels"
+                   :hasWhiteBackground="true"/>
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
-      <SAAccordion :panels="panels" :hasWhiteBackground="false" />
+    <BackgroundContainer :hasWhiteBackground="false"
+                         @click="() => handleCopyToClipboard(false)">
+      <SAAccordion :panels="panels"
+                   :hasWhiteBackground="false"/>
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection :code="code"
+                       @click="copyCode"/>
   </Fluid>
-  <Toast position="top-left" />
+  <Toast position="top-left"/>
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->

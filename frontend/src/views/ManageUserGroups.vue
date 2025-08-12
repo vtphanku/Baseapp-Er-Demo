@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.3.1_593_0cd2436_2025-08-11_10:37:32
+// Interface for managing user group permissions. // @version 2.3.1_596_fbb162e_2025-08-12_13:20:51
 
 <script>
 import { AppState } from '@/state/AppState'
@@ -17,7 +17,7 @@ import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmPopup from 'primevue/confirmpopup'
 import PageTitleManager from '@/composables/PageTitleManager'
 import { required } from '@vuelidate/validators'
-import Fluid from 'primevue/fluid';
+import Fluid from 'primevue/fluid'
 
 /**
  * Provides the manage users view.
@@ -535,8 +535,7 @@ export default {
                 'admin.user.group.manage',
                 'admin.user.group.read'
               ])
-            "
-          >
+            ">
             <div class="row">
               <div class="col-12">
                 <SAButton
@@ -549,8 +548,7 @@ export default {
                   @click="showNewUserGroupDialog"
                   icon="pi pi-plus"
                   iconPos="left"
-                  customStyle="font-size: 1rem; max-width: 215px;"
-                />
+                  customStyle="font-size: 1rem; max-width: 215px;" />
               </div>
             </div>
           </template>
@@ -565,8 +563,7 @@ export default {
                   :optionValue="(option) => option"
                   dataKey="id"
                   :hasWhiteBackground="false"
-                  @update:modelValue="selectedUserGroup = $event"
-                >
+                  @update:modelValue="selectedUserGroup = $event">
                   <template #option="slotProps">
                     <!--suppress JSUnresolvedReference -->
                     <div v-if="slotProps.option.name">
@@ -586,8 +583,7 @@ export default {
                   :showTargetHeader="true"
                   :showTargetControls="false"
                   :withSecondaryColors="true"
-                  @update:modelValue="selectedUserGroupPermissions = $event"
-                >
+                  @update:modelValue="selectedUserGroupPermissions = $event">
                   <template #sourceheader> Available</template>
                   <template #targetheader> Assigned</template>
                   <template #option="slotProps">
@@ -604,8 +600,7 @@ export default {
                 'admin.user.group.manage',
                 'admin.user.group.delete'
               ])
-            "
-          >
+            ">
             <div class="row mt-4">
               <div class="col-12">
                 <SAButton
@@ -619,8 +614,7 @@ export default {
                   :disabled="deleteDisabled"
                   icon="pi pi-trash"
                   iconPos="left"
-                  customStyle="max-width: 215px; font-size: 1rem;"
-                />
+                  customStyle="max-width: 215px; font-size: 1rem;" />
               </div>
             </div>
           </template>
@@ -635,8 +629,7 @@ export default {
     header="New User Group"
     :modal="true"
     :breakpoints="dialogBreakpoints"
-    @closed="v$.$reset()"
-  >
+    @closed="v$.$reset()">
     <Fluid>
       <div class="row">
         <div class="col-12 field mt-4">
@@ -652,8 +645,7 @@ export default {
             :autofocus="true"
             @update:modelValue="newUserGroup.name = $event"
             @update:isError="v$.newUserGroup.name.$reset() && resetCustomValidations"
-            @update:validate="this.v$.newUserGroup.name.$touch()"
-          />
+            @update:validate="this.v$.newUserGroup.name.$touch()" />
         </div>
       </div>
     </Fluid>
@@ -669,8 +661,7 @@ export default {
         :disabled="isSubmitting"
         icon="pi pi-times"
         iconPos="left"
-        customStyle="max-width: 180px;"
-      />
+        customStyle="max-width: 180px;" />
       <SAButton
         label="Save"
         fieldID="saveNewUserGroupButton"
@@ -682,8 +673,7 @@ export default {
         :disabled="isSubmitting"
         icon="pi pi-save"
         iconPos="left"
-        customStyle="max-width: 180px;"
-      />
+        customStyle="max-width: 180px;" />
     </template>
   </SADialog>
 
