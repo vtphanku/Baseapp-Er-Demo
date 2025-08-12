@@ -1,11 +1,10 @@
-// Provides the blank component view.
-// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the blank component view. // @version 2.3.1_597_ae5b157_2025-08-12_13:29:44
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager';
-import Toast from 'primevue/toast';
-import PVDialog from 'primevue/dialog';
-import Fluid from 'primevue/fluid';
+import PageTitleManager from '@/composables/PageTitleManager'
+import Toast from 'primevue/toast'
+import PVDialog from 'primevue/dialog'
+import Fluid from 'primevue/fluid'
 
 export default {
   // Name of the component.
@@ -16,7 +15,7 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.pageTitleManager = new PageTitleManager(this.pageTitle)
   },
 
   /** Mounted **/
@@ -63,11 +62,14 @@ export default {
     </div>
   </Fluid>
 
-  <PVDialog v-model:visible="showDialog" header="Search Results" :modal="true"> </PVDialog>
+  <PVDialog
+    v-model:visible="showDialog"
+    header="Search Results"
+    :modal="true">
+  </PVDialog>
 
   <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-</style>
+<style scoped></style>
