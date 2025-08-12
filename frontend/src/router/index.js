@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.2.2_569_77cfb6f_2025-08-07_12:43:35
+// @version 2.3.1_601_22b1a4b_2025-08-12_16:41:29
 
 import {createRouter, createWebHashHistory} from 'vue-router'
 
@@ -10,6 +10,7 @@ const ManageUserGroups = () => Promise.resolve(import('../views/ManageUserGroups
 const NotFound = () => Promise.resolve(import('../views/system/NotFound.vue'))
 const ServerError = () => Promise.resolve(import('../views/system/ServerError.vue'))
 const FileUploadExample = () => Promise.resolve(import('../views/FileUploadExample.vue'))
+const SAFileUploadExample = () => Promise.resolve(import('../views/SAFileUploadExample.vue'))
 const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
 const componentRoutes = [
@@ -24,6 +25,7 @@ const componentRoutes = [
   {path: '/SADialog', name: 'SADialog', component: () => import('../views/SADialogView.vue')},
   {path: '/SAEditor', name: 'SAEditor', component: () => import('../views/SAEditorView.vue')},
   {path: '/SAFileUpload', name: 'SAFileUpload', component: () => import('../views/SAFileUploadView.vue')},
+    {path: '/SAFileUploadExample', name: 'SAFileUploadExample', component: SAFileUploadExample},
   {path: '/SAForm', name: 'SAForm', component: () => import('../views/SAFormView.vue')},
   {path: '/SAHokieID', name: 'SAHokieID', component: () => import('../views/SAHokieIDView.vue')},
   {path: '/SAIconField', name: 'SAIconField', component: () => import('../views/SAIconFieldView.vue')},

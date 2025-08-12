@@ -1,4 +1,4 @@
-// Provides a file upload field. // * @version 2.3.1_600_a908e8c_2025-08-12_16:09:34
+// Provides a file upload field. // * @version 2.3.1_601_22b1a4b_2025-08-12_16:41:29
 <script>
 import FileUpload from 'primevue/fileupload'
 
@@ -132,7 +132,7 @@ export default {
 
       // Iterating through the files provided by the event and appending the data to the outgoing form data object.
       for (let file of event.files) {
-        formData.append('file[]', file, file.name)
+        formData.append(this.name, file, file.name)
       }
 
       try {
@@ -192,10 +192,10 @@ export default {
     </div>
     <div class="col-12 mt-4 mb-4">
       <FileUpload
-          name="file[]"
+          :name="name"
           :url="url"
           :mode="mode"
-          :multiple="true"
+          :multiple="multiple"
           :accept="accept"
           :disabled="disabled"
           :auto="auto"
