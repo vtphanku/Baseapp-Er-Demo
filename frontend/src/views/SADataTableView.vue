@@ -1,4 +1,4 @@
-// Provides the SADataTable View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
+// Provides the SADataTable View. // @version 2.3.1_602_223531b_2025-08-12_17:12:51
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -104,6 +104,28 @@ export default {
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
         }`
       }
+      codeString +=`
+        pcPaginatorOptions: {
+          pcPaginator: {
+            root: {
+              style:
+                'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+            },
+            firstIcon: {
+              style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+            },
+            lastIcon: {
+              style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+            }
+          },
+          pageButton: {
+            root: {
+              style:
+                'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+            }
+          }
+        },
+      `
       codeString += `\n  }`
       // noinspection VueMissingComponentImportInspection
       codeString += `\n<DataTable
@@ -114,6 +136,7 @@ export default {
       :rowsPerPageOptions="[5, 10, 20]"`
 
       codeString += `\n\t:paginatorTemplate="{ ...paginatorTemplate }"`
+
       // noinspection VueMissingComponentImportInspection,VueUnrecognizedSlot
       codeString += `
       data-key="id"
