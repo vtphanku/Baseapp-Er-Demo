@@ -1,4 +1,4 @@
-// Provides a file upload field. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a file upload field. // * @version 2.3.1_600_a908e8c_2025-08-12_16:09:34
 <script>
 import FileUpload from 'primevue/fileupload'
 
@@ -26,16 +26,20 @@ export default {
   name: 'SAFileUpload',
 
   /** Setup **/
-  setup() {},
+  setup() {
+  },
 
   /** Created **/
-  created() {},
+  created() {
+  },
 
   /** Mounted **/
-  mounted() {},
+  mounted() {
+  },
 
   /** Data **/
-  data() {},
+  data() {
+  },
 
   /* Props */
   props: {
@@ -44,24 +48,24 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    hasWhiteBackground: { type: Boolean, default: false },
-    includeInstructionsAtTop: { type: Boolean, default: false },
-    includeInstructionsAtBottom: { type: Boolean, default: false },
+    hasWhiteBackground: {type: Boolean, default: false},
+    includeInstructionsAtTop: {type: Boolean, default: false},
+    includeInstructionsAtBottom: {type: Boolean, default: false},
     /**
      * The following props come directly from the FileUpload component in PrimeVue.
      */
-    name: { type: String, default: null }, // Name of the request parameter to identify the files at backend
-    url: { type: String, default: null }, // Remote URL to upload the files
+    name: {type: String, default: null}, // Name of the request parameter to identify the files at backend
+    url: {type: String, default: null}, // Remote URL to upload the files
     mode: {
       type: String,
       default: 'advanced',
       validator: (value) => ['advanced', 'basic'].includes(value)
     }, // UI mode
-    multiple: { type: Boolean, default: false }, // Allow multiple file selection
-    accept: { type: String, default: null }, // Restrict allowed file types
-    disabled: { type: Boolean, default: false }, // Disable upload functionality
-    auto: { type: Boolean, default: false }, // Auto-upload after selection
-    maxFileSize: { type: Number, default: null }, // Maximum file size in bytes
+    multiple: {type: Boolean, default: false}, // Allow multiple file selection
+    accept: {type: String, default: null}, // Restrict allowed file types
+    disabled: {type: Boolean, default: false}, // Disable upload functionality
+    auto: {type: Boolean, default: false}, // Auto-upload after selection
+    maxFileSize: {type: Number, default: null}, // Maximum file size in bytes
     invalidFileSizeMessage: {
       type: String,
       default: ': Invalid file size, file size should be smaller than {1.}'
@@ -70,28 +74,28 @@ export default {
       type: String,
       default: 'Maximum number of files to be uploaded is {0.}'
     }, // Exceed file limit message
-    invalidFileTypeMessage: { type: String, default: '{0}: Invalid file type.' }, // Invalid file type message
-    fileLimit: { type: Number, default: null }, // Maximum number of files allowed
-    withCredentials: { type: Boolean, default: false }, // Cross-site requests with credentials
-    previewWidth: { type: Number, default: 50 }, // Thumbnail width in pixels
-    chooseLabel: { type: String, default: null }, // Label for the choose button
-    uploadLabel: { type: String, default: null }, // Label for the upload button
-    cancelLabel: { type: String, default: 'Cancel' }, // Label for the cancel button
-    customUpload: { type: Boolean, default: null }, // Use custom upload handler
-    showUploadButton: { type: Boolean, default: true }, // Show upload button
-    showCancelButton: { type: Boolean, default: true }, // Show cancel button
-    chooseIcon: { type: String, default: null }, // Icon for the choose button
-    uploadIcon: { type: String, default: null }, // Icon for the upload button
-    cancelIcon: { type: String, default: null }, // Icon for the cancel button
-    style: { type: [String, Object], default: null }, // Inline style
-    classes: { type: [String, Object], default: null }, // Style class
-    chooseButtonProps: { type: Object, default: null }, // Props for the choose button
-    uploadButtonProps: { type: Object, default: null }, // Props for the upload button
-    cancelButtonProps: { type: Object, default: null }, // Props for the cancel button
-    dt: { type: [String, Object], default: null }, // Scoped CSS variables
-    pt: { type: Object, default: null }, // Pass-through options for DOM elements
-    ptOptions: { type: Object, default: null }, // Configuration for pass-through options
-    unstyled: { type: Boolean, default: false } // Remove component-related styles
+    invalidFileTypeMessage: {type: String, default: '{0}: Invalid file type.'}, // Invalid file type message
+    fileLimit: {type: Number, default: null}, // Maximum number of files allowed
+    withCredentials: {type: Boolean, default: false}, // Cross-site requests with credentials
+    previewWidth: {type: Number, default: 50}, // Thumbnail width in pixels
+    chooseLabel: {type: String, default: null}, // Label for the choose button
+    uploadLabel: {type: String, default: null}, // Label for the upload button
+    cancelLabel: {type: String, default: 'Cancel'}, // Label for the cancel button
+    customUpload: {type: Boolean, default: null}, // Use custom upload handler
+    showUploadButton: {type: Boolean, default: true}, // Show upload button
+    showCancelButton: {type: Boolean, default: true}, // Show cancel button
+    chooseIcon: {type: String, default: null}, // Icon for the choose button
+    uploadIcon: {type: String, default: null}, // Icon for the upload button
+    cancelIcon: {type: String, default: null}, // Icon for the cancel button
+    style: {type: [String, Object], default: null}, // Inline style
+    classes: {type: [String, Object], default: null}, // Style class
+    chooseButtonProps: {type: Object, default: null}, // Props for the choose button
+    uploadButtonProps: {type: Object, default: null}, // Props for the upload button
+    cancelButtonProps: {type: Object, default: null}, // Props for the cancel button
+    dt: {type: [String, Object], default: null}, // Scoped CSS variables
+    pt: {type: Object, default: null}, // Pass-through options for DOM elements
+    ptOptions: {type: Object, default: null}, // Configuration for pass-through options
+    unstyled: {type: Boolean, default: false} // Remove component-related styles
   },
 
   /* Emits */
@@ -157,7 +161,9 @@ export default {
      */
     getClasses() {
       let classes = ''
-      if (!this.hasWhiteBackground) {
+      if (this.hasWhiteBackground) {
+        classes += ' text-body'
+      } else {
         classes += ' text-white'
       }
       return classes
@@ -186,39 +192,39 @@ export default {
     </div>
     <div class="col-12 mt-4 mb-4">
       <FileUpload
-        name="file[]"
-        :url="url"
-        :mode="mode"
-        :multiple="true"
-        :accept="accept"
-        :disabled="disabled"
-        :auto="auto"
-        :maxFileSize="maxFileSize || 1000000"
-        :invalidFileSizeMessage="invalidFileSizeMessage"
-        :invalidFileLimitMessage="invalidFileLimitMessage"
-        :invalidFileTypeMessage="invalidFileTypeMessage"
-        :fileLimit="fileLimit"
-        :withCredentials="withCredentials"
-        :previewWidth="previewWidth"
-        :chooseLabel="chooseLabel"
-        :uploadLabel="uploadLabel"
-        :cancelLabel="cancelLabel"
-        :customUpload="customUpload"
-        :showUploadButton="showUploadButton"
-        :showCancelButton="showCancelButton"
-        :chooseIcon="chooseIcon"
-        :uploadIcon="uploadIcon"
-        :cancelIcon="cancelIcon"
-        :style="style"
-        :class="classes"
-        :chooseButtonProps="chooseButtonProps"
-        :uploadButtonProps="uploadButtonProps"
-        :cancelButtonProps="cancelButtonProps"
-        :dt="dt"
-        :pt="pt"
-        :ptOptions="ptOptions"
-        :unstyled="unstyled"
-        @uploader="uploader"
+          name="file[]"
+          :url="url"
+          :mode="mode"
+          :multiple="true"
+          :accept="accept"
+          :disabled="disabled"
+          :auto="auto"
+          :maxFileSize="maxFileSize || 1000000"
+          :invalidFileSizeMessage="invalidFileSizeMessage"
+          :invalidFileLimitMessage="invalidFileLimitMessage"
+          :invalidFileTypeMessage="invalidFileTypeMessage"
+          :fileLimit="fileLimit"
+          :withCredentials="withCredentials"
+          :previewWidth="previewWidth"
+          :chooseLabel="chooseLabel"
+          :uploadLabel="uploadLabel"
+          :cancelLabel="cancelLabel"
+          :customUpload="customUpload"
+          :showUploadButton="showUploadButton"
+          :showCancelButton="showCancelButton"
+          :chooseIcon="chooseIcon"
+          :uploadIcon="uploadIcon"
+          :cancelIcon="cancelIcon"
+          :style="style"
+          :class="classes"
+          :chooseButtonProps="chooseButtonProps"
+          :uploadButtonProps="uploadButtonProps"
+          :cancelButtonProps="cancelButtonProps"
+          :dt="dt"
+          :pt="pt"
+          :ptOptions="ptOptions"
+          :unstyled="unstyled"
+          @uploader="uploader"
       >
         <template #empty>
           <span>Drag and drop files to here to upload.</span>
