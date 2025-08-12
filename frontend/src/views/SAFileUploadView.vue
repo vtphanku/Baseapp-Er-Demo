@@ -1,16 +1,15 @@
-// Provides the SAFileUpload View. // @version 2.3.0_588_220bf00_2025-08-08_16:47:27
+// Provides the SAFileUpload View. // @version 2.3.1_601_22b1a4b_2025-08-12_16:41:29
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAFileUpload from '@/components/standard/SAFileUpload.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import Card from 'primevue/card'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
-import { useVuelidate } from '@vuelidate/core'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import {toastError} from '@/composables/ToastHandlers.js'
+import {useVuelidate} from '@vuelidate/core'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 
 export default {
   // Name of the component.
@@ -20,7 +19,7 @@ export default {
   setup() {
     // Informing Vue that vuelidate is going to be used.
     const v$ = useVuelidate()
-    return { v$ }
+    return {v$}
   },
 
   /** Created **/
@@ -30,7 +29,8 @@ export default {
   },
 
   /** Mounted **/
-  async mounted() {},
+  async mounted() {
+  },
 
   /** Data **/
   data() {
@@ -54,13 +54,12 @@ export default {
 
   /* Components */
   components: {
-    CodeOutputSection,
     CopyToClipBoardIconButton,
+    CodeOutputSection,
     Toast,
     Fluid,
     SAFileUpload,
-    SACheckbox,
-    Card
+    SACheckbox
   },
 
   // Configurations for Vuelidate.
@@ -85,55 +84,34 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
+    buildCode() {
       let codeString = ''
-      // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SAFileUpload `
-      } else {
-        // start with the input text component
-        codeString = `<SAFileUpload `
-      }
-      let numTabsToUse = withCard ? 3 : 1
+      codeString = `<SAFileUpload `
+      let numTabsToUse = 1
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:includeInstructionsAtTop="${this.includeInstructionsAtTop}"`
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:includeInstructionsAtBottom="${this.includeInstructionsAtBottom}"`
-      if (withCard) {
-        codeString += `\n\t\t />`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n />`
-      }
+      codeString += `\n />`
       this.code = codeString
     },
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
-        .writeText(this.code)
-        .then(() => {
-          // console.log('Code copied to clipboard')
-        })
-        .catch(() => {
-          // console.error('Error copying code: ', err)
-        })
+          .writeText(this.code)
+          .then(() => {
+            // console.log('Code copied to clipboard')
+          })
+          .catch(() => {
+            // console.error('Error copying code: ', err)
+          })
     },
     /**
      * Copies the code to the clipboard.
@@ -145,13 +123,13 @@ export default {
         return
       }
       navigator.clipboard
-        .writeText(this.code)
-        .then(() => {
-          // console.log('Code copied to clipboard')
-        })
-        .catch(() => {
-          // console.error('Error copying code: ', err)
-        })
+          .writeText(this.code)
+          .then(() => {
+            // console.log('Code copied to clipboard')
+          })
+          .catch(() => {
+            // console.error('Error copying code: ', err)
+          })
     }
   },
 
@@ -171,81 +149,70 @@ export default {
       <div class="col-12 col-md-6">
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="includeInstructionsAtTop"
-            label="Include the Instructions at the top?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="includeInstructionsAtTop"
-            name="includeInstructionsAtTop"
-            @update:modelValue="includeInstructionsAtTop = $event"
+              :modelValue="selectedOnWhiteBackground"
+              label="On White Background?"
+              :hasWhiteBackground="true"
+              :binary="true"
+              fieldID="selectedOnWhiteBackground"
+              name="selectedOnWhiteBackground"
+              @update:modelValue="selectedOnWhiteBackground = $event"
           />
+        </div>
+        <div class="d-flex custom-width">
+          <SACheckbox
+              :modelValue="includeInstructionsAtTop"
+              label="Include the Instructions at the top?"
+              :hasWhiteBackground="true"
+              :binary="true"
+              fieldID="includeInstructionsAtTop"
+              name="includeInstructionsAtTop"
+              @update:modelValue="includeInstructionsAtTop = $event"/>
         </div>
       </div>
       <div class="col-12 col-md-6">
         <div class="d-flex custom-width">
-          <SACheckbox
-            :modelValue="includeInstructionsAtBottom"
-            label="Include the Instructions at the bottom?"
-            :hasWhiteBackground="true"
-            :binary="true"
-            fieldID="includeInstructionsAtBottom"
-            name="includeInstructionsAtBottom"
-            @update:modelValue="includeInstructionsAtBottom = $event"
-          />
+          <SACheckbox :modelValue="includeInstructionsAtBottom"
+                      label="Include the Instructions at the bottom?"
+                      :hasWhiteBackground="true"
+                      :binary="true"
+                      fieldID="includeInstructionsAtBottom"
+                      name="includeInstructionsAtBottom"
+                      @update:modelValue="includeInstructionsAtBottom = $event"/>
         </div>
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
+      <div
+          :class="`col-12 p-4 position-relative ${selectedOnWhiteBackground ? 'white-background' : 'dark-background'}`">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SAFileUpload
-              :hasWhiteBackground="true"
-              :includeInstructionsAtTop="includeInstructionsAtTop"
-              :includeInstructionsAtBottom="includeInstructionsAtBottom"
-            />
+            <SAFileUpload :hasWhiteBackground="selectedOnWhiteBackground"
+                          :includeInstructionsAtTop="includeInstructionsAtTop"
+                          :includeInstructionsAtBottom="includeInstructionsAtBottom"/>
           </div>
         </div>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-white-button"
-          :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+        <CopyToClipBoardIconButton :fieldID="`copy-to-clipboard-${selectedOnWhiteBackground ? 'white' : 'dark'}-button`"
+                                   :hasWhiteBackground="false"
+                                   @click="handleCopyToClipboard"/>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row pb-4">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card class="pb-4">
-          <template #content>
-            <SAFileUpload
-              :hasWhiteBackground="false"
-              :includeInstructionsAtTop="includeInstructionsAtTop"
-              :includeInstructionsAtBottom="includeInstructionsAtBottom"
-            />
-          </template>
-        </Card>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
-      </div>
-    </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection :code="code"
+                       @click="copyCode"/>
   </Fluid>
-  <Toast position="top-left" />
+  <Toast position="top-left"/>
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
+/*noinspection CssUnusedSymbol*/
 .white-background {
   background-color: white;
   box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
+}
+
+/*noinspection CssUnusedSymbol*/
+.dark-background {
+  background-color: var(--card-bg);
 }
 
 .custom-width {

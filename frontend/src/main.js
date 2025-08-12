@@ -1,17 +1,17 @@
 // Main JS file for the front end.
-// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
-import '@/assets/css/base.css';
+// @version 2.3.1_597_ae5b157_2025-08-12_13:29:44
+import '@/assets/css/base.css'
 
 import Introduction from '@/composables/Introduction'
 import { createApp } from 'vue'
 import PrimeVue from 'primevue/config'
-import DialogService from 'primevue/dialogservice';
+import DialogService from 'primevue/dialogservice'
 import { AppState } from '@/state/AppState'
 import App from './App.vue'
 import router from './router'
 import ConfirmationService from 'primevue/confirmationservice'
 import ToastService from 'primevue/toastservice'
-import Tooltip from 'primevue/tooltip';
+import Tooltip from 'primevue/tooltip'
 import AppNavigation from '@/views/system/AppNavigation.vue'
 import CurrentUserService from '@/services/CurrentUserService.js'
 import { SAIT_VT_Preset } from './vt-theme.js'
@@ -22,19 +22,19 @@ const MainApp = createApp(App)
 MainApp.use(PrimeVue, {
   theme: {
     preset: SAIT_VT_Preset,
-      options: {
-        cssLayer: {
-            name: 'primevue',
-            order: 'primevue, app-styles'
-        },
-        darkModeSelector: 'none',
-      }
+    options: {
+      cssLayer: {
+        name: 'primevue',
+        order: 'primevue, app-styles'
+      },
+      darkModeSelector: 'none'
+    }
   }
 })
 MainApp.use(router)
 MainApp.use(ConfirmationService)
 MainApp.use(ToastService)
-MainApp.use(DialogService);
+MainApp.use(DialogService)
 MainApp.directive('tooltip', Tooltip)
 
 // Navigation application.
