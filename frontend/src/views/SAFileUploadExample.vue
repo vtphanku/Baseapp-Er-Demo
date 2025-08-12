@@ -1,4 +1,4 @@
-// Provides example of file upload and download. // @version 2.3.1_601_22b1a4b_2025-08-12_16:41:29
+// Provides example of file upload and download. // @version 2.3.1_603_2a856bf_2025-08-12_17:13:11
 
 <script>
 import ConfirmPopup from 'primevue/confirmpopup'
@@ -16,6 +16,7 @@ import PageTitleManager from '@/composables/PageTitleManager'
 import FileUploadService from '@/services/FileUploadService'
 import FileDownloadService from '@/services/FileDownloadService'
 import useVuelidate from "@vuelidate/core";
+import SAButton from "@/components/standard/SAButton.vue";
 
 export default {
   /** The name of this component. */
@@ -30,6 +31,7 @@ export default {
 
   /** Registers the other components used within this component. */
   components: {
+    SAButton,
     SALoadingOverlay,
     Toast,
     SAFileUpload,
@@ -54,7 +56,36 @@ export default {
       // Contains the datatables filters.
       dataTablesFilters: {
         global: {value: null, matchMode: FilterMatchMode.CONTAINS}
-      }
+      },
+      paginatorTemplate: {
+        '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
+        '768px':
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        '992px':
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        default:
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
+      },
+      pcPaginatorOptions: {
+        pcPaginator: {
+          root: {
+            style:
+                'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+          },
+          firstIcon: {
+            style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+          },
+          lastIcon: {
+            style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+          }
+        },
+        pageButton: {
+          root: {
+            style:
+                'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+          }
+        }
+      },
     }
   },
   /**
@@ -194,20 +225,19 @@ export default {
     <div class="row">
       <div class="col-12">
         <h1>File Upload Example</h1>
-        <SAFileUpload
-            ref="fileUpload"
-            name="file[]"
-            :customUpload="true"
-            :multiple="true"
-            accept="image/*"
-            :maxFileSize="1000000">
-          <template #empty>
-            <p>Drag and drop files to here to upload.</p>
-          </template>
-        </SAFileUpload>
       </div>
     </div>
-
+    <SAFileUpload
+        ref="fileUpload"
+        name="file[]"
+        :customUpload="true"
+        :multiple="true"
+        accept="image/*"
+        :maxFileSize="1000000">
+      <template #empty>
+        <p>Drag and drop files to here to upload.</p>
+      </template>
+    </SAFileUpload>
     <div class="row">
       <div class="col-12">
         <h2>Current files</h2>
@@ -218,16 +248,18 @@ export default {
             dataKey="id"
             :paginator="true"
             :rows="50"
+            :rowsPerPageOptions="[5, 10, 20]"
+            :paginatorTemplate="{ ...paginatorTemplate }"
             class="editable-cells-table"
             showGridlines
             v-model:filters="dataTablesFilters"
             :loading="dataTableLoading"
             stripedRows
-            paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink">
+            :pt="pcPaginatorOptions">
           <template #empty> No files found.</template>
           <template #loading> Loading files. Please wait.</template>
           <template #header>
-            <div class="table-header flex flex-column md:flex-row justify-content-between flex">
+            <div class="table-header d-flex flex-column flex-md-row justify-content-between">
               <SAIconField
                   :modelValue="dataTablesFilters['global'].value"
                   label="Keyword Search"
@@ -238,7 +270,7 @@ export default {
                   :floatTheLabel="false"
                   :showLabel="false"
                   icon="pi pi-search"
-                  placeholder="Hello"
+                  placeholder="Keyword Search"
                   @update:modelValue="dataTablesFilters['global'].value = $event"
               />
             </div>
@@ -248,15 +280,18 @@ export default {
               :sortable="false"
               class="file_delete_container">
             <template #body="slotProps">
-              <button
-                  label="Delete"
-                  class="p-row-editor-init"
-                  variant="link"
-                  type="button"
+              <SAButton
+                  buttonType="button"
+                  severity="secondary"
+                  :fullWidth="false"
+                  :hasWhiteBackground="false"
                   @click="fileDeleteConfirm($event)"
-                  :data-id="slotProps.data.id">
-                <i class="pi pi-trash"></i>
-              </button>
+                  icon="pi pi-trash"
+                  iconPos="left"
+                  customStyle="background-color: transparent; color: white;"
+                  :data-id="slotProps.data.id"
+                  variant="outlined"
+              />
             </template>
           </column>
           <column
@@ -264,15 +299,18 @@ export default {
               :sortable="false"
               class="file_download_container">
             <template #body="slotProps">
-              <button
-                  label="Download"
-                  class="p-row-editor-init"
-                  variant="link"
-                  type="button"
+              <SAButton
+                  buttonType="button"
+                  severity="secondary"
+                  :fullWidth="false"
+                  :hasWhiteBackground="false"
                   @click="downloadFile($event)"
-                  :data-id="slotProps.data.id">
-                <i class="pi pi-download"></i>
-              </button>
+                  icon="pi pi-download"
+                  iconPos="left"
+                  customStyle="background-color: transparent; color: white;"
+                  :data-id="slotProps.data.id"
+                  variant="outlined"
+              />
             </template>
           </column>
           <Column
