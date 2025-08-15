@@ -1,10 +1,10 @@
-// Provides the ConfirmPopup View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
+// Provides the ConfirmPopup View. // @version 2.3.1_608_dd7be6b_2025-08-15_14:40:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastError, toastMessage } from '@/composables/ToastHandlers.js'
+import {toastError, toastMessage} from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmPopup from 'primevue/confirmpopup'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
@@ -187,9 +187,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(
-          `Please click on the clipboard icons to generate code for a ConfirmPopup component.`
-        )
+        this.toastError(`Please click on the clipboard icons to generate code for a ConfirmPopup component.`)
         return
       }
       navigator.clipboard
@@ -227,15 +225,13 @@ export default {
               :hasWhiteBackground="true"
               :onClick="handleClick"
               ariaLabel="Confirm Popup button"
-              custom-style="width: 150px;"
-            />
+              custom-style="width: 150px;" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -250,18 +246,18 @@ export default {
               :hasWhiteBackground="false"
               :onClick="showPopup2"
               ariaLabel="Confirm Popup button"
-              custom-style="width: 150px;"
-            />
+              custom-style="width: 150px;" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <ConfirmPopup />
   <Toast position="top-left" />

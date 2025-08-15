@@ -1,11 +1,11 @@
-// Provides the SADataTable View. // @version 2.3.1_602_223531b_2025-08-12_17:12:51
+// Provides the SADataTable View. // @version 2.3.1_609_c84acd5_2025-08-15_15:11:43
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SADataTableExample from '@/components/standard/SADataTableExample.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
@@ -34,21 +34,15 @@ export default {
       showJumpToPageInput: false,
       paginatorTemplate: {
         '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
-        '768px':
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
-        '992px':
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
-        default:
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
+        '768px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        '992px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
       },
       paginatorTemplateWithJumpToPageInput: {
         '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown JumpToPageInput',
-        '768px':
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
-        '992px':
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
-        default:
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
+        '768px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        '992px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
       }
     }
   },
@@ -104,7 +98,7 @@ export default {
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
         }`
       }
-      codeString +=`
+      codeString += `
         pcPaginatorOptions: {
           pcPaginator: {
             root: {
@@ -256,8 +250,8 @@ export default {
     <div class="row">
       <div class="col-12">
         <p>
-          Due to the variety of options available for a DataTable, a standardized component is not
-          available, however a good working example is provided below.
+          Due to the variety of options available for a DataTable, a standardized component is not available, however a
+          good working example is provided below.
         </p>
       </div>
     </div>
@@ -273,8 +267,7 @@ export default {
           fieldID="showJumpToPageInput"
           name="showJumpToPageInput"
           label-position="left"
-          @update:modelValue="showJumpToPageInput = $event"
-        />
+          @update:modelValue="showJumpToPageInput = $event" />
       </div>
     </div>
     <div class="row mt-4">
@@ -287,11 +280,12 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

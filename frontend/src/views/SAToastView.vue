@@ -1,11 +1,11 @@
-// Provides the SAToast View. // @version 2.3.0_588_220bf00_2025-08-08_16:47:27
+// Provides the SAToast View. // @version 2.3.1_610_3761838_2025-08-15_15:30:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Checkbox from 'primevue/checkbox'
 import Toast from 'primevue/toast'
-import { toastError, toastInfo, toastSuccess, toastMessage } from '@/composables/ToastHandlers.js'
+import {toastError, toastInfo, toastSuccess, toastMessage} from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import SAInputNumber from '@/components/standard/SAInputNumber.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -243,8 +243,15 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="messageSticky" class="mr-2"> Message sticky? </label>
-          <Checkbox v-model="messageSticky" binary inputId="messageSticky" />
+          <label
+            for="messageSticky"
+            class="mr-2">
+            Message sticky?
+          </label>
+          <Checkbox
+            v-model="messageSticky"
+            binary
+            inputId="messageSticky" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -254,56 +261,51 @@ export default {
           :step="1000"
           label="Message life (duration)"
           :has-white-background="true"
-          inputId="messageLife"
-        />
+          inputId="messageLife" />
       </div>
     </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4">
         <div class="row mt-4 mb-4">
-          <div class="col-6 col-lg-3 d-flex justify-content-between" style="gap: 1rem">
+          <div
+            class="col-6 col-lg-3 d-flex justify-content-between"
+            style="gap: 1rem">
             <SAButton
               label="Success"
               :has-white-background="true"
               type="button"
               severity="success"
-              @click="showSuccess"
-            />
+              @click="showSuccess" />
             <SAButton
               label="Info"
               :has-white-background="true"
               type="button"
               severity="info"
-              @click="showInfo"
-            />
+              @click="showInfo" />
             <SAButton
               label="Warn"
               :has-white-background="true"
               type="button"
               severity="warn"
-              @click="showWarn"
-            />
+              @click="showWarn" />
             <SAButton
               label="Error"
               :has-white-background="true"
               type="button"
               severity="danger"
-              @click="showError"
-            />
+              @click="showError" />
             <SAButton
               label="Secondary"
               :has-white-background="true"
               type="button"
               severity="secondary"
-              @click="showSecondary"
-            />
+              @click="showSecondary" />
             <SAButton
               label="Contrast"
               :has-white-background="true"
               type="button"
               severity="contrast"
-              @click="showContrast"
-            />
+              @click="showContrast" />
           </div>
         </div>
       </div>
@@ -311,18 +313,46 @@ export default {
     <div class="row mt-4">
       <div class="col-12 dark-background p-4">
         <div class="row mt-4 mb-4">
-          <div class="col-6 col-lg-3 d-flex justify-content-between" style="gap: 1rem">
-            <SAButton label="Success" type="button" severity="success" @click="showSuccess" />
-            <SAButton label="Info" type="button" severity="info" @click="showInfo" />
-            <SAButton label="Warn" type="button" severity="warn" @click="showWarn" />
-            <SAButton label="Error" type="button" severity="danger" @click="showError" />
-            <SAButton label="Secondary" type="button" severity="secondary" @click="showSecondary" />
-            <SAButton label="Contrast" type="button" severity="contrast" @click="showContrast" />
+          <div
+            class="col-6 col-lg-3 d-flex justify-content-between"
+            style="gap: 1rem">
+            <SAButton
+              label="Success"
+              type="button"
+              severity="success"
+              @click="showSuccess" />
+            <SAButton
+              label="Info"
+              type="button"
+              severity="info"
+              @click="showInfo" />
+            <SAButton
+              label="Warn"
+              type="button"
+              severity="warn"
+              @click="showWarn" />
+            <SAButton
+              label="Error"
+              type="button"
+              severity="danger"
+              @click="showError" />
+            <SAButton
+              label="Secondary"
+              type="button"
+              severity="secondary"
+              @click="showSecondary" />
+            <SAButton
+              label="Contrast"
+              type="button"
+              severity="contrast"
+              @click="showContrast" />
           </div>
         </div>
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

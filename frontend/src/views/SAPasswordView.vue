@@ -1,10 +1,10 @@
-// Provides the SAPassword View. // @version 2.3.0_586_ab867d7_2025-08-08_16:44:34
+// Provides the SAPassword View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SAPassword from '@/components/standard/SAPassword.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -115,8 +115,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
+        this.toastError(`Please type in an input text or click on the clipboard icons to generate code for that
         inputtext.`)
         return
       }
@@ -153,32 +152,35 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SAPassword
         :label="this.label"
         :fieldID="this.fieldID"
         :type="this.inputType"
         :hasError="hasError"
         :hasWhiteBackground="true"
-        @update:modelValue="() => handleClick(true)"
-      />
+        @update:modelValue="() => handleClick(true)" />
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
       <SAPassword
         :label="this.label"
         :fieldID="this.fieldID + '1'"
         :type="this.inputType"
         :hasError="hasError"
         :hasWhiteBackground="false"
-        @update:modelValue="() => handleClick(false)"
-      />
+        @update:modelValue="() => handleClick(false)" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
