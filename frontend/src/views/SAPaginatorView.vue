@@ -1,4 +1,4 @@
-// Provides the SAPaginator View. // @version 2.3.0_589_1ed1841_2025-08-08_16:48:07
+// Provides the SAPaginator View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,7 +7,7 @@ import SAPaginator from '@/components/standard/SAPaginator.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import {toastError} from "@/composables/ToastHandlers.js";
+import {toastError} from '@/composables/ToastHandlers.js'
 
 export default {
   // Name of the component.
@@ -146,13 +146,13 @@ export default {
         return
       }
       navigator.clipboard
-          .writeText(this.code)
-          .then(() => {
-            // console.log('Code copied to clipboard')
-          })
-          .catch(() => {
-            // console.error('Error copying code: ', err)
-          })
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
+        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        })
     }
   },
 
@@ -185,8 +185,7 @@ export default {
                 showFirstPageButton = value
                 buildCode()
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -205,8 +204,7 @@ export default {
                 showPrevPageButton = value
                 buildCode()
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -225,8 +223,7 @@ export default {
                 showPageLinks = value
                 buildCode()
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -245,8 +242,7 @@ export default {
                 showNextPageButton = value
                 buildCode()
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -265,8 +261,7 @@ export default {
                 showLastPageButton = value
                 buildCode()
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -285,8 +280,7 @@ export default {
                 showRowsPerPageDropdown = value
                 buildCode()
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -305,8 +299,7 @@ export default {
                 showJumpToInput = value
                 buildCode()
               }
-            "
-          />
+            " />
         </div>
       </div>
     </div>
@@ -321,15 +314,13 @@ export default {
               :page-link-size="3"
               :rows-per-page-options="[5, 10, 20]"
               :has-white-background="true"
-              :template="this.theTemplate"
-            />
+              :template="this.theTemplate" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -343,15 +334,13 @@ export default {
               :page-link-size="3"
               :rows-per-page-options="[5, 10, 20]"
               :has-white-background="false"
-              :template="this.theTemplate"
-            />
+              :template="this.theTemplate" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -372,18 +361,18 @@ export default {
               :rows="5"
               :page-link-size="3"
               :rows-per-page-options="[5, 10, 20]"
-              :has-white-background="false"
-            />
+              :has-white-background="false" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

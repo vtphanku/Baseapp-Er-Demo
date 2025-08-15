@@ -1,11 +1,11 @@
-// Provides the SAOrderList View. // @version 2.3.0_586_ab867d7_2025-08-08_16:44:34
+// Provides the SAOrderList View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAOrderList from '@/components/standard/SAOrderList.vue'
 import Checkbox from 'primevue/checkbox'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
@@ -34,17 +34,17 @@ export default {
       selectedOnWhiteBackground: false,
       selectedCity: null,
       cities: [
-        { name: 'New York', id: 'NY' },
-        { name: 'Rome', id: 'RM' },
-        { name: 'London', id: 'LDN' },
-        { name: 'Istanbul', id: 'IST' },
-        { name: 'Paris', id: 'PRS' },
-        { name: 'Tokyo', id: 'TKY' },
-        { name: 'Berlin', id: 'BER' },
-        { name: 'Madrid', id: 'MAD' },
-        { name: 'Lisbon', id: 'LIS' },
-        { name: 'Amsterdam', id: 'AMS' },
-        { name: 'Brussels', id: 'BRU' }
+        {name: 'New York', id: 'NY'},
+        {name: 'Rome', id: 'RM'},
+        {name: 'London', id: 'LDN'},
+        {name: 'Istanbul', id: 'IST'},
+        {name: 'Paris', id: 'PRS'},
+        {name: 'Tokyo', id: 'TKY'},
+        {name: 'Berlin', id: 'BER'},
+        {name: 'Madrid', id: 'MAD'},
+        {name: 'Lisbon', id: 'LIS'},
+        {name: 'Amsterdam', id: 'AMS'},
+        {name: 'Brussels', id: 'BRU'}
       ],
       withSecondaryColors: false
     }
@@ -152,18 +152,26 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="withSecondaryColors" class="mr-2"> With Secondary Colors? </label>
-          <Checkbox v-model="withSecondaryColors" binary inputId="withSecondaryColors" />
+          <label
+            for="withSecondaryColors"
+            class="mr-2">
+            With Secondary Colors?
+          </label>
+          <Checkbox
+            v-model="withSecondaryColors"
+            binary
+            inputId="withSecondaryColors" />
         </div>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SAOrderList
         :model-value="cities"
         data-key="id"
         :hasWhiteBackground="true"
-        @update:model-value="() => handleClick(true)"
-      />
+        @update:model-value="() => handleClick(true)" />
     </BackgroundContainer>
     <div class="row mt-4">
       <div class="col-12 dark-background p-4 position-relative">
@@ -174,18 +182,18 @@ export default {
               data-key="id"
               :hasWhiteBackground="false"
               :with-secondary-colors="true"
-              @update:modelValue="() => handleClick(false)"
-            />
+              @update:modelValue="() => handleClick(false)" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

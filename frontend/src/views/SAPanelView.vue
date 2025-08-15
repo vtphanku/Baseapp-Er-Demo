@@ -1,13 +1,13 @@
-// Provides the SAPanel View. // @version 2.3.0_586_ab867d7_2025-08-08_16:44:34
+// Provides the SAPanel View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAPanel from '@/components/standard/SAPanel.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
-import { useVuelidate } from '@vuelidate/core'
-import { minLength, required } from '@vuelidate/validators'
+import {toastError} from '@/composables/ToastHandlers.js'
+import {useVuelidate} from '@vuelidate/core'
+import {minLength, required} from '@vuelidate/validators'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
@@ -19,7 +19,7 @@ export default {
   setup() {
     // Informing Vue that vuelidate is going to be used.
     const v$ = useVuelidate()
-    return { v$ }
+    return {v$}
   },
 
   /** Created **/
@@ -182,31 +182,31 @@ export default {
         <h2>Panel component</h2>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
-      <SAPanel :header="this.header" :toggleable="true" :collapsed="false">
-        <p>
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet
-          ipsum mauris.
-        </p>
-        <p>
-          Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis
-          dolor.
-        </p>
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
+      <SAPanel
+        :header="this.header"
+        :toggleable="true"
+        :collapsed="false">
+        <p>lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris.</p>
+        <p>Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis dolor.</p>
       </SAPanel>
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
-      <SAPanel :header="this.header" :toggleable="true" :collapsed="true">
-        <p>
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet
-          ipsum mauris.
-        </p>
-        <p>
-          Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis
-          dolor.
-        </p>
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
+      <SAPanel
+        :header="this.header"
+        :toggleable="true"
+        :collapsed="true">
+        <p>lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris.</p>
+        <p>Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis dolor.</p>
       </SAPanel>
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

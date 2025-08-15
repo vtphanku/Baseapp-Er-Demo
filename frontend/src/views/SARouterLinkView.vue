@@ -1,14 +1,14 @@
-// Provides the SARouterLink View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the SARouterLink View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SARouterLink from '@/components/standard/SARouterLink.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SASelect from '@/components/standard/SASelect.vue'
-import { useVuelidate } from '@vuelidate/core'
-import { required, requiredIf } from '@vuelidate/validators'
+import {useVuelidate} from '@vuelidate/core'
+import {required, requiredIf} from '@vuelidate/validators'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -21,7 +21,7 @@ export default {
   setup() {
     // Informing Vue that vuelidate is going to be used.
     const v$ = useVuelidate()
-    return { v$ }
+    return {v$}
   },
 
   /** Created **/
@@ -45,21 +45,21 @@ export default {
       openInNewTab: false,
       iconPosition: 'left',
       iconPositionOptions: [
-        { name: 'Left', id: 'left' },
-        { name: 'Right', id: 'right' },
-        { name: 'Top', id: 'top' },
-        { name: 'Bottom', id: 'bottom' }
+        {name: 'Left', id: 'left'},
+        {name: 'Right', id: 'right'},
+        {name: 'Top', id: 'top'},
+        {name: 'Bottom', id: 'bottom'}
       ],
       severity: 'primary',
       severityOptions: [
-        { name: 'Primary', id: 'primary' },
-        { name: 'Secondary', id: 'secondary' },
-        { name: 'Success', id: 'success' },
-        { name: 'Info', id: 'info' },
-        { name: 'Warn', id: 'warn' },
-        { name: 'Help', id: 'help' },
-        { name: 'Danger', id: 'danger' },
-        { name: 'Contrast', id: 'contrast' }
+        {name: 'Primary', id: 'primary'},
+        {name: 'Secondary', id: 'secondary'},
+        {name: 'Success', id: 'success'},
+        {name: 'Info', id: 'info'},
+        {name: 'Warn', id: 'warn'},
+        {name: 'Help', id: 'help'},
+        {name: 'Danger', id: 'danger'},
+        {name: 'Contrast', id: 'contrast'}
       ]
     }
   },
@@ -81,7 +81,7 @@ export default {
     SASelect,
     Toast,
     Fluid,
-    SARouterLink,
+    SARouterLink
   },
 
   // Configurations for Vuelidate.
@@ -196,7 +196,9 @@ export default {
       </div>
     </div>
     <div class="row mt-4">
-      <div class="col-12 d-flex flex-row flex-wrap justify-content-start" style="gap: 1rem">
+      <div
+        class="col-12 d-flex flex-row flex-wrap justify-content-start"
+        style="gap: 1rem">
         <div class="d-flex custom-width">
           <SACheckbox
             :modelValue="hasIcon"
@@ -205,8 +207,7 @@ export default {
             :binary="true"
             fieldID="hasIcon"
             name="hasIcon"
-            @update:modelValue="hasIcon = $event"
-          />
+            @update:modelValue="hasIcon = $event" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
@@ -216,8 +217,7 @@ export default {
             :binary="true"
             fieldID="hasLabel"
             name="hasLabel"
-            @update:modelValue="hasLabel = $event"
-          />
+            @update:modelValue="hasLabel = $event" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
@@ -227,8 +227,7 @@ export default {
             :binary="true"
             fieldID="selectedOnWhiteBackground"
             name="selectedOnWhiteBackground"
-            @update:modelValue="selectedOnWhiteBackground = $event"
-          />
+            @update:modelValue="selectedOnWhiteBackground = $event" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
@@ -238,8 +237,7 @@ export default {
             :binary="true"
             fieldID="openInNewTab"
             name="openInNewTab"
-            @update:modelValue="openInNewTab = $event"
-          />
+            @update:modelValue="openInNewTab = $event" />
         </div>
       </div>
     </div>
@@ -256,10 +254,11 @@ export default {
           :hasError="this.v$.severity.$error"
           @update:modelValue="severity = $event"
           @update:is-error="this.v$.severity.$reset()"
-          @update:validate="this.v$.severity.$touch()"
-        />
+          @update:validate="this.v$.severity.$touch()" />
       </div>
-      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4" v-if="hasIcon">
+      <div
+        class="col-12 col-sm-6 col-md-4 col-lg-3 mt-4"
+        v-if="hasIcon">
         <SASelect
           :model-value="iconPosition"
           :options="iconPositionOptions"
@@ -270,16 +269,19 @@ export default {
           :hasError="false"
           @update:modelValue="iconPosition = $event"
           @update:is-error="this.v$.iconPosition.$reset()"
-          @update:validate="this.v$.iconPosition.$touch()"
-        />
+          @update:validate="this.v$.iconPosition.$touch()" />
       </div>
     </div>
     <br />
     <div class="row mt-4">
       <div class="col-12 white-background p-4 position-relative">
         <div class="row">
-          <div class="col-12 d-flex flex-wrap" style="gap: 1rem">
-            <template v-for="severityOption in severityOptions" :key="severityOption.id">
+          <div
+            class="col-12 d-flex flex-wrap"
+            style="gap: 1rem">
+            <template
+              v-for="severityOption in severityOptions"
+              :key="severityOption.id">
               <template v-if="severity === severityOption.id">
                 <SARouterLink
                   :label="hasLabel ? severityOption.name : ''"
@@ -288,8 +290,7 @@ export default {
                   :icon="hasIcon ? (openInNewTab ? 'pi pi-external-link' : 'pi pi-link') : ''"
                   :iconPos="iconPosition"
                   to="/SARouterLink"
-                  :onClick="handleButtonClick"
-                />
+                  :onClick="handleButtonClick" />
               </template>
             </template>
           </div>
@@ -297,15 +298,18 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
       <div class="col-12 dark-background p-4 position-relative">
         <div class="row">
-          <div class="col-12 d-flex flex-wrap" style="gap: 1rem">
-            <template v-for="severityOption in severityOptions" :key="severityOption.id">
+          <div
+            class="col-12 d-flex flex-wrap"
+            style="gap: 1rem">
+            <template
+              v-for="severityOption in severityOptions"
+              :key="severityOption.id">
               <template v-if="severity === severityOption.id">
                 <SARouterLink
                   :label="hasLabel ? severityOption.name : ''"
@@ -314,8 +318,7 @@ export default {
                   :icon="hasIcon ? (openInNewTab ? 'pi pi-external-link' : 'pi pi-link') : ''"
                   :iconPos="iconPosition"
                   to="/SARouterLink"
-                  :onClick="handleButtonClick"
-                />
+                  :onClick="handleButtonClick" />
               </template>
             </template>
           </div>
@@ -323,11 +326,12 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
