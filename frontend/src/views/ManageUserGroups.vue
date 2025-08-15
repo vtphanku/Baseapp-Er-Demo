@@ -1,7 +1,7 @@
-// Interface for managing user group permissions. // @version 2.3.1_596_fbb162e_2025-08-12_13:20:51
+// Interface for managing user group permissions. // @version 2.3.1_607_dadc0bf_2025-08-15_14:27:11
 
 <script>
-import { AppState } from '@/state/AppState'
+import {AppState} from '@/state/AppState'
 import useVuelidate from '@vuelidate/core'
 import Toast from 'primevue/toast'
 import SALoadingOverlay from '@/components/SALoadingOverlay.vue'
@@ -16,7 +16,7 @@ import SAPickList from '@/components/standard/SAPickList.vue'
 import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmPopup from 'primevue/confirmpopup'
 import PageTitleManager from '@/composables/PageTitleManager'
-import { required } from '@vuelidate/validators'
+import {required} from '@vuelidate/validators'
 import Fluid from 'primevue/fluid'
 
 /**
@@ -105,7 +105,7 @@ export default {
    */
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return { v$: useVuelidate() }
+    return {v$: useVuelidate()}
   },
 
   // Configurations for Vuelidate.
@@ -134,7 +134,7 @@ export default {
     // Returning the validation rules for Vuelidate
     return {
       newUserGroup: {
-        name: { required }
+        name: {required}
       }
     }
   },
@@ -147,7 +147,7 @@ export default {
     createUserGroup(name) {
       let newName = document.getElementById(name).value
       this.userGroupsService
-        .createUserGroup({ name: newName })
+        .createUserGroup({name: newName})
         .then((response) => {
           this.$toast.add({
             severity: 'success',
@@ -332,9 +332,7 @@ export default {
         return
       }
 
-      if (
-        this.userGroups.filter((userGroup) => this.newUserGroup.name === userGroup.name).length > 0
-      ) {
+      if (this.userGroups.filter((userGroup) => this.newUserGroup.name === userGroup.name).length > 0) {
         this.userGroupAlreadyExists = true
         this.isSubmitting = false
         return
@@ -530,12 +528,7 @@ export default {
         <Card>
           <template
             #title
-            v-if="
-              AppState.currentUser.hasPermissions([
-                'admin.user.group.manage',
-                'admin.user.group.read'
-              ])
-            ">
+            v-if="AppState.currentUser.hasPermissions(['admin.user.group.manage', 'admin.user.group.read'])">
             <div class="row">
               <div class="col-12">
                 <SAButton
@@ -595,12 +588,7 @@ export default {
           </template>
           <template
             #footer
-            v-if="
-              AppState.currentUser.hasPermissions([
-                'admin.user.group.manage',
-                'admin.user.group.delete'
-              ])
-            ">
+            v-if="AppState.currentUser.hasPermissions(['admin.user.group.manage', 'admin.user.group.delete'])">
             <div class="row mt-4">
               <div class="col-12">
                 <SAButton
