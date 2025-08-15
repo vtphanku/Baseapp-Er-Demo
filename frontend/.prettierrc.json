@@ -6,5 +6,6 @@
   "printWidth": 120,
   "trailingComma": "none",
   "bracketSameLine": true,
+  "bracketSpacing": false,
   "singleAttributePerLine": true
 }
