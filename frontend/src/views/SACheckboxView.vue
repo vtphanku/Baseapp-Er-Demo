@@ -1,10 +1,10 @@
-// Provides the SACheckbox View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
+// Provides the SACheckbox View. // @version 2.3.1_608_dd7be6b_2025-08-15_14:40:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import SASelect from '@/components/standard/SASelect.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -35,10 +35,10 @@ export default {
       selectedLabelPosition: 'left',
       hasError: false,
       labelPositionOptions: [
-        { name: 'Top', id: 'top' },
-        { name: 'Left', id: 'left' },
-        { name: 'Right', id: 'right' },
-        { name: 'Bottom', id: 'bottom' }
+        {name: 'Top', id: 'top'},
+        {name: 'Left', id: 'left'},
+        {name: 'Right', id: 'right'},
+        {name: 'Bottom', id: 'bottom'}
       ],
       firstDateOfBirthValue: false,
       secondDateOfBirthValue: false,
@@ -163,16 +163,15 @@ export default {
     <div class="=row mt-4">
       <div class="col-12 col-md-6 col-lg-4">
         <SASelect
-          :model-value="selectedLabelPosition"
+          :modelValue="selectedLabelPosition"
           label="Label Position"
           fieldID="label-position-options"
           :hasError="false"
           :hasWhiteBackground="true"
           :options="labelPositionOptions"
-          option-label="name"
+          optionLabel="name"
           placeholder="Select label position"
-          @update:modelValue="updateLabelPosition"
-        />
+          @update:modelValue="updateLabelPosition" />
       </div>
       <div class="col-12 col-md-6 col-lg-4 mt-4">
         <div class="d-flex custom-width">
@@ -184,12 +183,13 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SACheckbox
         :model-value="firstDateOfBirthValue"
         :hasError="hasError"
@@ -200,10 +200,11 @@ export default {
         fieldID="firstDateOfBirthValue"
         name="firstDateOfBirthValue"
         :label-position="selectedLabelPosition"
-        @update:modelValue="firstDateOfBirthValue = $event"
-      />
+        @update:modelValue="firstDateOfBirthValue = $event" />
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
       <SACheckbox
         :model-value="secondDateOfBirthValue"
         :hasError="hasError"
@@ -214,10 +215,11 @@ export default {
         fieldID="secondDateOfBirthValue"
         name="secondDateOfBirthValue"
         :label-position="selectedLabelPosition"
-        @update:modelValue="secondDateOfBirthValue = $event"
-      />
+        @update:modelValue="secondDateOfBirthValue = $event" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

@@ -1,4 +1,4 @@
-// Provides the SAAccordion View. // @version 2.3.1_596_fbb162e_2025-08-12_13:20:51
+// Provides the SAAccordion View. // @version 2.3.1_608_dd7be6b_2025-08-15_14:40:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -177,20 +177,25 @@ export default {
         <h2>Accordion component</h2>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true"
-                         @click="() => handleCopyToClipboard(true)">
-      <SAAccordion :panels="panels"
-                   :hasWhiteBackground="true"/>
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
+      <SAAccordion
+        :panels="panels"
+        :hasWhiteBackground="true" />
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false"
-                         @click="() => handleCopyToClipboard(false)">
-      <SAAccordion :panels="panels"
-                   :hasWhiteBackground="false"/>
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
+      <SAAccordion
+        :panels="panels"
+        :hasWhiteBackground="false" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code"
-                       @click="copyCode"/>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
-  <Toast position="top-left"/>
+  <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
