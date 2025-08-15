@@ -1,10 +1,10 @@
-// Provides the SAForm View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
+// Provides the SAForm View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SAForm from '@/components/standard/SAForm.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
@@ -132,18 +132,18 @@ export default {
         <h2>SA Form component</h2>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SAForm
         :label="this.label"
         :fieldID="this.fieldID + '0'"
         :type="this.inputType"
-        @update:modelValue="() => handleClick(true)"
-      />
+        @update:modelValue="() => handleClick(true)" />
     </BackgroundContainer>
   </Fluid>
   <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-</style>
+<style scoped></style>

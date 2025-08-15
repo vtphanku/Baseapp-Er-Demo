@@ -1,11 +1,11 @@
-// Provides the SASelectButton View. // @version 2.3.0_580_631f305_2025-08-07_16:33:49
+// Provides the SASelectButton View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAYesNoSelectButton from '@/components/standard/SAYesNoSelectButton.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -43,8 +43,8 @@ export default {
       allowHorizontalScroll: false,
       fullWidthLabel: false,
       yesNoOptions: [
-        { name: 'Yes', id: 1 },
-        { name: 'No', id: 0 },
+        {name: 'Yes', id: 1},
+        {name: 'No', id: 0}
       ]
     }
   },
@@ -65,7 +65,7 @@ export default {
     SACheckbox,
     Toast,
     Fluid,
-    SAYesNoSelectButton,
+    SAYesNoSelectButton
   },
 
   /* Methods */
@@ -132,8 +132,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please click on the clipboard icons to generate code for the Yes/No SelectButton.`)
+        this.toastError(`Please click on the clipboard icons to generate code for the Yes/No SelectButton.`)
         return
       }
       navigator.clipboard
@@ -189,8 +188,7 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -202,15 +200,15 @@ export default {
             :binary="true"
             fieldID="fullWidthLabel"
             name="fullWidthLabel"
-            @update:modelValue="fullWidthLabel = $event"
-          />
+            @update:modelValue="fullWidthLabel = $event" />
         </div>
       </div>
     </div>
     <div class="row mt-4">
       <div class="col-12">
-        <p class="mb-2"><b>Select one of two options below for responsiveness but NOT both (or keep
-          both options unchecked):</b></p>
+        <p class="mb-2">
+          <b>Select one of two options below for responsiveness but NOT both (or keep both options unchecked):</b>
+        </p>
       </div>
       <div class="col-12">
         <div class="d-flex custom-width">
@@ -221,8 +219,7 @@ export default {
             :binary="true"
             fieldID="allowVerticalLayout"
             name="allowVerticalLayout"
-            @update:modelValue="handleSelectingVerticalLayout($event)"
-          />
+            @update:modelValue="handleSelectingVerticalLayout($event)" />
         </div>
       </div>
       <div class="col-12">
@@ -234,8 +231,7 @@ export default {
             :binary="true"
             fieldID="allowHorizontalScroll"
             name="allowHorizontalScroll"
-            @update:modelValue="handleSelectingHorizontalScroll($event)"
-          />
+            @update:modelValue="handleSelectingHorizontalScroll($event)" />
         </div>
       </div>
     </div>
@@ -255,8 +251,7 @@ export default {
               :allowHorizontalScroll="allowHorizontalScroll"
               option-label="name"
               option-value="id"
-              @update:modelValue="() => handleClick(true)"
-            />
+              @update:modelValue="() => handleClick(true)" />
           </div>
         </div>
         <CopyToClipBoardIconButton
@@ -281,8 +276,7 @@ export default {
               :allowHorizontalScroll="allowHorizontalScroll"
               option-label="name"
               option-value="id"
-              @update:modelValue="() => handleClick(false)"
-            />
+              @update:modelValue="() => handleClick(false)" />
           </div>
           <div class="col-12 col-md-6 mt-4 mt-md-0">
             <SAYesNoSelectButton
@@ -297,14 +291,13 @@ export default {
               :allowHorizontalScroll="allowHorizontalScroll"
               option-label="name"
               option-value="id"
-              @update:modelValue="() => handleClick(false)"
-            />
+              @update:modelValue="() => handleClick(false)" />
           </div>
         </div>
         <CopyToClipBoardIconButton
-            fieldID="copy-to-clipboard-dark-button"
-            :hasWhiteBackground="false"
-            @click="() => handleCopyToClipboard(false)" />
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
     <CodeOutputSection

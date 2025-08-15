@@ -1,13 +1,13 @@
-// Provides the SAIconField View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
+// Provides the SAIconField View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAIconField from '@/components/standard/SAIconField.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import { minLength, required } from '@vuelidate/validators'
+import {minLength, required} from '@vuelidate/validators'
 import useVuelidate from '@vuelidate/core'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
@@ -20,7 +20,7 @@ export default {
   setup() {
     // Informing Vue that vuelidate is going to be used.
     const v$ = useVuelidate()
-    return { v$ }
+    return {v$}
   },
 
   /** Created **/
@@ -191,8 +191,7 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -204,8 +203,7 @@ export default {
             :binary="true"
             fieldID="floatTheLabel"
             name="floatTheLabel"
-            @update:modelValue="floatTheLabel = $event"
-          />
+            @update:modelValue="floatTheLabel = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -217,8 +215,7 @@ export default {
             :binary="true"
             fieldID="showHelpText"
             name="showHelpText"
-            @update:modelValue="showHelpText = $event"
-          />
+            @update:modelValue="showHelpText = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -230,12 +227,13 @@ export default {
             :binary="true"
             fieldID="showPlaceholder"
             name="showPlaceholder"
-            @update:modelValue="showPlaceholder = $event"
-          />
+            @update:modelValue="showPlaceholder = $event" />
         </div>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SAIconField
         :modelValue="inputTextValue1"
         :label="this.label"
@@ -249,10 +247,11 @@ export default {
         :placeholder="showPlaceholder ? 'Search' : ''"
         @update:modelValue="inputTextValue1 = $event"
         @update:isError="this.v$.inputTextValue1.$reset()"
-        @update:validate="this.v$.inputTextValue1.$touch()"
-      />
+        @update:validate="this.v$.inputTextValue1.$touch()" />
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
       <SAIconField
         :modelValue="inputTextValue2"
         label="Short Label Awesome!"
@@ -267,10 +266,11 @@ export default {
         icon="pi pi-user"
         @update:modelValue="inputTextValue2 = $event"
         @update:isError="this.v$.inputTextValue2.$reset()"
-        @update:validate="this.v$.inputTextValue2.$touch()"
-      />
+        @update:validate="this.v$.inputTextValue2.$touch()" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
