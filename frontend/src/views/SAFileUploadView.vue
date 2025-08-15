@@ -1,4 +1,4 @@
-// Provides the SAFileUpload View. // @version 2.3.1_601_22b1a4b_2025-08-12_16:41:29
+// Provides the SAFileUpload View. // @version 2.3.1_613_eea0c90_2025-08-15_15:44:49
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -29,8 +29,7 @@ export default {
   },
 
   /** Mounted **/
-  async mounted() {
-  },
+  async mounted() {},
 
   /** Data **/
   data() {
@@ -105,13 +104,13 @@ export default {
       this.selectedOnWhiteBackground = isOnWhiteBackground
       this.buildCode()
       navigator.clipboard
-          .writeText(this.code)
-          .then(() => {
-            // console.log('Code copied to clipboard')
-          })
-          .catch(() => {
-            // console.error('Error copying code: ', err)
-          })
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
+        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        })
     },
     /**
      * Copies the code to the clipboard.
@@ -123,13 +122,13 @@ export default {
         return
       }
       navigator.clipboard
-          .writeText(this.code)
-          .then(() => {
-            // console.log('Code copied to clipboard')
-          })
-          .catch(() => {
-            // console.error('Error copying code: ', err)
-          })
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
+        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        })
     }
   },
 
@@ -149,57 +148,60 @@ export default {
       <div class="col-12 col-md-6">
         <div class="d-flex custom-width">
           <SACheckbox
-              :modelValue="selectedOnWhiteBackground"
-              label="On White Background?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="selectedOnWhiteBackground"
-              name="selectedOnWhiteBackground"
-              @update:modelValue="selectedOnWhiteBackground = $event"
-          />
+            :modelValue="selectedOnWhiteBackground"
+            label="On White Background?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="selectedOnWhiteBackground"
+            name="selectedOnWhiteBackground"
+            @update:modelValue="selectedOnWhiteBackground = $event" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-              :modelValue="includeInstructionsAtTop"
-              label="Include the Instructions at the top?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="includeInstructionsAtTop"
-              name="includeInstructionsAtTop"
-              @update:modelValue="includeInstructionsAtTop = $event"/>
+            :modelValue="includeInstructionsAtTop"
+            label="Include the Instructions at the top?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="includeInstructionsAtTop"
+            name="includeInstructionsAtTop"
+            @update:modelValue="includeInstructionsAtTop = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6">
         <div class="d-flex custom-width">
-          <SACheckbox :modelValue="includeInstructionsAtBottom"
-                      label="Include the Instructions at the bottom?"
-                      :hasWhiteBackground="true"
-                      :binary="true"
-                      fieldID="includeInstructionsAtBottom"
-                      name="includeInstructionsAtBottom"
-                      @update:modelValue="includeInstructionsAtBottom = $event"/>
+          <SACheckbox
+            :modelValue="includeInstructionsAtBottom"
+            label="Include the Instructions at the bottom?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="includeInstructionsAtBottom"
+            name="includeInstructionsAtBottom"
+            @update:modelValue="includeInstructionsAtBottom = $event" />
         </div>
       </div>
     </div>
     <div class="row mt-4">
       <div
-          :class="`col-12 p-4 position-relative ${selectedOnWhiteBackground ? 'white-background' : 'dark-background'}`">
+        :class="`col-12 p-4 position-relative ${selectedOnWhiteBackground ? 'white-background' : 'dark-background'}`">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SAFileUpload :hasWhiteBackground="selectedOnWhiteBackground"
-                          :includeInstructionsAtTop="includeInstructionsAtTop"
-                          :includeInstructionsAtBottom="includeInstructionsAtBottom"/>
+            <SAFileUpload
+              :hasWhiteBackground="selectedOnWhiteBackground"
+              :includeInstructionsAtTop="includeInstructionsAtTop"
+              :includeInstructionsAtBottom="includeInstructionsAtBottom" />
           </div>
         </div>
-        <CopyToClipBoardIconButton :fieldID="`copy-to-clipboard-${selectedOnWhiteBackground ? 'white' : 'dark'}-button`"
-                                   :hasWhiteBackground="false"
-                                   @click="handleCopyToClipboard"/>
+        <CopyToClipBoardIconButton
+          :fieldID="`copy-to-clipboard-${selectedOnWhiteBackground ? 'white' : 'dark'}-button`"
+          :hasWhiteBackground="false"
+          @click="handleCopyToClipboard" />
       </div>
     </div>
-    <CodeOutputSection :code="code"
-                       @click="copyCode"/>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
-  <Toast position="top-left"/>
+  <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->

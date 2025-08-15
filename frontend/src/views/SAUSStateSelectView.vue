@@ -1,12 +1,12 @@
-// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.3.0_586_ab867d7_2025-08-08_16:44:34
-2.3.0_581_58436e3_2025-08-08_15:17:01 2.2.2_571_7eb7797_2025-08-07_14:26:34
+// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
+2.3.0_586_ab867d7_2025-08-08_16:44:34 2.3.0_581_58436e3_2025-08-08_15:17:01 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAUSStateSelect from '@/components/standard/SAUSStateSelect.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
@@ -128,9 +128,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(
-          `Please click on the clipboard icons to generate code for SAUSStateSelect component.`
-        )
+        this.toastError(`Please click on the clipboard icons to generate code for SAUSStateSelect component.`)
         return
       }
       navigator.clipboard
@@ -166,8 +164,7 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -179,8 +176,7 @@ export default {
             :binary="true"
             fieldID="floatTheLabel"
             name="floatTheLabel"
-            @update:modelValue="floatTheLabel = $event"
-          />
+            @update:modelValue="floatTheLabel = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -192,12 +188,13 @@ export default {
             :binary="true"
             fieldID="showHelpText"
             name="showHelpText"
-            @update:modelValue="showHelpText = $event"
-          />
+            @update:modelValue="showHelpText = $event" />
         </div>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SAUSStateSelect
         :modelValue="selectedState1"
         :label="this.label"
@@ -206,10 +203,11 @@ export default {
         :floatTheLabel="floatTheLabel"
         :helpText="showHelpText ? this.helpText : ''"
         :hasError="hasError"
-        @update:modelValue="() => handleClick(true, $event, 1)"
-      />
+        @update:modelValue="() => handleClick(true, $event, 1)" />
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
       <SAUSStateSelect
         :modelValue="selectedState2"
         :label="this.label"
@@ -218,10 +216,11 @@ export default {
         :floatTheLabel="floatTheLabel"
         :helpText="showHelpText ? this.helpText : ''"
         :hasError="hasError"
-        @update:modelValue="() => handleClick(false, $event, 2)"
-      />
+        @update:modelValue="() => handleClick(false, $event, 2)" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

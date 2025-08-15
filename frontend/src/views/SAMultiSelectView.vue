@@ -1,14 +1,14 @@
-// Provides the SAMultiSelect (Dropdown) View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
+// Provides the SAMultiSelect (Dropdown) View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAMultiSelect from '@/components/standard/SAMultiSelect.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import useVuelidate from '@vuelidate/core'
-import { requiredWithFieldName } from '@/composables/ValidationHelpers.js'
+import {requiredWithFieldName} from '@/composables/ValidationHelpers.js'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
@@ -19,7 +19,7 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return { v$: useVuelidate() }
+    return {v$: useVuelidate()}
   },
 
   /** Created **/
@@ -41,29 +41,29 @@ export default {
       label: 'Please select a city',
       hasError: false,
       selectedCities1: [
-        { name: 'New York', id: 'NY' },
-        { name: 'Rome', id: 'RM' },
-        { name: 'London', id: 'LDN' }
+        {name: 'New York', id: 'NY'},
+        {name: 'Rome', id: 'RM'},
+        {name: 'London', id: 'LDN'}
       ],
       selectedCities2: null,
       selectedCities3: null,
       displayAsChip: true,
       allCities: [
-        { name: 'New York', id: 'NY' },
-        { name: 'Rome', id: 'RM' },
-        { name: 'London', id: 'LDN' },
-        { name: 'Istanbul', id: 'IST' },
-        { name: 'Paris', id: 'PRS' },
-        { name: 'Tokyo', id: 'TKY' },
-        { name: 'Berlin', id: 'BER' },
-        { name: 'Madrid', id: 'MAD' },
-        { name: 'Barcelona', id: 'BCN' },
-        { name: 'Lisbon', id: 'LIS' },
-        { name: 'Amsterdam', id: 'AMS' },
-        { name: 'Brussels', id: 'BRU' },
-        { name: 'Vienna', id: 'VIE' },
-        { name: 'Zurich', id: 'ZUR' },
-        { name: 'Copenhagen', id: 'CPH' }
+        {name: 'New York', id: 'NY'},
+        {name: 'Rome', id: 'RM'},
+        {name: 'London', id: 'LDN'},
+        {name: 'Istanbul', id: 'IST'},
+        {name: 'Paris', id: 'PRS'},
+        {name: 'Tokyo', id: 'TKY'},
+        {name: 'Berlin', id: 'BER'},
+        {name: 'Madrid', id: 'MAD'},
+        {name: 'Barcelona', id: 'BCN'},
+        {name: 'Lisbon', id: 'LIS'},
+        {name: 'Amsterdam', id: 'AMS'},
+        {name: 'Brussels', id: 'BRU'},
+        {name: 'Vienna', id: 'VIE'},
+        {name: 'Zurich', id: 'ZUR'},
+        {name: 'Copenhagen', id: 'CPH'}
       ],
       pcFilterOptionsForMultiSelect: {
         pcFilterContainer: {
@@ -229,8 +229,7 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -242,12 +241,13 @@ export default {
             :binary="true"
             fieldID="displayAsChip"
             name="displayAsChip"
-            @update:modelValue="displayAsChip = $event"
-          />
+            @update:modelValue="displayAsChip = $event" />
         </div>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SAMultiSelect
         :model-value="selectedCities1"
         :label="this.label"
@@ -262,10 +262,11 @@ export default {
         :showFilter="true"
         @update:modelValue="selectedCities1 = $event"
         @update:isError="this.v$.selectedCities1.$reset()"
-        @update:validate="this.v$.selectedCities1.$touch()"
-      />
+        @update:validate="this.v$.selectedCities1.$touch()" />
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
       <SAMultiSelect
         :model-value="selectedCities2"
         :label="this.label"
@@ -279,10 +280,11 @@ export default {
         :showFilter="true"
         @update:modelValue="selectedCities2 = $event"
         @update:isError="this.v$.selectedCities2.$reset()"
-        @update:validate="this.v$.selectedCities2.$touch()"
-      />
+        @update:validate="this.v$.selectedCities2.$touch()" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

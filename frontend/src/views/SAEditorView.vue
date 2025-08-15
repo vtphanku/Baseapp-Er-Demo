@@ -1,11 +1,11 @@
-// Provides the SAEditor View. // @version 2.3.0_587_672be49_2025-08-08_16:45:22
+// Provides the SAEditor View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAEditor from '@/components/standard/SAEditor.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
@@ -143,15 +143,13 @@ export default {
               :fieldID="this.fieldID + '0'"
               :name="this.fieldID + '0'"
               :hasWhiteBackground="true"
-              @update:modelValue="() => handleClick(true)"
-            />
+              @update:modelValue="() => handleClick(true)" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -162,18 +160,18 @@ export default {
               :fieldID="this.fieldID + '1'"
               :name="this.fieldID + '1'"
               :hasWhiteBackground="false"
-              @update:modelValue="() => handleClick(false)"
-            />
+              @update:modelValue="() => handleClick(false)" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

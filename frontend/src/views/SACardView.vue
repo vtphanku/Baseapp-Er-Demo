@@ -1,10 +1,10 @@
-// Provides the Card View. // @version 2.2.2_573_855db19_2025-08-07_14:57:53
+// Provides the Card View. // @version 2.3.1_608_dd7be6b_2025-08-15_14:40:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SACard from '@/components/standard/SACard.vue'
 import SAButton from '@/components/standard/SAButton.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
@@ -157,31 +157,41 @@ export default {
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SACard :id="this.id + '1'" customStyle="width: 25rem;">
+            <SACard
+              :id="this.id + '1'"
+              customStyle="width: 25rem;">
               <template #header>
                 <div class="image-container">
-                  <img alt="HokieBird" src="../assets/HokieBird.gif" width="200" height="300" />
+                  <img
+                    alt="HokieBird"
+                    src="../assets/HokieBird.gif"
+                    width="200"
+                    height="300" />
                 </div>
               </template>
               <template #title>Advanced Card</template>
               <template #subtitle>Card subtitle</template>
               <template #content>
                 <p class="m-0">
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Inventore sed
-                  consequuntur error repudiandae numquam deserunt quisquam repellat libero
-                  asperiores earum nam nobis, culpa ratione quam perferendis esse, cupiditate neque
-                  quas!
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Inventore sed consequuntur error repudiandae
+                  numquam deserunt quisquam repellat libero asperiores earum nam nobis, culpa ratione quam perferendis
+                  esse, cupiditate neque quas!
                 </p>
               </template>
               <template #footer>
-                <div class="d-flex flex-row justify-content-between flex-wrap" style="gap: 0.5rem">
+                <div
+                  class="d-flex flex-row justify-content-between flex-wrap"
+                  style="gap: 0.5rem">
                   <SAButton
                     label="Cancel"
                     severity="secondary"
                     outlined
-                    customStyle="width: 45%;"
-                  />
-                  <SAButton label="Save" severity="secondary" outlined customStyle="width: 45%;" />
+                    customStyle="width: 45%;" />
+                  <SAButton
+                    label="Save"
+                    severity="secondary"
+                    outlined
+                    customStyle="width: 45%;" />
                 </div>
               </template>
             </SACard>
@@ -190,11 +200,12 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

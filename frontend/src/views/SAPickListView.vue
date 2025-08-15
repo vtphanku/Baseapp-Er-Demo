@@ -1,11 +1,11 @@
-// Provides the SAPickList View. // @version 2.3.0_588_220bf00_2025-08-08_16:47:27
+// Provides the SAPickList View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAPickList from '@/components/standard/SAPickList.vue'
 import Checkbox from 'primevue/checkbox'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 
@@ -39,11 +39,11 @@ export default {
       items: [
         // Available items
         [
-          { id: 1, name: 'New York' },
-          { id: 2, name: 'Los Angeles' },
-          { id: 3, name: 'Chicago' },
-          { id: 4, name: 'Houston' },
-          { id: 5, name: 'Phoenix' }
+          {id: 1, name: 'New York'},
+          {id: 2, name: 'Los Angeles'},
+          {id: 3, name: 'Chicago'},
+          {id: 4, name: 'Houston'},
+          {id: 5, name: 'Phoenix'}
         ],
         // Assigned items
         []
@@ -68,7 +68,7 @@ export default {
     Toast,
     Fluid,
     SAPickList,
-    Checkbox,
+    Checkbox
   },
 
   /* Methods */
@@ -141,8 +141,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
+        this.toastError(`Please type in an input text or click on the clipboard icons to generate code for that
         inputtext.`)
         return
       }
@@ -172,32 +171,67 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="withSecondaryColors" class="mr-2"> With Secondary Colors? </label>
-          <Checkbox v-model="withSecondaryColors" binary inputId="withSecondaryColors" />
+          <label
+            for="withSecondaryColors"
+            class="mr-2">
+            With Secondary Colors?
+          </label>
+          <Checkbox
+            v-model="withSecondaryColors"
+            binary
+            inputId="withSecondaryColors" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="showSourceControls" class="mr-2"> Show Source Controls? </label>
-          <Checkbox v-model="showSourceControls" binary inputId="showSourceControls" />
+          <label
+            for="showSourceControls"
+            class="mr-2">
+            Show Source Controls?
+          </label>
+          <Checkbox
+            v-model="showSourceControls"
+            binary
+            inputId="showSourceControls" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="showTargetControls" class="mr-2"> Show Target Controls? </label>
-          <Checkbox v-model="showTargetControls" binary inputId="showTargetControls" />
+          <label
+            for="showTargetControls"
+            class="mr-2">
+            Show Target Controls?
+          </label>
+          <Checkbox
+            v-model="showTargetControls"
+            binary
+            inputId="showTargetControls" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="showSourceHeader" class="mr-2"> Show Source Header? </label>
-          <Checkbox v-model="showSourceHeader" binary inputId="showSourceHeader" />
+          <label
+            for="showSourceHeader"
+            class="mr-2">
+            Show Source Header?
+          </label>
+          <Checkbox
+            v-model="showSourceHeader"
+            binary
+            inputId="showSourceHeader" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="showTargetHeader" class="mr-2"> Show Target Header? </label>
-          <Checkbox v-model="showTargetHeader" binary inputId="showTargetHeader" />
+          <label
+            for="showTargetHeader"
+            class="mr-2">
+            Show Target Header?
+          </label>
+          <Checkbox
+            v-model="showTargetHeader"
+            binary
+            inputId="showTargetHeader" />
         </div>
       </div>
     </div>
@@ -214,8 +248,7 @@ export default {
               :show-target-header="showTargetHeader"
               :show-target-controls="showTargetControls"
               :with-secondary-colors="withSecondaryColors"
-              @update:model-value="() => handleClick(true)"
-            >
+              @update:model-value="() => handleClick(true)">
               <template #sourceheader> Available </template>
               <template #targetheader> Assigned </template>
               <template #option="slotProps">
@@ -227,8 +260,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -244,8 +276,7 @@ export default {
               :show-target-header="showTargetHeader"
               :show-target-controls="showTargetControls"
               :with-secondary-colors="withSecondaryColors"
-              @update:modelValue="() => handleClick(false)"
-            >
+              @update:modelValue="() => handleClick(false)">
               <template #sourceheader> Available </template>
               <template #targetheader> Assigned </template>
               <template #option="slotProps">
@@ -257,11 +288,12 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

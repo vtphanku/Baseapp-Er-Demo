@@ -1,10 +1,10 @@
-// Provides the SADialog View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
+// Provides the SADialog View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastError, toastMessage } from '@/composables/ToastHandlers.js'
+import {toastError, toastMessage} from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import SADialog from '@/components/standard/SADialog.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
@@ -219,15 +219,13 @@ export default {
               :onClick="handleClick1"
               ariaLabel="Confirm Dialog button"
               customStyle="width: 150px;"
-              :autofocus="false"
-            />
+              :autofocus="false" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -242,25 +240,24 @@ export default {
               :hasWhiteBackground="false"
               :onClick="handleClick2"
               ariaLabel="Save"
-              customStyle="width: 150px;"
-            />
+              customStyle="width: 150px;" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <SADialog
     :visible="showDialog"
     fieldID="dialog1"
     header="This is Dialog 1"
-    @update:visible="handleCloseDialog1"
-  >
+    @update:visible="handleCloseDialog1">
     <div class="container-fluid text-white p-4">
       <div class="row">
         <div class="col-12">
@@ -282,8 +279,7 @@ export default {
             :hasWhiteBackground="false"
             :onClick="handleClickSuccess1"
             ariaLabel="Yes"
-            custom-style="width: 150px;"
-          />
+            custom-style="width: 150px;" />
         </div>
       </div>
     </div>
@@ -292,8 +288,7 @@ export default {
     :visible="showDialog2"
     fieldID="dialog2"
     header="This is Dialog 2"
-    @update:visible="handleCloseDialog2"
-  >
+    @update:visible="handleCloseDialog2">
     <div class="container-fluid text-white p-4">
       <div class="row">
         <div class="col-12">
@@ -310,8 +305,7 @@ export default {
             :hasWhiteBackground="false"
             :onClick="handleClickSuccess2"
             ariaLabel="Save"
-            custom-style="width: 150px;"
-          />
+            custom-style="width: 150px;" />
         </div>
       </div>
     </div>

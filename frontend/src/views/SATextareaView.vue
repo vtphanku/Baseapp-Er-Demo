@@ -1,4 +1,4 @@
-// Provides the SATextarea View. // @version 2.3.0_586_ab867d7_2025-08-08_16:44:34
+// Provides the SATextarea View. // @version 2.3.1_610_3761838_2025-08-15_15:30:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,9 +6,9 @@ import Fluid from 'primevue/fluid'
 import SATextarea from '@/components/standard/SATextarea.vue'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
-import { useVuelidate } from '@vuelidate/core'
-import { minLength, required } from '@vuelidate/validators'
+import {toastError} from '@/composables/ToastHandlers.js'
+import {useVuelidate} from '@vuelidate/core'
+import {minLength, required} from '@vuelidate/validators'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
@@ -20,7 +20,7 @@ export default {
   setup() {
     // Informing Vue that vuelidate is going to be used.
     const v$ = useVuelidate()
-    return { v$ }
+    return {v$}
   },
 
   /** Created **/
@@ -184,8 +184,7 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -197,8 +196,7 @@ export default {
             :binary="true"
             fieldID="floatTheLabel"
             name="floatTheLabel"
-            @update:modelValue="floatTheLabel = $event"
-          />
+            @update:modelValue="floatTheLabel = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -210,12 +208,13 @@ export default {
             :binary="true"
             fieldID="showHelpText"
             name="showHelpText"
-            @update:modelValue="showHelpText = $event"
-          />
+            @update:modelValue="showHelpText = $event" />
         </div>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SATextarea
         :modelValue="textareaValue1"
         :label="this.label"
@@ -227,10 +226,11 @@ export default {
         :floatTheLabel="floatTheLabel"
         @update:modelValue="textareaValue1 = $event"
         @update:isError="this.v$.textareaValue1.$reset()"
-        @update:validate="this.v$.textareaValue1.$touch()"
-      />
+        @update:validate="this.v$.textareaValue1.$touch()" />
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
       <SATextarea
         :modelValue="textareaValue2"
         label="Shorter Label Yay!"
@@ -242,10 +242,11 @@ export default {
         :floatTheLabel="floatTheLabel"
         @update:modelValue="textareaValue2 = $event"
         @update:isError="this.v$.textareaValue2.$reset()"
-        @update:validate="this.v$.textareaValue2.$touch()"
-      />
+        @update:validate="this.v$.textareaValue2.$touch()" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

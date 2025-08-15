@@ -1,4 +1,4 @@
-// Provides the SARadioButton View. // @version 2.3.0_586_ab867d7_2025-08-08_16:44:34
+// Provides the SARadioButton View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,7 +6,7 @@ import Fluid from 'primevue/fluid'
 import SARadioButton from '@/components/standard/SARadioButton.vue'
 import Card from 'primevue/card'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -146,8 +146,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this
-          .toastError(`Please type in an input text or click on the clipboard icons to generate code for that
+        this.toastError(`Please type in an input text or click on the clipboard icons to generate code for that
         RadioButton.`)
         return
       }
@@ -184,8 +183,7 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -197,8 +195,7 @@ export default {
             :binary="true"
             fieldID="showRadioButtonsVertically"
             name="showRadioButtonsVertically"
-            @update:modelValue="showRadioButtonsVertically = $event"
-          />
+            @update:modelValue="showRadioButtonsVertically = $event" />
         </div>
       </div>
     </div>
@@ -212,9 +209,9 @@ export default {
               :hasWhiteBackground="true"
               :showRadioButtonsVertically="showRadioButtonsVertically"
               :radioOptions="[
-                { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese' },
-                { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom' },
-                { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper' },
+                {label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese'},
+                {label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom'},
+                {label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper'},
                 {
                   label: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
                   value: 'Onion',
@@ -222,27 +219,27 @@ export default {
                   fieldID: 'Onion'
                 }
               ]"
-              @update:modelValue="selectedIngredientForPizza = $event"
-            />
+              @update:modelValue="selectedIngredientForPizza = $event" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
       <SARadioButton
         :modelValue="selectedIngredientForPizza2"
         :hasError="hasError"
         :hasWhiteBackground="false"
         :showRadioButtonsVertically="showRadioButtonsVertically"
         :radioOptions="[
-          { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese2' },
-          { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom2' },
-          { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper2' },
+          {label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese2'},
+          {label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom2'},
+          {label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper2'},
           {
             label: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
             value: 'Onion',
@@ -250,8 +247,7 @@ export default {
             fieldID: 'Onion2'
           }
         ]"
-        @update:modelValue="selectedIngredientForPizza2 = $event"
-      />
+        @update:modelValue="selectedIngredientForPizza2 = $event" />
     </BackgroundContainer>
     <div class="row mt-4">
       <div class="col">
@@ -268,9 +264,9 @@ export default {
               :hasWhiteBackground="false"
               :showRadioButtonsVertically="showRadioButtonsVertically"
               :radioOptions="[
-                { label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese3' },
-                { label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom3' },
-                { label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper3' },
+                {label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese3'},
+                {label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom3'},
+                {label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper3'},
                 {
                   label: 'Works with longer labels',
                   value: 'Onion',
@@ -278,18 +274,18 @@ export default {
                   fieldID: 'Onion3'
                 }
               ]"
-              @update:modelValue="selectedIngredientForPizza3 = $event"
-            />
+              @update:modelValue="selectedIngredientForPizza3 = $event" />
           </template>
         </Card>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

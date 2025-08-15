@@ -1,10 +1,10 @@
-// Provides the SAListbox View. // @version 2.3.0_585_f6e8564_2025-08-08_16:40:44
+// Provides the SAListbox View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import SAListbox from '@/components/standard/SAListbox.vue'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
@@ -36,11 +36,11 @@ export default {
       selectedCity2: null,
       selectedCity3: null,
       cities: [
-        { name: 'New York', id: 'NY' },
-        { name: 'Rome', id: 'RM' },
-        { name: 'London', id: 'LDN' },
-        { name: 'Istanbul', id: 'IST' },
-        { name: 'Paris', id: 'PRS' }
+        {name: 'New York', id: 'NY'},
+        {name: 'Rome', id: 'RM'},
+        {name: 'London', id: 'LDN'},
+        {name: 'Istanbul', id: 'IST'},
+        {name: 'Paris', id: 'PRS'}
       ]
     }
   },
@@ -154,12 +154,13 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SAListbox
         :model-value="selectedCity1"
         :options="cities"
@@ -169,14 +170,15 @@ export default {
         name="city"
         :hasError="hasError"
         :hasWhiteBackground="true"
-        @update:model-value="selectedCity1 = $event"
-      >
+        @update:model-value="selectedCity1 = $event">
         <template #option="slotProps">
           {{ slotProps.option.name + ' ' + '(' + slotProps.option.id + ')' }}
         </template>
       </SAListbox>
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
       <SAListbox
         :model-value="selectedCity2"
         :options="cities"
@@ -187,10 +189,11 @@ export default {
         :hasError="hasError"
         :hasWhiteBackground="false"
         @update:modelValue="selectedCity2 = $event"
-        @update:isError="this.v$.selectedCity2.$reset()"
-      />
+        @update:isError="this.v$.selectedCity2.$reset()" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

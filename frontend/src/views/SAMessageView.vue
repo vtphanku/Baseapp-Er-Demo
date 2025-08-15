@@ -1,4 +1,4 @@
-// Provides the SAMessage View. // @version 2.3.0_588_220bf00_2025-08-08_16:47:27
+// Provides the SAMessage View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -7,9 +7,9 @@ import Checkbox from 'primevue/checkbox'
 import SAMessage from '@/components/standard/SAMessage.vue'
 import SAInputNumber from '@/components/standard/SAInputNumber.vue'
 import SARadioButton from '@/components/standard/SARadioButton.vue'
-import { useVuelidate } from '@vuelidate/core'
-import { required } from '@vuelidate/validators'
-import { toastMessage } from '@/composables/ToastHandlers.js'
+import {useVuelidate} from '@vuelidate/core'
+import {required} from '@vuelidate/validators'
+import {toastMessage} from '@/composables/ToastHandlers.js'
 import Toast from 'primevue/toast'
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -22,7 +22,7 @@ export default {
   setup() {
     // Informing Vue that vuelidate is going to be used.
     const v$ = useVuelidate()
-    return { v$ }
+    return {v$}
   },
 
   /** Created **/
@@ -44,12 +44,12 @@ export default {
       messageSticky: false,
       messageLife: 3000,
       messageSeverityOptions: [
-        { label: 'Success', value: 'success', name: 'success', fieldID: 'success' },
-        { label: 'Info', value: 'info', name: 'info', fieldID: 'info' },
-        { label: 'Warn', value: 'warn', name: 'warn', fieldID: 'warn' },
-        { label: 'Error', value: 'error', name: 'error', fieldID: 'error' },
-        { label: 'Secondary', value: 'secondary', name: 'secondary', fieldID: 'secondary' },
-        { label: 'Contrast', value: 'contrast', name: 'contrast', fieldID: 'contrast' }
+        {label: 'Success', value: 'success', name: 'success', fieldID: 'success'},
+        {label: 'Info', value: 'info', name: 'info', fieldID: 'info'},
+        {label: 'Warn', value: 'warn', name: 'warn', fieldID: 'warn'},
+        {label: 'Error', value: 'error', name: 'error', fieldID: 'error'},
+        {label: 'Secondary', value: 'secondary', name: 'secondary', fieldID: 'secondary'},
+        {label: 'Contrast', value: 'contrast', name: 'contrast', fieldID: 'contrast'}
       ]
     }
   },
@@ -176,8 +176,15 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="messageSticky" class="mr-2"> Message sticky? </label>
-          <Checkbox v-model="messageSticky" binary inputId="messageSticky" />
+          <label
+            for="messageSticky"
+            class="mr-2">
+            Message sticky?
+          </label>
+          <Checkbox
+            v-model="messageSticky"
+            binary
+            inputId="messageSticky" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -187,8 +194,7 @@ export default {
           :step="1000"
           label="Message life (duration)"
           :has-white-background="true"
-          inputId="messageLife"
-        />
+          inputId="messageLife" />
       </div>
     </div>
     <div class="row">
@@ -203,8 +209,7 @@ export default {
           :radioOptions="messageSeverityOptions"
           @update:modelValue="messageSeverity = $event"
           @update:isError="this.v$.messageSeverity.$reset()"
-          @update:validate="this.v$.messageSeverity.$touch()"
-        />
+          @update:validate="this.v$.messageSeverity.$touch()" />
       </div>
     </div>
     <div class="row mt-4">
@@ -214,50 +219,43 @@ export default {
             <SAMessage
               message="This is an example of a success message."
               severity="success"
-              icon="pi pi-check"
-            />
+              icon="pi pi-check" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a informational message."
               severity="info"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a warning message."
               severity="warn"
-              icon="pi pi-exclamation-triangle"
-            />
+              icon="pi pi-exclamation-triangle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a error message."
               severity="error"
-              icon="pi pi-times"
-            />
+              icon="pi pi-times" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a secondary message."
               severity="secondary"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a contrast message."
               severity="contrast"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -267,53 +265,48 @@ export default {
             <SAMessage
               message="This is an example of a success message."
               severity="success"
-              icon="pi pi-check"
-            />
+              icon="pi pi-check" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a informational message."
               severity="info"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a warning message."
               severity="warn"
-              icon="pi pi-exclamation-triangle"
-            />
+              icon="pi pi-exclamation-triangle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a error message."
               severity="error"
-              icon="pi pi-times"
-            />
+              icon="pi pi-times" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a secondary message."
               severity="secondary"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a contrast message."
               severity="contrast"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
         </div>
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

@@ -1,10 +1,10 @@
-// Provides the Tabs View. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the Tabs View. // @version 2.3.1_610_3761838_2025-08-15_15:30:44
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
+import {toastError} from '@/composables/ToastHandlers.js'
 import SATabs from '@/components/standard/SATabs.vue'
 import TabList from 'primevue/tablist'
 import Tab from 'primevue/tab'
@@ -147,9 +147,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(
-          `Please click on the clipboard icons to generate code for that type of tabviews.`
-        )
+        this.toastError(`Please click on the clipboard icons to generate code for that type of tabviews.`)
         return
       }
       navigator.clipboard
@@ -179,7 +177,10 @@ export default {
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SATabs :tabId="this.id + '1'" value="0" :hasWhiteBackground="true">
+            <SATabs
+              :tabId="this.id + '1'"
+              value="0"
+              :hasWhiteBackground="true">
               <TabList>
                 <Tab value="0">Header I</Tab>
                 <Tab value="1">Header II</Tab>
@@ -188,39 +189,37 @@ export default {
               <TabPanels>
                 <TabPanel value="0">
                   <p>
-                    rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                    Ipsum has been the industry's standard dummy text ever since the 1500s, when an
-                    unknown printer took a galley of type and scrambled it to make a type specimen
-                    book. It has survived not only five centuries, but also the leap into electronic
-                    typesetting, remaining essentially unchanged. It was popularised in the 1960s
-                    with the release of Letraset sheets containing Lorem Ipsum passages, and more
-                    recently with desktop publishing software like Aldus PageMaker including
-                    versions of Lorem Ipsum
+                    rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type
+                    and scrambled it to make a type specimen book. It has survived not only five centuries, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s
+                    with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop
+                    publishing software like Aldus PageMaker including versions of Lorem Ipsum
                   </p>
                 </TabPanel>
-                <TabPanel value="1" header="About">
+                <TabPanel
+                  value="1"
+                  header="About">
                   <p>
-                    Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor.
-                    Proin vitae dolor mollis urna accumsan molestie sed vitae erat. Nunc ac lectus
-                    dui. Integer elementum rhoncus varius. Mauris magna metus, tincidunt ac viverra
-                    id, mattis at elit. Nulla pretium eu mi a porta. Aenean molestie tortor a lorem
-                    blandit aliquet. Vestibulum non ante eget sem pulvinar porttitor. Pellentesque a
-                    tortor gravida nibh maximus egestas. Maecenas egestas eros at nisi viverra, at
-                    posuere sem mattis. In hac habitasse platea dictumst. Aliquam finibus erat
-                    ligula, nec vehicula arcu mollis id. Suspendisse quam lorem, molestie et justo
-                    eu, elementum tempus ex.
+                    Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor. Proin vitae dolor
+                    mollis urna accumsan molestie sed vitae erat. Nunc ac lectus dui. Integer elementum rhoncus varius.
+                    Mauris magna metus, tincidunt ac viverra id, mattis at elit. Nulla pretium eu mi a porta. Aenean
+                    molestie tortor a lorem blandit aliquet. Vestibulum non ante eget sem pulvinar porttitor.
+                    Pellentesque a tortor gravida nibh maximus egestas. Maecenas egestas eros at nisi viverra, at
+                    posuere sem mattis. In hac habitasse platea dictumst. Aliquam finibus erat ligula, nec vehicula arcu
+                    mollis id. Suspendisse quam lorem, molestie et justo eu, elementum tempus ex.
                   </p>
                 </TabPanel>
-                <TabPanel value="2" header="Profile">
+                <TabPanel
+                  value="2"
+                  header="Profile">
                   <p>
-                    Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus
-                    sit amet blandit sem. Cras et tellus in justo efficitur fringilla nec sit amet
-                    ex. Aenean tempus neque tellus, nec suscipit sapien maximus ac. Morbi congue
-                    eros ut feugiat aliquet. Quisque quis porttitor metus, quis interdum arcu. Donec
-                    eget mauris rhoncus ligula blandit vestibulum ac eget felis. Vivamus efficitur
-                    eget sem vitae pellentesque. Ut eu odio tortor. Vivamus eu varius purus. Aenean
-                    vitae sapien tristique, maximus libero in, placerat elit. Integer eu semper mi,
-                    sed maximus augue.
+                    Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus sit amet blandit
+                    sem. Cras et tellus in justo efficitur fringilla nec sit amet ex. Aenean tempus neque tellus, nec
+                    suscipit sapien maximus ac. Morbi congue eros ut feugiat aliquet. Quisque quis porttitor metus, quis
+                    interdum arcu. Donec eget mauris rhoncus ligula blandit vestibulum ac eget felis. Vivamus efficitur
+                    eget sem vitae pellentesque. Ut eu odio tortor. Vivamus eu varius purus. Aenean vitae sapien
+                    tristique, maximus libero in, placerat elit. Integer eu semper mi, sed maximus augue.
                   </p>
                 </TabPanel>
               </TabPanels>
@@ -230,15 +229,17 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)"
-        />
+          @click="() => handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
       <div class="col-12 dark-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SATabs :tabId="this.id + '2'" :hasWhiteBackground="false" value="0">
+            <SATabs
+              :tabId="this.id + '2'"
+              :hasWhiteBackground="false"
+              value="0">
               <TabList>
                 <Tab value="0">Header I</Tab>
                 <Tab value="1">Header II</Tab>
@@ -247,39 +248,37 @@ export default {
               <TabPanels>
                 <TabPanel value="0">
                   <p>
-                    rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                    Ipsum has been the industry's standard dummy text ever since the 1500s, when an
-                    unknown printer took a galley of type and scrambled it to make a type specimen
-                    book. It has survived not only five centuries, but also the leap into electronic
-                    typesetting, remaining essentially unchanged. It was popularised in the 1960s
-                    with the release of Letraset sheets containing Lorem Ipsum passages, and more
-                    recently with desktop publishing software like Aldus PageMaker including
-                    versions of Lorem Ipsum
+                    rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type
+                    and scrambled it to make a type specimen book. It has survived not only five centuries, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s
+                    with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop
+                    publishing software like Aldus PageMaker including versions of Lorem Ipsum
                   </p>
                 </TabPanel>
-                <TabPanel value="1" header="About">
+                <TabPanel
+                  value="1"
+                  header="About">
                   <p>
-                    Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor.
-                    Proin vitae dolor mollis urna accumsan molestie sed vitae erat. Nunc ac lectus
-                    dui. Integer elementum rhoncus varius. Mauris magna metus, tincidunt ac viverra
-                    id, mattis at elit. Nulla pretium eu mi a porta. Aenean molestie tortor a lorem
-                    blandit aliquet. Vestibulum non ante eget sem pulvinar porttitor. Pellentesque a
-                    tortor gravida nibh maximus egestas. Maecenas egestas eros at nisi viverra, at
-                    posuere sem mattis. In hac habitasse platea dictumst. Aliquam finibus erat
-                    ligula, nec vehicula arcu mollis id. Suspendisse quam lorem, molestie et justo
-                    eu, elementum tempus ex.
+                    Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor. Proin vitae dolor
+                    mollis urna accumsan molestie sed vitae erat. Nunc ac lectus dui. Integer elementum rhoncus varius.
+                    Mauris magna metus, tincidunt ac viverra id, mattis at elit. Nulla pretium eu mi a porta. Aenean
+                    molestie tortor a lorem blandit aliquet. Vestibulum non ante eget sem pulvinar porttitor.
+                    Pellentesque a tortor gravida nibh maximus egestas. Maecenas egestas eros at nisi viverra, at
+                    posuere sem mattis. In hac habitasse platea dictumst. Aliquam finibus erat ligula, nec vehicula arcu
+                    mollis id. Suspendisse quam lorem, molestie et justo eu, elementum tempus ex.
                   </p>
                 </TabPanel>
-                <TabPanel value="2" header="Profile">
+                <TabPanel
+                  value="2"
+                  header="Profile">
                   <p>
-                    Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus
-                    sit amet blandit sem. Cras et tellus in justo efficitur fringilla nec sit amet
-                    ex. Aenean tempus neque tellus, nec suscipit sapien maximus ac. Morbi congue
-                    eros ut feugiat aliquet. Quisque quis porttitor metus, quis interdum arcu. Donec
-                    eget mauris rhoncus ligula blandit vestibulum ac eget felis. Vivamus efficitur
-                    eget sem vitae pellentesque. Ut eu odio tortor. Vivamus eu varius purus. Aenean
-                    vitae sapien tristique, maximus libero in, placerat elit. Integer eu semper mi,
-                    sed maximus augue.
+                    Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus sit amet blandit
+                    sem. Cras et tellus in justo efficitur fringilla nec sit amet ex. Aenean tempus neque tellus, nec
+                    suscipit sapien maximus ac. Morbi congue eros ut feugiat aliquet. Quisque quis porttitor metus, quis
+                    interdum arcu. Donec eget mauris rhoncus ligula blandit vestibulum ac eget felis. Vivamus efficitur
+                    eget sem vitae pellentesque. Ut eu odio tortor. Vivamus eu varius purus. Aenean vitae sapien
+                    tristique, maximus libero in, placerat elit. Integer eu semper mi, sed maximus augue.
                   </p>
                 </TabPanel>
               </TabPanels>
@@ -289,11 +288,12 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)"
-        />
+          @click="() => handleCopyToClipboard(false)" />
       </div>
     </div>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

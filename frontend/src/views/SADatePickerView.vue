@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
+// Provides the SADatePicker View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -6,10 +6,10 @@ import Fluid from 'primevue/fluid'
 import SADatePicker from '@/components/standard/SADatePicker.vue'
 import PVSelect from 'primevue/select'
 import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
-import { between, required } from '@vuelidate/validators'
+import {toastError} from '@/composables/ToastHandlers.js'
+import {between, required} from '@vuelidate/validators'
 import SACheckbox from '@/components/standard/SACheckbox.vue'
-import { useVuelidate } from '@vuelidate/core'
+import {useVuelidate} from '@vuelidate/core'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
 import BackgroundContainer from '@/components/BackgroundContainer.vue'
 
@@ -21,7 +21,7 @@ export default {
   setup() {
     // Informing Vue that vuelidate is going to be used.
     const v$ = useVuelidate()
-    return { v$ }
+    return {v$}
   },
 
   /** Created **/
@@ -219,8 +219,7 @@ export default {
             :binary="true"
             fieldID="hasErrorCheckbox"
             name="hasErrorCheckbox"
-            @update:modelValue="hasError = $event"
-          />
+            @update:modelValue="hasError = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -232,8 +231,7 @@ export default {
             :binary="true"
             fieldID="floatTheLabel"
             name="floatTheLabel"
-            @update:modelValue="floatTheLabel = $event"
-          />
+            @update:modelValue="floatTheLabel = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -245,8 +243,7 @@ export default {
             :binary="true"
             fieldID="showHelpText"
             name="showHelpText"
-            @update:modelValue="showHelpText = $event"
-          />
+            @update:modelValue="showHelpText = $event" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -258,8 +255,7 @@ export default {
             :binary="true"
             fieldID="showIcon"
             name="showIcon"
-            @update:modelValue="showIcon = $event"
-          />
+            @update:modelValue="showIcon = $event" />
         </div>
       </div>
     </div>
@@ -268,11 +264,12 @@ export default {
         <PVSelect
           v-model="selectedDateFormat"
           :options="dateFormatArray"
-          placeholder="Select a Date Format"
-        />
+          placeholder="Select a Date Format" />
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @click="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="() => handleCopyToClipboard(true)">
       <SADatePicker
         :model-value="selectedDate1"
         dateFormat="mm/dd/yy"
@@ -287,10 +284,11 @@ export default {
         :floatTheLabel="floatTheLabel"
         @update:modelValue="selectedDate1 = $event"
         @update:is-error="this.v$.selectedDate1.$reset()"
-        @update:validate="this.v$.selectedDate1.$touch()"
-      />
+        @update:validate="this.v$.selectedDate1.$touch()" />
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @click="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="() => handleCopyToClipboard(false)">
       <SADatePicker
         :model-value="selectedDate2"
         dateFormat="mm/dd/yy"
@@ -305,10 +303,11 @@ export default {
         :floatTheLabel="floatTheLabel"
         @update:modelValue="selectedDate2 = $event"
         @update:is-error="this.v$.selectedDate2.$reset()"
-        @update:validate="this.v$.selectedDate2.$touch()"
-      />
+        @update:validate="this.v$.selectedDate2.$touch()" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

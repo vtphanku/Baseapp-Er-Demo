@@ -1,12 +1,12 @@
 // Main JS file for the front end.
-// @version 2.3.1_597_ae5b157_2025-08-12_13:29:44
+// @version 2.3.1_609_c84acd5_2025-08-15_15:11:43
 import '@/assets/css/base.css'
 
 import Introduction from '@/composables/Introduction'
-import { createApp } from 'vue'
+import {createApp} from 'vue'
 import PrimeVue from 'primevue/config'
 import DialogService from 'primevue/dialogservice'
-import { AppState } from '@/state/AppState'
+import {AppState} from '@/state/AppState'
 import App from './App.vue'
 import router from './router'
 import ConfirmationService from 'primevue/confirmationservice'
@@ -14,7 +14,7 @@ import ToastService from 'primevue/toastservice'
 import Tooltip from 'primevue/tooltip'
 import AppNavigation from '@/views/system/AppNavigation.vue'
 import CurrentUserService from '@/services/CurrentUserService.js'
-import { SAIT_VT_Preset } from './vt-theme.js'
+import {SAIT_VT_Preset} from './vt-theme.js'
 
 // Main application.
 const MainApp = createApp(App)

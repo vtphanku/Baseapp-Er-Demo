@@ -1,10 +1,10 @@
-// Provides the ConfirmDialog View. // @version 2.3.0_584_2369d02_2025-08-08_16:31:11
+// Provides the ConfirmDialog View. // @version 2.3.1_608_dd7be6b_2025-08-15_14:40:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
 import Toast from 'primevue/toast'
-import { toastError, toastMessage } from '@/composables/ToastHandlers.js'
+import {toastError, toastMessage} from '@/composables/ToastHandlers.js'
 import SAButton from '@/components/standard/SAButton.vue'
 import ConfirmDialog from 'primevue/confirmdialog'
 import CodeOutputSection from '@/components/CodeOutputSection.vue'
@@ -187,9 +187,7 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(
-          `Please click on the clipboard icons to generate code for a ConfirmDialog component.`
-        )
+        this.toastError(`Please click on the clipboard icons to generate code for a ConfirmDialog component.`)
         return
       }
       navigator.clipboard
@@ -215,7 +213,9 @@ export default {
         <h2>ConfirmDialog component</h2>
       </div>
     </div>
-    <BackgroundContainer :hasWhiteBackground="true" @close="() => handleCopyToClipboard(true)">
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @close="() => handleCopyToClipboard(true)">
       <SAButton
         label="Confirm"
         buttonType="button"
@@ -224,10 +224,11 @@ export default {
         :hasWhiteBackground="true"
         :onClick="handleClick"
         ariaLabel="Confirm Dialog button"
-        custom-style="width: 150px;"
-      />
+        custom-style="width: 150px;" />
     </BackgroundContainer>
-    <BackgroundContainer :hasWhiteBackground="false" @close="() => handleCopyToClipboard(false)">
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @close="() => handleCopyToClipboard(false)">
       <SAButton
         label="Save"
         buttonType="button"
@@ -236,10 +237,11 @@ export default {
         :hasWhiteBackground="false"
         :onClick="showDialog2"
         ariaLabel="Confirm Dialog button"
-        custom-style="width: 150px;"
-      />
+        custom-style="width: 150px;" />
     </BackgroundContainer>
-    <CodeOutputSection :code="code" @click="copyCode" />
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <ConfirmDialog />
   <Toast position="top-left" />
