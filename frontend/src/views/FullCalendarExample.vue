@@ -1,5 +1,4 @@
-// Provides an example of using full calendar.
-// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides an example of using full calendar. // @version 2.3.1_622_4946b7b_2025-08-19_16:41:51
 
 <script>
 // Note: The Primevue uses full calendar to display calendars.
@@ -60,8 +59,7 @@ export default {
    * Called automatically when the Vue component is setting up.
    * @see https://vuejs.org/api/composition-api-setup.html
    */
-  setup() {
-  },
+  setup() {},
 
   /**
    * Called automatically when the Vue component is created.
@@ -74,8 +72,7 @@ export default {
   /**
    * Called automatically when the Vue component is mounted.
    */
-  mounted() {
-  },
+  mounted() {},
 
   // Provides the methods needed for this component.
   // @see https://vuejs.org/api/options-state.html#methods
@@ -126,22 +123,22 @@ export default {
           // This prevents the user from submitting the form more than once.
           this.isLoading = true
           this.calendarEventService
-              .delete(id)
-              .then(() => {
-                // Hiding the overlay panel.
-                this.$refs.edit_event.hide()
-                // Setting success message.
-                this.toastSuccess('The event has been deleted.')
-                // Enforcing FC to re-fetch the events from the server.
-                this.$refs.masterCalendar.getApi().refetchEvents()
-              })
-              .catch((error) => {
-                this.toastError(error)
-              })
-              .finally(() => {
-                // Disabling the loading overlay.
-                this.isLoading = false
-              })
+            .delete(id)
+            .then(() => {
+              // Hiding the overlay panel.
+              this.$refs.edit_event.hide()
+              // Setting success message.
+              this.toastSuccess('The event has been deleted.')
+              // Enforcing FC to re-fetch the events from the server.
+              this.$refs.masterCalendar.getApi().refetchEvents()
+            })
+            .catch((error) => {
+              this.toastError(error)
+            })
+            .finally(() => {
+              // Disabling the loading overlay.
+              this.isLoading = false
+            })
         }
       })
     },
@@ -253,24 +250,24 @@ export default {
       }
 
       this.calendarEventService
-          .create(payload)
-          .then(() => {
-            // Hiding the dialog box.
-            this.isNewEventDialogShowing = false
-            this.toastSuccess('The event has been created.')
-            // Refreshing the full calendar.
-            let calendar = this.$refs.masterCalendar.getApi()
-            calendar.refetchEvents()
-          })
-          .catch((error) => {
-            this.toastError(error)
-          })
-          .finally(() => {
-            // Resetting state.
-            this.isLoading = false
-            this.isSubmitted = false
-            this.disableButtons = false
-          })
+        .create(payload)
+        .then(() => {
+          // Hiding the dialog box.
+          this.isNewEventDialogShowing = false
+          this.toastSuccess('The event has been created.')
+          // Refreshing the full calendar.
+          let calendar = this.$refs.masterCalendar.getApi()
+          calendar.refetchEvents()
+        })
+        .catch((error) => {
+          this.toastError(error)
+        })
+        .finally(() => {
+          // Resetting state.
+          this.isLoading = false
+          this.isSubmitted = false
+          this.disableButtons = false
+        })
     },
 
     /**
@@ -291,24 +288,24 @@ export default {
       }
 
       this.calendarEventService
-          .update(event.id, payload)
-          .then(() => {
-            // Hiding the dialog box.
-            this.isEditEventDialogShowing = false
-            this.toastSuccess('The event has been updated.')
-            // Refreshing the full calendar.
-            let calendar = this.$refs.masterCalendar.getApi()
-            calendar.refetchEvents()
-          })
-          .catch((error) => {
-            this.toastError(error)
-          })
-          .finally(() => {
-            // Resetting state.
-            this.isLoading = false
-            this.isSubmitted = false
-            this.disableButtons = false
-          })
+        .update(event.id, payload)
+        .then(() => {
+          // Hiding the dialog box.
+          this.isEditEventDialogShowing = false
+          this.toastSuccess('The event has been updated.')
+          // Refreshing the full calendar.
+          let calendar = this.$refs.masterCalendar.getApi()
+          calendar.refetchEvents()
+        })
+        .catch((error) => {
+          this.toastError(error)
+        })
+        .finally(() => {
+          // Resetting state.
+          this.isLoading = false
+          this.isSubmitted = false
+          this.disableButtons = false
+        })
     },
 
     /**
@@ -327,20 +324,20 @@ export default {
       this.isLoading = true
 
       this.calendarEventService
-          .update(payload.id, payload)
-          .then(() => {
-            this.toastSuccess('The event has been updated.')
-            // Forcing FC to re-fetch the events from the server.
-            this.$refs.masterCalendar.getApi().refetchEvents()
-          })
-          .catch((error) => {
-            // Displaying errors in toast.
-            this.toastError(error)
-          })
-          .finally(() => {
-            // Turning the loading spinner off.
-            this.isLoading = false
-          })
+        .update(payload.id, payload)
+        .then(() => {
+          this.toastSuccess('The event has been updated.')
+          // Forcing FC to re-fetch the events from the server.
+          this.$refs.masterCalendar.getApi().refetchEvents()
+        })
+        .catch((error) => {
+          // Displaying errors in toast.
+          this.toastError(error)
+        })
+        .finally(() => {
+          // Turning the loading spinner off.
+          this.isLoading = false
+        })
     }
   },
 
@@ -399,16 +396,16 @@ export default {
 
           vthat.isLoading = true
           vthat.calendarEventService
-              .readByDateRange(fetchInfo.startStr, fetchInfo.endStr)
-              .then((response) => {
-                successCallback(response.data)
-              })
-              .catch((error) => {
-                failureCallback(error)
-              })
-              .finally(() => {
-                vthat.isLoading = false
-              })
+            .readByDateRange(fetchInfo.startStr, fetchInfo.endStr)
+            .then((response) => {
+              successCallback(response.data)
+            })
+            .catch((error) => {
+              failureCallback(error)
+            })
+            .finally(() => {
+              vthat.isLoading = false
+            })
         },
 
         // FC Configurations //
@@ -512,8 +509,8 @@ export default {
          */
         loading(status) {
           return status
-              ? vthat.updateFCEventsLog('Loading activated.\n')
-              : vthat.updateFCEventsLog('Loading deactivated.\n')
+            ? vthat.updateFCEventsLog('Loading activated.\n')
+            : vthat.updateFCEventsLog('Loading deactivated.\n')
         },
 
         /**
@@ -672,13 +669,17 @@ export default {
     </div>
     <div class="row">
       <div class="col-8">
-        <FullCalendar ref="masterCalendar" :options="calendarOptions"/>
+        <FullCalendar
+          ref="masterCalendar"
+          :options="calendarOptions" />
       </div>
       <div class="col-4">
         <div class="row">
           <div class="col-12">
             <h4>FC Events Log</h4>
-            <PVTextarea v-model="fceventsLogs" class="max-width"></PVTextarea>
+            <PVTextarea
+              v-model="fceventsLogs"
+              class="max-width"></PVTextarea>
           </div>
         </div>
       </div>
@@ -686,107 +687,92 @@ export default {
   </section>
 
   <OverlayPanel
-      ref="edit_event"
-      :showCloseIcon="true"
-      :dismissable="true"
-      id="edit_event_overlay_panel"
-  >
+    ref="edit_event"
+    :showCloseIcon="true"
+    :dismissable="true"
+    id="edit_event_overlay_panel">
     <div>
       <div>
         Event Information
-        <Divider/>
+        <Divider />
       </div>
       <div>Created: {{ formatTimeStamp(editEvent.created_at) }} ({{ editEvent.created_by }})</div>
-      <div>
-        Updated: {{ formatTimeStamp(editEvent.updated_at) }} ({{ editEvent.updated_by ?? 'N/A' }})
-      </div>
+      <div>Updated: {{ formatTimeStamp(editEvent.updated_at) }} ({{ editEvent.updated_by ?? 'N/A' }})</div>
     </div>
     <div>
-      <Divider/>
+      <Divider />
       <PVButton
-          icon="pi pi-trash"
-          class="p-button-rounded p-button-text"
-          @click="eventDeleteConfirm($event)"
-          :data-id="editEvent.id"
-      />
+        icon="pi pi-trash"
+        class="p-button-rounded p-button-text"
+        @click="eventDeleteConfirm($event)"
+        :data-id="editEvent.id" />
       <PVButton
-          icon="pi pi-pencil"
-          class="p-button-rounded p-button-text"
-          @click="showEditEventDialog($event)"
-          :data-id="editEvent.id"
-      />
+        icon="pi pi-pencil"
+        class="p-button-rounded p-button-text"
+        @click="showEditEventDialog($event)"
+        :data-id="editEvent.id" />
     </div>
   </OverlayPanel>
 
   <PVDialog
-      id="new_event_dialog"
-      v-model:visible="isNewEventDialogShowing"
-      :style="{ width: '450px' }"
-      header="New Event"
-      :modal="true"
-      class="p-fluid"
-  >
+    id="new_event_dialog"
+    v-model:visible="isNewEventDialogShowing"
+    :style="{width: '450px'}"
+    header="New Event"
+    :modal="true"
+    class="p-fluid">
     <CalendarEventForm
-        :submitted="isSubmitted"
-        @disableDialogButtons="disableSubmitButtons($event)"
-        @validSubmittedData="processNewEventData($event)"
-    >
+      :submitted="isSubmitted"
+      @disableDialogButtons="disableSubmitButtons($event)"
+      @validSubmittedData="processNewEventData($event)">
     </CalendarEventForm>
     <template #footer>
       <PVButton
-          class="pi pi-times btn btn-primary"
-          @click="isNewEventDialogShowing = false"
-          :disabled="disableButtons"
-      >
+        class="pi pi-times btn btn-primary"
+        @click="isNewEventDialogShowing = false"
+        :disabled="disableButtons">
         Cancel
       </PVButton>
       <PVButton
-          class="pi pi-check btn btn-primary"
-          @click="createNewEvent"
-          :disabled="disableButtons"
-      >
+        class="pi pi-check btn btn-primary"
+        @click="createNewEvent"
+        :disabled="disableButtons">
         Save
-      </PVButton
-      >
+      </PVButton>
     </template>
   </PVDialog>
 
   <PVDialog
-      id="edit_event_dialog"
-      v-model:visible="isEditEventDialogShowing"
-      :style="{ width: '450px' }"
-      header="Edit Event"
-      :modal="true"
-      class="p-fluid"
-  >
+    id="edit_event_dialog"
+    v-model:visible="isEditEventDialogShowing"
+    :style="{width: '450px'}"
+    header="Edit Event"
+    :modal="true"
+    class="p-fluid">
     <CalendarEventForm
-        :submitted="isSubmitted"
-        :currentEvent="editEvent"
-        @disableDialogButtons="disableSubmitButtons($event)"
-        @validSubmittedData="processEditEventData($event)"
-    >
+      :submitted="isSubmitted"
+      :currentEvent="editEvent"
+      @disableDialogButtons="disableSubmitButtons($event)"
+      @validSubmittedData="processEditEventData($event)">
     </CalendarEventForm>
     <template #footer>
       <PVButton
-          class="pi pi-times btn btn-primary"
-          @click="isEditEventDialogShowing = false"
-          :disabled="disableButtons"
-      >
+        class="pi pi-times btn btn-primary"
+        @click="isEditEventDialogShowing = false"
+        :disabled="disableButtons">
         Cancel
       </PVButton>
       <PVButton
-          class="pi pi-check btn btn-primary"
-          @click="updateEditEvent"
-          :disabled="disableButtons"
-      >
+        class="pi pi-check btn btn-primary"
+        @click="updateEditEvent"
+        :disabled="disableButtons">
         Save
-      </PVButton
-      >
+      </PVButton>
     </template>
   </PVDialog>
 
   <ConfirmPopup></ConfirmPopup>
-  <Toast position="top-left"/>
+  <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
