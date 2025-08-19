@@ -12,7 +12,7 @@
  *
  * @see: https://codeigniter4.github.io/CodeIgniter4/
  *
- * @version 1.3.0_136_6354218_2023-02-22_13:13:07
+ * @version 2.3.1_620_f8a7b5b_2025-08-19_16:39:46
  * @package App
  * @noinspection PhpMultipleClassDeclarationsInspection
  */
@@ -89,5 +89,20 @@ if (!function_exists('accessDenied')) {
         ]));
 
         return $response;
+    }
+}
+
+if (!function_exists('getCurrentUser')) {
+    /**
+     * Returns the current user object if it exists or null.
+     * @return mixed|null The current user object or null if none exists.
+     */
+    function getCurrentUser(): mixed
+    {
+        if (!$_SESSION || empty($_SESSION['currentUser'])) {
+            return null;
+        }
+
+        return $_SESSION['currentUser'];
     }
 }
