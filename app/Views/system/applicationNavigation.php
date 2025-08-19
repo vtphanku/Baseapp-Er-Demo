@@ -1,8 +1,7 @@
 <?php
 /**
  * Provides the default navigation structure for the application.
- * @author Joseph Pahl <phanku@vt.edu>
- * @version 1.3.0_157_cfdfa55_2023-04-28_15:44:46
+ * @version 2.3.1_619_b1c50bc_2025-08-19_16:39:18
  * @package App\Views\system
  * @copyright Virginia Tech, All Rights Reserved.
  */
