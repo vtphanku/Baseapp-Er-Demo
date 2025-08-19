@@ -1,6 +1,9 @@
-// Provides a file upload field. // * @version 2.3.1_601_22b1a4b_2025-08-12_16:41:29
+// Provides a file upload field. // * @version 2.3.1_624_54fde69_2025-08-19_16:44:12
 <script>
-import FileUpload from 'primevue/fileupload'
+import FileUpload from 'primevue/fileupload';
+import useVuelidate from '@vuelidate/core';
+import FileUploadService from '@/services/FileUploadService.js';
+import {minLength, required} from '@vuelidate/validators';
 
 /*
 Usage:
@@ -27,19 +30,21 @@ export default {
 
   /** Setup **/
   setup() {
+    // Informing Vue that vuelidate is going to be used.
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
+    this.fileUploadService = new FileUploadService();
   },
 
   /** Mounted **/
-  mounted() {
-  },
+  mounted() {},
 
   /** Data **/
-  data() {
-  },
+  data() {},
 
   /* Props */
   props: {
@@ -95,11 +100,11 @@ export default {
     dt: {type: [String, Object], default: null}, // Scoped CSS variables
     pt: {type: Object, default: null}, // Pass-through options for DOM elements
     ptOptions: {type: Object, default: null}, // Configuration for pass-through options
-    unstyled: {type: Boolean, default: false} // Remove component-related styles
+    unstyled: {type: Boolean, default: false} // Remove component-related styles,
   },
 
   /* Emits */
-  emits: [],
+  emits: ['uploaderFunction'],
 
   /* Directives */
   directives: {},
@@ -108,7 +113,25 @@ export default {
   components: {
     FileUpload
   },
-
+  // Configurations for Vuelidate.
+  // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
+  validationConfig: {
+    $autoDirty: true,
+    $lazy: true
+  },
+  /**
+   * Provides the validation rules for Vuelidate for the create user form.
+   */
+  validations() {
+    // @see https://vuelidate-next.netlify.app/
+    // Returning the validation rules for Vuelidate
+    return {
+      files: {
+        required,
+        minLength: minLength(1)
+      }
+    };
+  },
   /* Methods */
   methods: {
     /**
@@ -117,42 +140,55 @@ export default {
      */
     async uploader(event) {
       // Check again if the form is valid
-      const isFormValid = await this.v$.$validate()
+      const isFormValid = await this.v$.$validate();
       if (!isFormValid) {
         // Displaying errors in toast.
-        this.toastUserError('Please fix the errors in the form.')
-        return
+        this.toastUserError('Please fix the errors in the form.');
+        return;
       }
       // Activating the loading overlay.
-      this.isLoading = true
-      this.dataTableLoading = true
+      this.isLoading = true;
+      this.dataTableLoading = true;
 
       // Creating the form data object that will be sent to the server.
-      let formData = new FormData()
+      let formData = new FormData();
 
       // Iterating through the files provided by the event and appending the data to the outgoing form data object.
       for (let file of event.files) {
-        formData.append(this.name, file, file.name)
+        formData.append(this.name, file, file.name);
       }
 
       try {
         // Executing the upload request to the server.
-        const response = await this.fileUploadService.create(formData)
+        const response = await this.fileUploadService.create(formData);
         // Upload file IDs to the trainings data
 
         // Pushing the new record(s) into the list of files along with the training
-        this.files = [...this.files, ...response.data]
+        this.files = [...this.files, ...response.data];
 
         // Showing the toast message.
         this.toastSuccess(`The file has been uploaded successfully.`);
-        await this.readFiles()
+        await this.readFiles();
       } catch (error) {
-        this.toastError(error)
+        this.toastError(error);
       } finally {
         // Deactivating the loading overlay.
-        this.isLoading = false
+        this.isLoading = false;
         // scroll to the top of the page
-        window.scrollTo(0, 0)
+        window.scrollTo(0, 0);
+      }
+    },
+    /**
+     * Wrapper for the uploader method to handle the event in case uploader is not null,
+     * then emit the event to the parent component.
+     * Otherwise, call the uploader method directly.
+     * @param event The event.
+     */
+    uploaderWrapper(event) {
+      if (this.customUpload !== null) {
+        this.$emit('uploaderFunction', event);
+      } else {
+        this.uploader(event);
       }
     },
     /**
@@ -160,78 +196,82 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' text-body'
+        classes += ' text-body';
       } else {
-        classes += ' text-white'
+        classes += ' text-white';
       }
-      return classes
+      return classes;
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
-  <div class="row" :class="getClasses()">
-    <div class="col-12 mt-4" v-if="includeInstructionsAtTop">
+  <div
+    class="row"
+    :class="getClasses()">
+    <div
+      class="col-12 mt-4"
+      v-if="includeInstructionsAtTop">
       <span><strong>File Upload Instructions:</strong></span>
       <p class="mb-0">
         <em>Upload a screenshot or a document that shows proof of training completion below:</em>
       </p>
       <ol>
         <li>
-          Drag and drop files in the provided area or click on "Choose" button to select the files
-          you wish to upload.
+          Drag and drop files in the provided area or click on "Choose" button to select the files you wish to upload.
         </li>
         <li>Click on "Upload" button to actually upload the selected files.</li>
       </ol>
     </div>
     <div class="col-12 mt-4 mb-4">
       <FileUpload
-          :name="name"
-          :url="url"
-          :mode="mode"
-          :multiple="multiple"
-          :accept="accept"
-          :disabled="disabled"
-          :auto="auto"
-          :maxFileSize="maxFileSize || 1000000"
-          :invalidFileSizeMessage="invalidFileSizeMessage"
-          :invalidFileLimitMessage="invalidFileLimitMessage"
-          :invalidFileTypeMessage="invalidFileTypeMessage"
-          :fileLimit="fileLimit"
-          :withCredentials="withCredentials"
-          :previewWidth="previewWidth"
-          :chooseLabel="chooseLabel"
-          :uploadLabel="uploadLabel"
-          :cancelLabel="cancelLabel"
-          :customUpload="customUpload"
-          :showUploadButton="showUploadButton"
-          :showCancelButton="showCancelButton"
-          :chooseIcon="chooseIcon"
-          :uploadIcon="uploadIcon"
-          :cancelIcon="cancelIcon"
-          :style="style"
-          :class="classes"
-          :chooseButtonProps="chooseButtonProps"
-          :uploadButtonProps="uploadButtonProps"
-          :cancelButtonProps="cancelButtonProps"
-          :dt="dt"
-          :pt="pt"
-          :ptOptions="ptOptions"
-          :unstyled="unstyled"
-          @uploader="uploader"
-      >
+        :name="name"
+        :url="url"
+        :mode="mode"
+        :multiple="multiple"
+        :accept="accept"
+        :disabled="disabled"
+        :auto="auto"
+        :maxFileSize="maxFileSize || 1000000"
+        :invalidFileSizeMessage="invalidFileSizeMessage"
+        :invalidFileLimitMessage="invalidFileLimitMessage"
+        :invalidFileTypeMessage="invalidFileTypeMessage"
+        :fileLimit="fileLimit"
+        :withCredentials="withCredentials"
+        :previewWidth="previewWidth"
+        :chooseLabel="chooseLabel"
+        :uploadLabel="uploadLabel"
+        :cancelLabel="cancelLabel"
+        :customUpload="customUpload"
+        :showUploadButton="showUploadButton"
+        :showCancelButton="showCancelButton"
+        :chooseIcon="chooseIcon"
+        :uploadIcon="uploadIcon"
+        :cancelIcon="cancelIcon"
+        :style="style"
+        :class="classes"
+        :chooseButtonProps="chooseButtonProps"
+        :uploadButtonProps="uploadButtonProps"
+        :cancelButtonProps="cancelButtonProps"
+        :dt="dt"
+        :pt="pt"
+        :ptOptions="ptOptions"
+        :unstyled="unstyled"
+        @uploader="uploaderWrapper">
         <template #empty>
           <span>Drag and drop files to here to upload.</span>
         </template>
       </FileUpload>
     </div>
-    <div class="col-12 mt-4 mt-md-2" v-if="includeInstructionsAtBottom">
+    <div
+      class="col-12 mt-4 mt-md-2"
+      v-if="includeInstructionsAtBottom">
       <p class="mb-0"><em>To select multiple files at once:</em></p>
       <ul>
         <li>Mac Users - Hold the 'Command' button while clicking files.</li>

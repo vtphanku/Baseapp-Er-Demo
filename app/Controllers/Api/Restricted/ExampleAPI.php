@@ -23,7 +23,7 @@ use ReflectionException;
 
 /**
  * Provides an starter API controller.
- * @version 1.5.0_176_0320989_2023-07-20_09:03:34
+ * @version 2.3.1_621_d790be6_2025-08-19_16:40:29
  * @package App\Controllers\Api\Restricted
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -66,6 +66,11 @@ class ExampleAPI extends SAITRestController
     ];
 
     /**
+     * The currentUser object.
+     * @var mixed|null
+     */
+    private mixed $currentUser;
+    /**
      * Controller Initializer
      * @param  RequestInterface  $request  The request object.
      * @param  ResponseInterface  $response  The response object.
@@ -73,10 +78,19 @@ class ExampleAPI extends SAITRestController
      * @return void
      * @noinspection PhpMultipleClassDeclarationsInspection
      */
-    public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
-    {
+    public function initController(
+        RequestInterface $request,
+        ResponseInterface $response,
+        LoggerInterface $logger
+    ): void {
         // Calling parent init.
         parent::initController($request, $response, $logger);
+        // Checking to see if the current user object is in the request object.
+        // Default to the global function for fetching the current user object from the session if
+        // the current user object does not exist in the request object.
+        // This has been done to prepare for PHP 8.4+ when the language prevents dynamic properties to be added
+        // to an instantiated object.
+        $this->currentUser = $this->request->currentUser ?? getCurrentUser();
     } // End initController
 
     /**
@@ -112,7 +126,7 @@ class ExampleAPI extends SAITRestController
 
 //        // User permission checks need to be done before performing any action on any data.
 //        /** @noinspection PhpUndefinedFieldInspection */
-//        if (!$this->request->currentUser->hasPermission('some.permission')) {
+//        if (!$this->currentUser->hasPermission('some.permission')) {
 //            $this->logAccessDenied($this->request);
 //            return $this->failForbidden();
 //        }
@@ -122,7 +136,7 @@ class ExampleAPI extends SAITRestController
         $entity = new ExampleEntity();
         $entity->fill($payload);
         /** @noinspection PhpUndefinedFieldInspection */
-        $entity->created_by = $this->request->currentUser->pid;
+        $entity->created_by = $this->currentUser->pid;
 
         $model = new ExampleModel();
 
@@ -175,7 +189,7 @@ class ExampleAPI extends SAITRestController
 
 //        // User permission checks need to be done before performing any action on any data.
 //        /** @noinspection PhpUndefinedFieldInspection */
-//        if (!$this->request->currentUser->hasPermission('some.permission')) {
+//        if (!$this->currentUser->hasPermission('some.permission')) {
 //            $this->logAccessDenied($this->request);
 //            return $this->failForbidden();
 //        }
@@ -237,7 +251,7 @@ class ExampleAPI extends SAITRestController
 
 //        // User permission checks need to be done before performing any action on any data.
 //        /** @noinspection PhpUndefinedFieldInspection */
-//        if (!$this->request->currentUser->hasPermission('some.permission')) {
+//        if (!$this->currentUser->hasPermission('some.permission')) {
 //            $this->logAccessDenied($this->request);
 //            return $this->failForbidden();
 //        }
@@ -246,7 +260,7 @@ class ExampleAPI extends SAITRestController
 
         $entity->fill($payload);
         /** @noinspection PhpUndefinedFieldInspection */
-        $entity->updated_by = $this->request->currentUser->pid;
+        $entity->updated_by = $this->currentUser->pid;
 
         // Setting try catch for any database exceptions thrown.
         try {
@@ -298,7 +312,7 @@ class ExampleAPI extends SAITRestController
 
 //        // User permission checks need to be done before performing any action on any data.
 //        /** @noinspection PhpUndefinedFieldInspection */
-//        if (!$this->request->currentUser->hasPermission('some.permission')) {
+//        if (!$this->currentUser->hasPermission('some.permission')) {
 //            $this->logAccessDenied($this->request);
 //            return $this->failForbidden();
 //        }
@@ -321,7 +335,7 @@ class ExampleAPI extends SAITRestController
 
         // Recording who deleted the event.
         /** @noinspection PhpUndefinedFieldInspection */
-        $entity->deleted_by = $this->request->currentUser->pid;
+        $entity->deleted_by = $this->currentUser->pid;
         $model->allowCallbacks(false)->save($entity);
 
         if (!$model->delete($id)) {

@@ -1,10 +1,10 @@
-// Provides the blank component view. // @version 2.3.1_597_ae5b157_2025-08-12_13:29:44
+// Provides the blank component view. // @version 2.3.1_618_ff10edc_2025-08-19_15:05:14
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Toast from 'primevue/toast'
-import PVDialog from 'primevue/dialog'
-import Fluid from 'primevue/fluid'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Toast from 'primevue/toast';
+import PVDialog from 'primevue/dialog';
+import Fluid from 'primevue/fluid';
 
 export default {
   // Name of the component.
@@ -15,7 +15,7 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
 
   /** Mounted **/
@@ -26,7 +26,7 @@ export default {
     return {
       pageTitle: 'Blank',
       showDialog: false
-    }
+    };
   },
 
   /* Props */
@@ -50,7 +50,7 @@ export default {
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

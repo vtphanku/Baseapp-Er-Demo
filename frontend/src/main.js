@@ -1,6 +1,6 @@
 // Main JS file for the front end.
-// @version 2.3.1_609_c84acd5_2025-08-15_15:11:43
-import '@/assets/css/base.css'
+// @version 2.3.1_617_ca14294_2025-08-19_15:03:57
+import '@/assets/main.css'
 
 import Introduction from '@/composables/Introduction'
 import {createApp} from 'vue'

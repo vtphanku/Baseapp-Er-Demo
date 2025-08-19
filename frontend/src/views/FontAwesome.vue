@@ -1,9 +1,8 @@
-// Provides an example of how to handle forms within Vue.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// Provides an example of how to handle forms within Vue. // @version 2.3.1_622_4946b7b_2025-08-19_16:41:51
 
 <script>
-import { library } from '@fortawesome/fontawesome-svg-core'
-import { faTrashCan, faPenToSquare, faCalendar } from '@fortawesome/free-regular-svg-icons'
+import {library} from '@fortawesome/fontawesome-svg-core'
+import {faTrashCan, faPenToSquare, faCalendar} from '@fortawesome/free-regular-svg-icons'
 import {
   faChrome,
   faFirefox,
@@ -14,8 +13,8 @@ import {
   faTwitter,
   faInstagram
 } from '@fortawesome/free-brands-svg-icons'
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import {faMagnifyingGlass} from '@fortawesome/free-solid-svg-icons'
+import {FontAwesomeIcon} from '@fortawesome/vue-fontawesome'
 
 library.add(
   faTrashCan,
@@ -108,5 +107,4 @@ export default {
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-</style>
+<style scoped></style>

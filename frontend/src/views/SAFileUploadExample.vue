@@ -1,22 +1,24 @@
-// Provides example of file upload and download. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
+// Provides example of file upload and download. // @version 2.3.1_624_54fde69_2025-08-19_16:44:12
 
 <script>
-import ConfirmPopup from 'primevue/confirmpopup'
-import Toast from 'primevue/toast'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
-import Fluid from 'primevue/fluid'
-import SAFileUpload from '@/components/standard/SAFileUpload.vue'
-import SAIconField from '@/components/standard/SAIconField.vue'
-import SALoadingOverlay from '@/components/SALoadingOverlay.vue'
-import {FilterMatchMode} from '@primevue/core/api'
-import {convertBytes} from '@/composables/BytesConverter'
-import {formatCI4Timestamps} from '@/composables/CI4Converters'
-import PageTitleManager from '@/composables/PageTitleManager'
-import FileUploadService from '@/services/FileUploadService'
-import FileDownloadService from '@/services/FileDownloadService'
-import useVuelidate from '@vuelidate/core'
-import SAButton from '@/components/standard/SAButton.vue'
+import ConfirmPopup from 'primevue/confirmpopup';
+import Toast from 'primevue/toast';
+import DataTable from 'primevue/datatable';
+import Column from 'primevue/column';
+import Fluid from 'primevue/fluid';
+import SAFileUpload from '@/components/standard/SAFileUpload.vue';
+import SAIconField from '@/components/standard/SAIconField.vue';
+import SALoadingOverlay from '@/components/SALoadingOverlay.vue';
+import {FilterMatchMode} from '@primevue/core/api';
+import {convertBytes} from '@/composables/BytesConverter';
+import {formatCI4Timestamps} from '@/composables/CI4Converters';
+import PageTitleManager from '@/composables/PageTitleManager';
+import FileUploadService from '@/services/FileUploadService';
+import FileDownloadService from '@/services/FileDownloadService';
+import useVuelidate from '@vuelidate/core';
+import SAButton from '@/components/standard/SAButton.vue';
+import {minLength, required} from '@vuelidate/validators';
+import {toastError, toastSuccess} from '@/composables/ToastHandlers.js';
 
 export default {
   /** The name of this component. */
@@ -25,8 +27,8 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return {v$}
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Registers the other components used within this component. */
@@ -81,23 +83,31 @@ export default {
           }
         }
       }
-    }
+    };
   },
   /**
    * The created method is automatically executed when this component is initialized.
    */
   created() {
-    this.fileUploadService = new FileUploadService()
-    this.fileDownloadService = new FileDownloadService()
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.fileUploadService = new FileUploadService();
+    this.fileDownloadService = new FileDownloadService();
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
+    this.toastSuccess = toastSuccess.bind(this);
   },
   /**
    * The mounted method is automatically executed when this component is mounted in the DOM.
    */
   mounted() {
-    this.fileUploadService.readFiles().then((response) => {
-      this.files = response.data
-    })
+    this.fileUploadService
+      .readFiles()
+      .then((response) => {
+        this.files = response.data;
+      })
+      .catch((error) => {
+        // Displaying the error to the user.
+        this.toastError(error);
+      });
   },
   // Configurations for Vuelidate.
   // @see https://vuelidate-next.netlify.app/guide.html#lazy-validations
@@ -105,20 +115,49 @@ export default {
     $autoDirty: true,
     $lazy: true
   },
-
   /**
    * Provides the validation rules for Vuelidate for the create user form.
    */
   validations() {
     // @see https://vuelidate-next.netlify.app/
     // Returning the validation rules for Vuelidate
-    return {}
+    return {
+      files: {
+        required,
+        minLength: minLength(1)
+      }
+    };
   },
   /* Methods */
   methods: {
+    /** @inheritDoc **/
+    toastError,
+    /** @inheritDoc **/
+    toastSuccess,
+    /**
+     * Handles converting file sizes in bytes to human-readable size.
+     * @param num The size in bytes.
+     * @returns {string} The human-readable size.
+     */
+    bytes(num) {
+      return convertBytes(num);
+    },
+    /**
+     * Handles converting CI4 datetime timestamp objects into human-readable timestamps.
+     * @param timestamp The CI4 datetime timestamp.
+     * @returns {string} The human-readable timestamp.
+     */
+    formatTimestamp(timestamp) {
+      return formatCI4Timestamps(timestamp);
+    },
+    /**
+     * Handles the download file event triggered by the user.
+     * @param event The event.
+     * @returns {Promise<void>}
+     */
     async downloadFile(event) {
       // Setting a temporary constant to reference the user ID upon confirmation.
-      const id = event.currentTarget.getAttribute('data-id')
+      const id = event.currentTarget.getAttribute('data-id');
       this.fileDownloadService.read(id).then((response) => {
         // The file download process has to be completed in two steps.
         // The first is to contact the server to identify if the resource/file exists and if the user
@@ -128,34 +167,16 @@ export default {
 
         // Checking to see if the user is allowed to download the requested file.
 
-        let fileURL = window.URL.createObjectURL(new Blob([response.data]))
-        let fURL = document.createElement('a')
+        let fileURL = window.URL.createObjectURL(new Blob([response.data]));
+        let fURL = document.createElement('a');
 
-        fURL.href = fileURL
-        fURL.setAttribute('download', response.headers['x-filename'])
-        document.body.appendChild(fURL)
+        fURL.href = fileURL;
+        fURL.setAttribute('download', response.headers['x-filename']);
+        document.body.appendChild(fURL);
 
-        fURL.click()
-        URL.revokeObjectURL(fURL.href)
-      })
-
-      // console.log(event)
-    },
-    /**
-     * Handles converting file sizes in bytes to human-readable size.
-     * @param num The size in bytes.
-     * @returns {string} The human-readable size.
-     */
-    bytes(num) {
-      return convertBytes(num)
-    },
-    /**
-     * Handles converting CI4 datetime timestamp objects into human-readable timestamps.
-     * @param timestamp The CI4 datetime timestamp.
-     * @returns {string} The human-readable timestamp.
-     */
-    formatTimestamp(timestamp) {
-      return formatCI4Timestamps(timestamp)
+        fURL.click();
+        URL.revokeObjectURL(fURL.href);
+      });
     },
     /**
      * Handles the delete a file event.
@@ -164,7 +185,7 @@ export default {
      */
     async fileDeleteConfirm(event) {
       // Setting a temporary constant to reference the user ID upon confirmation.
-      const id = event.currentTarget.getAttribute('data-id')
+      const id = event.currentTarget.getAttribute('data-id');
       this.$confirm.require({
         target: event.currentTarget,
         message: 'Are you sure you want to delete this file?',
@@ -172,7 +193,7 @@ export default {
         accept: () => {
           // Displaying the loading overlay.
           // This prevents the user from submitting the form more than once.
-          this.isLoading = true
+          this.isLoading = true;
 
           // Executing the delete request to the server.
           this.fileUploadService
@@ -181,37 +202,61 @@ export default {
               // The server responded with a successful response.
               // Filtering out the recently deleted user to update the user interface.
               this.files = this.files.filter((file) => {
-                return file.id !== id
-              })
+                return file.id !== id;
+              });
 
               // Displaying toaster message.
-              this.$toast.add({
-                severity: 'success',
-                summary: 'Success',
-                detail: 'The file has been deleted.',
-                life: 3000
-              })
+              this.toastSuccess('The file has been deleted.');
             })
             .catch((error) => {
               // Displaying the errors to the user via toaster.
-              for (const property in error.error.response.data.messages) {
-                this.$toast.add({
-                  severity: 'error',
-                  summary: 'Error!',
-                  detail: error.error.response.data.messages[property],
-                  life: 3000
-                })
-              }
+              this.toastError(error);
             })
             .finally(() => {
               // Disabling the loading overlay.
-              this.isLoading = false
-            })
+              this.isLoading = false;
+            });
         }
-      })
+      });
+    },
+    /**
+     * Handles the upload file event trigger by the user.
+     * @param event The event.
+     */
+    async uploader(event) {
+      // Activating the loading overlay.
+      this.isLoading = true;
+      this.dataTableLoading = true;
+
+      // Creating the form data object that will be sent to the server.
+      let formData = new FormData();
+
+      // Iterating through the files provided by the event and appending the data to the outgoing form data object.
+      for (let file of event.files) {
+        formData.append('file[]', file, file.name);
+      }
+
+      this.fileUploadService
+        .create(formData)
+        .then((response) => {
+          // Showing the toaster message.
+          this.toastSuccess('The file has been uploaded.');
+
+          // Pushing the new record(s) into the list of files.
+          this.files = [...this.files, ...response.data];
+        })
+        .catch((error) => {
+          // The server should only respond with an error message on the PID if the PID is invalid.
+          this.toastError(error);
+        })
+        .finally(() => {
+          // Turning off the loading overlay.
+          this.isLoading = false;
+          this.dataTableLoading = false;
+        });
     }
   }
-}
+};
 </script>
 
 <template>
@@ -226,12 +271,10 @@ export default {
       ref="fileUpload"
       name="file[]"
       :customUpload="true"
+      @uploaderFunction="uploader"
       :multiple="true"
       accept="image/*"
       :maxFileSize="1000000">
-      <template #empty>
-        <p>Drag and drop files to here to upload.</p>
-      </template>
     </SAFileUpload>
     <div class="row">
       <div class="col-12">
@@ -269,7 +312,7 @@ export default {
                 @update:modelValue="dataTablesFilters['global'].value = $event" />
             </div>
           </template>
-          <column
+          <Column
             header=""
             :sortable="false"
             class="file_delete_container">
@@ -282,12 +325,12 @@ export default {
                 @click="fileDeleteConfirm($event)"
                 icon="pi pi-trash"
                 iconPos="left"
-                customStyle="background-color: transparent; color: white;"
+                customStyle="background-color: transparent; color: white; border: none;"
                 :data-id="slotProps.data.id"
                 variant="outlined" />
             </template>
-          </column>
-          <column
+          </Column>
+          <Column
             header=""
             :sortable="false"
             class="file_download_container">
@@ -300,11 +343,11 @@ export default {
                 @click="downloadFile($event)"
                 icon="pi pi-download"
                 iconPos="left"
-                customStyle="background-color: transparent; color: white;"
+                customStyle="background-color: transparent; color: white; border: none;"
                 :data-id="slotProps.data.id"
                 variant="outlined" />
             </template>
-          </column>
+          </Column>
           <Column
             field="id"
             header="ID"

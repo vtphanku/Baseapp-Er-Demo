@@ -1,6 +1,7 @@
 // Provides the routing for the front end of the application.
-// @version 2.3.1_601_22b1a4b_2025-08-12_16:41:29
+// @version 2.3.1_625_d540983_2025-08-19_16:47:40
 
+// noinspection DuplicatedCode
 import {createRouter, createWebHashHistory} from 'vue-router'
 
 // Setting the components, via lazy loading, for the various routes within the front end application.
@@ -9,7 +10,6 @@ const ManageUsers = () => Promise.resolve(import('../views/ManageUsers.vue'))
 const ManageUserGroups = () => Promise.resolve(import('../views/ManageUserGroups.vue'))
 const NotFound = () => Promise.resolve(import('../views/system/NotFound.vue'))
 const ServerError = () => Promise.resolve(import('../views/system/ServerError.vue'))
-const FileUploadExample = () => Promise.resolve(import('../views/FileUploadExample.vue'))
 const SAFileUploadExample = () => Promise.resolve(import('../views/SAFileUploadExample.vue'))
 const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
@@ -25,7 +25,6 @@ const componentRoutes = [
   {path: '/SADialog', name: 'SADialog', component: () => import('../views/SADialogView.vue')},
   {path: '/SAEditor', name: 'SAEditor', component: () => import('../views/SAEditorView.vue')},
   {path: '/SAFileUpload', name: 'SAFileUpload', component: () => import('../views/SAFileUploadView.vue')},
-    {path: '/SAFileUploadExample', name: 'SAFileUploadExample', component: SAFileUploadExample},
   {path: '/SAForm', name: 'SAForm', component: () => import('../views/SAFormView.vue')},
   {path: '/SAHokieID', name: 'SAHokieID', component: () => import('../views/SAHokieIDView.vue')},
   {path: '/SAIconField', name: 'SAIconField', component: () => import('../views/SAIconFieldView.vue')},
@@ -59,7 +58,7 @@ const router = createRouter({
         {path: '/', name: 'Home', component: MainView},
         {path: '/ManageUsers', name: 'ManageUsers', component: ManageUsers},
         {path: '/ManageUserGroups', name: 'ManageUserGroups', component: ManageUserGroups},
-        {path: '/FileUpload', name: 'FileUploadExample', component: FileUploadExample},
+        {path: '/FileUpload', name: 'FileUploadExample', component: SAFileUploadExample},
         {path: "/BlankVue", name: "BlankVue", component: BlankVue},
         {path: '/serverError', name: 'ServerError', component: ServerError},
         // // Catch all for displaying 404 for a route not defined.
