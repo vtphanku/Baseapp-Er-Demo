@@ -1,0 +1,11 @@
+@import './brand-colors.css';
+
+/* styles for WYSIWYG Editor component */
+.p-editor-content.editor-dark div.ql-editor {
+    background: var(--card-bg);
+    color: var(--vt-white);
+}
+.p-editor-content.editor-white div.ql-editor {
+    background: var(--white);
+    color: var(--text-color);
+}
