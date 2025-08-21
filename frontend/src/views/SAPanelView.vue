@@ -1,4 +1,4 @@
-// Provides the SAPanel View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
+// Provides the SAPanel View. // @version 2.3.1_628_ecc239a_2025-08-21_11:03:45
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -184,7 +184,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAPanel
         :header="this.header"
         :toggleable="true"
@@ -195,7 +195,7 @@ export default {
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SAPanel
         :header="this.header"
         :toggleable="true"

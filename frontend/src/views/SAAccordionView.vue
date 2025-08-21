@@ -1,4 +1,4 @@
-// Provides the SAAccordion View. // @version 2.3.1_608_dd7be6b_2025-08-15_14:40:41
+// Provides the SAAccordion View. // @version 2.3.1_626_865c631_2025-08-21_11:00:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -179,14 +179,14 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAAccordion
         :panels="panels"
         :hasWhiteBackground="true" />
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SAAccordion
         :panels="panels"
         :hasWhiteBackground="false" />

@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
+// Provides the SADatePicker View. // @version 2.3.1_626_865c631_2025-08-21_11:00:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -269,7 +269,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SADatePicker
         :model-value="selectedDate1"
         dateFormat="mm/dd/yy"
@@ -288,7 +288,7 @@ export default {
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SADatePicker
         :model-value="selectedDate2"
         dateFormat="mm/dd/yy"

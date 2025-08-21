@@ -1,4 +1,4 @@
-// Provides the Tabs View. // @version 2.3.1_610_3761838_2025-08-15_15:30:44
+// Provides the Tabs View. // @version 2.3.1_629_823ea2d_2025-08-21_11:05:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -229,7 +229,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -288,7 +288,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
     <CodeOutputSection

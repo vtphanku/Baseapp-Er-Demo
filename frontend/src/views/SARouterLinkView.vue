@@ -1,4 +1,4 @@
-// Provides the SARouterLink View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
+// Provides the SARouterLink View. // @version 2.3.1_629_823ea2d_2025-08-21_11:05:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -298,7 +298,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -326,7 +326,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
     <CodeOutputSection

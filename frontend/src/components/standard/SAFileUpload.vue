@@ -1,4 +1,4 @@
-// Provides a file upload field. // * @version 2.3.1_624_54fde69_2025-08-19_16:44:12
+// Provides a file upload field. // * @version 2.3.1_630_79e8e1f_2025-08-21_11:09:03
 <script>
 import FileUpload from 'primevue/fileupload';
 import useVuelidate from '@vuelidate/core';
@@ -8,20 +8,18 @@ import {minLength, required} from '@vuelidate/validators';
 /*
 Usage:
 
--- On dark background
-<SAFileUpload v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SAFileUpload v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAFileUpload
+ 	:hasWhiteBackground="true"
+ 	:includeInstructionsAtTop="true"
+ 	:includeInstructionsAtBottom="true"
+ >
+ 		<template #top-instructions>
+ 			<!-- Your top instructions here -->
+ 		</template>
+ 		<template #bottom-instructions>
+ 			<!-- Your bottom instructions here -->
+ 		</template>
+</SAFileUpload>
 */
 
 export default {
@@ -215,20 +213,7 @@ export default {
   <div
     class="row"
     :class="getClasses()">
-    <div
-      class="col-12 mt-4"
-      v-if="includeInstructionsAtTop">
-      <span><strong>File Upload Instructions:</strong></span>
-      <p class="mb-0">
-        <em>Upload a screenshot or a document that shows proof of training completion below:</em>
-      </p>
-      <ol>
-        <li>
-          Drag and drop files in the provided area or click on "Choose" button to select the files you wish to upload.
-        </li>
-        <li>Click on "Upload" button to actually upload the selected files.</li>
-      </ol>
-    </div>
+    <slot name="top-instructions" />
     <div class="col-12 mt-4 mb-4">
       <FileUpload
         :name="name"
@@ -269,15 +254,7 @@ export default {
         </template>
       </FileUpload>
     </div>
-    <div
-      class="col-12 mt-4 mt-md-2"
-      v-if="includeInstructionsAtBottom">
-      <p class="mb-0"><em>To select multiple files at once:</em></p>
-      <ul>
-        <li>Mac Users - Hold the 'Command' button while clicking files.</li>
-        <li>PC Users - Hold down the 'Control' button while clicking files.</li>
-      </ul>
-    </div>
+    <slot name="bottom-instructions" />
   </div>
 </template>
 

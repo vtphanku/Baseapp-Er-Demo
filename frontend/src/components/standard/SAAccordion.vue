@@ -1,4 +1,4 @@
-// Provides an Accordion. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides an Accordion. // * @version 2.3.1_631_84280f4_2025-08-21_12:31:27
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Accordion from 'primevue/accordion'
@@ -10,14 +10,14 @@ import AccordionContent from 'primevue/accordioncontent'
 Usage:
 import SAAccordion from '@/components/standard/SAAccordion.vue'
 
+// If content has HTML, set hasHTML property of the panel to true.
 <SAAccordion
-  :panels="[
-    { header: 'Home Panel', hasHTML: true, content: `<p>SAAccordion component!</p>`, value: '0' },
-    { header: 'About Panel', hasHTML: true, content: `<p>About content.</p>`, value: '1' },
-    { header: 'Contact Panel', hasHTML: true, content: `<p>Contact content.</p>`, value: '2' }
-  ]"
-  :hasWhiteBackground="true"
-  />
+ 	:panels="[
+ 		{ header: 'Home Panel',  hasHTML: true, content: `<p>SAAccordion component!</p>`, value: '0' },
+ 		{ header: 'About Panel',  hasHTML: true, content: `<p>About content.</p>`, value: '1' },
+ 		{ header: 'Contact Panel',  hasHTML: true, content: `<p>Contact content.</p>`, value: '2' }
+ 	]"
+ 	:hasWhiteBackground="false" />
 */
 
 export default {

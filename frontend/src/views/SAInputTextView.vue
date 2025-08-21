@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
+// Provides the SAInputText View. // @version 2.3.1_628_ecc239a_2025-08-21_11:03:45
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -238,7 +238,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAInputText
         :modelValue="inputTextValue1"
         :label="this.label"
@@ -256,7 +256,7 @@ export default {
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SAInputText
         :modelValue="inputTextValue2"
         label="Short Label Awesome!"

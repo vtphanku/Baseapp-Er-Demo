@@ -1,4 +1,4 @@
-// Provides the SAUSPhoneNumber View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
+// Provides the SAUSPhoneNumber View. // @version 2.3.1_629_823ea2d_2025-08-21_11:05:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -215,7 +215,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAUSPhoneNumber
         :modelValue="phoneNumber1"
         :fieldID="this.fieldID + '1'"
@@ -233,7 +233,7 @@ export default {
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SAUSPhoneNumber
         :modelValue="phoneNumber2"
         :label="this.label"

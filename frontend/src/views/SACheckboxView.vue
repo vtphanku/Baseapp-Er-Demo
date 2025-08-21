@@ -1,4 +1,4 @@
-// Provides the SACheckbox View. // @version 2.3.1_608_dd7be6b_2025-08-15_14:40:41
+// Provides the SACheckbox View. // @version 2.3.1_631_84280f4_2025-08-21_12:31:27
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -87,7 +87,7 @@ export default {
       codeString += `\n${'\t'.repeat(numTabsToUse)}:binary="true"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}fieldID="someFieldIDHere"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}name="provideNameHere"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}label-position="${this.selectedLabelPosition}"`
+      codeString += `\n${'\t'.repeat(numTabsToUse)}labelPosition="${this.selectedLabelPosition}"`
       codeString += `\n${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValue = $event"`
       codeString += `\n />`
       this.code = codeString
@@ -189,7 +189,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SACheckbox
         :model-value="firstDateOfBirthValue"
         :hasError="hasError"
@@ -199,12 +199,12 @@ export default {
         :binary="true"
         fieldID="firstDateOfBirthValue"
         name="firstDateOfBirthValue"
-        :label-position="selectedLabelPosition"
+        :labelPosition="selectedLabelPosition"
         @update:modelValue="firstDateOfBirthValue = $event" />
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SACheckbox
         :model-value="secondDateOfBirthValue"
         :hasError="hasError"
@@ -214,7 +214,7 @@ export default {
         :binary="true"
         fieldID="secondDateOfBirthValue"
         name="secondDateOfBirthValue"
-        :label-position="selectedLabelPosition"
+        :labelPosition="selectedLabelPosition"
         @update:modelValue="secondDateOfBirthValue = $event" />
     </BackgroundContainer>
     <CodeOutputSection

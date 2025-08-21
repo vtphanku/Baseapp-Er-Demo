@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 2.3.1_610_3761838_2025-08-15_15:30:44
+// Provides the SASelect (Dropdown) View. // @version 2.3.1_629_823ea2d_2025-08-21_11:05:12
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -202,7 +202,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SASelect
         :modelValue="selectedCity1"
         :label="this.label"
@@ -218,7 +218,7 @@ export default {
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SASelect
         :modelValue="selectedCity2"
         :label="this.label"
