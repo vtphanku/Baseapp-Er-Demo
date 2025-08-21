@@ -1,4 +1,4 @@
-// Provides the DatePicker element. // @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides the DatePicker element. // @version 2.3.1_633_ad3d431_2025-08-21_15:09:01
 <script>
 import DatePicker from 'primevue/datepicker'
 import { getUID } from '@/composables/CI4Converters.js'
@@ -7,20 +7,21 @@ import SAHelpText from '@/components/standard/SAHelpText.vue'
 /*
 Usage:
 
--- On dark background
-<SADatePicker v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SADatePicker v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SADatePicker
+ 	:modelValue="someModelValueHere"
+ 	dateFormat="mm/dd/yy"
+ 	:minDate="enterDateHere"
+ 	:hasError="this.v$.someModelValueHere.$error"
+ 	label="enterLabelHere"
+ 	:hasWhiteBackground="false"
+ 	:errorMessage="Something went wrong"
+ 	fieldID="enterFieldIDHere"
+ 	:showIcon="true"
+ 	:helpText=""
+ 	:floatTheLabel="true"
+ 	@update:isError="this.v$.someModelValueHere.$reset()"
+ 	@update:modelValue="someModelValueHere = $event"
+ 	@update:validate="this.v$.someModelValueHere.$touch()" />
 */
 export default {
   // Name of the component.

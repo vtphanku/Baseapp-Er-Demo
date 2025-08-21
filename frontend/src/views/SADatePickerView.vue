@@ -1,4 +1,4 @@
-// Provides the SADatePicker View. // @version 2.3.1_626_865c631_2025-08-21_11:00:41
+// Provides the SADatePicker View. // @version 2.3.1_633_ad3d431_2025-08-21_15:09:01
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -271,7 +271,7 @@ export default {
       :hasWhiteBackground="true"
       @click="handleCopyToClipboard(true)">
       <SADatePicker
-        :model-value="selectedDate1"
+        :modelValue="selectedDate1"
         dateFormat="mm/dd/yy"
         :minDate="minDate"
         label="Date of birth 1"
@@ -283,14 +283,14 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         @update:modelValue="selectedDate1 = $event"
-        @update:is-error="this.v$.selectedDate1.$reset()"
+        @update:isError="this.v$.selectedDate1.$reset()"
         @update:validate="this.v$.selectedDate1.$touch()" />
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
       @click="handleCopyToClipboard(false)">
       <SADatePicker
-        :model-value="selectedDate2"
+        :modelValue="selectedDate2"
         dateFormat="mm/dd/yy"
         :minDate="minDate"
         label="Date of birth 2"
@@ -302,7 +302,7 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         @update:modelValue="selectedDate2 = $event"
-        @update:is-error="this.v$.selectedDate2.$reset()"
+        @update:isError="this.v$.selectedDate2.$reset()"
         @update:validate="this.v$.selectedDate2.$touch()" />
     </BackgroundContainer>
     <CodeOutputSection
