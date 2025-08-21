@@ -1,4 +1,4 @@
-// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
+// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.3.1_629_823ea2d_2025-08-21_11:05:12
 2.3.0_586_ab867d7_2025-08-08_16:44:34 2.3.0_581_58436e3_2025-08-08_15:17:01 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
 <script>
@@ -194,7 +194,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAUSStateSelect
         :modelValue="selectedState1"
         :label="this.label"
@@ -207,7 +207,7 @@ export default {
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SAUSStateSelect
         :modelValue="selectedState2"
         :label="this.label"
