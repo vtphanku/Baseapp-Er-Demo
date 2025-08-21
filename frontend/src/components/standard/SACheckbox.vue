@@ -1,4 +1,4 @@
-// Provides a checkbox field. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a checkbox field. // * @version 2.3.1_631_84280f4_2025-08-21_12:31:27
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import Checkbox from 'primevue/checkbox'
@@ -6,20 +6,17 @@ import Checkbox from 'primevue/checkbox'
 /*
 Usage:
 
--- On dark background
-<SACheckbox v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SACheckbox v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SACheckbox
+	:modelValue="someModelValue"
+	:hasError="false"
+	label="provideLabelValueHere"
+	:hasWhiteBackground="false"
+	errorMessage="provideErrorMessageHere"
+	:binary="true"
+	fieldID="someFieldIDHere"
+	name="provideNameHere"
+	labelPosition="left"
+	@update:modelValue="someModelValue = $event" />
 */
 
 export default {

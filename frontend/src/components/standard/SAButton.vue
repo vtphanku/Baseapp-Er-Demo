@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.2.2_529_566d239_2025-06-25_14:35:33
+// Provides the SAButton component. // @version 2.3.1_631_84280f4_2025-08-21_12:31:27
 
 <script>
 import PVButton from 'primevue/button'
@@ -7,19 +7,17 @@ import { getUID } from '@/composables/CI4Converters.js'
 /*
 Usage:
 
--- On dark background
-<SAButton  type="button"
-           severity="primary"
-           :fullWidth="false"
-           :hasWhiteBackground="false"
-           :onClick="console.log('Button clicked!')" />
-
--- On white background
-<SAButton  type="button"
-           severity="primary"
-           :fullWidth="false"
-           :hasWhiteBackground="true"
-           :onClick="console.log('Button clicked!')" />
+<SAButton
+	 label="enter button text/label here"
+	 fieldID="enterIDHere"
+	 buttonType="button"
+	 severity="primary"
+	 :fullWidth="false"
+	 :hasWhiteBackground="false"
+	 @click="console.log('Button clicked!')"
+	 icon="pi pi-send"
+	 iconPos="left"
+	customStyle="" />
 */
 
 
