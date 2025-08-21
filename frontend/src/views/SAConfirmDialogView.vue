@@ -1,4 +1,4 @@
-// Provides the ConfirmDialog View. // @version 2.3.1_608_dd7be6b_2025-08-15_14:40:41
+// Provides the ConfirmDialog View. // @version 2.3.1_631_84280f4_2025-08-21_12:31:27
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -215,7 +215,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @close="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAButton
         label="Confirm"
         buttonType="button"
@@ -228,7 +228,7 @@ export default {
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @close="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SAButton
         label="Save"
         buttonType="button"

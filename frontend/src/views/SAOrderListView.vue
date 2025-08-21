@@ -1,4 +1,4 @@
-// Provides the SAOrderList View. // @version 2.3.1_611_b8e66b1_2025-08-15_15:36:54
+// Provides the SAOrderList View. // @version 2.3.1_628_ecc239a_2025-08-21_11:03:45
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
 import Fluid from 'primevue/fluid'
@@ -166,7 +166,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAOrderList
         :model-value="cities"
         data-key="id"
@@ -188,7 +188,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
     <CodeOutputSection

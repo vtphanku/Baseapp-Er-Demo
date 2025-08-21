@@ -1,4 +1,4 @@
-// Provides the SADialog View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
+// Provides the SADialog View. // @version 2.3.1_627_f00bb28_2025-08-21_11:01:42
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -225,7 +225,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -246,7 +246,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
     <CodeOutputSection

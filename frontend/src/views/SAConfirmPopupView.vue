@@ -1,4 +1,4 @@
-// Provides the ConfirmPopup View. // @version 2.3.1_608_dd7be6b_2025-08-15_14:40:41
+// Provides the ConfirmPopup View. // @version 2.3.1_626_865c631_2025-08-21_11:00:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -231,7 +231,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -252,7 +252,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-dark-button"
           :hasWhiteBackground="false"
-          @click="() => handleCopyToClipboard(false)" />
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
     <CodeOutputSection

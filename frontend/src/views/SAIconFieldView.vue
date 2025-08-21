@@ -1,4 +1,4 @@
-// Provides the SAIconField View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
+// Provides the SAIconField View. // @version 2.3.1_627_f00bb28_2025-08-21_11:01:42
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -233,7 +233,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAIconField
         :modelValue="inputTextValue1"
         :label="this.label"
@@ -251,7 +251,7 @@ export default {
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SAIconField
         :modelValue="inputTextValue2"
         label="Short Label Awesome!"

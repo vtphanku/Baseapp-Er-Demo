@@ -1,4 +1,4 @@
-// Provides the SAInputMask View. // @version 2.3.1_613_eea0c90_2025-08-15_15:44:49
+// Provides the SAInputMask View. // @version 2.3.1_627_f00bb28_2025-08-21_11:01:42
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -217,7 +217,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAInputMask
         :model-value="inputMask1"
         :fieldID="this.fieldID + '1'"
@@ -235,7 +235,7 @@ export default {
     </BackgroundContainer>
     <BackgroundContainer
       :hasWhiteBackground="false"
-      @click="() => handleCopyToClipboard(false)">
+      @click="handleCopyToClipboard(false)">
       <SAInputMask
         :model-value="inputMask2"
         :label="this.label"
