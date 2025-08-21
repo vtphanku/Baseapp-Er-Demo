@@ -1,4 +1,4 @@
-// Provides the SADataTable View. // @version 2.3.1_609_c84acd5_2025-08-15_15:11:43
+// Provides the SADataTable View. // @version 2.3.1_626_865c631_2025-08-21_11:00:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -280,7 +280,7 @@ export default {
         <CopyToClipBoardIconButton
           fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-          @click="() => handleCopyToClipboard(true)" />
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
     <CodeOutputSection
