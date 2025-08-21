@@ -1,4 +1,4 @@
-// Provides the SAForm View. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
+// Provides the SAForm View. // @version 2.3.1_627_f00bb28_2025-08-21_11:01:42
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -134,7 +134,7 @@ export default {
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
-      @click="() => handleCopyToClipboard(true)">
+      @click="handleCopyToClipboard(true)">
       <SAForm
         :label="this.label"
         :fieldID="this.fieldID + '0'"
