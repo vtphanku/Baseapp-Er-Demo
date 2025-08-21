@@ -1,15 +1,15 @@
-// Provides the SAFileUpload View. // @version 2.3.1_613_eea0c90_2025-08-15_15:44:49
+// Provides the SAFileUpload View. // @version 2.3.1_630_79e8e1f_2025-08-21_11:09:03
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SAFileUpload from '@/components/standard/SAFileUpload.vue'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import {useVuelidate} from '@vuelidate/core'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SAFileUpload from '@/components/standard/SAFileUpload.vue';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import {useVuelidate} from '@vuelidate/core';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
 
 export default {
   // Name of the component.
@@ -18,14 +18,14 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return {v$}
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -39,7 +39,7 @@ export default {
       selectedOnWhiteBackground: false,
       includeInstructionsAtTop: true,
       includeInstructionsAtBottom: true
-    }
+    };
   },
 
   /* Props */
@@ -74,7 +74,7 @@ export default {
   validations() {
     // @see https://vuelidate-next.netlify.app/
     // Returning the validation rules for Vuelidate
-    return {}
+    return {};
   },
 
   /* Methods */
@@ -86,14 +86,25 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
-      codeString = `<SAFileUpload `
-      let numTabsToUse = 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:includeInstructionsAtTop="${this.includeInstructionsAtTop}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:includeInstructionsAtBottom="${this.includeInstructionsAtBottom}"`
-      codeString += `\n />`
-      this.code = codeString
+      let codeString = '';
+      codeString = `<SAFileUpload `;
+      let numTabsToUse = 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:includeInstructionsAtTop="${this.includeInstructionsAtTop}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:includeInstructionsAtBottom="${this.includeInstructionsAtBottom}"`;
+      codeString += `\n >`;
+      if (this.includeInstructionsAtTop) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse + 1)}<template #top-instructions>`;
+        codeString += `\n ${'\t'.repeat(numTabsToUse + 2)}<!-- Your top instructions here -->`;
+        codeString += `\n ${'\t'.repeat(numTabsToUse + 1)}</template>`;
+      }
+      if (this.includeInstructionsAtBottom) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse + 1)}<template #bottom-instructions>`;
+        codeString += `\n ${'\t'.repeat(numTabsToUse + 2)}<!-- Your bottom instructions here -->`;
+        codeString += `\n ${'\t'.repeat(numTabsToUse + 1)}</template>`;
+      }
+      codeString += `\n</SAFileUpload>`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -101,8 +112,9 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      console.log(isOnWhiteBackground);
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -110,7 +122,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -118,8 +130,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that FileUpload.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that FileUpload.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -128,13 +140,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -188,13 +200,38 @@ export default {
             <SAFileUpload
               :hasWhiteBackground="selectedOnWhiteBackground"
               :includeInstructionsAtTop="includeInstructionsAtTop"
-              :includeInstructionsAtBottom="includeInstructionsAtBottom" />
+              :includeInstructionsAtBottom="includeInstructionsAtBottom">
+              <template #top-instructions>
+                <div class="col-12 mt-4">
+                  <span><strong>File Upload Instructions:</strong></span>
+                  <p class="mb-0">
+                    <em>Upload a screenshot or a document that shows proof of training completion below:</em>
+                  </p>
+                  <ol>
+                    <li>
+                      Drag and drop files in the provided area or click on "Choose" button to select the files you wish
+                      to upload.
+                    </li>
+                    <li>Click on "Upload" button to actually upload the selected files.</li>
+                  </ol>
+                </div>
+              </template>
+              <template #bottom-instructions>
+                <div class="col-12 mt-4 mt-md-2">
+                  <p class="mb-0"><em>To select multiple files at once:</em></p>
+                  <ul>
+                    <li>Mac Users - Hold the 'Command' button while clicking files.</li>
+                    <li>PC Users - Hold down the 'Control' button while clicking files.</li>
+                  </ul>
+                </div>
+              </template>
+            </SAFileUpload>
           </div>
         </div>
         <CopyToClipBoardIconButton
           :fieldID="`copy-to-clipboard-${selectedOnWhiteBackground ? 'white' : 'dark'}-button`"
           :hasWhiteBackground="false"
-          @click="handleCopyToClipboard" />
+          @click="handleCopyToClipboard(selectedOnWhiteBackground)" />
       </div>
     </div>
     <CodeOutputSection
