@@ -9,3 +9,7 @@
     background: var(--white);
     color: var(--text-color);
 }
+.ql-formats button:not(:disabled):focus {
+    outline: 2px dashed #fff;
+    outline-offset: 3px;
+}
