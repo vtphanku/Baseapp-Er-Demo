@@ -1,4 +1,4 @@
-// Provides the SAEditor View. // @version 2.3.1_634_35aec13_2025-08-21_17:12:47
+// Provides the SAEditor View. // @version 2.3.1_635_03afe95_2025-08-22_10:52:40
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -34,19 +34,22 @@ export default {
       selectedOnWhiteBackground: false,
       fieldID: 'sa_editor_',
       hasError: false,
-      showBoldButton: true,
-      showItalicButton: true,
-      showUnderlineButton: true,
-      showTextColorButton: false,
-      showBackgroundColorButton: false,
-      showNumberedListButton: false,
-      showBulletListButton: false,
-      showAlignTextButton: false,
-      showHyperlinkButton: false,
-      showInsertImageButton: false,
-      showClearFormatButton: false,
-      showHeadingSelector: false,
-      showTextStyleSelector: false,
+      textEditorOptions: {
+        showBoldButton: true,
+        showItalicButton: true,
+        showUnderlineButton: true,
+        showTextColorButton: false,
+        showBackgroundColorButton: false,
+        showNumberedListButton: false,
+        showBulletListButton: false,
+        showAlignTextButton: false,
+        showHyperlinkButton: false,
+        showInsertImageButton: false,
+        showClearFormatButton: false,
+        showHeadingSelector: false,
+        showTextStyleSelector: false
+      },
+      editorChangeNumber: 0
     };
   },
 
@@ -87,27 +90,12 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}name="enterNameHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
-      const buttonOptions = [
-        { key: 'showBoldButton', default: true },
-        { key: 'showItalicButton', default: true },
-        { key: 'showUnderlineButton', default: true },
-        { key: 'showTextColorButton', default: false },
-        { key: 'showBackgroundColorButton', default: false },
-        { key: 'showNumberedListButton', default: false },
-        { key: 'showBulletListButton', default: false },
-        { key: 'showAlignTextButton', default: false },
-        { key: 'showHyperlinkButton', default: false },
-        { key: 'showInsertImageButton', default: false },
-        { key: 'showClearFormatButton', default: false },
-        { key: 'showHeadingSelector', default: false },
-        { key: 'showTextStyleSelector', default: false }
-      ];
-
-      buttonOptions.forEach(opt => {
-        if (this[opt.key] !== opt.default) {
-          codeString += `\n ${'\t'.repeat(numTabsToUse)}:${opt.key}="${this[opt.key]}"`;
+      // loop through the text editor options and add them to the code string if they are true
+      for (const [key, value] of Object.entries(this.textEditorOptions)) {
+        if (value) {
+          codeString += `\n ${'\t'.repeat(numTabsToUse)}:${key}="${value}"`;
         }
-      });
+      }
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`;
       codeString += `\n />`;
       this.code = codeString;
@@ -155,21 +143,16 @@ export default {
         .catch(() => {
           // console.error('Error copying code: ', err)
         });
+    },
+    /** Updates the textEditorOptions based on the checkboxes **/
+    updateTextEditorOptions(key, value) {
+      this.textEditorOptions[key] = value;
+      this.editorChangeNumber += 1;
     }
   },
 
   /** Watch **/
-  watch: {
-    hasOutline: 'buildCode',
-    hasIcon: 'buildCode',
-    hasLabel: 'buildCode',
-    asChild: 'buildCode',
-    selectedOnWhiteBackground: 'buildCode',
-    severity: 'buildCode',
-    buttonType: 'buildCode',
-    variant: 'buildCode',
-    iconPosition: 'buildCode'
-  }
+  watch: {}
 };
 </script>
 
@@ -186,133 +169,133 @@ export default {
         style="gap: 1rem">
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showBoldButton"
+            :modelValue="textEditorOptions.showBoldButton"
             label="Bold"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showBoldButton"
             name="showBoldButton"
-            @update:modelValue="showBoldButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showBoldButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showItalicButton"
+            :modelValue="textEditorOptions.showItalicButton"
             label="Italic"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showItalicButton"
             name="showItalicButton"
-            @update:modelValue="showItalicButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showItalicButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showUnderlineButton"
+            :modelValue="textEditorOptions.showUnderlineButton"
             label="Underline"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showUnderlineButton"
             name="showUnderlineButton"
-            @update:modelValue="showUnderlineButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showUnderlineButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showTextColorButton"
+            :modelValue="textEditorOptions.showTextColorButton"
             label="Text Color"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showTextColorButton"
             name="showTextColorButton"
-            @update:modelValue="showTextColorButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showTextColorButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showBackgroundColorButton"
+            :modelValue="textEditorOptions.showBackgroundColorButton"
             label="Background Color"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showBackgroundColorButton"
             name="showBackgroundColorButton"
-            @update:modelValue="showBackgroundColorButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showBackgroundColorButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showNumberedListButton"
+            :modelValue="textEditorOptions.showNumberedListButton"
             label="Numbered List"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showNumberedListButton"
             name="showNumberedListButton"
-            @update:modelValue="showNumberedListButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showNumberedListButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showBulletListButton"
+            :modelValue="textEditorOptions.showBulletListButton"
             label="Bullet List"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showBulletListButton"
             name="showBulletListButton"
-            @update:modelValue="showBulletListButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showBulletListButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showAlignTextButton"
+            :modelValue="textEditorOptions.showAlignTextButton"
             label="Align Text"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showAlignTextButton"
             name="showAlignTextButton"
-            @update:modelValue="showAlignTextButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showAlignTextButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showHyperlinkButton"
+            :modelValue="textEditorOptions.showHyperlinkButton"
             label="Hyperlink"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showHyperlinkButton"
             name="showHyperlinkButton"
-            @update:modelValue="showHyperlinkButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showHyperlinkButton ', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showInsertImageButton"
+            :modelValue="textEditorOptions.showInsertImageButton"
             label="Insert Image"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showInsertImageButton"
             name="showInsertImageButton"
-            @update:modelValue="showInsertImageButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showInsertImageButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showClearFormatButton"
+            :modelValue="textEditorOptions.showClearFormatButton"
             label="Clear Format"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showClearFormatButton"
             name="showClearFormatButton"
-            @update:modelValue="showClearFormatButton = $event" />
+            @update:modelValue="updateTextEditorOptions('showClearFormatButton', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showHeadingSelector"
+            :modelValue="textEditorOptions.showHeadingSelector"
             label="Heading Selector"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showHeadingSelector"
             name="showHeadingSelector"
-            @update:modelValue="showHeadingSelector = $event" />
+            @update:modelValue="updateTextEditorOptions('showHeadingSelector', $event)" />
         </div>
         <div class="d-flex custom-width">
           <SACheckbox
-            :modelValue="showTextStyleSelector"
+            :modelValue="textEditorOptions.showTextStyleSelector"
             label="Text Style Selector"
             :hasWhiteBackground="true"
             :binary="true"
             fieldID="showTextStyleSelector"
             name="showTextStyleSelector"
-            @update:modelValue="showTextStyleSelector = $event" />
+            @update:modelValue="updateTextEditorOptions('showTextStyleSelector', $event)" />
         </div>
       </div>
     </div>
@@ -321,22 +304,23 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12">
             <SAEditor
+              :key="editorChangeNumber"
               :fieldID="this.fieldID + '0'"
               :name="this.fieldID + '0'"
               :hasWhiteBackground="true"
-              :showBoldButton="showBoldButton"
-              :showItalicButton="showItalicButton"
-              :showUnderlineButton="showUnderlineButton"
-              :showTextColorButton="showTextColorButton"
-              :showBackgroundColorButton="showBackgroundColorButton"
-              :showNumberedListButton="showNumberedListButton"
-              :showBulletListButton="showBulletListButton"
-              :showAlignTextButton="showAlignTextButton"
-              :showHyperlinkButton="showHyperlinkButton"
-              :showInsertImageButton="showInsertImageButton"
-              :showClearFormatButton="showClearFormatButton"
-              :showHeadingSelector="showHeadingSelector"
-              :showTextStyleSelector="showTextStyleSelector"
+              :showBoldButton="textEditorOptions.showBoldButton"
+              :showItalicButton="textEditorOptions.showItalicButton"
+              :showUnderlineButton="textEditorOptions.showUnderlineButton"
+              :showTextColorButton="textEditorOptions.showTextColorButton"
+              :showBackgroundColorButton="textEditorOptions.showBackgroundColorButton"
+              :showNumberedListButton="textEditorOptions.showNumberedListButton"
+              :showBulletListButton="textEditorOptions.showBulletListButton"
+              :showAlignTextButton="textEditorOptions.showAlignTextButton"
+              :showHyperlinkButton="textEditorOptions.showHyperlinkButton"
+              :showInsertImageButton="textEditorOptions.showInsertImageButton"
+              :showClearFormatButton="textEditorOptions.showClearFormatButton"
+              :showHeadingSelector="textEditorOptions.showHeadingSelector"
+              :showTextStyleSelector="textEditorOptions.showTextStyleSelector"
               @update:modelValue="() => handleClick(true)" />
           </div>
         </div>
@@ -351,22 +335,23 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12">
             <SAEditor
+              :key="editorChangeNumber"
               :fieldID="this.fieldID + '1'"
               :name="this.fieldID + '1'"
               :hasWhiteBackground="false"
-              :showBoldButton="showBoldButton"
-              :showItalicButton="showItalicButton"
-              :showUnderlineButton="showUnderlineButton"
-              :showTextColorButton="showTextColorButton"
-              :showBackgroundColorButton="showBackgroundColorButton"
-              :showNumberedListButton="showNumberedListButton"
-              :showBulletListButton="showBulletListButton"
-              :showAlignTextButton="showAlignTextButton"
-              :showHyperlinkButton="showHyperlinkButton"
-              :showInsertImageButton="showInsertImageButton"
-              :showClearFormatButton="showClearFormatButton"
-              :showHeadingSelector="showHeadingSelector"
-              :showTextStyleSelector="showTextStyleSelector"
+              :showBoldButton="textEditorOptions.showBoldButton"
+              :showItalicButton="textEditorOptions.showItalicButton"
+              :showUnderlineButton="textEditorOptions.showUnderlineButton"
+              :showTextColorButton="textEditorOptions.showTextColorButton"
+              :showBackgroundColorButton="textEditorOptions.showBackgroundColorButton"
+              :showNumberedListButton="textEditorOptions.showNumberedListButton"
+              :showBulletListButton="textEditorOptions.showBulletListButton"
+              :showAlignTextButton="textEditorOptions.showAlignTextButton"
+              :showHyperlinkButton="textEditorOptions.showHyperlinkButton"
+              :showInsertImageButton="textEditorOptions.showInsertImageButton"
+              :showClearFormatButton="textEditorOptions.showClearFormatButton"
+              :showHeadingSelector="textEditorOptions.showHeadingSelector"
+              :showTextStyleSelector="textEditorOptions.showTextStyleSelector"
               @update:modelValue="() => handleClick(false)" />
           </div>
         </div>

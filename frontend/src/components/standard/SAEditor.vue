@@ -1,4 +1,4 @@
-// Provides a rich text editor. // * @version 2.3.1_634_35aec13_2025-08-21_17:12:47
+// Provides a rich text editor. // * @version 2.3.1_635_03afe95_2025-08-22_10:52:40
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import Editor from 'primevue/editor';
@@ -42,7 +42,6 @@ export default {
     return {
       theFieldID: '',
       theValue: '',
-      theShowUnderlineButton: true,
       editorPassthroughOptions: {
         content: {class: this.hasWhiteBackground ? 'editor-white' : 'editor-dark'}
       }
@@ -127,45 +126,6 @@ export default {
     modelValue(newValue) {
       this.theValue = newValue;
       this.$emit('update:modelValue', newValue);
-    },
-    showBoldButton(val) {
-      // Add logic if needed when bold button visibility changes
-    },
-    showItalicButton(val) {
-      // Add logic if needed when italic button visibility changes
-    },
-    showUnderlineButton(val) {
-      this.theShowUnderlineButton = val;
-    },
-    showTextColorButton(val) {
-      // Add logic if needed when text color button visibility changes
-    },
-    showBackgroundColorButton(val) {
-      // Add logic if needed when background color button visibility changes
-    },
-    showNumberedListButton(val) {
-      // Add logic if needed when numbered list button visibility changes
-    },
-    showBulletListButton(val) {
-      // Add logic if needed when bullet list button visibility changes
-    },
-    showAlignTextButton(val) {
-      // Add logic if needed when align text button visibility changes
-    },
-    showHyperlinkButton(val) {
-      // Add logic if needed when hyperlink button visibility changes
-    },
-    showInsertImageButton(val) {
-      // Add logic if needed when insert image button visibility changes
-    },
-    showClearFormatButton(val) {
-      // Add logic if needed when clear format button visibility changes
-    },
-    showHeadingSelector(val) {
-      // Add logic if needed when heading selector visibility changes
-    },
-    showTextStyleSelector(val) {
-      // Add logic if needed when text style selector visibility changes
     }
   },
   computed: {
@@ -212,7 +172,7 @@ export default {
           v-tooltip.bottom="'Italic'"
           class="ql-italic"></button>
         <button
-          v-if="theShowUnderlineButton"
+          v-if="showUnderlineButton"
           v-tooltip.bottom="'Underline'"
           class="ql-underline"></button>
         <button
