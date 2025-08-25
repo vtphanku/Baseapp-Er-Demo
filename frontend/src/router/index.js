@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.3.1_625_d540983_2025-08-19_16:47:40
+// @version 2.3.1_642_f5fd58e_2025-08-25_16:08:35
 
 // noinspection DuplicatedCode
 import {createRouter, createWebHashHistory} from 'vue-router'
@@ -11,6 +11,7 @@ const ManageUserGroups = () => Promise.resolve(import('../views/ManageUserGroups
 const NotFound = () => Promise.resolve(import('../views/system/NotFound.vue'))
 const ServerError = () => Promise.resolve(import('../views/system/ServerError.vue'))
 const SAFileUploadExample = () => Promise.resolve(import('../views/SAFileUploadExample.vue'))
+const FullCalendarExample = () => Promise.resolve(import('../views/FullCalendarExample.vue'))
 const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
 const componentRoutes = [
@@ -59,6 +60,7 @@ const router = createRouter({
         {path: '/ManageUsers', name: 'ManageUsers', component: ManageUsers},
         {path: '/ManageUserGroups', name: 'ManageUserGroups', component: ManageUserGroups},
         {path: '/FileUpload', name: 'FileUploadExample', component: SAFileUploadExample},
+        {path: '/FullCalendar', name: 'FullCalendar', component: FullCalendarExample},
         {path: "/BlankVue", name: "BlankVue", component: BlankVue},
         {path: '/serverError', name: 'ServerError', component: ServerError},
         // // Catch all for displaying 404 for a route not defined.
