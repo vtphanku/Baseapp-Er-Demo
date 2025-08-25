@@ -1,5 +1,5 @@
 @import './brand-colors.css';
-
+@import 'quill/dist/quill.snow.css';
 /* styles for WYSIWYG Editor component */
 .p-editor-content.editor-dark div.ql-editor {
     background: var(--card-bg);
@@ -12,4 +12,31 @@
 .ql-formats button:not(:disabled):focus {
     outline: 2px dashed #fff;
     outline-offset: 3px;
+}
+/* Hide the default Quill Toolbar */
+.p-editor-toolbar {
+    display: none;
+}
+/* Changes background color of toolbar for dark backgrounds */
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow  {
+    background-color: var(--vt-maroon);
+}
+/* Changes color of toolbar buttons to white where applicable */
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow .ql-formats button svg .ql-stroke {
+    stroke: #fff;
+}
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow span span span.ql-picker-label.ql-active::before,
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow span span span.ql-picker-label::before {
+    color: #fff;
+}
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow > span:nth-child(2) > span.ql-color.ql-picker.ql-color-picker > span.ql-picker-label > svg > line.ql-color-label.ql-stroke.ql-transparent,
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow span span span.ql-picker-label svg line.ql-color-label.ql-stroke.ql-transparent,
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow span span span.ql-picker-label svg polygon,
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow span span span.ql-picker-label svg polyline,
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow span span span.ql-picker-label svg line,
+/* Styles for Image icon */
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow span span span.ql-picker-label svg rect,
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow > span:nth-child(7) > button > svg > circle,
+.p-editor.outline-color-for-dark .ql-toolbar.ql-snow > span:nth-child(7) > button > svg > polyline {
+    stroke: #fff;
 }

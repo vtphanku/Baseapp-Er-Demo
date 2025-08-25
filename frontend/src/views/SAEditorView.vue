@@ -1,4 +1,4 @@
-// Provides the SAEditor View. // @version 2.3.1_635_03afe95_2025-08-22_10:52:40
+// Provides the SAEditor View. // @version 2.3.1_637_7d49508_2025-08-25_11:27:32
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -47,7 +47,8 @@ export default {
         showInsertImageButton: false,
         showClearFormatButton: false,
         showHeadingSelector: false,
-        showTextStyleSelector: false
+        showTextStyleSelector: false,
+        showSizeSelector: false,
       },
       editorChangeNumber: 0
     };
@@ -152,7 +153,8 @@ export default {
   },
 
   /** Watch **/
-  watch: {}
+  watch: {},
+
 };
 </script>
 
@@ -165,7 +167,7 @@ export default {
     </div>
     <div class="row mt-4">
       <div
-        class="col-12 d-flex flex-row flex-wrap justify-content-between"
+        class="col-12 d-flex flex-row flex-wrap justify-content-start"
         style="gap: 1rem">
         <div class="d-flex custom-width">
           <SACheckbox
@@ -297,6 +299,16 @@ export default {
             name="showTextStyleSelector"
             @update:modelValue="updateTextEditorOptions('showTextStyleSelector', $event)" />
         </div>
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="textEditorOptions.showSizeSelector"
+            label="Size Selector"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showSizeSelector"
+            name="showSizeSelector"
+            @update:modelValue="updateTextEditorOptions('showSizeSelector', $event)" />
+        </div>
       </div>
     </div>
     <div class="row mt-4">
@@ -321,6 +333,7 @@ export default {
               :showClearFormatButton="textEditorOptions.showClearFormatButton"
               :showHeadingSelector="textEditorOptions.showHeadingSelector"
               :showTextStyleSelector="textEditorOptions.showTextStyleSelector"
+              :showSizeSelector="textEditorOptions.showSizeSelector"
               @update:modelValue="() => handleClick(true)" />
           </div>
         </div>

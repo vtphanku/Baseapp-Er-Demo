@@ -1,4 +1,4 @@
-// Provides a rich text editor. // * @version 2.3.1_635_03afe95_2025-08-22_10:52:40
+// Provides a rich text editor. // * @version 2.3.1_637_7d49508_2025-08-25_11:27:32
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import Editor from 'primevue/editor';
@@ -43,8 +43,11 @@ export default {
       theFieldID: '',
       theValue: '',
       editorPassthroughOptions: {
+        link: { class: '--vt-maroon'},
         content: {class: this.hasWhiteBackground ? 'editor-white' : 'editor-dark'}
-      }
+      },
+      showTextColorPicker: false,
+      showBackgroundColorPicker: false
     };
   },
 
@@ -70,6 +73,7 @@ export default {
     showClearFormatButton: {type: Boolean, default: false},
     showHeadingSelector: {type: Boolean, default: false},
     showTextStyleSelector: {type: Boolean, default: false},
+    showSizeSelector: {type: Boolean, default: false},
     /**
      * The following props come directly from the InputText component in PrimeVue.
      */
@@ -79,8 +83,7 @@ export default {
     readonly: {type: Boolean, default: false},
     invalid: {type: Boolean, default: false},
     formats: {type: Array, default: null},
-    editorStyle: {type: [null, Object], default: null},
-    modules: {type: [null, Object], default: null},
+    editorStyle: {type: String, default: 'height: 320px'},
     formControl: {type: Object, default: null},
     dt: {type: [null, Object], default: null},
     pt: {type: [null, Object], default: null},
@@ -139,6 +142,77 @@ export default {
         ...(this.pt || {}),
         ...(this.ptOptions || {})
       };
+    },
+    /**
+     * Computes the modules for the editor.
+     * If no modules prop is provided, it builds one based on the button props.
+     * @returns {object} The computed modules.
+     */
+    dynamicModules() {
+      const toolbar = [];
+
+      // Header selector. Adds headings 1-6 and normal text.
+      if (this.showHeadingSelector) {
+        toolbar.push([{ 'header': [1, 2, 3, 4, 5, 6, false] }]);
+      }
+
+      // Text style selector. Add 'sans-serif', 'serif', 'monospace' if needed.
+      if (this.showTextStyleSelector) {
+        toolbar.push([{ font: [] }]);
+      }
+
+      // Basic formatting
+      const basic = [];
+      if (this.showBoldButton) basic.push('bold');
+      if (this.showItalicButton) basic.push('italic');
+      if (this.showUnderlineButton) basic.push('underline');
+      if (basic.length) toolbar.push(basic);
+
+      // Color pickers
+      const colors = [];
+      if (this.showTextColorButton) colors.push({ color: [] });
+      if (this.showBackgroundColorButton) colors.push({ background: [] });
+      if (colors.length) toolbar.push(colors);
+
+      // Lists
+      const lists = [];
+      if (this.showNumberedListButton) lists.push({ list: 'ordered' });
+      if (this.showBulletListButton) lists.push({ list: 'bullet' });
+      if (lists.length) toolbar.push(lists);
+
+      // Alignment
+      if (this.showAlignTextButton) {
+        toolbar.push([{ align: [] }]);
+      }
+
+      // Hyperlink and image
+      const linkAndImageArray = [];
+      // Hyperlink
+      if (this.showHyperlinkButton) {
+        linkAndImageArray.push('link');
+      }
+      // Insert image
+      if (this.showInsertImageButton) {
+        linkAndImageArray.push('image');
+      }
+      if (linkAndImageArray.length) {
+        toolbar.push(linkAndImageArray);
+      }
+
+      const sizeArray = [];
+      sizeArray.push({ size: ['small', false, 'large', 'huge'] });
+      if (this.showSizeSelector) {
+        toolbar.push(sizeArray);
+      }
+
+      // Clear formatting
+      if (this.showClearFormatButton) {
+        toolbar.push(['clean']);
+      }
+
+      return {
+        toolbar: toolbar
+      };
     }
   }
 };
@@ -153,7 +227,7 @@ export default {
     :invalid="invalid"
     :formats="formats"
     :editorStyle="editorStyle"
-    :modules="modules"
+    :modules="dynamicModules"
     :formControl="formControl"
     :dt="dt"
     :id="theFieldID"
@@ -161,72 +235,6 @@ export default {
     :pt="mergedPtOptions"
     :unstyled="unstyled"
     @update:modelValue="this.$emit('update:modelValue', $event)">
-    <template v-slot:toolbar>
-      <span class="ql-formats">
-        <button
-          v-if="showBoldButton"
-          v-tooltip.bottom="'Bold'"
-          class="ql-bold"></button>
-        <button
-          v-if="showItalicButton"
-          v-tooltip.bottom="'Italic'"
-          class="ql-italic"></button>
-        <button
-          v-if="showUnderlineButton"
-          v-tooltip.bottom="'Underline'"
-          class="ql-underline"></button>
-        <button
-          v-if="showTextColorButton"
-          v-tooltip.bottom="'Text Color'"
-          class="ql-color"></button>
-        <button
-          v-if="showBackgroundColorButton"
-          v-tooltip.bottom="'Background Color'"
-          class="ql-background"></button>
-        <button
-          v-if="showNumberedListButton"
-          v-tooltip.bottom="'Numbered List'"
-          class="ql-list"
-          value="ordered"></button>
-        <button
-          v-if="showBulletListButton"
-          v-tooltip.bottom="'Bullet List'"
-          class="ql-list"
-          value="bullet"></button>
-        <button
-          v-if="showAlignTextButton"
-          v-tooltip.bottom="'Align Text'"
-          class="ql-align"></button>
-        <button
-          v-if="showHyperlinkButton"
-          v-tooltip.bottom="'Hyperlink'"
-          class="ql-link"></button>
-        <button
-          v-if="showInsertImageButton"
-          v-tooltip.bottom="'Insert Image'"
-          class="ql-image"></button>
-        <button
-          v-if="showClearFormatButton"
-          v-tooltip.bottom="'Clear Format'"
-          class="ql-clean"></button>
-        <select
-          v-if="showHeadingSelector"
-          v-tooltip.bottom="'Heading'"
-          class="ql-header">
-          <option selected></option>
-          <option value="1"></option>
-          <option value="2"></option>
-        </select>
-        <select
-          v-if="showTextStyleSelector"
-          v-tooltip.bottom="'Text Style'"
-          class="ql-font">
-          <option selected></option>
-          <option value="serif"></option>
-          <option value="monospace"></option>
-        </select>
-      </span>
-    </template>
   </Editor>
 </template>
 
