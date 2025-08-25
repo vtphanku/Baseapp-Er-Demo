@@ -1,5 +1,74 @@
-// Provides the navigation component // @version 2.3.1_615_c56c573_2025-08-15_16:19:45
+// Provides the navigation component // @version 2.3.1_641_c0a59d6_2025-08-25_16:07:29
 
+<script>
+import {AppState} from '@/state/AppState';
+import AppNavigationRouterLink from '@/components/AppNavigationRouterLink.vue';
+
+export default {
+  name: 'AppNavigation',
+  components: {AppNavigationRouterLink},
+  created() {},
+  data() {
+    return {
+      AppState,
+      mainNavigationItems: [
+        {label: 'Home', to: '/'},
+        {label: 'Manage Users', to: '/manageusers', permission: 'admin.users.manage'},
+        {label: 'Manage User Groups', to: '/manageusergroups'},
+        {label: 'File Upload', to: '/FileUpload', permission: 'user.file.upload'},
+        {label: 'Font Awesome', to: '/fontawesome'},
+        {label: 'Full Calendar', to: '/fullcalendar'},
+        {label: 'Application Configurations', to: '/applicationconfigurations'}
+      ],
+      componentNavigationItems: [
+        {label: 'Accordion', to: '/SAAccordion'},
+        {label: 'Button', to: '/SAButton'},
+        {label: 'Card', to: '/SACard'},
+        {label: 'Checkbox', to: '/SACheckbox'},
+        {label: 'ConfirmDialog', to: '/SAConfirmDialog'},
+        {label: 'ConfirmPopup', to: '/SAConfirmPopup'},
+        {label: 'DataTable', to: '/SADataTable'},
+        {label: 'Date Picker', to: '/SADatePicker'},
+        {label: 'Dialog', to: '/SADialog'},
+        {label: 'Editor', to: '/SAEditor'},
+        {label: 'File Upload', to: '/SAFileUpload'},
+        {label: 'Form', to: '/SAForm'},
+        {label: 'Hokie ID', to: '/SAHokieID'},
+        {label: 'IconField', to: '/SAIconField'},
+        {label: 'Input Mask', to: '/SAInputMask'},
+        {label: 'InputText', to: '/SAInputText'},
+        {label: 'InputNumber', to: '/SAInputNumber'},
+        {label: 'Listbox', to: '/SAListbox'},
+        {label: 'Message', to: '/SAMessage'},
+        {label: 'MultiSelect', to: '/SAMultiSelect'},
+        {label: 'OrderList', to: '/SAOrderList'},
+        {label: 'Paginator', to: '/SAPaginator'},
+        {label: 'Panel', to: '/SAPanel'},
+        {label: 'Password', to: '/SAPassword'},
+        {label: 'PickList', to: '/SAPickList'},
+        {label: 'RadioButton', to: '/SARadioButton'},
+        {label: 'Router Link', to: '/SARouterLink'},
+        {label: 'Select', to: '/SASelect'},
+        {label: 'SelectButton', to: '/SASelectButton'},
+        {label: 'Yes/No SelectButton', to: '/SAYesNoSelectButton'},
+        {label: 'Tabs', to: '/SATabs'},
+        {label: 'Textarea', to: '/SATextarea'},
+        {label: 'Toast', to: '/SAToast'},
+        {label: 'US Phone Number', to: '/SAUSPhoneNumber'},
+        {label: 'US State Select', to: '/SAUSStateSelect'}
+      ]
+    };
+  },
+  methods: {
+    closeNavigation() {
+      window.navToggle();
+    },
+    hasPermission(permission) {
+      return this.AppState.currentUser.hasPermission(permission);
+    }
+  }
+};
+</script>
 <template>
   <!-- Menu item with children example -->
   <li class="nav-item has-submenu">
@@ -32,87 +101,15 @@
       class="submenu"
       id="about_submenu"
       aria-label="About Submenu">
-      <li class="nav-item">
-        <router-link
-          to="/"
-          v-on:click="closeNavigation">
-          Home
-        </router-link>
-      </li>
-      <li
-        class="nav-item"
-        v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
-        <router-link
-          to="/manageusers"
-          v-on:click="closeNavigation">
-          Manage Users
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/manageusergroups"
-          v-on:click="closeNavigation">
-          Manage User Groups
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/datatablebasicexample"
-          v-on:click="closeNavigation">
-          Data Table Basic Example
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/datatableadvancedexample"
-          v-on:click="closeNavigation">
-          Data Table Advanced Example
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/datatabledynamiccolumnsexample"
-          v-on:click="closeNavigation">
-          Data Table Dynamic Columns Example
-        </router-link>
-      </li>
-      <li
-        class="nav-item"
-        v-if="this.AppState.currentUser.hasPermission('user.file.upload')">
-        <router-link
-          to="/FileUpload"
-          v-on:click="closeNavigation">
-          File Upload
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/fontawesome"
-          v-on:click="closeNavigation">
-          Font Awesome
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/wysiwyg"
-          v-on:click="closeNavigation">
-          WYSIWYG
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/fullcalendar"
-          v-on:click="closeNavigation">
-          Full Calendar
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/applicationconfigurations"
-          v-on:click="closeNavigation">
-          Application Configurations
-        </router-link>
-      </li>
+      <template
+        v-for="item in mainNavigationItems"
+        :key="item.label">
+        <AppNavigationRouterLink
+          v-if="!item.permission || hasPermission(item.permission)"
+          :closeNavigation="closeNavigation"
+          :title="item.label"
+          :to="item.to" />
+      </template>
     </ul>
   </li>
   <li class="nav-item has-submenu">
@@ -145,378 +142,28 @@
       class="submenu"
       id="components_submenu"
       aria-label="Components Submenu">
-      <li class="nav-item">
-        <router-link
-          to="/SAAccordion"
-          v-on:click="closeNavigation">
-          Accordion
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAButton"
-          v-on:click="closeNavigation">
-          Button
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SACard"
-          v-on:click="closeNavigation">
-          Card
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SACheckbox"
-          v-on:click="closeNavigation">
-          Checkbox
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAConfirmDialog"
-          v-on:click="closeNavigation">
-          ConfirmDialog
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAConfirmPopup"
-          v-on:click="closeNavigation">
-          ConfirmPopup
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SADataTable"
-          v-on:click="closeNavigation">
-          DataTable
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SADatePicker"
-          v-on:click="closeNavigation">
-          Date Picker
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SADialog"
-          v-on:click="closeNavigation">
-          Dialog
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAEditor"
-          v-on:click="closeNavigation">
-          Editor
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAFileUpload"
-          v-on:click="closeNavigation">
-          File Upload
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAForm"
-          v-on:click="closeNavigation">
-          Form
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAHokieID"
-          v-on:click="closeNavigation">
-          Hokie ID
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAIconField"
-          v-on:click="closeNavigation">
-          IconField
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAInputMask"
-          v-on:click="closeNavigation">
-          Input Mask
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAInputText"
-          v-on:click="closeNavigation">
-          InputText
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAInputNumber"
-          v-on:click="closeNavigation">
-          InputNumber
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAListbox"
-          v-on:click="closeNavigation">
-          Listbox
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAMessage"
-          v-on:click="closeNavigation">
-          Message
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAMultiSelect"
-          v-on:click="closeNavigation">
-          MultiSelect
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAOrderList"
-          v-on:click="closeNavigation">
-          OrderList
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAPaginator"
-          v-on:click="closeNavigation">
-          Paginator
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAPanel"
-          v-on:click="closeNavigation">
-          Panel
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAPassword"
-          v-on:click="closeNavigation">
-          Password
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAPickList"
-          v-on:click="closeNavigation">
-          PickList
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SARadioButton"
-          v-on:click="closeNavigation">
-          RadioButton
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SARouterLink"
-          v-on:click="closeNavigation">
-          Router Link
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SASelect"
-          v-on:click="closeNavigation">
-          Select
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SASelectButton"
-          v-on:click="closeNavigation">
-          SelectButton
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAYesNoSelectButton"
-          v-on:click="closeNavigation">
-          Yes/No SelectButton
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SATabs"
-          v-on:click="closeNavigation">
-          Tabs
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SATextarea"
-          v-on:click="closeNavigation">
-          Textarea
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAToast"
-          v-on:click="closeNavigation">
-          Toast
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAUSPhoneNumber"
-          v-on:click="closeNavigation">
-          US Phone Number
-        </router-link>
-      </li>
-      <li class="nav-item">
-        <router-link
-          to="/SAUSStateSelect"
-          v-on:click="closeNavigation">
-          US State Select
-        </router-link>
-      </li>
+      <template
+        v-for="item in componentNavigationItems"
+        :key="item.label">
+        <AppNavigationRouterLink
+          :closeNavigation="closeNavigation"
+          :title="item.label"
+          :to="item.to" />
+      </template>
     </ul>
   </li>
-
   <!-- Single menu item example -->
-  <li class="nav-item">
-    <div class="link-wrapper">
-      <a
-        href="#"
-        tabindex="-1"
-        >Single Menu Item</a
-      >
-    </div>
-  </li>
-  <li class="nav-item">
-    <div class="link-wrapper">
-      <router-link
-        to="/"
-        v-on:click="closeNavigation">
-        Home
-      </router-link>
-    </div>
-  </li>
-  <li
-    class="nav-item"
-    v-if="this.AppState.currentUser.hasPermission('admin.users.manage')">
-    <div class="link-wrapper">
-      <router-link
-        to="/manageusers"
-        v-on:click="closeNavigation">
-        Manage Users
-      </router-link>
-    </div>
-  </li>
-  <li class="nav-item">
-    <div class="link-wrapper">
-      <router-link
-        to="/manageusergroups"
-        v-on:click="closeNavigation">
-        Manage User Groups
-      </router-link>
-    </div>
-  </li>
-  <li
-    class="nav-item"
-    v-if="this.AppState.currentUser.hasPermission('user.file.upload')">
-    <div class="link-wrapper">
-      <router-link
-        to="/FileUpload"
-        v-on:click="closeNavigation">
-        File Upload
-      </router-link>
-    </div>
-  </li>
-  <li class="nav-item">
-    <div class="link-wrapper">
-      <router-link
-        to="/datatablebasicexample"
-        v-on:click="closeNavigation">
-        Data Table Basic Example
-      </router-link>
-    </div>
-  </li>
-  <li class="nav-item">
-    <div class="link-wrapper">
-      <router-link
-        to="/datatabledynamiccolumnsexample"
-        v-on:click="closeNavigation">
-        Data Table Dynamic Columns Example
-      </router-link>
-    </div>
-  </li>
-  <li class="nav-item">
-    <div class="link-wrapper">
-      <router-link
-        to="/fontawesome"
-        v-on:click="closeNavigation">
-        Font Awesome
-      </router-link>
-    </div>
-  </li>
-  <li class="nav-item">
-    <div class="link-wrapper">
-      <router-link
-        to="/wysiwyg"
-        v-on:click="closeNavigation">
-        WYSIWYG
-      </router-link>
-    </div>
-  </li>
-  <li class="nav-item">
-    <div class="link-wrapper">
-      <router-link
-        to="/fullcalendar"
-        v-on:click="closeNavigation">
-        Full Calendar
-      </router-link>
-    </div>
-  </li>
-  <li class="nav-item">
-    <div class="link-wrapper">
-      <router-link
-        to="/applicationconfigurations"
-        v-on:click="closeNavigation">
-        Application Configurations
-      </router-link>
-    </div>
-  </li>
+  <template
+    v-for="item in mainNavigationItems"
+    :key="item.label">
+    <AppNavigationRouterLink
+      v-if="!item.permission || hasPermission(item.permission)"
+      :closeNavigation="closeNavigation"
+      :title="item.label"
+      :to="item.to"
+      :isSingleItemEntry="true" />
+  </template>
 </template>
-
-<script>
-import {AppState} from '@/state/AppState'
-
-export default {
-  name: 'AppNavigation',
-  created() {},
-  data() {
-    return {
-      AppState
-    }
-  },
-  methods: {
-    closeNavigation() {
-      window.navToggle()
-    }
-  }
-}
-</script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style></style>
