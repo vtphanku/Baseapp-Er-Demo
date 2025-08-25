@@ -1,4 +1,4 @@
-// Provides the SADataTable View. // @version 2.3.1_626_865c631_2025-08-21_11:00:41
+// Provides the SADataTable View. // @version 2.3.1_632_4c38955_2025-08-21_15:04:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -185,27 +185,13 @@ export default {
       this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
     },
     /**
-     * Handles the click event for the DatePicker component.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
-    },
-    /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
+    handleCopyToClipboard(isOnWhiteBackground = false) {
       this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+      this.buildCode()
       navigator.clipboard
         .writeText(this.code)
         .then(() => {

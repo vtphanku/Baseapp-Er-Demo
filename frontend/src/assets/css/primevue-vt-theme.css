@@ -480,13 +480,6 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
     font-weight: 500
 }
 
-/* styles for Editor component
-TODO CHANGE BACKGROUND COLOR TO DARK */
-.p-editor-content {
-    background: var(--card-bg);
-    color: var(--vt-white);
-}
-
 /* Panel button */
 .p-panel-toggle-button {
     background: var(--secondary);
