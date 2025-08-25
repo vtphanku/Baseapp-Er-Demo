@@ -1,4 +1,4 @@
-// Provides a file upload field. // * @version 2.3.1_630_79e8e1f_2025-08-21_11:09:03
+// Provides a file upload field. // * @version 2.3.1_639_98fca37_2025-08-25_13:01:23
 <script>
 import FileUpload from 'primevue/fileupload';
 import useVuelidate from '@vuelidate/core';
@@ -213,7 +213,9 @@ export default {
   <div
     class="row"
     :class="getClasses()">
-    <slot name="top-instructions" />
+    <template v-if="includeInstructionsAtTop">
+      <slot name="top-instructions" />
+    </template>
     <div class="col-12 mt-4 mb-4">
       <FileUpload
         :name="name"
@@ -254,7 +256,9 @@ export default {
         </template>
       </FileUpload>
     </div>
-    <slot name="bottom-instructions" />
+    <template v-if="includeInstructionsAtBottom">
+      <slot name="bottom-instructions" />
+    </template>
   </div>
 </template>
 
