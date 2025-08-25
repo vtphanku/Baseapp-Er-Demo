@@ -1,8 +1,8 @@
-// Provides the navigation component // @version 2.3.1_641_c0a59d6_2025-08-25_16:07:29
+// Provides the navigation component // @version 2.3.1_647_62cf418_2025-08-25_16:37:59
 
 <script>
 import {AppState} from '@/state/AppState';
-import AppNavigationRouterLink from '@/components/AppNavigationRouterLink.vue';
+import AppNavigationRouterLink from '@/components/standard/AppNavigationRouterLink.vue';
 
 export default {
   name: 'AppNavigation',
@@ -152,6 +152,7 @@ export default {
       </template>
     </ul>
   </li>
+
   <!-- Single menu item example -->
   <template
     v-for="item in mainNavigationItems"
