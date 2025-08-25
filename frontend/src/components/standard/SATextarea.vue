@@ -1,27 +1,25 @@
-// Provides a Textarea field. // * @version 2.2.0_489_b600b1c_2025-06-06_15:33:12
+// Provides a Textarea field. // * @version 2.3.1_645_c1de734_2025-08-25_16:15:04
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import FloatLabel from 'primevue/floatlabel'
-import PVTextarea from 'primevue/textarea'
-import SAHelpText from '@/components/standard/SAHelpText.vue'
+import {getUID} from '@/composables/CI4Converters.js';
+import FloatLabel from 'primevue/floatlabel';
+import PVTextarea from 'primevue/textarea';
+import SAHelpText from '@/components/standard/SAHelpText.vue';
 
 /*
 Usage:
 
--- On dark background
-<SATextarea v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SATextarea v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SATextarea
+ 	:modelValue="enterModelValueHere"
+ 	label="enterLabelHere"
+ 	fieldID="enterFieldIDHere"
+ 	:hasError="this.v$.enterModelValueHere.$error"
+ 	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
+ 	:hasWhiteBackground="false"
+ 	:floatTheLabel="true"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ />
 */
 
 export default {
@@ -33,11 +31,11 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.label !== undefined) this.theLabel = this.label
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    if (this.label !== undefined) this.theLabel = this.label;
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -51,7 +49,7 @@ export default {
       theValue: '',
       isError: false,
       theErrorMessage: ''
-    }
+    };
   },
 
   /* Props */
@@ -61,41 +59,42 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    helpText: { type: String, default: '' },
-    floatTheLabel: { type: Boolean, default: true },
+    customClass: {type: String, default: ''},
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    helpText: {type: String, default: ''},
+    floatTheLabel: {type: Boolean, default: true},
     /**
      * The following props come directly from the Textarea component in PrimeVue.
      */
-    ariaLabel: { type: [String, null], default: null },
-    ariaLabelledby: { type: [String, null], default: null },
-    autoResize: { type: Boolean, default: false },
-    cols: { type: Number, default: 30 },
+    ariaLabel: {type: [String, null], default: null},
+    ariaLabelledby: {type: [String, null], default: null},
+    autoResize: {type: Boolean, default: false},
+    cols: {type: Number, default: 30},
     disabled: Boolean,
-    dt: { type: [null, Object], default: null },
-    fluid: { type: [Boolean, null], default: null },
+    dt: {type: [null, Object], default: null},
+    fluid: {type: [Boolean, null], default: null},
     maxLength: Number,
     minLength: Number,
-    modelValue: { type: [null, String], default: null },
-    name: { type: [null, String], default: null },
-    placeholder: { type: [null, String], default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    readOnly: { type: Boolean, default: false },
-    required: { type: Boolean, default: false },
-    rows: { type: Number, default: 5 },
-    size: { type: null, default: null },
-    style: { type: [null, String], default: null },
-    unstyled: { type: Boolean, default: false },
+    modelValue: {type: [null, String], default: null},
+    name: {type: [null, String], default: null},
+    placeholder: {type: [null, String], default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
+    readOnly: {type: Boolean, default: false},
+    required: {type: Boolean, default: false},
+    rows: {type: Number, default: 5},
+    size: {type: null, default: null},
+    style: {type: [null, String], default: null},
+    unstyled: {type: Boolean, default: false},
     valueChange: {
       type: Function,
       default: () => {}
     },
-    variant: { type: String, default: null }
+    variant: {type: String, default: null}
   },
 
   /* Emits */
@@ -118,51 +117,52 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
-      if(!this.floatTheLabel) {
-        classes += 'mt-2'
+      let classes = '';
+      if (!this.floatTheLabel) {
+        classes += 'mt-2';
       }
       if (this.hasWhiteBackground) {
-        classes += ' outline-color'
+        classes += ' outline-color';
       } else {
-        classes += ' outline-color-for-dark'
+        classes += ' outline-color-for-dark';
       }
-      if (this.hasError) classes += ' p-invalid'
-      return classes
+      if (this.hasError) classes += ' p-invalid';
+      if (this.customClass) classes += ' ' + this.customClass;
+      return classes;
     },
     /**
      * Returns the classes for the float label.
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' floatlabel_white_background'
+        classes += ' floatlabel_white_background';
       } else {
-        classes += ' floatlabel_dark_background'
+        classes += ' floatlabel_dark_background';
       }
-      return classes
+      return classes;
     },
     /**
      * Returns the classes for the non-float label.
      * @returns {string}
      */
     getNonFloatLabelClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' not-floating-label'
+        classes += ' not-floating-label';
       } else {
-        classes += ' not-floating-label-dark'
+        classes += ' not-floating-label-dark';
       }
-      return classes
+      return classes;
     },
     /**
      * Resets the error state.
      */
     resetError() {
-      this.isError = false
-      this.$emit('update:is-error')
-    },
+      this.isError = false;
+      this.$emit('update:is-error');
+    }
   },
 
   /** Watch **/
@@ -172,18 +172,18 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     },
     /**
      * Watches for the changes in the hasError prop.
      * @param newValue The new value.
      */
     hasError(newValue) {
-      this.isError = newValue
-      this.theErrorMessage = this.$props.errorMessage
+      this.isError = newValue;
+      this.theErrorMessage = this.$props.errorMessage;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -216,21 +216,34 @@ export default {
         :variant="variant"
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
-        @valueChange="this.$emit('update:model-value', $event)"
-      />
+        @valueChange="this.$emit('update:model-value', $event)" />
       <label :for="theFieldID">
-        <span v-if="required" class="required">*</span>
+        <span
+          v-if="required"
+          class="required"
+          >*</span
+        >
         {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
   </template>
   <template v-else>
-    <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
-      <span v-if="required" class="required">*</span>
+    <label
+      :for="theFieldID"
+      :class="this.getNonFloatLabelClasses()">
+      <span
+        v-if="required"
+        class="required"
+        >*</span
+      >
       {{ ' ' + theLabel }}
     </label>
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
     <PVTextarea
       v-model="theValue"
       :aria-label="ariaLabel"
@@ -258,10 +271,12 @@ export default {
       :variant="variant"
       @blur="this.$emit('update:validate', $event.target.value)"
       @focus="this.resetError()"
-      @update:valueChange="this.$emit('update:model-value', $event)"
-    />
+      @update:valueChange="this.$emit('update:model-value', $event)" />
   </template>
-  <small v-if="isError" class="p-error" :class="helpText !== '' && floatTheLabel ? 'mt-2' : ''">
+  <small
+    v-if="isError"
+    class="p-error"
+    :class="helpText !== '' && floatTheLabel ? 'mt-2' : ''">
     {{ theErrorMessage }}
   </small>
 </template>

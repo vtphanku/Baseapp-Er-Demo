@@ -1,4 +1,4 @@
-// Provides an InputText field. // * @version 2.2.2_549_30d3a28_2025-07-23_17:17:20
+// Provides an InputText field. // * @version 2.3.1_645_c1de734_2025-08-25_16:15:04
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
 import FloatLabel from 'primevue/floatlabel'
@@ -8,9 +8,8 @@ import SAHelpText from '@/components/standard/SAHelpText.vue'
 /*
 Usage:
 
--- On dark background
 <SAInputText
- 	:model-value="enterModelValueHere"
+ 	:modelValue="enterModelValueHere"
  	label="enterLabelHere"
  	fieldID="enterFieldIDHere"
  	:type="text"
@@ -19,21 +18,7 @@ Usage:
  	:hasWhiteBackground="false"
  	:disabled="this.pageLoading"
  	@update:modelValue="enterModelValueHere = $event"
- 	@update:is-error="this.v$.enterModelValueHere.$reset()"
- 	@update:validate="this.v$.enterModelValueHere.$touch()"
- />
--- On white background
-<SAInputText
- 	:model-value="enterModelValueHere"
- 	label="enterLabelHere"
- 	fieldID="enterFieldIDHere"
- 	:type="text"
- 	:hasError="this.v$.enterModelValueHere.$error"
- 	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
- 	:hasWhiteBackground="true"
- 	:disabled="this.pageLoading"
- 	@update:modelValue="enterModelValueHere = $event"
- 	@update:is-error="this.v$.enterModelValueHere.$reset()"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
  	@update:validate="this.v$.enterModelValueHere.$touch()"
  />
 */
