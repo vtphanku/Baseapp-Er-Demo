@@ -1,8 +1,8 @@
-// Provides the navigation component // @version 2.3.1_641_c0a59d6_2025-08-25_16:07:29
+// Provides the navigation component // @version 2.3.1_646_9df73fb_2025-08-25_16:35:00
 
 <script>
 import {AppState} from '@/state/AppState';
-import AppNavigationRouterLink from '@/components/AppNavigationRouterLink.vue';
+import AppNavigationRouterLink from '@/components/standard/AppNavigationRouterLink.vue';
 
 export default {
   name: 'AppNavigation',
