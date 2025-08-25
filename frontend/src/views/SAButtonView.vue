@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.3.1_626_865c631_2025-08-21_11:00:41
+// Provides the SAButton View. // @version 2.3.1_643_402e68a_2025-08-25_16:09:26
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager'
@@ -43,6 +43,7 @@ export default {
       hasOutline: false,
       hasLabel: true,
       hasIcon: true,
+      isRounded: false,
       iconPosition: 'left',
       iconPositionOptions: [
         {name: 'Left', id: 'left'},
@@ -151,6 +152,9 @@ export default {
       codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
       if (this.hasOutline) {
         codeString += `\n\t :outlined="true"`
+      }
+      if (this.isRounded) {
+        codeString += `\n\t :rounded="true"`
       }
       codeString += `\n\t @click="console.log('Button clicked!')"`
       if (this.hasIcon) {
@@ -280,6 +284,16 @@ export default {
             name="selectedOnWhiteBackground"
             @update:modelValue="selectedOnWhiteBackground = $event" />
         </div>
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="isRounded"
+            label="Is Rounded?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="isRounded"
+            name="isRounded"
+            @update:modelValue="isRounded = $event" />
+        </div>
       </div>
     </div>
     <br />
@@ -357,6 +371,7 @@ export default {
                   :outlined="hasOutline"
                   :asChild="asChild"
                   :variant="variant"
+                  :isRounded="isRounded"
                   :icon="hasIcon ? 'pi pi-send' : ''"
                   :iconPos="iconPosition"
                   @click="handleButtonClick" />
@@ -388,6 +403,7 @@ export default {
                   :outlined="hasOutline"
                   :asChild="asChild"
                   :variant="variant"
+                  :isRounded="isRounded"
                   :icon="hasIcon ? 'pi pi-send' : ''"
                   :iconPos="iconPosition"
                   @click="handleButtonClick" />
