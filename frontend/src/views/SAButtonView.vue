@@ -1,17 +1,17 @@
-// Provides the SAButton View. // @version 2.3.1_643_402e68a_2025-08-25_16:09:26
+// Provides the SAButton View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SAButton from '@/components/standard/SAButton.vue'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import SASelect from '@/components/standard/SASelect.vue'
-import {useVuelidate} from '@vuelidate/core'
-import {required, requiredIf} from '@vuelidate/validators'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SAButton from '@/components/standard/SAButton.vue';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import SASelect from '@/components/standard/SASelect.vue';
+import {useVuelidate} from '@vuelidate/core';
+import {required, requiredIf} from '@vuelidate/validators';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -20,14 +20,14 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return {v$}
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -75,7 +75,7 @@ export default {
         {name: 'Submit', id: 'submit'},
         {name: 'Reset', id: 'reset'}
       ]
-    }
+    };
   },
 
   /* Props */
@@ -121,7 +121,7 @@ export default {
       buttonType: {
         required
       }
-    }
+    };
   },
 
   /* Methods */
@@ -133,37 +133,37 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
       // noinspection VueMissingComponentImportInspection
-      codeString = `<SAButton `
+      codeString = `<SAButton `;
       if (this.hasLabel) {
-        codeString += `\n\t label="enter button text/label here"`
+        codeString += `\n\t label="enter button text/label here"`;
       }
-      codeString += `\n\t fieldID="enterIDHere"`
-      codeString += `\n\t buttonType="${this.buttonType}"`
-      codeString += `\n\t severity="${this.severity}"`
+      codeString += `\n\t fieldID="enterIDHere"`;
+      codeString += `\n\t buttonType="${this.buttonType}"`;
+      codeString += `\n\t severity="${this.severity}"`;
       if (this.variant) {
-        codeString += `\n\t variant="${this.variant}"`
+        codeString += `\n\t variant="${this.variant}"`;
       }
       if (this.asChild) {
-        codeString += `\n\t asChild="${this.asChild}"`
+        codeString += `\n\t asChild="${this.asChild}"`;
       }
-      codeString += `\n\t :fullWidth="${this.selectedFullWidth}"`
-      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
+      codeString += `\n\t :fullWidth="${this.selectedFullWidth}"`;
+      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
       if (this.hasOutline) {
-        codeString += `\n\t :outlined="true"`
+        codeString += `\n\t :outlined="true"`;
       }
       if (this.isRounded) {
-        codeString += `\n\t :rounded="true"`
+        codeString += `\n\t :rounded="true"`;
       }
-      codeString += `\n\t @click="console.log('Button clicked!')"`
+      codeString += `\n\t @click="console.log('Button clicked!')"`;
       if (this.hasIcon) {
-        codeString += `\n\t icon="pi pi-send"`
-        codeString += `\n\t iconPos="${this.iconPosition}"`
+        codeString += `\n\t icon="pi pi-send"`;
+        codeString += `\n\t iconPos="${this.iconPosition}"`;
       }
-      codeString += `\n\tcustomStyle=""`
-      codeString += `\n/>`
-      this.code = codeString
+      codeString += `\n\tcustomStyle=""`;
+      codeString += `\n/>`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -171,8 +171,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -180,7 +180,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Handles the click event for a button.
@@ -188,7 +188,7 @@ export default {
      */
     handleButtonClick() {
       if (!this.code) {
-        this.toastError('Please click on the clipboard icon to generate code for a button')
+        this.toastError('Please click on the clipboard icon to generate code for a button');
       }
     },
     /**
@@ -197,8 +197,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError('Please click on the clipboard icon to generate code for a button')
-        return
+        this.toastError('Please click on the clipboard icon to generate code for a button');
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -207,13 +207,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

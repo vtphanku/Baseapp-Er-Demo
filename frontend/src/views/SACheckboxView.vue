@@ -1,14 +1,14 @@
-// Provides the SACheckbox View. // @version 2.3.1_631_84280f4_2025-08-21_12:31:27
+// Provides the SACheckbox View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
-import SASelect from '@/components/standard/SASelect.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import BackgroundContainer from '@/components/BackgroundContainer.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import SASelect from '@/components/standard/SASelect.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import BackgroundContainer from '@/components/BackgroundContainer.vue';
 
 export default {
   // Name of the component.
@@ -19,8 +19,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -43,7 +43,7 @@ export default {
       firstDateOfBirthValue: false,
       secondDateOfBirthValue: false,
       thirdDateOfBirthValue: false
-    }
+    };
   },
 
   /* Props */
@@ -74,23 +74,23 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
       // noinspection VueMissingComponentImportInspection
       // start with the checkbox component
-      codeString = `<SACheckbox `
-      let numTabsToUse = 1
-      codeString += `\n${'\t'.repeat(numTabsToUse)}:modelValue="someModelValue"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}label="provideLabelValueHere"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}errorMessage="provideErrorMessageHere"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}:binary="true"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}fieldID="someFieldIDHere"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}name="provideNameHere"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}labelPosition="${this.selectedLabelPosition}"`
-      codeString += `\n${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValue = $event"`
-      codeString += `\n />`
-      this.code = codeString
+      codeString = `<SACheckbox `;
+      let numTabsToUse = 1;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:modelValue="someModelValue"`;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}label="provideLabelValueHere"`;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}errorMessage="provideErrorMessageHere"`;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}:binary="true"`;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}fieldID="someFieldIDHere"`;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}name="provideNameHere"`;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}labelPosition="${this.selectedLabelPosition}"`;
+      codeString += `\n${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValue = $event"`;
+      codeString += `\n />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the DatePicker component.
@@ -99,9 +99,9 @@ export default {
      * @returns {void}
      */
     handleClick(isOnWhiteBackground = false, event) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.firstDateOfBirthValue = event
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.firstDateOfBirthValue = event;
+      this.buildCode();
     },
     /**
      * Handles the click event for the copy button.
@@ -109,8 +109,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -118,7 +118,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -126,8 +126,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that checkbox.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that checkbox.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -136,7 +136,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Updates the label position.
@@ -144,13 +144,13 @@ export default {
      * @returns {void}
      */
     updateLabelPosition(newValue) {
-      this.selectedLabelPosition = newValue
+      this.selectedLabelPosition = newValue;
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
