@@ -1,9 +1,9 @@
-// Provides an InputText field. // * @version 2.3.1_645_c1de734_2025-08-25_16:15:04
+// Provides an InputText field. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import FloatLabel from 'primevue/floatlabel'
-import InputText from 'primevue/inputtext'
-import SAHelpText from '@/components/standard/SAHelpText.vue'
+import {getUID} from '@/composables/CI4Converters.js';
+import FloatLabel from 'primevue/floatlabel';
+import InputText from 'primevue/inputtext';
+import SAHelpText from '@/components/standard/SAHelpText.vue';
 
 /*
 Usage:
@@ -32,11 +32,11 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.label !== undefined) this.theLabel = this.label
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    if (this.label !== undefined) this.theLabel = this.label;
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -50,7 +50,7 @@ export default {
       theValue: '',
       isError: false,
       theErrorMessage: ''
-    }
+    };
   },
 
   /* Props */
@@ -60,38 +60,38 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    helpText: { type: String, default: '' },
-    floatTheLabel: { type: Boolean, default: true },
-    inputType: { type: String, default: null },
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    helpText: {type: String, default: ''},
+    floatTheLabel: {type: Boolean, default: true},
+    inputType: {type: String, default: null},
     /**
      * The following props come directly from the InputText component in PrimeVue.
      */
-    ariaLabel: { type: [String, null], default: null },
-    ariaLabelledby: { type: [String, null], default: null },
-    autofocus: { type: Boolean, default: null },
-    disabled: { type: Boolean, default: false },
-    fluid: { type: [Boolean, null], default: null },
-    inputmode: { type: String, default: null },
-    max: { type: [Number, null], default: null },
-    maxlength: { type: [Number, null], default: null },
-    min: { type: [Number, null], default: null },
-    minlength: { type: [Number, null], default: null },
-    modelValue: { type: [null, String], default: null },
-    pattern: { type: [String, null], default: null },
-    placeholder: { type: String, default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    readonly: { type: Boolean, default: false },
-    required: { type: [Boolean, null], default: null },
-    size: { type: null, default: 'base' }, // can be 'small', 'base', 'large'
-    step: { type: [Number, null], default: 1 },
-    unstyled: { type: Boolean, default: false },
-    variant: { type: String, default: 'filled' } // can be 'outlined' or 'filled'
+    ariaLabel: {type: [String, null], default: null},
+    ariaLabelledby: {type: [String, null], default: null},
+    autofocus: {type: Boolean, default: null},
+    disabled: {type: Boolean, default: false},
+    fluid: {type: [Boolean, null], default: null},
+    inputmode: {type: String, default: null},
+    max: {type: [Number, null], default: null},
+    maxlength: {type: [Number, null], default: null},
+    min: {type: [Number, null], default: null},
+    minlength: {type: [Number, null], default: null},
+    modelValue: {type: [null, String], default: null},
+    pattern: {type: [String, null], default: null},
+    placeholder: {type: String, default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
+    readonly: {type: Boolean, default: false},
+    required: {type: [Boolean, null], default: null},
+    size: {type: null, default: 'base'}, // can be 'small', 'base', 'large'
+    step: {type: [Number, null], default: 1},
+    unstyled: {type: Boolean, default: false},
+    variant: {type: String, default: 'filled'} // can be 'outlined' or 'filled'
   },
 
   /* Emits */
@@ -114,48 +114,48 @@ export default {
      * @returns {string}
      */
     getInputTextClasses() {
-      let classes = ''
-      if (this.fluid) classes += ' max_width'
+      let classes = '';
+      if (this.fluid) classes += ' max_width';
       if (this.hasWhiteBackground) {
-        classes += ' outline-color'
+        classes += ' outline-color';
       } else {
-        classes += ' outline-color-for-dark'
+        classes += ' outline-color-for-dark';
       }
-      if (this.hasError) classes += ' p-invalid'
-      return classes
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
     },
     /**
      * Returns the classes for the float label.
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' floatlabel_white_background'
+        classes += ' floatlabel_white_background';
       } else {
-        classes += ' floatlabel_dark_background'
+        classes += ' floatlabel_dark_background';
       }
-      return classes
+      return classes;
     },
     /**
      * Returns the classes for the non-float label.
      * @returns {string}
      */
     getNonFloatLabelClasses() {
-      let classes = 'mb-0'
+      let classes = 'mb-0';
       if (this.hasWhiteBackground) {
-        classes += ' not-floating-label'
+        classes += ' not-floating-label';
       } else {
-        classes += ' not-floating-label-dark'
+        classes += ' not-floating-label-dark';
       }
-      return classes
+      return classes;
     },
     /**
      * Resets the error state.
      */
     resetError() {
-      this.isError = false
-      this.$emit('update:is-error')
+      this.isError = false;
+      this.$emit('update:is-error');
     }
   },
 
@@ -166,18 +166,18 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     },
     /**
      * Watches for the changes in the hasError prop.
      * @param newValue The new value.
      */
     hasError(newValue) {
-      this.isError = newValue
-      this.theErrorMessage = this.$props.errorMessage
+      this.isError = newValue;
+      this.theErrorMessage = this.$props.errorMessage;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -211,18 +211,29 @@ export default {
         :aria-labelledby="ariaLabelledby"
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
-        @update:modelValue="this.$emit('update:model-value', $event)"
-      />
+        @update:modelValue="this.$emit('update:model-value', $event)" />
       <label :for="theFieldID">
-        <span v-if="required" class="required">*</span>
+        <span
+          v-if="required"
+          class="required"
+          >*</span
+        >
         {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
   </template>
   <template v-else>
-    <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
-      <span v-if="required" class="required">*</span>
+    <label
+      :for="theFieldID"
+      :class="this.getNonFloatLabelClasses()">
+      <span
+        v-if="required"
+        class="required"
+        >*</span
+      >
       {{ ' ' + theLabel }}
     </label>
     <InputText
@@ -252,11 +263,15 @@ export default {
       :aria-labelledby="ariaLabelledby"
       @blur="this.$emit('update:validate', $event.target.value)"
       @focus="this.resetError()"
-      @update:model-value="this.$emit('update:model-value', $event)"
-    />
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+      @update:model-value="this.$emit('update:model-value', $event)" />
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
   </template>
-  <small v-if="isError" class="p-error" :class="helpText !== '' ? 'mt-2' : ''">
+  <small
+    v-if="isError"
+    class="p-error"
+    :class="helpText !== '' ? 'mt-2' : ''">
     {{ theErrorMessage }}
   </small>
 </template>

@@ -1,6 +1,6 @@
-// Provides an Panel. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides an Panel. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import Panel from 'primevue/panel'
+import Panel from 'primevue/panel';
 
 /*
 Usage:
@@ -31,7 +31,7 @@ export default {
 
   /** Data **/
   data() {
-    return {}
+    return {};
   },
 
   /* Props */
@@ -39,14 +39,14 @@ export default {
     /**
      * The following props come directly from the Panel component in PrimeVue.
      */
-    header: { type: String, default: null },
-    toggleable: { type: Boolean, default: false },
-    collapsed: { type: Boolean, default: false },
-    toggleButtonProps: { type: Object, default: null },
-    dt: { type: [null, Object], default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    unstyled: { type: Boolean, default: false }
+    header: {type: String, default: null},
+    toggleable: {type: Boolean, default: false},
+    collapsed: {type: Boolean, default: false},
+    toggleButtonProps: {type: Object, default: null},
+    dt: {type: [null, Object], default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
+    unstyled: {type: Boolean, default: false}
   },
 
   /* Emits */
@@ -65,7 +65,7 @@ export default {
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -77,8 +77,7 @@ export default {
     :dt="dt"
     :pt="pt"
     :ptOptions="ptOptions"
-    :unstyled="unstyled"
-  >
+    :unstyled="unstyled">
     <slot></slot>
   </Panel>
 </template>

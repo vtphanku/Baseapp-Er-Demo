@@ -1,7 +1,7 @@
-// Provides a Message component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Message component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import Message from 'primevue/message'
+import {getUID} from '@/composables/CI4Converters.js';
+import Message from 'primevue/message';
 
 /*
 Usage:
@@ -31,7 +31,7 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
   },
 
   /** Mounted **/
@@ -40,8 +40,8 @@ export default {
   /** Data **/
   data() {
     return {
-      theFieldID: '',
-    }
+      theFieldID: ''
+    };
   },
 
   /* Props */
@@ -49,29 +49,28 @@ export default {
     /**
      * The props below are used for id and message only.
      */
-    fieldID: { type: String, default: '' },
-    message: { type: String, default: 'This is a message component.' },
-    class: { type: String, default: '' }, // Custom class for the component
-    hasHTML: { type: Boolean, default: false }, // Whether the message can contain HTML
+    fieldID: {type: String, default: ''},
+    message: {type: String, default: 'This is a message component.'},
+    class: {type: String, default: ''}, // Custom class for the component
+    hasHTML: {type: Boolean, default: false}, // Whether the message can contain HTML
     /**
      * The following props come directly from the DatePicker component in PrimeVue.
      */
     severity: {
       type: String,
       default: 'info',
-      validator: (value) =>
-        ['error', 'secondary', 'info', 'success', 'warn', 'contrast'].includes(value)
+      validator: (value) => ['error', 'secondary', 'info', 'success', 'warn', 'contrast'].includes(value)
     }, // Severity level of the message
-    closable: { type: Boolean, default: false }, // Whether the message can be closed manually
-    sticky: { type: Boolean, default: true }, // Whether the message is sticky
-    life: { type: Number, default: null }, // Auto-close delay in milliseconds
-    icon: { type: String, default: null }, // Custom icon for the message
-    closeIcon: { type: String, default: null }, // Icon for the close button
-    closeButtonProps: { type: Object, default: null }, // Props for the close button
-    dt: { type: [String, Object], default: null }, // Scoped CSS variables
-    pt: { type: Object, default: null }, // Pass-through options for DOM elements
-    ptOptions: { type: Object, default: null }, // Configuration for pass-through options
-    unstyled: { type: Boolean, default: false }, // Remove component-related styles
+    closable: {type: Boolean, default: false}, // Whether the message can be closed manually
+    sticky: {type: Boolean, default: true}, // Whether the message is sticky
+    life: {type: Number, default: null}, // Auto-close delay in milliseconds
+    icon: {type: String, default: null}, // Custom icon for the message
+    closeIcon: {type: String, default: null}, // Icon for the close button
+    closeButtonProps: {type: Object, default: null}, // Props for the close button
+    dt: {type: [String, Object], default: null}, // Scoped CSS variables
+    pt: {type: Object, default: null}, // Pass-through options for DOM elements
+    ptOptions: {type: Object, default: null}, // Configuration for pass-through options
+    unstyled: {type: Boolean, default: false}, // Remove component-related styles
     size: {
       type: String,
       default: null,
@@ -102,18 +101,17 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
-      if(this.class !== '') {
-        classes += ` ${this.class}`
+      let classes = '';
+      if (this.class !== '') {
+        classes += ` ${this.class}`;
       }
-      return classes
-    },
+      return classes;
+    }
   },
 
   /** Watch **/
-  watch: {
-  }
-}
+  watch: {}
+};
 </script>
 
 <template>
@@ -132,14 +130,14 @@ export default {
     :ptOptions="ptOptions"
     :unstyled="unstyled"
     :size="size"
-    :variant="variant"
-  >
+    :variant="variant">
     <slot>
-      <span v-if="hasHTML" v-html="message"></span>
+      <span
+        v-if="hasHTML"
+        v-html="message"></span>
       <span v-else>{{ message }}</span>
     </slot>
   </Message>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>

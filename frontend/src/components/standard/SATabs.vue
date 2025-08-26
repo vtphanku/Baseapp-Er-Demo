@@ -1,6 +1,6 @@
-// For creating views that contain tabs. // * @version 2.2.2_558_68150e5_2025-07-30_16:18:45
+// For creating views that contain tabs. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import Tabs from 'primevue/tabs'
+import Tabs from 'primevue/tabs';
 
 /*
 Usage:
@@ -16,7 +16,7 @@ export default {
 
   /** Created **/
   created() {
-      if (this.value) this.theValue = this.value
+    if (this.value) this.theValue = this.value;
   },
 
   /** Mounted **/
@@ -25,27 +25,27 @@ export default {
   /** Data **/
   data() {
     return {
-      theValue: '',
-    }
+      theValue: ''
+    };
   },
 
   /* Props */
   props: {
-    hasWhiteBackground: { type: Boolean, default: false },
-    tabId: { type: String, default: '' },
+    hasWhiteBackground: {type: Boolean, default: false},
+    tabId: {type: String, default: ''},
     /**
      * The following props come directly from the Tabs component in PrimeVue.
      */
-    value: { type: [null, String], default: null },
-    scrollable: { type: Boolean, default: true },
-    lazy: { type: Boolean, default: false },
-    showNavigators: { type: Boolean, default: true },
-    tabindex: { type: Number, default: 0 },
-    selectOnFocus: { type: Boolean, default: false },
-    dt: { type: [String, Object], default: null }, // Scoped CSS variables
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    unstyled: { type: Boolean, default: false } // Whether to apply default styles
+    value: {type: [null, String], default: null},
+    scrollable: {type: Boolean, default: true},
+    lazy: {type: Boolean, default: false},
+    showNavigators: {type: Boolean, default: true},
+    tabindex: {type: Number, default: 0},
+    selectOnFocus: {type: Boolean, default: false},
+    dt: {type: [String, Object], default: null}, // Scoped CSS variables
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
+    unstyled: {type: Boolean, default: false} // Whether to apply default styles
   },
 
   /* Emits */
@@ -66,13 +66,13 @@ export default {
      * @returns {string} The classes to be applied to the component.
      */
     getClasses() {
-      let classes = []
+      let classes = [];
       if (this.hasWhiteBackground) {
-        classes.push('tabs_on_white_background')
+        classes.push('tabs_on_white_background');
       } else {
-        classes.push('tabs_on_dark_background')
+        classes.push('tabs_on_dark_background');
       }
-      return classes.join(' ')
+      return classes.join(' ');
     }
   },
 
@@ -83,26 +83,27 @@ export default {
      * @param newValue The new value.
      */
     value(newValue) {
-      this.theValue = newValue
-    },
+      this.theValue = newValue;
+    }
   }
-}
+};
 </script>
 
 <template>
-  <Tabs v-model:value="theValue"
-        :scrollable="scrollable"
-        :lazy="lazy"
-        :show-navigators="showNavigators"
-        :tabindex="tabindex"
-        :select-on-focus="selectOnFocus"
-        :dt="dt"
-        :pt="pt"
-        :ptOptions="ptOptions"
-        :unstyled="unstyled"
-        :class="getClasses()"
-        :id="tabId"
-        @update:value="this.$emit('value')">
+  <Tabs
+    v-model:value="theValue"
+    :scrollable="scrollable"
+    :lazy="lazy"
+    :show-navigators="showNavigators"
+    :tabindex="tabindex"
+    :select-on-focus="selectOnFocus"
+    :dt="dt"
+    :pt="pt"
+    :ptOptions="ptOptions"
+    :unstyled="unstyled"
+    :class="getClasses()"
+    :id="tabId"
+    @update:value="this.$emit('value')">
     <slot></slot>
   </Tabs>
 </template>
@@ -118,7 +119,7 @@ export default {
 }
 /*noinspection CssUnusedSymbol*/
 :deep(.p-tablist-tab-list) {
-  border-bottom: 1px solid #3f4b5b!important;
+  border-bottom: 1px solid #3f4b5b !important;
 }
 /*noinspection CssUnusedSymbol*/
 :deep(.p-tab) {

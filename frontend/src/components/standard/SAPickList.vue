@@ -1,6 +1,6 @@
-// Provides a PickList component. // * @version 2.2.0_504_64405a5_2025-06-11_17:59:53
+// Provides a PickList component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import PickList from 'primevue/picklist'
+import PickList from 'primevue/picklist';
 
 /*
 Usage:
@@ -30,9 +30,9 @@ export default {
 
   /** Created **/
   created() {
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -44,7 +44,7 @@ export default {
       theValue: '',
       isError: false,
       theErrorMessage: 'required'
-    }
+    };
   },
 
   /* Props */
@@ -53,68 +53,58 @@ export default {
      * The props below are used for labels mainly but also for styling
      * outlines and float labels on both white and dark background.
      */
-    fieldID: { type: String, default: '' },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
+    fieldID: {type: String, default: ''},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
     loading: Boolean,
-    showSourceHeader: { type: Boolean, default: true },
-    sourceHeader: { type: String, default: 'Available' },
-    showTargetHeader: { type: Boolean, default: true },
-    targetHeader: { type: String, default: 'Selected' },
-    withSecondaryColors: { type: Boolean, default: false },
+    showSourceHeader: {type: Boolean, default: true},
+    sourceHeader: {type: String, default: 'Available'},
+    showTargetHeader: {type: Boolean, default: true},
+    targetHeader: {type: String, default: 'Selected'},
+    withSecondaryColors: {type: Boolean, default: false},
     /**
      * The props below are used for the listbox component.
      */
-    ariaLabel: { type: [null, String], default: null },
-    ariaLabelledby: { type: [null, String], default: null },
-    autoOptionFocus: { type: Boolean, default: true },
-    breakpoint: { type: [null, String], default: '960px' },
-    buttonProps: { type: [null, Object], default: null },
-    dataKey: { type: [null, String], default: null },
-    focusOnHover: { type: Boolean, default: true },
-    listStyle: { type: [null, String], default: null },
-    metaKeySelection: { type: Boolean, default: false },
+    ariaLabel: {type: [null, String], default: null},
+    ariaLabelledby: {type: [null, String], default: null},
+    autoOptionFocus: {type: Boolean, default: true},
+    breakpoint: {type: [null, String], default: '960px'},
+    buttonProps: {type: [null, Object], default: null},
+    dataKey: {type: [null, String], default: null},
+    focusOnHover: {type: Boolean, default: true},
+    listStyle: {type: [null, String], default: null},
+    metaKeySelection: {type: Boolean, default: false},
     modelValue: {
       type: Array,
       default: () => [[], []], // Two-dimensional array: [sourceItems, targetItems]
       validator(value) {
-        return (
-          Array.isArray(value) &&
-          value.length === 2 &&
-          Array.isArray(value[0]) &&
-          Array.isArray(value[1])
-        )
+        return Array.isArray(value) && value.length === 2 && Array.isArray(value[0]) && Array.isArray(value[1]);
       }
     },
-    moveAllToTargetProps: { type: [null, Object], default: null },
-    moveAllToSourceProps: { type: [null, Object], default: null },
-    moveBottomButtonProps: { type: [null, Object], default: null },
-    moveDownButtonProps: { type: [null, Object], default: null },
-    moveTopButtonProps: { type: [null, Object], default: null },
-    moveToSourceProps: { type: [null, Object], default: null },
-    moveToTargetProps: { type: [null, Object], default: null },
-    moveUpButtonProps: { type: [null, Object], default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    responsive: { type: Boolean, default: true },
-    scrollHeight: { type: String, default: '14rem' },
+    moveAllToTargetProps: {type: [null, Object], default: null},
+    moveAllToSourceProps: {type: [null, Object], default: null},
+    moveBottomButtonProps: {type: [null, Object], default: null},
+    moveDownButtonProps: {type: [null, Object], default: null},
+    moveTopButtonProps: {type: [null, Object], default: null},
+    moveToSourceProps: {type: [null, Object], default: null},
+    moveToTargetProps: {type: [null, Object], default: null},
+    moveUpButtonProps: {type: [null, Object], default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
+    responsive: {type: Boolean, default: true},
+    scrollHeight: {type: String, default: '14rem'},
     selection: {
       type: Array,
       default: () => [[], []], // Two-dimensional array: [sourceItems, targetItems]
       validator(value) {
-        return (
-          Array.isArray(value) &&
-          value.length === 2 &&
-          Array.isArray(value[0]) &&
-          Array.isArray(value[1])
-        )
+        return Array.isArray(value) && value.length === 2 && Array.isArray(value[0]) && Array.isArray(value[1]);
       }
     },
-    showSourceControls: { type: Boolean, default: true },
-    showTargetControls: { type: Boolean, default: true },
-    striped: { type: Boolean, default: false },
-    tabindex: { type: [null, String, Number], default: null },
-    unstyled: { type: Boolean, default: false }
+    showSourceControls: {type: Boolean, default: true},
+    showTargetControls: {type: Boolean, default: true},
+    striped: {type: Boolean, default: false},
+    tabindex: {type: [null, String, Number], default: null},
+    unstyled: {type: Boolean, default: false}
   },
 
   /* Emits */
@@ -135,10 +125,10 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -155,7 +145,7 @@ export default {
     :striped="striped"
     :tabindex="tabindex"
     :scroll-height="scrollHeight"
-    :button-props="{ class: this.withSecondaryColors ? 'p-button-secondary' : '' }"
+    :button-props="{class: this.withSecondaryColors ? 'p-button-secondary' : ''}"
     :move-up-button-props="moveUpButtonProps"
     :move-top-button-props="moveTopButtonProps"
     :move-down-button-props="moveDownButtonProps"
@@ -172,16 +162,23 @@ export default {
     :show-source-controls="showSourceControls"
     :show-target-controls="showTargetControls"
     :unstyled="unstyled"
-    @update:modelValue="this.$emit('update:model-value', $event)"
-  >
-    <template v-if="showSourceHeader" #sourceheader>
+    @update:modelValue="this.$emit('update:model-value', $event)">
+    <template
+      v-if="showSourceHeader"
+      #sourceheader>
       <slot name="sourceheader"></slot>
     </template>
-    <template v-if="showTargetHeader" #targetheader>
+    <template
+      v-if="showTargetHeader"
+      #targetheader>
       <slot name="targetheader"></slot>
     </template>
-    <template v-if="$slots.option" #option="slotProps">
-      <slot name="option" v-bind="slotProps"></slot>
+    <template
+      v-if="$slots.option"
+      #option="slotProps">
+      <slot
+        name="option"
+        v-bind="slotProps"></slot>
     </template>
   </PickList>
 </template>
