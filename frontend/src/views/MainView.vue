@@ -1,7 +1,7 @@
-// Provides the main view for the application. // @version 2.3.1_597_ae5b157_2025-08-12_13:29:44
+// Provides the main view for the application. // @version 2.3.1_656_cb61590_2025-08-26_10:42:04
 
 <template>
-  <div class="container-fluid">
+  <Fluid>
     <div class="row">
       <div class="col">
         <h1>Home</h1>
@@ -21,27 +21,30 @@
         </p>
       </div>
     </div>
-  </div>
+  </Fluid>
 </template>
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
 
 export default {
   name: 'MainView',
 
-  components: {},
+  components: {
+    Fluid
+  },
 
   data() {
     return {
       pageTitle: 'Home'
-    }
+    };
   },
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
   mounted() {}
-}
+};
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
