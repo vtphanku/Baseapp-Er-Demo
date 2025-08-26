@@ -1,8 +1,8 @@
-// Provides the CodeOutputSection component. // @version 2.2.2_572_4768fae_2025-08-07_14:49:48
+// Provides the CodeOutputSection component. // @version 2.3.1_658_62c1292_2025-08-26_16:11:10
 
 <script>
-import SAButton from '@/components/standard/SAButton.vue'
-import SATextarea from '@/components/standard/SATextarea.vue'
+import SAButton from '@/components/standard/SAButton.vue';
+import SATextarea from '@/components/standard/SATextarea.vue';
 
 export default {
   // Name of the component.
@@ -25,7 +25,7 @@ export default {
     /**
      * The code prop is used to pass the code output to the textarea.
      */
-    code: { type: String, default: '' }
+    code: {type: String, default: ''}
   },
 
   /* Emits */
@@ -47,13 +47,13 @@ export default {
      * It emits a 'click' event to the parent component.
      */
     handleClick(event) {
-      this.$emit('click', event)
+      this.$emit('click', event);
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -68,8 +68,7 @@ export default {
         :modelValue="code"
         label="Code Output"
         fieldID="code_output"
-        :hasWhiteBackground="true"
-      />
+        :hasWhiteBackground="true" />
     </div>
   </div>
   <div class="row">
@@ -81,12 +80,10 @@ export default {
         severity="secondary"
         :fullWidth="false"
         :hasWhiteBackground="true"
-        :onClick="handleClick"
-      />
+        :onClick="handleClick" />
     </div>
   </div>
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-</style>
+<style scoped></style>

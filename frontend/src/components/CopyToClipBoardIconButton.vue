@@ -1,7 +1,7 @@
-// Provides the CopyToClipBoardIconButton component. // @version 2.2.2_570_14d5394_2025-08-07_13:44:08
+// Provides the CopyToClipBoardIconButton component. // @version 2.3.1_658_62c1292_2025-08-26_16:11:10
 
 <script>
-import SAButton from '@/components/standard/SAButton.vue'
+import SAButton from '@/components/standard/SAButton.vue';
 
 export default {
   // Name of the component.
@@ -25,12 +25,12 @@ export default {
      * The fieldID is used to uniquely identify the button.
      * It is useful for testing and accessibility purposes.
      */
-    fieldID: { type: String, default: '' },
+    fieldID: {type: String, default: ''},
     /**
      * The hasWhiteBackground prop is used to determine
      * if the button is being displayed on a white background.
      */
-    hasWhiteBackground: { type: Boolean, default: false },
+    hasWhiteBackground: {type: Boolean, default: false}
   },
 
   /* Emits */
@@ -51,13 +51,13 @@ export default {
      * It emits a 'click' event to the parent component.
      */
     handleClick(event) {
-      this.$emit('click', event)
+      this.$emit('click', event);
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -71,8 +71,7 @@ export default {
     :onClick="handleClick"
     icon="pi pi-clipboard"
     customClass="copy-icon"
-    ariaLabel="Copy on dark background"
-  />
+    ariaLabel="Copy on dark background" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
