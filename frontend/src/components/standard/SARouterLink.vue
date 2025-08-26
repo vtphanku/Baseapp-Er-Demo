@@ -1,4 +1,4 @@
-// Provides the SARouterLink component for use as internal links. // @version 2.2.2_560_c8b8c72_2025-08-01_14:51:29
+// Provides the RouterLink component for use as internal links. // @version 2.3.1_649_ab5bcff_2025-08-26_10:23:31
 
 <script>
 import { getUID } from '@/composables/CI4Converters.js'
