@@ -1,6 +1,6 @@
-// Provides a Card component. // * @version 2.3.1_631_84280f4_2025-08-21_12:31:27
+// Provides a Card component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import Card from 'primevue/card'
+import Card from 'primevue/card';
 
 /*
 Usage:
@@ -59,7 +59,7 @@ export default {
 
   /** Data **/
   data() {
-    return {}
+    return {};
   },
 
   /* Props */
@@ -69,20 +69,20 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    id: { type: String, default: '' },
-    customClass: { type: String, default: '' }, // Custom CSS class for the component.
-    customStyle: { type: Object, default: () => ({}) }, // Custom inline styles for the component.
+    id: {type: String, default: ''},
+    customClass: {type: String, default: ''}, // Custom CSS class for the component.
+    customStyle: {type: Object, default: () => ({})}, // Custom inline styles for the component.
     /**
      * The following props come directly from the DatePicker component in PrimeVue.
      */
-    dt: { type: null, default: null }, // DateTime configuration for the component.
-    pt: { type: null, default: null }, // Pass-through attributes for DOM elements.
-    ptOptions: { type: null, default: null }, // Configuration for pass-through options.
-    unstyled: { type: Boolean, default: false }, // Removes component-related styles.
+    dt: {type: null, default: null}, // DateTime configuration for the component.
+    pt: {type: null, default: null}, // Pass-through attributes for DOM elements.
+    ptOptions: {type: null, default: null}, // Configuration for pass-through options.
+    unstyled: {type: Boolean, default: false}, // Removes component-related styles.
     /**
      * Accessibility props.
      */
-    role: { type: String, default: '' } // ARIA role for the component.
+    role: {type: String, default: ''} // ARIA role for the component.
   },
 
   /* Emits */
@@ -101,7 +101,7 @@ export default {
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -111,10 +111,9 @@ export default {
     :id="id"
     :pt-options="ptOptions"
     :unstyled="unstyled"
-    v-bind="role ? { role } : {}"
+    v-bind="role ? {role} : {}"
     :class="customClass"
-    :style="customStyle"
-  >
+    :style="customStyle">
     <template #header>
       <slot name="header" />
     </template>

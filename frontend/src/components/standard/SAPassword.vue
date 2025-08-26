@@ -1,8 +1,8 @@
-// Provides a Password input field. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Password input field. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import FloatLabel from 'primevue/floatlabel'
-import Password from 'primevue/password'
+import {getUID} from '@/composables/CI4Converters.js';
+import FloatLabel from 'primevue/floatlabel';
+import Password from 'primevue/password';
 
 /*
 Usage:
@@ -32,11 +32,11 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.label !== undefined) this.theLabel = this.label
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    if (this.label !== undefined) this.theLabel = this.label;
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -50,7 +50,7 @@ export default {
       theValue: '',
       isError: false,
       theErrorMessage: ''
-    }
+    };
   },
 
   /* Props */
@@ -61,52 +61,52 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
     /**
      * The following props come directly from the Password component in PrimeVue.
      */
-    maxWidth: { type: Boolean, default: true },
-    modelValue: { type: [String, null], default: null },
-    name: { type: [String, null], default: null },
-    promptLabel: { type: [String, null], default: null },
-    weakLabel: { type: [String, null], default: null },
-    mediumLabel: { type: [String, null], default: null },
-    strongLabel: { type: [String, null], default: null },
-    feedback: { type: Boolean, default: true },
-    toggleMask: { type: Boolean, default: false },
-    maskIcon: { type: [String, null], default: null },
-    unmaskIcon: { type: [String, null], default: null },
-    size: { type: String, default: null, validator: value => ['small', 'large', null].includes(value) },
-    invalid: { type: Boolean, default: false },
-    disabled: { type: Boolean, default: false },
-    variant: { type: [String, null], default: null, validator: value => ['outlined', 'filled', null].includes(value) },
-    placeholder: { type: [String, null], default: null },
-    required: { type: Boolean, default: false },
-    fluid: { type: Boolean, default: null },
-    autofocus: { type: Boolean, default: null },
-    inputId: { type: [String, null], default: null },
-    inputStyle: { type: Object, default: null },
-    inputClass: { type: [String, Object], default: null },
-    inputProps: { type: Object, default: null },
-    panelId: { type: [String, null], default: null },
-    panelClass: { type: [String, Object], default: null },
-    panelStyle: { type: Object, default: null },
-    panelProps: { type: Object, default: null },
-    overlayId: { type: [String, null], default: null },
-    overlayClass: { type: [String, Object], default: null },
-    overlayStyle: { type: Object, default: null },
-    overlayProps: { type: Object, default: null },
-    ariaLabelledby: { type: [String, null], default: null },
-    ariaLabel: { type: [String, null], default: null },
-    formControl: { type: Object, default: null },
-    dt: { type: null, default: null },
-    pt: { type: Object, default: null },
-    ptOptions: { type: null, default: null },
-    unstyled: { type: Boolean, default: false }
+    maxWidth: {type: Boolean, default: true},
+    modelValue: {type: [String, null], default: null},
+    name: {type: [String, null], default: null},
+    promptLabel: {type: [String, null], default: null},
+    weakLabel: {type: [String, null], default: null},
+    mediumLabel: {type: [String, null], default: null},
+    strongLabel: {type: [String, null], default: null},
+    feedback: {type: Boolean, default: true},
+    toggleMask: {type: Boolean, default: false},
+    maskIcon: {type: [String, null], default: null},
+    unmaskIcon: {type: [String, null], default: null},
+    size: {type: String, default: null, validator: (value) => ['small', 'large', null].includes(value)},
+    invalid: {type: Boolean, default: false},
+    disabled: {type: Boolean, default: false},
+    variant: {type: [String, null], default: null, validator: (value) => ['outlined', 'filled', null].includes(value)},
+    placeholder: {type: [String, null], default: null},
+    required: {type: Boolean, default: false},
+    fluid: {type: Boolean, default: null},
+    autofocus: {type: Boolean, default: null},
+    inputId: {type: [String, null], default: null},
+    inputStyle: {type: Object, default: null},
+    inputClass: {type: [String, Object], default: null},
+    inputProps: {type: Object, default: null},
+    panelId: {type: [String, null], default: null},
+    panelClass: {type: [String, Object], default: null},
+    panelStyle: {type: Object, default: null},
+    panelProps: {type: Object, default: null},
+    overlayId: {type: [String, null], default: null},
+    overlayClass: {type: [String, Object], default: null},
+    overlayStyle: {type: Object, default: null},
+    overlayProps: {type: Object, default: null},
+    ariaLabelledby: {type: [String, null], default: null},
+    ariaLabel: {type: [String, null], default: null},
+    formControl: {type: Object, default: null},
+    dt: {type: null, default: null},
+    pt: {type: Object, default: null},
+    ptOptions: {type: null, default: null},
+    unstyled: {type: Boolean, default: false}
   },
   /* Emits */
   emits: ['update:is-error', 'update:model-value'],
@@ -127,33 +127,33 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
-      if (this.maxWidth) classes += ' max_width'
+      let classes = '';
+      if (this.maxWidth) classes += ' max_width';
       if (!this.hasWhiteBackground) {
-        classes += ' dark'
+        classes += ' dark';
       }
-      if (this.hasError) classes += ' p-invalid'
-      return classes
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
     },
     /**
      * Returns the classes for the float label.
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' floatlabel_white_background'
+        classes += ' floatlabel_white_background';
       } else {
-        classes += ' floatlabel_dark_background'
+        classes += ' floatlabel_dark_background';
       }
-      return classes
+      return classes;
     },
     /**
      * Resets the error state.
      */
     resetError() {
-      this.isError = false
-      this.$emit('update:is-error')
+      this.isError = false;
+      this.$emit('update:is-error');
     }
   },
 
@@ -164,7 +164,7 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     },
 
     /**
@@ -172,11 +172,11 @@ export default {
      * @param newVal
      */
     hasError(newVal) {
-      this.isError = newVal
-      this.theErrorMessage = this.$props.errorMessage
+      this.isError = newVal;
+      this.theErrorMessage = this.$props.errorMessage;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -215,11 +215,14 @@ export default {
       :unstyled="unstyled"
       @update:model-value="this.$emit('update:model-value', $event)"
       @blur="this.$emit('update:model-value', $event.target.value)"
-      @focus="this.resetError()"
-    />
+      @focus="this.resetError()" />
     <label :for="theFieldID">{{ theLabel }}</label>
   </FloatLabel>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+  <small
+    v-if="isError"
+    class="p-error"
+    >{{ theErrorMessage }}</small
+  >
 </template>
 
 <style scoped>

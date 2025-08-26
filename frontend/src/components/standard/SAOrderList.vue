@@ -1,6 +1,6 @@
-// Provides an OrderList component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides an OrderList component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import OrderList from 'primevue/orderlist'
+import OrderList from 'primevue/orderlist';
 
 /*
 Usage:
@@ -30,9 +30,9 @@ export default {
 
   /** Created **/
   created() {
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -46,13 +46,13 @@ export default {
       theErrorMessage: 'required',
       selectedItems: null,
       allItems: [
-        { name: 'New York', id: 'NY' },
-        { name: 'Rome', id: 'RM' },
-        { name: 'London', id: 'LDN' },
-        { name: 'Istanbul', id: 'IST' },
-        { name: 'Paris', id: 'PRS' }
-      ],
-    }
+        {name: 'New York', id: 'NY'},
+        {name: 'Rome', id: 'RM'},
+        {name: 'London', id: 'LDN'},
+        {name: 'Istanbul', id: 'IST'},
+        {name: 'Paris', id: 'PRS'}
+      ]
+    };
   },
 
   /* Props */
@@ -62,38 +62,38 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
     loading: Boolean,
-    withSecondaryColors: { type: Boolean, default: false },
+    withSecondaryColors: {type: Boolean, default: false},
     /**
      * The props below are used for the listbox component.
      */
-    ariaLabel: { type: [null, String], default: null },
-    ariaLabelledby: { type: [null, String], default: null },
-    autoOptionFocus: { type: Boolean, default: true },
-    breakpoint: { type: [null, String], default: '960px' },
-    buttonProps: { type: [null, Object], default: null },
-    dataKey: { type: [null, String], default: null },
-    focusOnHover: { type: Boolean, default: true },
-    listStyle: { type: [null, String], default: null },
-    metaKeySelection: { type: Boolean, default: false },
-    modelValue: { type: [null, Array], default: null },
-    moveBottomButtonProps: { type: [null, Object], default: null },
-    moveDownButtonProps: { type: [null, Object], default: null },
-    moveTopButtonProps: { type: [null, Object], default: null },
-    moveUpButtonProps: { type: [null, Object], default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    responsive: { type: Boolean, default: true },
-    scrollHeight: { type: String, default: '14rem' },
-    selection: { type: [null, Array], default: null },
-    striped: { type: Boolean, default: false },
-    tabindex: { type: [null, String, Number], default: null },
-    unstyled: { type: Boolean, default: false },
+    ariaLabel: {type: [null, String], default: null},
+    ariaLabelledby: {type: [null, String], default: null},
+    autoOptionFocus: {type: Boolean, default: true},
+    breakpoint: {type: [null, String], default: '960px'},
+    buttonProps: {type: [null, Object], default: null},
+    dataKey: {type: [null, String], default: null},
+    focusOnHover: {type: Boolean, default: true},
+    listStyle: {type: [null, String], default: null},
+    metaKeySelection: {type: Boolean, default: false},
+    modelValue: {type: [null, Array], default: null},
+    moveBottomButtonProps: {type: [null, Object], default: null},
+    moveDownButtonProps: {type: [null, Object], default: null},
+    moveTopButtonProps: {type: [null, Object], default: null},
+    moveUpButtonProps: {type: [null, Object], default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
+    responsive: {type: Boolean, default: true},
+    scrollHeight: {type: String, default: '14rem'},
+    selection: {type: [null, Array], default: null},
+    striped: {type: Boolean, default: false},
+    tabindex: {type: [null, String, Number], default: null},
+    unstyled: {type: Boolean, default: false}
   },
 
   /* Emits */
@@ -108,8 +108,7 @@ export default {
   },
 
   /* Methods */
-  methods: {
-  },
+  methods: {},
 
   /** Watch **/
   watch: {
@@ -118,7 +117,7 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     },
 
     /**
@@ -126,10 +125,10 @@ export default {
      * @param newVal
      */
     hasError(newVal) {
-      this.isError = newVal
+      this.isError = newVal;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -146,7 +145,7 @@ export default {
     :striped="striped"
     :tabindex="tabindex"
     :scroll-height="scrollHeight"
-    :button-props="{ class: this.withSecondaryColors ? 'btn-secondary' : '' }"
+    :button-props="{class: this.withSecondaryColors ? 'btn-secondary' : ''}"
     :move-up-button-props="moveUpButtonProps"
     :move-top-button-props="moveTopButtonProps"
     :move-down-button-props="moveDownButtonProps"
@@ -156,8 +155,7 @@ export default {
     :disabled="loading"
     :pt="pt"
     :ptOptions="ptOptions"
-    :unstyled="unstyled"
-  >
+    :unstyled="unstyled">
     <template #option="slotProps">
       <div>
         <span>{{ slotProps.option.name }}</span>
@@ -166,5 +164,4 @@ export default {
   </OrderList>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>

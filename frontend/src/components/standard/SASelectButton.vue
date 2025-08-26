@@ -1,7 +1,7 @@
-// Provides a input field for alpha numerical. // * @version 2.2.2_553_80b1d0d_2025-07-25_15:17:54
+// Provides a input field for alpha numerical. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import SelectButton from 'primevue/selectbutton'
+import {getUID} from '@/composables/CI4Converters.js';
+import SelectButton from 'primevue/selectbutton';
 
 /*
 Usage:
@@ -31,11 +31,11 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.label !== undefined) this.theLabel = this.label
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    if (this.label !== undefined) this.theLabel = this.label;
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -49,7 +49,7 @@ export default {
       theValue: '',
       isError: false,
       theErrorMessage: 'required'
-    }
+    };
   },
 
   /* Props */
@@ -59,34 +59,34 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    fullWidthLabel: { type: Boolean, default: false },
-    allowVerticalLayout: { type: Boolean, default: false },
-    allowHorizontalScroll: { type: Boolean, default: false },
-    required: { type: [Boolean, null], default: null },
-    showLabel: { type: Boolean, default: true },
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    fullWidthLabel: {type: Boolean, default: false},
+    allowVerticalLayout: {type: Boolean, default: false},
+    allowHorizontalScroll: {type: Boolean, default: false},
+    required: {type: [Boolean, null], default: null},
+    showLabel: {type: Boolean, default: true},
     /**
      * The following props come directly from the SelectButton component in PrimeVue.
      */
-    modelValue: { type: [null, String], default: null },
+    modelValue: {type: [null, String], default: null},
     name: String,
-    options: { type: Array, required: true },
-    optionLabel: { type: [String, Function], default: 'label' },
-    optionValue: { type: [String, Function], default: 'value' },
-    optionDisabled: { type: [String, Function], default: null },
-    maxWidth: { type: Boolean, default: false },
-    multiple: { type: Boolean, default: false },
+    options: {type: Array, required: true},
+    optionLabel: {type: [String, Function], default: 'label'},
+    optionValue: {type: [String, Function], default: 'value'},
+    optionDisabled: {type: [String, Function], default: null},
+    maxWidth: {type: Boolean, default: false},
+    multiple: {type: Boolean, default: false},
     disabled: Boolean,
-    dataKey: { type: [null, String], default: null },
-    allowEmpty: { type: Boolean, default: false },
-    ariaLabelledby: { type: [null, String], default: null },
-    size: { type: null, default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
+    dataKey: {type: [null, String], default: null},
+    allowEmpty: {type: Boolean, default: false},
+    ariaLabelledby: {type: [null, String], default: null},
+    size: {type: null, default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
     loading: Boolean
   },
 
@@ -108,56 +108,56 @@ export default {
      * @returns {string}
      */
     getLabelClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' label_white_background'
+        classes += ' label_white_background';
       } else {
-        classes += ' label_dark_background'
+        classes += ' label_dark_background';
       }
       if (this.fullWidthLabel) {
-        classes += ' full_width_label'
+        classes += ' full_width_label';
       }
-      return classes
+      return classes;
     },
     /**
      * Returns the classes for the wrapper.
      * @returns {string}
      */
     getWrapperClasses() {
-      let classes = ''
-      if(this.allowVerticalLayout) {
-        classes += ' select_button_wrapper_responsive'
+      let classes = '';
+      if (this.allowVerticalLayout) {
+        classes += ' select_button_wrapper_responsive';
       } else if (this.allowHorizontalScroll) {
-        classes += ' select_button_wrapper_scrollable'
+        classes += ' select_button_wrapper_scrollable';
       }
-      return classes
+      return classes;
     },
     /**
      * Returns the classes for the button.
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
-      if (this.maxWidth) classes += ' max_width'
+      let classes = '';
+      if (this.maxWidth) classes += ' max_width';
       if (!this.hasWhiteBackground) {
-        classes += ' dark'
+        classes += ' dark';
       }
-      if (this.hasError) classes += ' p-invalid'
-      return classes
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
     },
     /**
      * Returns the classes that whether to show the label.
      * @returns {string}
      */
     getShowLabelClasses() {
-      return this.showLabel ? 'show_label' : 'dont_show_label'
+      return this.showLabel ? 'show_label' : 'dont_show_label';
     },
     /**
      * Resets the error state.
      */
     resetError() {
-      this.isError = false
-      this.$emit('update:is-error')
+      this.isError = false;
+      this.$emit('update:is-error');
     }
   },
 
@@ -168,7 +168,7 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     },
 
     /**
@@ -176,16 +176,22 @@ export default {
      * @param newVal
      */
     hasError(newVal) {
-      this.isError = newVal
-      this.theErrorMessage = this.$props.errorMessage
+      this.isError = newVal;
+      this.theErrorMessage = this.$props.errorMessage;
     }
   }
-}
+};
 </script>
 
 <template>
-  <label :for="theFieldID" :class="[getLabelClasses(), getShowLabelClasses()]">
-     <span v-if="required" class="required">*</span>{{ ' ' + theLabel }}
+  <label
+    :for="theFieldID"
+    :class="[getLabelClasses(), getShowLabelClasses()]">
+    <span
+      v-if="required"
+      class="required"
+      >*</span
+    >{{ ' ' + theLabel }}
   </label>
   <div :class="this.getWrapperClasses()">
     <SelectButton
@@ -208,10 +214,13 @@ export default {
       :size="size"
       @update:model-value="this.$emit('update:model-value', $event)"
       @blur="this.$emit('update:model-value', $event.target.value)"
-      @focus="this.resetError()"
-    />
+      @focus="this.resetError()" />
   </div>
-  <small v-if="isError" class="p-error mt-2">{{ theErrorMessage }}</small>
+  <small
+    v-if="isError"
+    class="p-error mt-2"
+    >{{ theErrorMessage }}</small
+  >
 </template>
 
 <style scoped>

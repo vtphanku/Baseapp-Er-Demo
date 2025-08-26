@@ -1,8 +1,8 @@
-// Provides the RouterLink component for use as internal links. // @version 2.3.1_649_ab5bcff_2025-08-26_10:23:31
+// Provides the RouterLink component for use as internal links. // @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import { AppState } from '@/state/AppState.js'
+import {getUID} from '@/composables/CI4Converters.js';
+import {AppState} from '@/state/AppState.js';
 
 /*
 Usage:
@@ -19,7 +19,7 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
   },
 
   /** Mounted **/
@@ -31,7 +31,7 @@ export default {
       theFieldID: '',
       isFocused: false,
       AppState
-    }
+    };
   },
 
   /* Props */
@@ -41,26 +41,26 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background. Included any other custom properties.
      */
-    fieldID: { type: String, default: '' },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    openInNewTab: { type: Boolean, default: false },
+    fieldID: {type: String, default: ''},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    openInNewTab: {type: Boolean, default: false},
     /**
      * Custom props for router-link.
      */
-    customClass: { type: [String], default: null },
-    customStyle: { type: Object, default: null },
-    disabled: { type: [Boolean, null], default: null },
-    fullWidth: { type: Boolean, default: false },
-    icon: { type: String, default: null },
-    iconPos: { type: String, default: 'left' },
-    loading: { type: Boolean, default: false },
+    customClass: {type: [String], default: null},
+    customStyle: {type: Object, default: null},
+    disabled: {type: [Boolean, null], default: null},
+    fullWidth: {type: Boolean, default: false},
+    icon: {type: String, default: null},
+    iconPos: {type: String, default: 'left'},
+    loading: {type: Boolean, default: false},
     onClick: {
       type: Function,
       default: () => {}
     },
-    severity: { type: String, default: 'primary' },
-    to: { type: [String, Object], default: '/' }
+    severity: {type: String, default: 'primary'},
+    to: {type: [String, Object], default: '/'}
   },
 
   /* Emits */
@@ -79,34 +79,34 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
-      if (!this.fullWidth) classes += ' sa-router-link-width'
+      let classes = '';
+      if (!this.fullWidth) classes += ' sa-router-link-width';
       if (this.hasWhiteBackground) {
-        classes += ' sa-router-link-white'
+        classes += ' sa-router-link-white';
       } else {
-        classes += ' sa-router-link-dark'
+        classes += ' sa-router-link-dark';
       }
       if (this.disabled) {
-        classes += ' disabled-router-link'
+        classes += ' disabled-router-link';
       }
-      if (this.customClass) classes += ` ${this.customClass}`
-      return classes.trim() // Ensure no leading/trailing spaces
+      if (this.customClass) classes += ` ${this.customClass}`;
+      return classes.trim(); // Ensure no leading/trailing spaces
     },
     /**
      * Adjusts the icon position based on the iconPos prop.
      */
     adjustIconPos(iconPos) {
-      let classes = ''
+      let classes = '';
       if (iconPos === 'top') {
-        classes += ' icon_pos_top'
+        classes += ' icon_pos_top';
       } else if (iconPos === 'bottom') {
-        classes += ' icon_pos_bottom'
+        classes += ' icon_pos_bottom';
       } else if (iconPos === 'left') {
-        classes += ' icon_pos_left'
+        classes += ' icon_pos_left';
       } else if (iconPos === 'right') {
-        classes += ' icon_pos_right'
+        classes += ' icon_pos_right';
       }
-      return classes
+      return classes;
     },
     /**
      * Returns styles for the link.
@@ -116,38 +116,37 @@ export default {
         return {
           pointerEvents: 'auto',
           opacity: 1
-        }
+        };
       }
       return {
         pointerEvents: 'none',
         opacity: 'var(--p-disabled-opacity)'
-      }
+      };
     },
     /**
      * Handles focus event.
      */
     handleFocus() {
-      this.isFocused = true
+      this.isFocused = true;
     },
     /**
      * Handles blur event.
      */
     handleBlur() {
-      this.isFocused = false
+      this.isFocused = false;
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
   <RouterLink
-    v-slot="{ href }"
+    v-slot="{href}"
     :to="to"
-    custom
-  >
+    custom>
     <a
       :id="theFieldID"
       :href="AppState.baseUrl.url + href"
@@ -155,7 +154,7 @@ export default {
       @focus="handleFocus"
       @blur="handleBlur"
       :target="openInNewTab ? '_blank' : '_self'"
-      v-bind="openInNewTab ? { rel: 'noopener noreferrer' } : {}"
+      v-bind="openInNewTab ? {rel: 'noopener noreferrer'} : {}"
       :class="[
         'btn',
         `btn-${severity}`,
@@ -165,10 +164,13 @@ export default {
         this.getClasses(),
         `${this.adjustIconPos(iconPos)}`
       ]"
-      :style="Object.assign({}, getDisabledLinkStyles(), customStyle ? { ...customStyle } : {})"
-    >
-      <i v-if="icon" :class="icon" />
-      <span v-if="loading" class="pi pi-spin pi-spinner" />
+      :style="Object.assign({}, getDisabledLinkStyles(), customStyle ? {...customStyle} : {})">
+      <i
+        v-if="icon"
+        :class="icon" />
+      <span
+        v-if="loading"
+        class="pi pi-spin pi-spinner" />
       <span v-if="label">{{ label }}</span>
     </a>
   </RouterLink>

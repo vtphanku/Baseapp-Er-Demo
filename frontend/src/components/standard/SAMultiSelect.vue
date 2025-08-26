@@ -1,10 +1,10 @@
-// Provides a dropdown with options for selecting multiple items. // * @version 2.3.1_592_dba7f13_2025-08-11_10:37:07
+// Provides a dropdown with options for selecting multiple items. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 2.2.1_516_01680ec_2025-06-13_16:10:20 2.2.1_515_507dddd_2025-06-13_15:22:18
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import FloatLabel from 'primevue/floatlabel'
-import MultiSelect from 'primevue/multiselect'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
+import {getUID} from '@/composables/CI4Converters.js';
+import FloatLabel from 'primevue/floatlabel';
+import MultiSelect from 'primevue/multiselect';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
 
 /*
 Usage:
@@ -34,11 +34,11 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.label !== undefined) this.theLabel = this.label
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    if (this.label !== undefined) this.theLabel = this.label;
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -65,7 +65,7 @@ export default {
           }
         }
       }
-    }
+    };
   },
 
   /* Props */
@@ -75,44 +75,44 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    showFilter: { type: Boolean, default: false },
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    showFilter: {type: Boolean, default: false},
     /**
      * The following props come directly from the MultiSelect component in PrimeVue.
      */
-    clearIcon: { type: String, default: null },
+    clearIcon: {type: String, default: null},
     disabled: Boolean,
-    display: { type: String, default: 'comma' }, // can also use 'chip'
+    display: {type: String, default: 'comma'}, // can also use 'chip'
     name: String,
-    options: { type: Array, default: () => [] },
-    optionLabel: { type: String, default: 'id' },
-    optionValue: { type: [String, Function, null], default: null },
-    optionDisabled: { type: String, default: null },
-    optionGroupLabel: { type: String, default: null },
-    optionGroupChildren: { type: String, default: null },
+    options: {type: Array, default: () => []},
+    optionLabel: {type: String, default: 'id'},
+    optionValue: {type: [String, Function, null], default: null},
+    optionDisabled: {type: String, default: null},
+    optionGroupLabel: {type: String, default: null},
+    optionGroupChildren: {type: String, default: null},
     placeholder: String,
     fluid: Boolean,
     labelId: String,
-    labelClass: { type: [String, Object], default: null },
+    labelClass: {type: [String, Object], default: null},
     labelStyle: Object,
-    maxSelectedLabels: { type: Number, default: 3 },
-    modelValue: { type: Array, default: null },
-    overlayClass: { type: [String, Object], default: null },
+    maxSelectedLabels: {type: Number, default: 3},
+    modelValue: {type: Array, default: null},
+    overlayClass: {type: [String, Object], default: null},
     overlayStyle: Object,
     loading: Boolean,
-    scrollHeight: { type: String, default: '14rem' },
-    showClear: { type: Boolean, default: false },
-    size: { type: null, default: null },
-    dt: { type: [null, Object], default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
+    scrollHeight: {type: String, default: '14rem'},
+    showClear: {type: Boolean, default: false},
+    size: {type: null, default: null},
+    dt: {type: [null, Object], default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
     ariaLabel: String,
     ariaLabelledby: String,
-    variant: { type: String, default: null }
+    variant: {type: String, default: null}
   },
 
   /* Emits */
@@ -135,46 +135,46 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = 'min_width'
-      if (this.maxWidth) classes += ' max_width'
+      let classes = 'min_width';
+      if (this.maxWidth) classes += ' max_width';
       if (this.hasWhiteBackground) {
-        classes += ' outline-color'
+        classes += ' outline-color';
       } else {
-        classes += ' outline-color-for-dark'
+        classes += ' outline-color-for-dark';
       }
-      if (this.hasError) classes += ' p-invalid'
-      return classes
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
     },
     /**
      * Returns the classes for the float label.
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' floatlabel_white_background'
+        classes += ' floatlabel_white_background';
       } else {
-        classes += ' floatlabel_dark_background'
+        classes += ' floatlabel_dark_background';
       }
-      return classes
+      return classes;
     },
     /**
      * Resets the error state.
      */
     resetError() {
-      this.isError = false
-      this.$emit('update:is-error')
+      this.isError = false;
+      this.$emit('update:is-error');
     },
     /**
      * Selects all options in the MultiSelect component.
      */
     selectAllMethod(value) {
       if (value) {
-        this.theValue = this.options
+        this.theValue = this.options;
       } else {
-        this.theValue = []
+        this.theValue = [];
       }
-      this.$emit('update:model-value', this.theValue)
+      this.$emit('update:model-value', this.theValue);
     }
   },
 
@@ -185,10 +185,10 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
       // if all options are selected, set selectAll to true
       if (typeof newValue === 'object' && newValue.length > 0) {
-        this.selectAll = newValue.length === this.options.length
+        this.selectAll = newValue.length === this.options.length;
       }
     },
 
@@ -197,10 +197,10 @@ export default {
      * @param newVal
      */
     hasError(newVal) {
-      this.isError = newVal
+      this.isError = newVal;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -242,8 +242,7 @@ export default {
       :variant="variant"
       @blur="this.$emit('update:validate', $event.target.value)"
       @focus="this.resetError()"
-      @update:model-value="this.$emit('update:model-value', $event)"
-    >
+      @update:model-value="this.$emit('update:model-value', $event)">
       <template #header>
         <div class="row mt-4">
           <div class="col-12">
@@ -257,16 +256,23 @@ export default {
               fieldID="selectAll"
               name="selectAll"
               label-position="right"
-              @update:modelValue="selectAllMethod"
-            />
+              @update:modelValue="selectAllMethod" />
           </div>
         </div>
       </template>
       <slot></slot>
     </MultiSelect>
-    <label :for="theFieldID" class="mb-0">{{ theLabel }}</label>
+    <label
+      :for="theFieldID"
+      class="mb-0"
+      >{{ theLabel }}</label
+    >
   </FloatLabel>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+  <small
+    v-if="isError"
+    class="p-error"
+    >{{ theErrorMessage }}</small
+  >
 </template>
 
 <style scoped>
@@ -318,8 +324,7 @@ export default {
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled.p-invalid ~ label,
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus.p-invalid ~ label,
 .floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-filled:has(.p-invalid) ~ label,
-.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus:has(.p-invalid)
-  ~ label {
+.floatlabel_dark_background.p-floatlabel .p-multiselect.p-inputwrapper-focus:has(.p-invalid) ~ label {
   color: #fff;
   top: -1.6em;
 }
