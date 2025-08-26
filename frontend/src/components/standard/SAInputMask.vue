@@ -1,9 +1,9 @@
-// Provides a Masked Input field. // * @version 2.2.2_555_2e5f768_2025-07-30_11:50:38
+// Provides a Masked Input field. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import FloatLabel from 'primevue/floatlabel'
-import InputMask from 'primevue/inputmask'
-import SAHelpText from '@/components/standard/SAHelpText.vue'
+import {getUID} from '@/composables/CI4Converters.js';
+import FloatLabel from 'primevue/floatlabel';
+import InputMask from 'primevue/inputmask';
+import SAHelpText from '@/components/standard/SAHelpText.vue';
 /*
 Usage:
 
@@ -50,7 +50,7 @@ export default {
       theValue: '',
       isError: false,
       theErrorMessage: ''
-    }
+    };
   },
 
   /* Props */
@@ -60,38 +60,38 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    helpText: { type: String, default: '' },
-    floatTheLabel: { type: Boolean, default: true },
-    required: { type: [Boolean, null], default: null },
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    helpText: {type: String, default: ''},
+    floatTheLabel: {type: Boolean, default: true},
+    required: {type: [Boolean, null], default: null},
     /**
      * The following props come directly from the InputMask component in PrimeVue.
      */
-    ariaLabel: { type: [String, null], default: null },
-    ariaLabelledby: { type: [String, null], default: null },
-    autoClear: { type: Boolean, default: true },
-    class: { type: [String, Object, null], default: null },
-    defaultValue: { type: [Number, null], default: null },
-    disabled: { type: Boolean, default: false },
-    fluid: { type: [Boolean, null], default: null },
-    id: { type: [String, null], default: null },
-    invalid: { type: Boolean, default: false },
-    mask: { type: [String, null], default: null },
-    modelValue: { type: [Number, null], default: null },
-    name: { type: [String, null], default: null },
-    placeholder: { type: [String, null], default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    readonly: { type: Boolean, default: false },
-    size: { type: [String, null], default: null },
-    slotChar: { type: String, default: '_' },
-    unmask: { type: Boolean, default: false },
-    unstyled: { type: Boolean, default: false },
-    variant: { type: [String, null], default: null }
+    ariaLabel: {type: [String, null], default: null},
+    ariaLabelledby: {type: [String, null], default: null},
+    autoClear: {type: Boolean, default: true},
+    class: {type: [String, Object, null], default: null},
+    defaultValue: {type: [Number, null], default: null},
+    disabled: {type: Boolean, default: false},
+    fluid: {type: [Boolean, null], default: null},
+    id: {type: [String, null], default: null},
+    invalid: {type: Boolean, default: false},
+    mask: {type: [String, null], default: null},
+    modelValue: {type: [Number, null], default: null},
+    name: {type: [String, null], default: null},
+    placeholder: {type: [String, null], default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
+    readonly: {type: Boolean, default: false},
+    size: {type: [String, null], default: null},
+    slotChar: {type: String, default: '_'},
+    unmask: {type: Boolean, default: false},
+    unstyled: {type: Boolean, default: false},
+    variant: {type: [String, null], default: null}
   },
 
   /* Emits */
@@ -114,45 +114,45 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
+      let classes = '';
       if (!this.hasWhiteBackground) {
-        classes += ' dark'
+        classes += ' dark';
       }
-      if (this.hasError) classes += ' p-invalid'
-      return classes
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
     },
     /**
      * Returns the classes for the float label.
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ' '
+      let classes = ' ';
       if (this.hasWhiteBackground) {
-        classes += ' floatlabel_white_background'
+        classes += ' floatlabel_white_background';
       } else {
-        classes += ' floatlabel_dark_background'
+        classes += ' floatlabel_dark_background';
       }
-      return classes
+      return classes;
     },
     /**
      * Returns the classes for the non-float label.
      * @returns {string}
      */
     getNonFloatLabelClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' not-floating-label'
+        classes += ' not-floating-label';
       } else {
-        classes += ' not-floating-label-dark'
+        classes += ' not-floating-label-dark';
       }
-      return classes
+      return classes;
     },
     /**
      * Resets the error state.
      */
     resetError() {
-      this.isError = false
-      this.$emit('update:is-error')
+      this.isError = false;
+      this.$emit('update:is-error');
     }
   },
 
@@ -170,11 +170,11 @@ export default {
      * @param newValue The new value.
      */
     hasError(newValue) {
-      this.isError = newValue
-      this.theErrorMessage = this.$props.errorMessage
+      this.isError = newValue;
+      this.theErrorMessage = this.$props.errorMessage;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -202,19 +202,34 @@ export default {
         :variant="variant"
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
-        @update:model-value="this.$emit('update:model-value', $event)"
-      />
-      <label :for="theFieldID" class="min_width">{{ theLabel }}</label>
+        @update:model-value="this.$emit('update:model-value', $event)" />
+      <label
+        :for="theFieldID"
+        class="min_width"
+        >{{ theLabel }}</label
+      >
       <label :for="theFieldID">
-        <span v-if="required" class="required">*</span>
+        <span
+          v-if="required"
+          class="required"
+          >*</span
+        >
         {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
   </template>
   <template v-else>
-    <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
-      <span v-if="required" class="required">*</span>
+    <label
+      :for="theFieldID"
+      :class="this.getNonFloatLabelClasses()">
+      <span
+        v-if="required"
+        class="required"
+        >*</span
+      >
       {{ ' ' + theLabel }}
     </label>
     <InputMask
@@ -239,11 +254,15 @@ export default {
       :variant="variant"
       @blur="this.$emit('update:validate', $event.target.value)"
       @focus="this.resetError()"
-      @update:model-value="this.$emit('update:model-value', $event)"
-    />
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+      @update:model-value="this.$emit('update:model-value', $event)" />
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
   </template>
-  <small v-if="isError" class="p-error" :class="helpText !== '' ? 'mt-2' : ''">
+  <small
+    v-if="isError"
+    class="p-error"
+    :class="helpText !== '' ? 'mt-2' : ''">
     {{ theErrorMessage }}
   </small>
 </template>
@@ -296,12 +315,12 @@ export default {
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background .p-inputmask.p-filled ~ label,
 .floatlabel_dark_background .p-inputmask:focus-within ~ label {
-  color: #fff!important;
-  background-color: var(--card-bg)!important;
+  color: #fff !important;
+  background-color: var(--card-bg) !important;
 }
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background .p-inputmask.p-filled::placeholder,
 .floatlabel_dark_background .p-inputmask:focus-within::placeholder {
-  color: var(--p-inputtext-placeholder-color)!important;
+  color: var(--p-inputtext-placeholder-color) !important;
 }
 </style>

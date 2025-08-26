@@ -1,7 +1,7 @@
-// Provides a Paginator component. // * @version 2.1.3_483_e5e57ea_2025-06-06_13:02:49
+// Provides a Paginator component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import Paginator from 'primevue/paginator'
+import {getUID} from '@/composables/CI4Converters.js';
+import Paginator from 'primevue/paginator';
 /*
 Usage:
 
@@ -30,7 +30,7 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
   },
 
   /** Mounted **/
@@ -44,7 +44,7 @@ export default {
         '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown JumpToPageInput',
         '768px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
         '992px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
-        'default': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
+        default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
       },
       ptOptionsToUse: {
         pcJumpToPageInputText: {
@@ -66,8 +66,8 @@ export default {
             }
           }
         }
-      },
-    }
+      }
+    };
   },
 
   /* Props */
@@ -75,22 +75,22 @@ export default {
     /**
      * The props below are used for id and message only.
      */
-    fieldID: { type: String, default: '' },
-    hasWhiteBackground: { type: Boolean, default: false },
+    fieldID: {type: String, default: ''},
+    hasWhiteBackground: {type: Boolean, default: false},
     /**
      * The following props come directly from the Paginator component in PrimeVue.
      */
-    totalRecords: { type: Number, default: 0 }, // Number of total records
-    rows: { type: Number, default: 0 }, // Data count to display per page
-    first: { type: Number, default: 0 }, // Zero-relative number of the first row to be displayed
-    pageLinkSize: { type: Number, default: 5 }, // Number of page links to display
-    rowsPerPageOptions: { type: Array, default: null }, // Array of integer values for rows per page dropdown
-    template: { type: [String, Object], default: '' }, // Template of the paginator
-    currentPageReportTemplate: { type: String, default: '({currentPage} of {totalPages})' }, // Template for current page report
-    alwaysShow: { type: Boolean, default: true }, // Show paginator even if there is only one page
-    dt: { type: [String, Object], default: null }, // Scoped CSS variables
-    pt: { type: Object, default: null }, // Pass-through options for DOM elements
-    ptOptions: { type: Object, default: null }, // Configuration for pass-through options
+    totalRecords: {type: Number, default: 0}, // Number of total records
+    rows: {type: Number, default: 0}, // Data count to display per page
+    first: {type: Number, default: 0}, // Zero-relative number of the first row to be displayed
+    pageLinkSize: {type: Number, default: 5}, // Number of page links to display
+    rowsPerPageOptions: {type: Array, default: null}, // Array of integer values for rows per page dropdown
+    template: {type: [String, Object], default: ''}, // Template of the paginator
+    currentPageReportTemplate: {type: String, default: '({currentPage} of {totalPages})'}, // Template for current page report
+    alwaysShow: {type: Boolean, default: true}, // Show paginator even if there is only one page
+    dt: {type: [String, Object], default: null}, // Scoped CSS variables
+    pt: {type: Object, default: null}, // Pass-through options for DOM elements
+    ptOptions: {type: Object, default: null}, // Configuration for pass-through options
     /**
      * The following props are for accessibility.
      */
@@ -127,19 +127,18 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
-      if (this.maxWidth) classes += ' max_width'
+      let classes = '';
+      if (this.maxWidth) classes += ' max_width';
       if (!this.hasWhiteBackground) {
-        classes += ' dark'
+        classes += ' dark';
       }
-      return classes
-    },
+      return classes;
+    }
   },
 
   /** Watch **/
-  watch: {
-  }
-}
+  watch: {}
+};
 </script>
 
 <template>
@@ -157,8 +156,7 @@ export default {
     :dt="dt"
     :pt="ptOptionsToUse"
     :pt-options="ptOptions"
-    :aria="aria"
-  >
+    :aria="aria">
   </Paginator>
 </template>
 

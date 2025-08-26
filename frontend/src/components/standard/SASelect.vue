@@ -1,9 +1,9 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.3.0_581_58436e3_2025-08-08_15:17:01
+// Provides a Select (aka Dropdown) component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import FloatLabel from 'primevue/floatlabel'
-import PVSelect from 'primevue/select'
-import SAHelpText from '@/components/standard/SAHelpText.vue'
+import {getUID} from '@/composables/CI4Converters.js';
+import FloatLabel from 'primevue/floatlabel';
+import PVSelect from 'primevue/select';
+import SAHelpText from '@/components/standard/SAHelpText.vue';
 
 /*
 Usage:
@@ -51,7 +51,7 @@ export default {
       theValue: '',
       isError: false,
       theErrorMessage: 'required'
-    }
+    };
   },
 
   /* Props */
@@ -61,38 +61,38 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    helpText: { type: String, default: '' },
-    required: { type: [Boolean, null], default: null },
-    floatTheLabel: { type: Boolean, default: true },
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    helpText: {type: String, default: ''},
+    required: {type: [Boolean, null], default: null},
+    floatTheLabel: {type: Boolean, default: true},
     /**
      * The following props come directly from the Select component in PrimeVue.
      */
-    modelValue: { type: [null, String], default: null },
-    size: { type: null, default: null },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
+    modelValue: {type: [null, String], default: null},
+    size: {type: null, default: null},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
     disabled: Boolean,
     name: String,
-    options: { type: Array, default: () => [] },
-    optionLabel: { type: String, default: 'id' },
-    optionValue: { type: String, default: 'id' },
+    options: {type: Array, default: () => []},
+    optionLabel: {type: String, default: 'id'},
+    optionValue: {type: String, default: 'id'},
     placeholder: String,
     fluid: Boolean,
     labelId: String,
-    labelClass: { type: [String, Object], default: null },
+    labelClass: {type: [String, Object], default: null},
     labelStyle: Object,
-    overlayClass: { type: [String, Object], default: null },
+    overlayClass: {type: [String, Object], default: null},
     overlayStyle: Object,
     loading: Boolean,
     ariaLabel: String,
     ariaLabelledby: String,
-    clearIcon: { type: String, default: null },
-    showClear: { type: Boolean, default: false },
+    clearIcon: {type: String, default: null},
+    showClear: {type: Boolean, default: false}
   },
 
   /* Emits */
@@ -115,48 +115,48 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
-      if (this.maxWidth) classes += ' max_width'
+      let classes = '';
+      if (this.maxWidth) classes += ' max_width';
       if (this.hasWhiteBackground) {
-        classes += ' outline-color'
+        classes += ' outline-color';
       } else {
-        classes += ' outline-color-for-dark'
+        classes += ' outline-color-for-dark';
       }
-      if (this.hasError) classes += ' p-invalid'
-      return classes
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
     },
     /**
      * Returns the classes for the float label.
      * @returns {string}
      */
     getFloatLabelClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' floatlabel_white_background'
+        classes += ' floatlabel_white_background';
       } else {
-        classes += ' floatlabel_dark_background'
+        classes += ' floatlabel_dark_background';
       }
-      return classes
+      return classes;
     },
     /**
      * Returns the classes for the non-float label.
      * @returns {string}
      */
     getNonFloatLabelClasses() {
-      let classes = 'mb-0'
+      let classes = 'mb-0';
       if (this.hasWhiteBackground) {
-        classes += ' not-floating-label'
+        classes += ' not-floating-label';
       } else {
-        classes += ' not-floating-label-dark'
+        classes += ' not-floating-label-dark';
       }
-      return classes
+      return classes;
     },
     /**
      * Resets the error state.
      */
     resetError() {
-      this.isError = false
-      this.$emit('update:is-error')
+      this.isError = false;
+      this.$emit('update:is-error');
     }
   },
 
@@ -175,11 +175,11 @@ export default {
      * @param newValue The new value.
      */
     hasError(newValue) {
-      this.isError = newValue
-      this.theErrorMessage = this.$props.errorMessage
+      this.isError = newValue;
+      this.theErrorMessage = this.$props.errorMessage;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -212,52 +212,69 @@ export default {
         :ptOptions="ptOptions"
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
-        @update:model-value="this.$emit('update:model-value', $event)"
-      />
-      <label :for="theFieldID" class="mb-0">
-        <span v-if="required" class="required">*</span>
+        @update:model-value="this.$emit('update:model-value', $event)" />
+      <label
+        :for="theFieldID"
+        class="mb-0">
+        <span
+          v-if="required"
+          class="required"
+          >*</span
+        >
         {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
   </template>
   <template v-else>
-      <label :for="theFieldID" :class="this.getNonFloatLabelClasses()">
-        <span v-if="required" class="required">*</span>
-        {{ ' ' + theLabel }}
-      </label>
-      <PVSelect
-        :id="theFieldID"
-        v-model="theValue"
-        :class="this.getClasses()"
-        :clearIcon="clearIcon"
-        :name="name"
-        :options="options"
-        :optionLabel="optionLabel"
-        :optionValue="optionValue"
-        :disabled="disabled"
-        :placeholder="placeholder"
-        :invalid="isError"
-        :size="size"
-        :showClear="false"
-        :fluid="fluid"
-        :labelId="labelId"
-        :labelClass="labelClass"
-        :labelStyle="labelStyle"
-        :overlayClass="overlayClass"
-        :overlayStyle="overlayStyle"
-        :loading="loading"
-        :aria-label="ariaLabel"
-        :aria-labelledby="ariaLabelledby"
-        :pt="pt"
-        :ptOptions="ptOptions"
-        @blur="this.$emit('update:validate', $event.target.value)"
-        @focus="this.resetError()"
-        @update:model-value="this.$emit('update:model-value', $event)"
-      />
-    <SAHelpText :hasWhiteBackground="hasWhiteBackground" :helpText="helpText" />
+    <label
+      :for="theFieldID"
+      :class="this.getNonFloatLabelClasses()">
+      <span
+        v-if="required"
+        class="required"
+        >*</span
+      >
+      {{ ' ' + theLabel }}
+    </label>
+    <PVSelect
+      :id="theFieldID"
+      v-model="theValue"
+      :class="this.getClasses()"
+      :clearIcon="clearIcon"
+      :name="name"
+      :options="options"
+      :optionLabel="optionLabel"
+      :optionValue="optionValue"
+      :disabled="disabled"
+      :placeholder="placeholder"
+      :invalid="isError"
+      :size="size"
+      :showClear="false"
+      :fluid="fluid"
+      :labelId="labelId"
+      :labelClass="labelClass"
+      :labelStyle="labelStyle"
+      :overlayClass="overlayClass"
+      :overlayStyle="overlayStyle"
+      :loading="loading"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
+      :pt="pt"
+      :ptOptions="ptOptions"
+      @blur="this.$emit('update:validate', $event.target.value)"
+      @focus="this.resetError()"
+      @update:model-value="this.$emit('update:model-value', $event)" />
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
   </template>
-  <small v-if="isError" class="p-error" :class="helpText !== '' ? 'mt-2' : ''">
+  <small
+    v-if="isError"
+    class="p-error"
+    :class="helpText !== '' ? 'mt-2' : ''">
     {{ theErrorMessage }}
   </small>
 </template>
@@ -298,7 +315,7 @@ export default {
 .floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-filled) label,
 .floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-focus) label,
 .floatlabel_dark_background.p-floatlabel:has(.p-select-open) label {
-  color: var(--vt-white)!important;
+  color: var(--vt-white) !important;
 }
 
 /*noinspection CssUnusedSymbol*/
@@ -340,10 +357,10 @@ export default {
   margin-bottom: 0.8rem;
 }
 /*noinspection CssUnusedSymbol*/
-.outline-color.p-invalid:not(>:has(.p-inputwrapper-filled)) ~ label{
-  color: var(--vt-white)!important;
+.outline-color.p-invalid:not(> :has(.p-inputwrapper-filled)) ~ label {
+  color: var(--vt-white) !important;
 }
 .outline-color-for-dark.p-invalid ~ label {
-  color: var(--vt-white)!important;
+  color: var(--vt-white) !important;
 }
 </style>

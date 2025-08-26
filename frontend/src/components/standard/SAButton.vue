@@ -1,8 +1,8 @@
-// Provides the SAButton component. // @version 2.3.1_631_84280f4_2025-08-21_12:31:27
+// Provides the SAButton component. // @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 
 <script>
-import PVButton from 'primevue/button'
-import { getUID } from '@/composables/CI4Converters.js'
+import PVButton from 'primevue/button';
+import {getUID} from '@/composables/CI4Converters.js';
 
 /*
 Usage:
@@ -20,7 +20,6 @@ Usage:
 	customStyle="" />
 */
 
-
 export default {
   // Name of the component.
   name: 'SAButton',
@@ -30,7 +29,7 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
   },
 
   /** Mounted **/
@@ -39,8 +38,8 @@ export default {
   /** Data **/
   data() {
     return {
-      theFieldID: '',
-    }
+      theFieldID: ''
+    };
   },
 
   /* Props */
@@ -50,44 +49,44 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background. Included any other custom properties.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    customClass: { type: [String], default: null },
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    customClass: {type: [String], default: null},
     /**
      * The following props come directly from the Button component in PrimeVue.
      * Many more props are missing below that can be found on the
      * PrimeVue documentation page for the Button component but
      * the important ones are included below.
      */
-    ariaLabel: { type: String, default: '' },
-    as: { type: [String, Object], default: PVButton },
-    asChild: { type: Boolean, default: false }, // to allow link button as child element. See PrimeVue docs.
-    autofocus: { type: [Boolean, null], default: null },
-    badge: { type: String, default: null },
-    badgeSeverity: { type: String, default: null },
-    buttonType: { type: String, default: 'button', validator: value => ['button', 'submit', 'reset'].includes(value) },
-    customStyle: { type: String, default: '' },
-    disabled: { type: [Boolean, null], default: null },
-    dt: { type: [String, Object], default: null },
-    fullWidth: { type: Boolean, default: false },
-    icon: { type: String, default: null },
-    iconClass: { type: [String, Object], default: null },
-    iconPos: { type: String, default: "left" },
-    loading: { type: Boolean, default: false },
-    loadingIcon: { type: String, default: null },
-    name: { type: [String, null], default: null },
-    onClick: { type: Function, default: () => {} },
-    outlined: { type: Boolean, default: false },
-    pt: { type: [String, Object], default: null },
-    ptOptions: { type: Object, default: null },
-    raised: { type: Boolean, default: false },
-    rounded: { type: Boolean, default: false },
-    severity: { type: String, default: 'primary' },
-    text: { type: Boolean, default: false },
-    variant: { type: String }, // can be outlined, text, or link
+    ariaLabel: {type: String, default: ''},
+    as: {type: [String, Object], default: PVButton},
+    asChild: {type: Boolean, default: false}, // to allow link button as child element. See PrimeVue docs.
+    autofocus: {type: [Boolean, null], default: null},
+    badge: {type: String, default: null},
+    badgeSeverity: {type: String, default: null},
+    buttonType: {type: String, default: 'button', validator: (value) => ['button', 'submit', 'reset'].includes(value)},
+    customStyle: {type: String, default: ''},
+    disabled: {type: [Boolean, null], default: null},
+    dt: {type: [String, Object], default: null},
+    fullWidth: {type: Boolean, default: false},
+    icon: {type: String, default: null},
+    iconClass: {type: [String, Object], default: null},
+    iconPos: {type: String, default: 'left'},
+    loading: {type: Boolean, default: false},
+    loadingIcon: {type: String, default: null},
+    name: {type: [String, null], default: null},
+    onClick: {type: Function, default: () => {}},
+    outlined: {type: Boolean, default: false},
+    pt: {type: [String, Object], default: null},
+    ptOptions: {type: Object, default: null},
+    raised: {type: Boolean, default: false},
+    rounded: {type: Boolean, default: false},
+    severity: {type: String, default: 'primary'},
+    text: {type: Boolean, default: false},
+    variant: {type: String} // can be outlined, text, or link
   },
 
   /* Emits */
@@ -122,7 +121,7 @@ export default {
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -155,8 +154,7 @@ export default {
     :text="text"
     :type="buttonType"
     :variant="variant"
-    @click="onClick"
-  />
+    @click="onClick" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
@@ -174,6 +172,6 @@ export default {
 
 /*noinspection CssUnusedSymbol*/
 .sa-btn-white {
-  outline-color: var(--vt-impactOrange-9s)!important;
+  outline-color: var(--vt-impactOrange-9s) !important;
 }
 </style>

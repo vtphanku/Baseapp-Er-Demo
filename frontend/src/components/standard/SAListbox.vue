@@ -1,6 +1,6 @@
-// Provides a Listbox component. // * @version 2.2.0_494_6544f4e_2025-06-11_09:58:13
+// Provides a Listbox component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import Listbox from 'primevue/listbox'
+import Listbox from 'primevue/listbox';
 
 /*
 Usage:
@@ -30,9 +30,9 @@ export default {
 
   /** Created **/
   created() {
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -44,7 +44,7 @@ export default {
       theValue: '',
       isError: false,
       theErrorMessage: 'required'
-    }
+    };
   },
 
   /* Props */
@@ -54,41 +54,41 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    maxWidth: { type: Boolean, default: false },
-    loading: { type: Boolean, default: false },
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    maxWidth: {type: Boolean, default: false},
+    loading: {type: Boolean, default: false},
     /**
      * The props below are used for the Listbox component.
      */
-    ariaLabel: { type: [null, String], default: null },
-    ariaLabelledby: { type: [null, String], default: null },
-    dataKey: { type: [null, String], default: null },
-    disabled: { type: Boolean, default: false },
-    filter: { type: Boolean, default: false },
-    filterFields: { type: [null, Array], default: null },
-    filterLocale: { type: [null, String], default: null },
-    filterMatchMode: { type: [null, String], default: 'contains' },
-    filterPlaceholder: { type: [null, String], default: null },
-    listStyle: { type: [null, String], default: null },
-    metaKeySelection: { type: Boolean, default: false },
-    modelValue: { type: [null, String], default: null },
-    multiple: { type: Boolean, default: false },
+    ariaLabel: {type: [null, String], default: null},
+    ariaLabelledby: {type: [null, String], default: null},
+    dataKey: {type: [null, String], default: null},
+    disabled: {type: Boolean, default: false},
+    filter: {type: Boolean, default: false},
+    filterFields: {type: [null, Array], default: null},
+    filterLocale: {type: [null, String], default: null},
+    filterMatchMode: {type: [null, String], default: 'contains'},
+    filterPlaceholder: {type: [null, String], default: null},
+    listStyle: {type: [null, String], default: null},
+    metaKeySelection: {type: Boolean, default: false},
+    modelValue: {type: [null, String], default: null},
+    multiple: {type: Boolean, default: false},
     name: String,
-    optionDisabled: { type: [String, Function], default: null },
-    optionGroupChildren: { type: [String, Function, null], default: null },
-    optionGroupLabel: { type: [String, Function, null], default: null },
-    optionLabel: { type: [String, Function], default: 'label' },
-    optionValue: { type: [String, Function], default: 'value' },
-    options: { type: Array, required: true },
-    pt: { type: [null, Object], default: null },
-    ptOptions: { type: [null, Object], default: null },
-    scrollHeight: { type: String, default: '14rem' },
-    striped: { type: Boolean, default: false },
-    tabIndex: { type: [null, Number], default: 1 },
+    optionDisabled: {type: [String, Function], default: null},
+    optionGroupChildren: {type: [String, Function, null], default: null},
+    optionGroupLabel: {type: [String, Function, null], default: null},
+    optionLabel: {type: [String, Function], default: 'label'},
+    optionValue: {type: [String, Function], default: 'value'},
+    options: {type: Array, required: true},
+    pt: {type: [null, Object], default: null},
+    ptOptions: {type: [null, Object], default: null},
+    scrollHeight: {type: String, default: '14rem'},
+    striped: {type: Boolean, default: false},
+    tabIndex: {type: [null, Number], default: 1}
   },
 
   /* Emits */
@@ -109,20 +109,20 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
-      if (this.maxWidth) classes += ' max_width'
+      let classes = '';
+      if (this.maxWidth) classes += ' max_width';
       if (!this.hasWhiteBackground) {
-        classes += ' dark'
+        classes += ' dark';
       }
-      if (this.hasError) classes += ' p-invalid'
-      return classes
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
     },
     /**
      * Resets the error state.
      */
     resetError() {
-      this.isError = false
-      this.$emit('update:is-error')
+      this.isError = false;
+      this.$emit('update:is-error');
     }
   },
 
@@ -133,18 +133,18 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      this.theValue = newValue
+      this.theValue = newValue;
     },
     /**
      * Watches for the changes in the hasError prop.
      * @param newValue The new value.
      */
     hasError(newValue) {
-      this.isError = newValue
-      this.theErrorMessage = this.$props.errorMessage
+      this.isError = newValue;
+      this.theErrorMessage = this.$props.errorMessage;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -176,13 +176,18 @@ export default {
     :tabindex="tabIndex"
     @blur="this.$emit('update:validate', $event.target.value)"
     @focus="this.resetError()"
-    @update:modelValue="this.$emit('update:model-value', $event)"
-  >
-    <template v-if="$slots.option" #option="slotProps">
-      <slot name="option" v-bind="slotProps"></slot>
+    @update:modelValue="this.$emit('update:model-value', $event)">
+    <template
+      v-if="$slots.option"
+      #option="slotProps">
+      <slot
+        name="option"
+        v-bind="slotProps"></slot>
     </template>
   </Listbox>
-  <small v-if="isError" class="p-error">
+  <small
+    v-if="isError"
+    class="p-error">
     {{ theErrorMessage }}
   </small>
 </template>

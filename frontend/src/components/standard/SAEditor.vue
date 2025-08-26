@@ -1,4 +1,4 @@
-// Provides a rich text editor. // * @version 2.3.1_637_7d49508_2025-08-25_11:27:32
+// Provides a rich text editor. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import Editor from 'primevue/editor';
@@ -43,7 +43,7 @@ export default {
       theFieldID: '',
       theValue: '',
       editorPassthroughOptions: {
-        link: { class: '--vt-maroon'},
+        link: {class: '--vt-maroon'},
         content: {class: this.hasWhiteBackground ? 'editor-white' : 'editor-dark'}
       },
       showTextColorPicker: false,
@@ -153,12 +153,12 @@ export default {
 
       // Header selector. Adds headings 1-6 and normal text.
       if (this.showHeadingSelector) {
-        toolbar.push([{ 'header': [1, 2, 3, 4, 5, 6, false] }]);
+        toolbar.push([{header: [1, 2, 3, 4, 5, 6, false]}]);
       }
 
       // Text style selector. Add 'sans-serif', 'serif', 'monospace' if needed.
       if (this.showTextStyleSelector) {
-        toolbar.push([{ font: [] }]);
+        toolbar.push([{font: []}]);
       }
 
       // Basic formatting
@@ -170,19 +170,19 @@ export default {
 
       // Color pickers
       const colors = [];
-      if (this.showTextColorButton) colors.push({ color: [] });
-      if (this.showBackgroundColorButton) colors.push({ background: [] });
+      if (this.showTextColorButton) colors.push({color: []});
+      if (this.showBackgroundColorButton) colors.push({background: []});
       if (colors.length) toolbar.push(colors);
 
       // Lists
       const lists = [];
-      if (this.showNumberedListButton) lists.push({ list: 'ordered' });
-      if (this.showBulletListButton) lists.push({ list: 'bullet' });
+      if (this.showNumberedListButton) lists.push({list: 'ordered'});
+      if (this.showBulletListButton) lists.push({list: 'bullet'});
       if (lists.length) toolbar.push(lists);
 
       // Alignment
       if (this.showAlignTextButton) {
-        toolbar.push([{ align: [] }]);
+        toolbar.push([{align: []}]);
       }
 
       // Hyperlink and image
@@ -200,7 +200,7 @@ export default {
       }
 
       const sizeArray = [];
-      sizeArray.push({ size: ['small', false, 'large', 'huge'] });
+      sizeArray.push({size: ['small', false, 'large', 'huge']});
       if (this.showSizeSelector) {
         toolbar.push(sizeArray);
       }

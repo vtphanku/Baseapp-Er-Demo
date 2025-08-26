@@ -1,7 +1,7 @@
-// Provides a checkbox field. // * @version 2.3.1_631_84280f4_2025-08-21_12:31:27
+// Provides a checkbox field. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-import { getUID } from '@/composables/CI4Converters.js'
-import Checkbox from 'primevue/checkbox'
+import {getUID} from '@/composables/CI4Converters.js';
+import Checkbox from 'primevue/checkbox';
 
 /*
 Usage:
@@ -28,11 +28,11 @@ export default {
 
   /** Created **/
   created() {
-    this.theFieldID = this.fieldID ? this.fieldID : getUID()
-    if (this.label !== undefined) this.theLabel = this.label
-    if (this.errorMessage) this.theErrorMessage = this.errorMessage
-    if (this.modelValue) this.theValue = this.modelValue
-    this.isError = this.hasError
+    this.theFieldID = this.fieldID ? this.fieldID : getUID();
+    if (this.label !== undefined) this.theLabel = this.label;
+    if (this.errorMessage) this.theErrorMessage = this.errorMessage;
+    if (this.modelValue) this.theValue = this.modelValue;
+    this.isError = this.hasError;
   },
 
   /** Mounted **/
@@ -45,8 +45,8 @@ export default {
       theLabel: '',
       theValue: '',
       isError: false,
-      theErrorMessage: '',
-    }
+      theErrorMessage: ''
+    };
   },
 
   /* Props */
@@ -56,44 +56,41 @@ export default {
      * but also for styling outlines and float labels on both white
      * and dark background.
      */
-    errorMessage: { type: String, default: 'An error occurred' },
-    fieldID: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
-    hasWhiteBackground: { type: Boolean, default: false },
-    label: { type: String, default: '' },
-    labelPosition: { type: String, default: 'left' }, // to the right, left, above or below the checkbox
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    labelPosition: {type: String, default: 'left'}, // to the right, left, above or below the checkbox
     /**
      * The following props come directly from the DatePicker component in PrimeVue.
      */
-    ariaLabel: { type: String, default: null }, // String value that labels the component.
-    ariaLabelledby: { type: String, default: null }, // Relationships between the component and label(s).
-    binary: { type: Boolean, default: null }, // Allows selecting a boolean value.
-    disabled: { type: Boolean, default: null }, // Specifies that the element should be disabled.
-    falseValue: { type: null, default: false }, // Value to be assigned when the checkbox is unchecked.
-    fluid: { type: [Boolean, null], default: null },
-    formControl: { type: Boolean, default: null }, // Indicates if the component is a form control.
-    indeterminate: { type: Boolean, default: null }, // Sets the checkbox to indeterminate state.
-    inputClass: { type: Object, default: null }, // Style class of the input field.
-    inputId: { type: String, default: null }, // Identifier of the underlying input element.
-    inputStyle: { type: [String, Object], default: null }, // Inline style of the input field.
-    modelValue: { type: [null, Date], default: null }, // Value binding of the checkbox.
-    name: { type: String, default: null }, // Name of the input element.
-    pt: { type: null, default: null }, // Pass-through attributes for DOM elements.
-    ptOptions: { type: null, default: null }, // Configuration for pass-through options.
-    readonly: { type: Boolean, default: false  }, // Specifies that the element is read-only.
-    required: { type: Boolean, default: null }, // Specifies that the element is required.
-    size: { type: String, default: null }, // Defines the size of the component.
-    tabindex: { type: Number, default: null }, // Index of the element in tabbing order.
-    trueValue: { type: null, default: true }, // Value to be assigned when the checkbox is checked.
-    unstyled: { type: Boolean, default: false }, // Removes component-related styles.
-    variant: { type: String, default: null }, // Variant of the checkbox.
+    ariaLabel: {type: String, default: null}, // String value that labels the component.
+    ariaLabelledby: {type: String, default: null}, // Relationships between the component and label(s).
+    binary: {type: Boolean, default: null}, // Allows selecting a boolean value.
+    disabled: {type: Boolean, default: null}, // Specifies that the element should be disabled.
+    falseValue: {type: null, default: false}, // Value to be assigned when the checkbox is unchecked.
+    fluid: {type: [Boolean, null], default: null},
+    formControl: {type: Boolean, default: null}, // Indicates if the component is a form control.
+    indeterminate: {type: Boolean, default: null}, // Sets the checkbox to indeterminate state.
+    inputClass: {type: Object, default: null}, // Style class of the input field.
+    inputId: {type: String, default: null}, // Identifier of the underlying input element.
+    inputStyle: {type: [String, Object], default: null}, // Inline style of the input field.
+    modelValue: {type: [null, Date], default: null}, // Value binding of the checkbox.
+    name: {type: String, default: null}, // Name of the input element.
+    pt: {type: null, default: null}, // Pass-through attributes for DOM elements.
+    ptOptions: {type: null, default: null}, // Configuration for pass-through options.
+    readonly: {type: Boolean, default: false}, // Specifies that the element is read-only.
+    required: {type: Boolean, default: null}, // Specifies that the element is required.
+    size: {type: String, default: null}, // Defines the size of the component.
+    tabindex: {type: Number, default: null}, // Index of the element in tabbing order.
+    trueValue: {type: null, default: true}, // Value to be assigned when the checkbox is checked.
+    unstyled: {type: Boolean, default: false}, // Removes component-related styles.
+    variant: {type: String, default: null} // Variant of the checkbox.
   },
 
   /* Emits */
-  emits: [
-    'update:is-error',
-    'update:model-value',
-  ],
+  emits: ['update:is-error', 'update:model-value'],
 
   /* Directives */
   directives: {},
@@ -110,44 +107,44 @@ export default {
      * @returns {string}
      */
     getClasses() {
-      let classes = ''
+      let classes = '';
       if (this.hasWhiteBackground) {
-        classes += ' outline-color'
+        classes += ' outline-color';
       } else {
-        classes += ' outline-color-for-dark'
+        classes += ' outline-color-for-dark';
       }
-      if (this.hasError) classes += ' p-invalid'
-      return classes
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
     },
     /**
      * Returns the classes for the wrapper that surround the input and label.
      * @returns {string}
      */
     getWrapperClasses() {
-      let classes = 'checkbox_wrapper'
+      let classes = 'checkbox_wrapper';
       if (this.labelPosition === 'top') {
-        classes += ' label_position_top'
+        classes += ' label_position_top';
       } else if (this.labelPosition === 'bottom') {
-        classes += ' label_position_bottom'
+        classes += ' label_position_bottom';
       } else if (this.labelPosition === 'left') {
-        classes += ' label_position_left'
+        classes += ' label_position_left';
       } else if (this.labelPosition === 'right') {
-        classes += ' label_position_right'
+        classes += ' label_position_right';
       }
       if (this.hasWhiteBackground) {
-        classes += ' wrapper_white_background'
+        classes += ' wrapper_white_background';
       } else {
-        classes += ' wrapper_dark_background'
+        classes += ' wrapper_dark_background';
       }
-      if (this.maxWidth) classes += ' max_width'
-      return classes
+      if (this.maxWidth) classes += ' max_width';
+      return classes;
     },
     /**
      * Resets the error state.
      */
     resetError() {
-      this.isError = false
-      this.$emit('update:is-error')
+      this.isError = false;
+      this.$emit('update:is-error');
     },
     /**
      * Updates the model value and emits the change.
@@ -165,10 +162,10 @@ export default {
      * @param newValue The new value.
      */
     modelValue(newValue) {
-      if(typeof newValue === 'string' && this.$props.binary === true) {
-        this.theValue = newValue === 'on'
+      if (typeof newValue === 'string' && this.$props.binary === true) {
+        this.theValue = newValue === 'on';
       }
-      this.theValue = newValue
+      this.theValue = newValue;
     },
 
     /**
@@ -176,11 +173,11 @@ export default {
      * @param newVal
      */
     hasError(newVal) {
-      this.isError = newVal
-      this.theErrorMessage = this.$props.errorMessage
+      this.isError = newVal;
+      this.theErrorMessage = this.$props.errorMessage;
     }
   }
-}
+};
 </script>
 
 <template>
@@ -209,16 +206,22 @@ export default {
       @focus="this.resetError()"
       @update:model-value="updateModelValue($event)"
       v-model="theValue" />
-    <label :for="theFieldID" class="mb-0">
+    <label
+      :for="theFieldID"
+      class="mb-0">
       <span
         v-if="required"
         class="required"
-      >*</span
+        >*</span
       >
       {{ theLabel }}
     </label>
   </div>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+  <small
+    v-if="isError"
+    class="p-error"
+    >{{ theErrorMessage }}</small
+  >
 </template>
 
 <style scoped>
@@ -254,15 +257,16 @@ export default {
   justify-content: flex-start;
 }
 /*noinspection CssUnusedSymbol*/
-.checkbox_wrapper, .checkbox_wrapper * {
+.checkbox_wrapper,
+.checkbox_wrapper * {
   cursor: pointer;
 }
 /*noinspection CssUnusedSymbol*/
 .checkbox_wrapper:has(.p-invalid) > label {
-  margin-bottom: 0.8rem!important;
+  margin-bottom: 0.8rem !important;
 }
 /*noinspection CssUnusedSymbol*/
-.wrapper_white_background:has(input.p-checkbox-input) > label{
+.wrapper_white_background:has(input.p-checkbox-input) > label {
   color: #000;
 }
 /*noinspection CssUnusedSymbol*/
@@ -274,7 +278,7 @@ export default {
 .wrapper_dark_background:has(input.p-checkbox-input) > label,
 .wrapper_dark_background:has(input.p-filled) > label,
 .wrapper_dark_background:has(input:focus) > label {
-  color: #fff!important;
+  color: #fff !important;
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within {
