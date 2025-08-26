@@ -1,29 +1,29 @@
-// Provides the Manage Users Page. // @version 2.3.1_607_dadc0bf_2025-08-15_14:27:11
+// Provides the Manage Users Page. // @version 2.3.1_650_c976bbc_2025-08-26_10:25:01
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
-import UsersService from '@/services/UsersService'
-import UserGroupsService from '@/services/UserGroupsService'
-import {AppState} from '@/state/AppState'
-import useVuelidate from '@vuelidate/core'
-import {required, helpers} from '@vuelidate/validators'
-import DataTable from 'primevue/datatable'
-import {FilterMatchMode} from '@primevue/core/api'
-import Toast from 'primevue/toast'
-import ConfirmPopup from 'primevue/confirmpopup'
-import Column from 'primevue/column'
-import {formatCI4Timestamps, formatNA} from '@/composables/CI4Converters'
-import SALoadingOverlay from '@/components/SALoadingOverlay.vue'
-import PageTitleManager from '@/composables/PageTitleManager'
-import Popover from 'primevue/popover'
-import Fluid from 'primevue/fluid'
-import SASelect from '@/components/standard/SASelect.vue'
-import SAIconField from '@/components/standard/SAIconField.vue'
-import SAMessage from '@/components/standard/SAMessage.vue'
-import SAButton from '@/components/standard/SAButton.vue'
-import SADialog from '@/components/standard/SADialog.vue'
-import SAInputText from '@/components/standard/SAInputText.vue'
-import SASelectButton from '@/components/standard/SASelectButton.vue'
+import UsersService from '@/services/UsersService';
+import UserGroupsService from '@/services/UserGroupsService';
+import {AppState} from '@/state/AppState';
+import useVuelidate from '@vuelidate/core';
+import {required, helpers} from '@vuelidate/validators';
+import DataTable from 'primevue/datatable';
+import {FilterMatchMode} from '@primevue/core/api';
+import Toast from 'primevue/toast';
+import ConfirmPopup from 'primevue/confirmpopup';
+import Column from 'primevue/column';
+import {formatCI4Timestamps, formatNA} from '@/composables/CI4Converters';
+import SALoadingOverlay from '@/components/SALoadingOverlay.vue';
+import PageTitleManager from '@/composables/PageTitleManager';
+import Popover from 'primevue/popover';
+import Fluid from 'primevue/fluid';
+import SASelect from '@/components/standard/SASelect.vue';
+import SAIconField from '@/components/standard/SAIconField.vue';
+import SAMessage from '@/components/standard/SAMessage.vue';
+import SAButton from '@/components/standard/SAButton.vue';
+import SADialog from '@/components/standard/SADialog.vue';
+import SAInputText from '@/components/standard/SAInputText.vue';
+import SASelectButton from '@/components/standard/SASelectButton.vue';
 
 /**
  * Provides the manage users view.
@@ -147,7 +147,7 @@ export default {
           }
         }
       }
-    }
+    };
   },
 
   /**
@@ -155,7 +155,7 @@ export default {
    */
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return {v$: useVuelidate()}
+    return {v$: useVuelidate()};
   },
 
   // Configurations for Vuelidate.
@@ -170,10 +170,10 @@ export default {
    */
   created() {
     // Establishing the users service.
-    this.usersService = new UsersService()
+    this.usersService = new UsersService();
     // Establishing the user groups service.
-    this.userGroupsService = new UserGroupsService()
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.userGroupsService = new UserGroupsService();
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
 
   /**
@@ -191,13 +191,13 @@ export default {
         last_name: {required},
         user_group_selected: {required}
       }
-    }
+    };
   },
 
   // Methods available in this component.
   methods: {
     autoDisableInfoToggle(event) {
-      this.$refs.disabled_account_info.toggle(event)
+      this.$refs.disabled_account_info.toggle(event);
     },
 
     /**
@@ -209,11 +209,11 @@ export default {
       this.usersService
         .readAutoUserManagementConfigs()
         .then((response) => {
-          this.autoUserManagementConfigurations = response.data
+          this.autoUserManagementConfigurations = response.data;
         })
         .catch((error) => {
-          this.toastError(error)
-        })
+          this.toastError(error);
+        });
     },
 
     /**
@@ -225,35 +225,35 @@ export default {
         id = target.getAttribute('data-id'),
         previousState = target.getAttribute('data-previous-state'),
         updatedBy = target.getAttribute('data-updated_by'),
-        state = event.value
+        state = event.value;
 
       // There is nothing to do if the previous state is the same as the user selected state.
-      if (previousState === state) return
+      if (previousState === state) return;
       if (state && updatedBy === 'auto_disable') {
-        this.displayReEnableWarning = true
+        this.displayReEnableWarning = true;
       }
 
       let payload = {
         id: id,
         enabled: state
-      }
+      };
 
-      this.dataTableLoading = true
+      this.dataTableLoading = true;
 
       // Processing the request to create a new user.
       this.usersService
         .update(id, payload)
         .then((response) => {
-          let updatedUser = response.data
+          let updatedUser = response.data;
 
           // Removing the current user from the list of users.
           this.users = this.users.filter((user) => {
             // noinspection JSUnresolvedVariable
-            return user.id !== updatedUser.id
-          })
+            return user.id !== updatedUser.id;
+          });
 
           // Adding the update user record back into the users array.
-          this.users.push(updatedUser)
+          this.users.push(updatedUser);
 
           // Showing the toaster message.
           this.$toast.add({
@@ -261,7 +261,7 @@ export default {
             summary: 'Success',
             detail: 'The user has been updated.',
             life: 3000
-          })
+          });
         })
         .catch((error) => {
           // Displaying the errors to the user via toaster.
@@ -271,13 +271,13 @@ export default {
               summary: 'Error!',
               detail: error.error.response.data.messages[property],
               life: 3000
-            })
+            });
           }
         })
         .finally(() => {
           // Hiding the loading overlay.
-          this.dataTableLoading = false
-        })
+          this.dataTableLoading = false;
+        });
     },
 
     /**
@@ -287,8 +287,8 @@ export default {
     async onRowEditSave(event) {
       // Checking to see if the provided PID does not match another user's ID in case they edited the PID.
       const matches = this.users.filter((user) => {
-        return user.pid === event.newData.pid
-      })
+        return user.pid === event.newData.pid;
+      });
 
       // if the length of matches is greater than 1, then the PID is not unique.
       if (matches.length > 1) {
@@ -297,9 +297,9 @@ export default {
           summary: 'Error!',
           detail: 'The PID is already in use by another user.',
           life: 3000
-        })
-        this.isInvalidPid = true
-        return
+        });
+        this.isInvalidPid = true;
+        return;
       }
 
       // Building the payload object.
@@ -308,25 +308,25 @@ export default {
         last_name: event.newData.last_name,
         pid: event.newData.pid,
         user_group_id: event.newData.user_group_id
-      }
+      };
 
       // Activating the loading overlay.
-      this.isLoading = true
+      this.isLoading = true;
 
       // Processing the request to create a new user.
       this.usersService
         .update(event.data.id, payload)
         .then((response) => {
-          let updatedUser = response.data
+          let updatedUser = response.data;
 
           // Removing the current user from the list of users.
           this.users = this.users.filter((user) => {
             // noinspection JSUnresolvedVariable
-            return user.id !== updatedUser.id
-          })
+            return user.id !== updatedUser.id;
+          });
 
           // Adding the update user record back into the users array.
-          this.users.push(updatedUser)
+          this.users.push(updatedUser);
 
           // Showing the toaster message.
           this.$toast.add({
@@ -334,7 +334,7 @@ export default {
             summary: 'Success',
             detail: 'The user has been updated.',
             life: 3000
-          })
+          });
         })
         .catch((error) => {
           // Displaying the errors to the user via toaster.
@@ -342,7 +342,7 @@ export default {
             // The server should only respond with an error message on the PID if the PID is invalid.
             if (property === 'pid') {
               // Activating the error message on the field.
-              this.isInvalidPid = true
+              this.isInvalidPid = true;
             }
 
             this.$toast.add({
@@ -350,13 +350,13 @@ export default {
               summary: 'Error!',
               detail: error.error.response.data.messages[property],
               life: 3000
-            })
+            });
           }
         })
         .finally(() => {
           // Hiding the loading overlay.
-          this.isLoading = false
-        })
+          this.isLoading = false;
+        });
     },
 
     /**
@@ -364,8 +364,8 @@ export default {
      */
     resetCustomValidations() {
       // Resetting the custom error messages.
-      this.isInvalidPid = false
-      this.userAlreadyExists = false
+      this.isInvalidPid = false;
+      this.userAlreadyExists = false;
     },
 
     /**
@@ -374,10 +374,10 @@ export default {
      * @returns {boolean} True if the specified PID is not in the users list.
      */
     isUniquePid(pid) {
-      if (!pid || pid === '') return true
+      if (!pid || pid === '') return true;
       return !this.users.some((user) => {
-        return user.pid === pid
-      })
+        return user.pid === pid;
+      });
     },
 
     /**
@@ -385,12 +385,12 @@ export default {
      */
     showNewUserDialog() {
       // Resetting the new user object to prevent data leak.
-      this.newUser = {}
+      this.newUser = {};
       // Setting the isSubmitted flag to false.
-      this.isSubmitted = false
-      this.isSubmitting = false
+      this.isSubmitted = false;
+      this.isSubmitting = false;
       // Showing the create user dialog.
-      this.createUserDialog = true
+      this.createUserDialog = true;
     },
 
     /**
@@ -398,49 +398,49 @@ export default {
      */
     async createNewUser() {
       // Flipping flag to indicate the user has attempted to submit the new user form.
-      this.isSubmitted = true
-      this.isSubmitting = true
+      this.isSubmitted = true;
+      this.isSubmitting = true;
       // Telling the Vuelidate that the form is now dirty.
-      this.v$.$touch()
+      this.v$.$touch();
 
       // Requesting for Vuelidate to validate the form.
-      const isValid = await this.v$.$validate()
+      const isValid = await this.v$.$validate();
 
       // Is the data in the form invalid?
       if (!isValid) {
-        this.isSubmitting = false
+        this.isSubmitting = false;
         // The data in the form is not valid.
         // Returning as there is nothing to do.
-        return
+        return;
       }
 
       // Checking to see if the provided PID is unique.
       if (!this.isUniquePid(this.newUser.pid)) {
-        this.userAlreadyExists = true
-        this.isSubmitting = false
-        return
+        this.userAlreadyExists = true;
+        this.isSubmitting = false;
+        return;
       }
 
       // Displaying the loading overlay.
       // This prevents the user from submitting the form more than once.
-      this.isLoading = true
+      this.isLoading = true;
 
       // Pulling the ID number out of the object from the dropdown data.
-      this.newUser.user_group_id = this.newUser.user_group_selected.id
+      this.newUser.user_group_id = this.newUser.user_group_selected.id;
 
       // Processing the request to create a new user.
       this.usersService
         .create(this.newUser)
         .then((response) => {
           // Hiding the create user dialog.
-          this.createUserDialog = false
-          this.users.push(response.data)
+          this.createUserDialog = false;
+          this.users.push(response.data);
           this.$toast.add({
             severity: 'success',
             summary: 'Success',
             detail: 'The user has been created.',
             life: 3000
-          })
+          });
         })
         .catch((error) => {
           // Displaying the errors to the user via toaster.
@@ -448,7 +448,7 @@ export default {
             // The server should only respond with an error message on the PID if the PID is invalid.
             if (property === 'pid') {
               // Activating the error message on the field.
-              this.isInvalidPid = true
+              this.isInvalidPid = true;
             }
 
             this.$toast.add({
@@ -456,16 +456,16 @@ export default {
               summary: 'Error!',
               detail: error.error.response.data.messages[property],
               life: 3000
-            })
+            });
 
             // Re-enabling the form buttons.
-            this.isSubmitting = false
+            this.isSubmitting = false;
           }
         })
         .finally(() => {
           // Hiding the loading overlay.
-          this.isLoading = false
-        })
+          this.isLoading = false;
+        });
     },
 
     /**
@@ -473,7 +473,7 @@ export default {
      */
     hideNewUserDialog() {
       // Hiding the create user dialog.
-      this.createUserDialog = false
+      this.createUserDialog = false;
     },
     /**
      * Handles the user delete event.
@@ -481,7 +481,7 @@ export default {
      */
     async userDeleteConfirm(event) {
       // Setting a temporary constant to reference the user ID upon confirmation.
-      const id = event.currentTarget.getAttribute('data-id')
+      const id = event.currentTarget.getAttribute('data-id');
       this.$confirm.require({
         target: event.currentTarget,
         message: 'Are you sure you want to delete this user?',
@@ -489,7 +489,7 @@ export default {
         accept: () => {
           // Displaying the loading overlay.
           // This prevents the user from submitting the form more than once.
-          this.isLoading = true
+          this.isLoading = true;
 
           // Executing the delete request to the server.
           this.usersService
@@ -498,8 +498,8 @@ export default {
               // The server responded with a successful response.
               // Filtering out the recently deleted user to update the user interface.
               this.users = this.users.filter((user) => {
-                return user.id !== id
-              })
+                return user.id !== id;
+              });
 
               // Displaying toaster message.
               this.$toast.add({
@@ -507,7 +507,7 @@ export default {
                 summary: 'Success',
                 detail: 'The user has been deleted.',
                 life: 3000
-              })
+              });
             })
             .catch((error) => {
               // Displaying the errors to the user via toaster.
@@ -517,15 +517,15 @@ export default {
                   summary: 'Error!',
                   detail: error.error.response.data.messages[property],
                   life: 3000
-                })
+                });
               }
             })
             .finally(() => {
               // Disabling the loading overlay.
-              this.isLoading = false
-            })
+              this.isLoading = false;
+            });
         }
-      })
+      });
     },
 
     /**
@@ -535,11 +535,11 @@ export default {
     getUserGroupName(userGroupId) {
       // Ensuring the data is present before attempting to array filter.
       if (this.userGroups.length === 0) {
-        return ''
+        return '';
       }
       return this.userGroups.filter((userGroup) => {
-        return userGroup.id === userGroupId
-      })[0]['name']
+        return userGroup.id === userGroupId;
+      })[0]['name'];
     },
 
     /**
@@ -548,7 +548,7 @@ export default {
      * @returns {string} The human-readable timestamp.
      */
     formatTimeStamp(timestamp) {
-      return formatCI4Timestamps(timestamp)
+      return formatCI4Timestamps(timestamp);
     },
 
     /**
@@ -557,7 +557,7 @@ export default {
      * @returns {string} The human-readable property.
      */
     formatProperty(property) {
-      return formatNA(property)
+      return formatNA(property);
     }
   },
 
@@ -568,35 +568,35 @@ export default {
     // Checking to see if the user has the permission to view this route.
     if (!AppState.currentUser.hasPermission('admin.users.manage')) {
       // noinspection JSUnresolvedReference
-      await this.$router.push('/')
-      return
+      await this.$router.push('/');
+      return;
     }
 
     Promise.all([
       this.readAutoUserManagementConfigurations(),
       // Fetching the current users for the data table.
       this.usersService.readUsers().then((response) => {
-        this.users = response.data
+        this.users = response.data;
       }),
       this.userGroupsService.readUserGroups().then((response) => (this.userGroups = response.data))
     ]).then(() => {
       // Disabling the datatables loading spinner.
-      this.dataTableLoading = false
-    })
+      this.dataTableLoading = false;
+    });
   },
   computed: {
     pidErrorMessage() {
       if (this.v$.newUser.pid.$errors.length > 0) {
-        return this.v$.newUser.pid.$errors[0].$message
+        return this.v$.newUser.pid.$errors[0].$message;
       } else if (this.isInvalidPid) {
-        return 'The PID is invalid.'
+        return 'The PID is invalid.';
       } else if (this.userAlreadyExists) {
-        return 'The user already exists.'
+        return 'The user already exists.';
       }
-      return ''
+      return '';
     }
   }
-}
+};
 </script>
 
 <template>
