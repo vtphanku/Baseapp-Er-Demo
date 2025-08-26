@@ -1,17 +1,17 @@
-// Provides the SARouterLink View. // @version 2.3.1_629_823ea2d_2025-08-21_11:05:12
+// Provides the SARouterLink View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SARouterLink from '@/components/standard/SARouterLink.vue'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import SASelect from '@/components/standard/SASelect.vue'
-import {useVuelidate} from '@vuelidate/core'
-import {required, requiredIf} from '@vuelidate/validators'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SARouterLink from '@/components/standard/SARouterLink.vue';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import SASelect from '@/components/standard/SASelect.vue';
+import {useVuelidate} from '@vuelidate/core';
+import {required, requiredIf} from '@vuelidate/validators';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -20,14 +20,14 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return {v$}
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -61,7 +61,7 @@ export default {
         {name: 'Danger', id: 'danger'},
         {name: 'Contrast', id: 'contrast'}
       ]
-    }
+    };
   },
 
   /* Props */
@@ -104,7 +104,7 @@ export default {
       severity: {
         required
       }
-    }
+    };
   },
 
   /* Methods */
@@ -116,26 +116,26 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
       // noinspection VueMissingComponentImportInspection
-      codeString = `<SARouterLink `
+      codeString = `<SARouterLink `;
       if (this.hasLabel) {
-        codeString += `\n\t label="enter button text/label here"`
+        codeString += `\n\t label="enter button text/label here"`;
       }
-      codeString += `\n\t fieldID="enterIDHere"`
-      codeString += `\n\t severity="${this.selectedSeverity}"`
-      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n\t :onClick="console.log('Button clicked!')"`
+      codeString += `\n\t fieldID="enterIDHere"`;
+      codeString += `\n\t severity="${this.selectedSeverity}"`;
+      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n\t :onClick="console.log('Button clicked!')"`;
       if (this.hasIcon) {
-        codeString += `\n\t icon="pi pi-send"`
-        codeString += `\n\t iconPos="${this.iconPosition}"`
+        codeString += `\n\t icon="pi pi-send"`;
+        codeString += `\n\t iconPos="${this.iconPosition}"`;
       }
-      codeString += `\n\tto="/"`
+      codeString += `\n\tto="/"`;
       if (this.openInNewTab) {
-        codeString += `\n\t :openInNewTab="true"`
+        codeString += `\n\t :openInNewTab="true"`;
       }
-      codeString += `\n/>`
-      this.code = codeString
+      codeString += `\n/>`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -143,8 +143,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -152,7 +152,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Handles the click event for a button.
@@ -160,7 +160,7 @@ export default {
      */
     handleButtonClick() {
       if (!this.code) {
-        this.toastError('Please click on the clipboard icon to generate code')
+        this.toastError('Please click on the clipboard icon to generate code');
       }
     },
     /**
@@ -169,8 +169,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError('Please click a button to generate code')
-        return
+        this.toastError('Please click a button to generate code');
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -179,13 +179,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
