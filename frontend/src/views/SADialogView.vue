@@ -1,14 +1,14 @@
-// Provides the SADialog View. // @version 2.3.1_627_f00bb28_2025-08-21_11:01:42
+// Provides the SADialog View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Toast from 'primevue/toast'
-import {toastError, toastMessage} from '@/composables/ToastHandlers.js'
-import SAButton from '@/components/standard/SAButton.vue'
-import SADialog from '@/components/standard/SADialog.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Toast from 'primevue/toast';
+import {toastError, toastMessage} from '@/composables/ToastHandlers.js';
+import SAButton from '@/components/standard/SAButton.vue';
+import SADialog from '@/components/standard/SADialog.vue';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -19,8 +19,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastMessage = toastMessage.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastMessage = toastMessage.bind(this);
   },
 
   /** Mounted **/
@@ -48,7 +48,7 @@ export default {
         icon: 'pi pi-times',
         severity: 'danger'
       }
-    }
+    };
   },
 
   /* Props */
@@ -81,43 +81,43 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
-      codeString = `<SADialog`
-      codeString += `\n\t:visible="showDialog"`
-      codeString += `\n\t:fieldID="'enterUniqueIDHere'"`
-      codeString += `\n\theader="enterHeaderHere"`
-      codeString += `\n\t@update:visible="enterEventHandlerHere"`
-      codeString += `\n>`
-      codeString += `\n\t<div class="container-fluid text-white p-4">`
-      codeString += `\n\t\t<div class="row">`
-      codeString += `\n\t\t\t<div class="col-12">`
-      codeString += `\n\t\t\t\t<h2>Dialog 1</h2>`
-      codeString += `\n\t\t\t</div>`
-      codeString += `\n\t\t</div>`
-      codeString += `\n\t\t<div class="row">`
-      codeString += `\n\t\t\t<div class="col-12">`
-      codeString += `\n\t\t\t\t<p>`
-      codeString += `\n\t\t\t\t\tThis is a sample dialog. You can add any content you want here.`
-      codeString += `\n\t\t\t\t</p>`
-      codeString += `\n\t\t\t</div>`
-      codeString += `\n\t\t</div>`
-      codeString += `\n\t\t<div class="row">`
-      codeString += `\n\t\t\t<div class="col-12">`
-      codeString += `\n\t\t\t\t<SAButton`
-      codeString += `\n\t\t\t\t\tlabel="Yes"`
-      codeString += `\n\t\t\t\t\tbuttonType="button"`
-      codeString += `\n\t\t\t\t\tseverity="primary"`
-      codeString += `\n\t\t\t\t\t:fullWidth="false"`
-      codeString += `\n\t\t\t\t\t:hasWhiteBackground="false"`
-      codeString += `\n\t\t\t\t\t:onClick="handleClickSuccess1"`
-      codeString += `\n\t\t\t\t\tariaLabel="Yes"`
-      codeString += `\n\t\t\t\t\tcustom-style="width: 150px;"`
-      codeString += `\n\t\t\t\t/>`
-      codeString += `\n\t\t\t</div>`
-      codeString += `\n\t\t</div>`
-      codeString += `\n\t</div>`
-      codeString += `\n</SADialog>`
-      this.code = codeString
+      let codeString = '';
+      codeString = `<SADialog`;
+      codeString += `\n\t:visible="showDialog"`;
+      codeString += `\n\t:fieldID="'enterUniqueIDHere'"`;
+      codeString += `\n\theader="enterHeaderHere"`;
+      codeString += `\n\t@update:visible="enterEventHandlerHere"`;
+      codeString += `\n>`;
+      codeString += `\n\t<div class="container-fluid text-white p-4">`;
+      codeString += `\n\t\t<div class="row">`;
+      codeString += `\n\t\t\t<div class="col-12">`;
+      codeString += `\n\t\t\t\t<h2>Dialog 1</h2>`;
+      codeString += `\n\t\t\t</div>`;
+      codeString += `\n\t\t</div>`;
+      codeString += `\n\t\t<div class="row">`;
+      codeString += `\n\t\t\t<div class="col-12">`;
+      codeString += `\n\t\t\t\t<p>`;
+      codeString += `\n\t\t\t\t\tThis is a sample dialog. You can add any content you want here.`;
+      codeString += `\n\t\t\t\t</p>`;
+      codeString += `\n\t\t\t</div>`;
+      codeString += `\n\t\t</div>`;
+      codeString += `\n\t\t<div class="row">`;
+      codeString += `\n\t\t\t<div class="col-12">`;
+      codeString += `\n\t\t\t\t<SAButton`;
+      codeString += `\n\t\t\t\t\tlabel="Yes"`;
+      codeString += `\n\t\t\t\t\tbuttonType="button"`;
+      codeString += `\n\t\t\t\t\tseverity="primary"`;
+      codeString += `\n\t\t\t\t\t:fullWidth="false"`;
+      codeString += `\n\t\t\t\t\t:hasWhiteBackground="false"`;
+      codeString += `\n\t\t\t\t\t:onClick="handleClickSuccess1"`;
+      codeString += `\n\t\t\t\t\tariaLabel="Yes"`;
+      codeString += `\n\t\t\t\t\tcustom-style="width: 150px;"`;
+      codeString += `\n\t\t\t\t/>`;
+      codeString += `\n\t\t\t</div>`;
+      codeString += `\n\t\t</div>`;
+      codeString += `\n\t</div>`;
+      codeString += `\n</SADialog>`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -125,8 +125,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -134,45 +134,45 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Handles the click event of the button.
      */
     handleClick1() {
-      this.showDialog = true
+      this.showDialog = true;
     },
     /**
      * Handles the close event of the first dialog.
      */
     handleCloseDialog1(event) {
-      this.showDialog = event
+      this.showDialog = event;
     },
     /**
      * Handles the click event of the button.
      */
     handleClickSuccess1() {
-      this.showDialog = false
-      this.toastMessage('success', 'Success', 'The action was successful.')
+      this.showDialog = false;
+      this.toastMessage('success', 'Success', 'The action was successful.');
     },
     /**
      * Shows the second dialog.
      */
     handleClick2() {
-      this.showDialog2 = true
+      this.showDialog2 = true;
     },
     /**
      * Handles the close event of the second dialog.
      */
     handleCloseDialog2(event) {
-      this.showDialog2 = event
+      this.showDialog2 = event;
     },
     /**
      * Handles the click event of the button.
      */
     handleClickSuccess2() {
-      this.showDialog2 = false
-      this.toastMessage('success', 'Success', 'The action was successful.')
+      this.showDialog2 = false;
+      this.toastMessage('success', 'Success', 'The action was successful.');
     },
     /**
      * Copies the code to the clipboard.
@@ -180,23 +180,23 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for the Dialog.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for the Dialog.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          console.log('Code copied to clipboard');
         })
         .catch((err) => {
-          console.error('Error copying code: ', err)
-        })
+          console.error('Error copying code: ', err);
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

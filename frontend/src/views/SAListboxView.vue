@@ -1,13 +1,13 @@
-// Provides the SAListbox View. // @version 2.3.1_628_ecc239a_2025-08-21_11:03:45
+// Provides the SAListbox View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SAListbox from '@/components/standard/SAListbox.vue'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import BackgroundContainer from '@/components/BackgroundContainer.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SAListbox from '@/components/standard/SAListbox.vue';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import BackgroundContainer from '@/components/BackgroundContainer.vue';
 
 export default {
   // Name of the component.
@@ -18,8 +18,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -42,7 +42,7 @@ export default {
         {name: 'Istanbul', id: 'IST'},
         {name: 'Paris', id: 'PRS'}
       ]
-    }
+    };
   },
 
   /* Props */
@@ -79,21 +79,21 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
       // noinspection VueMissingComponentImportInspection
       // start with the input text component
-      codeString = `<SAListbox `
-      let numTabsToUse = 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="options"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="optionLabelHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="optionValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="someFieldIdHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
-      codeString += `\n />`
-      this.code = codeString
+      codeString = `<SAListbox `;
+      let numTabsToUse = 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="options"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="optionLabelHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="optionValueHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fieldID="someFieldIdHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`;
+      codeString += `\n />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -101,8 +101,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -110,7 +110,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -118,8 +118,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that Listbox.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that Listbox.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -128,13 +128,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

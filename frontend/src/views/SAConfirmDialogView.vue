@@ -1,14 +1,14 @@
-// Provides the ConfirmDialog View. // @version 2.3.1_631_84280f4_2025-08-21_12:31:27
+// Provides the ConfirmDialog View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Toast from 'primevue/toast'
-import {toastError, toastMessage} from '@/composables/ToastHandlers.js'
-import SAButton from '@/components/standard/SAButton.vue'
-import ConfirmDialog from 'primevue/confirmdialog'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import BackgroundContainer from '@/components/BackgroundContainer.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Toast from 'primevue/toast';
+import {toastError, toastMessage} from '@/composables/ToastHandlers.js';
+import SAButton from '@/components/standard/SAButton.vue';
+import ConfirmDialog from 'primevue/confirmdialog';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import BackgroundContainer from '@/components/BackgroundContainer.vue';
 
 export default {
   // Name of the component.
@@ -19,8 +19,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastMessage = toastMessage.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastMessage = toastMessage.bind(this);
   },
 
   /** Mounted **/
@@ -45,7 +45,7 @@ export default {
         icon: 'pi pi-times',
         severity: 'danger'
       }
-    }
+    };
   },
 
   /* Props */
@@ -78,50 +78,50 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
 
       // Show a comment saying import the component
-      codeString = `import ConfirmDialog from 'primevue/confirmdialog'`
-      codeString += `\n`
-      codeString += `methods: {`
-      codeString += `\n\thandleClick() {`
-      codeString += `\n\t\tthis.$confirm.require({`
-      codeString += `\n\t\t\tmessage: this.message,`
-      codeString += `\n\t\t\theader: this.header,`
-      codeString += `\n\t\t\ticon: this.icon,`
-      codeString += `\n\t\t\trejectProps: {,`
-      codeString += `\n\t\t\t\tlabel: 'No',`
-      codeString += `\n\t\t\t\ticon: 'pi pi-times',`
-      codeString += `\n\t\t\t\tseverity: 'danger'`
-      codeString += `\n\t\t\t},`
-      codeString += `\n\t\t\tacceptProps: {,`
-      codeString += `\n\t\t\t\tlabel: 'Yes',`
-      codeString += `\n\t\t\t\ticon: 'pi pi-check',`
-      codeString += `\n\t\t\t\tseverity: 'success'`
-      codeString += `\n\t\t\t},`
-      codeString += `\n\t\t\taccept: () => {`
-      codeString += `\n\t\t\t\tthis.toastMessage('success', 'Success', 'The action was successful.')`
-      codeString += `\n\t\t\t},`
-      codeString += `\n\t\t\treject: () => {`
-      codeString += `\n\t\t\t\tthis.toastMessage('error', 'Cancelled', 'The action was cancelled.')`
-      codeString += `\n\t\t\t}`
-      codeString += `\n\t\t})`
-      codeString += `\n\t}`
-      codeString += `\n},`
-      codeString += `\n`
-      codeString += `\n<SAButton `
-      codeString += `\n\t label="enterYourLabelHere"` // label is not used in the component
-      codeString += `\n\t buttonType="button"` // buttonType is not used in the component
-      codeString += `\n\t severity="secondary"` // severity is not used in the component
-      codeString += `\n\t :fullWidth="false"` // fullWidth is not used in the component
-      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n\t :onClick="handleClick"` // onClick is not used in the component
-      codeString += `\n\t ariaLabel="Confirm Dialog button"` // ariaLabel is not used in the component
-      codeString += `\n\t custom-style="width: 150px;"` // custom-style is not used in the component
-      codeString += `\n/>`
-      codeString += `\n`
-      codeString += `\n<ConfirmDialog />`
-      this.code = codeString
+      codeString = `import ConfirmDialog from 'primevue/confirmdialog'`;
+      codeString += `\n`;
+      codeString += `methods: {`;
+      codeString += `\n\thandleClick() {`;
+      codeString += `\n\t\tthis.$confirm.require({`;
+      codeString += `\n\t\t\tmessage: this.message,`;
+      codeString += `\n\t\t\theader: this.header,`;
+      codeString += `\n\t\t\ticon: this.icon,`;
+      codeString += `\n\t\t\trejectProps: {,`;
+      codeString += `\n\t\t\t\tlabel: 'No',`;
+      codeString += `\n\t\t\t\ticon: 'pi pi-times',`;
+      codeString += `\n\t\t\t\tseverity: 'danger'`;
+      codeString += `\n\t\t\t},`;
+      codeString += `\n\t\t\tacceptProps: {,`;
+      codeString += `\n\t\t\t\tlabel: 'Yes',`;
+      codeString += `\n\t\t\t\ticon: 'pi pi-check',`;
+      codeString += `\n\t\t\t\tseverity: 'success'`;
+      codeString += `\n\t\t\t},`;
+      codeString += `\n\t\t\taccept: () => {`;
+      codeString += `\n\t\t\t\tthis.toastMessage('success', 'Success', 'The action was successful.')`;
+      codeString += `\n\t\t\t},`;
+      codeString += `\n\t\t\treject: () => {`;
+      codeString += `\n\t\t\t\tthis.toastMessage('error', 'Cancelled', 'The action was cancelled.')`;
+      codeString += `\n\t\t\t}`;
+      codeString += `\n\t\t})`;
+      codeString += `\n\t}`;
+      codeString += `\n},`;
+      codeString += `\n`;
+      codeString += `\n<SAButton `;
+      codeString += `\n\t label="enterYourLabelHere"`; // label is not used in the component
+      codeString += `\n\t buttonType="button"`; // buttonType is not used in the component
+      codeString += `\n\t severity="secondary"`; // severity is not used in the component
+      codeString += `\n\t :fullWidth="false"`; // fullWidth is not used in the component
+      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n\t :onClick="handleClick"`; // onClick is not used in the component
+      codeString += `\n\t ariaLabel="Confirm Dialog button"`; // ariaLabel is not used in the component
+      codeString += `\n\t custom-style="width: 150px;"`; // custom-style is not used in the component
+      codeString += `\n/>`;
+      codeString += `\n`;
+      codeString += `\n<ConfirmDialog />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -129,8 +129,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -138,7 +138,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Handles the click event of the button.
@@ -152,12 +152,12 @@ export default {
         acceptProps: this.acceptProps,
 
         accept: () => {
-          this.toastMessage('success', 'Success', 'The action was successful.')
+          this.toastMessage('success', 'Success', 'The action was successful.');
         },
         reject: () => {
-          this.toastMessage('error', 'Cancelled', 'The action was cancelled.')
+          this.toastMessage('error', 'Cancelled', 'The action was cancelled.');
         }
-      })
+      });
     },
     /**
      * Shows the dialog with the given options.
@@ -174,12 +174,12 @@ export default {
         },
 
         accept: () => {
-          this.toastMessage('success', 'Success', 'The action was successful.')
+          this.toastMessage('success', 'Success', 'The action was successful.');
         },
         reject: () => {
-          this.toastMessage('error', 'Cancelled', 'The action was cancelled.')
+          this.toastMessage('error', 'Cancelled', 'The action was cancelled.');
         }
-      })
+      });
     },
     /**
      * Copies the code to the clipboard.
@@ -187,8 +187,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for a ConfirmDialog component.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for a ConfirmDialog component.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -197,13 +197,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

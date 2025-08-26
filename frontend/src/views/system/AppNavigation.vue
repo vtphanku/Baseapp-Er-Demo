@@ -1,8 +1,8 @@
-// Provides the navigation component // @version 2.3.1_641_c0a59d6_2025-08-25_16:07:29
+// Provides the navigation component // @version 2.3.1_657_23a89a6_2025-08-26_10:43:20
 
 <script>
 import {AppState} from '@/state/AppState';
-import AppNavigationRouterLink from '@/components/AppNavigationRouterLink.vue';
+import AppNavigationRouterLink from '@/components/standard/AppNavigationRouterLink.vue';
 
 export default {
   name: 'AppNavigation',
@@ -82,7 +82,7 @@ export default {
       <button
         tabindex="-1"
         class="fold-icon"
-        onclick="javascript:foldAction(this);"
+        onclick="foldAction(this);"
         aria-expanded="false"
         aria-label="About Submenu Toggle"
         aria-controls="about_submenu">
@@ -123,7 +123,7 @@ export default {
       <button
         tabindex="-1"
         class="fold-icon"
-        onclick="javascript:foldAction(this);"
+        onclick="foldAction(this);"
         aria-expanded="false"
         aria-label="Components"
         aria-controls="components_submenu">
@@ -152,6 +152,7 @@ export default {
       </template>
     </ul>
   </li>
+
   <!-- Single menu item example -->
   <template
     v-for="item in mainNavigationItems"

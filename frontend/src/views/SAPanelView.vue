@@ -1,15 +1,15 @@
-// Provides the SAPanel View. // @version 2.3.1_628_ecc239a_2025-08-21_11:03:45
+// Provides the SAPanel View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SAPanel from '@/components/standard/SAPanel.vue'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import {useVuelidate} from '@vuelidate/core'
-import {minLength, required} from '@vuelidate/validators'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import BackgroundContainer from '@/components/BackgroundContainer.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SAPanel from '@/components/standard/SAPanel.vue';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import {useVuelidate} from '@vuelidate/core';
+import {minLength, required} from '@vuelidate/validators';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import BackgroundContainer from '@/components/BackgroundContainer.vue';
 
 export default {
   // Name of the component.
@@ -18,14 +18,14 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return {v$}
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -38,7 +38,7 @@ export default {
       code: '',
       selectedOnWhiteBackground: false,
       header: 'Hello'
-    }
+    };
   },
 
   /* Props */
@@ -85,7 +85,7 @@ export default {
         required,
         minLength: minLength(3)
       }
-    }
+    };
   },
 
   /* Methods */
@@ -98,35 +98,35 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      let codeString = ''
+      let codeString = '';
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SAPanel `
+        codeString = `<Card>`;
+        codeString += `\n\t <template #content>`;
+        codeString += `\n\t\t<SAPanel `;
       } else {
         // start with the input text component
-        codeString = `<SAPanel `
+        codeString = `<SAPanel `;
       }
-      let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:header="enterHeaderValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:toggleable="true"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:collapsed="false`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}>"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}<p>`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\tlorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\tsit amet ipsum mauris.`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}</p>`
+      let numTabsToUse = withCard ? 3 : 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:header="enterHeaderValueHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:toggleable="true"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:collapsed="false`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}>"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}<p>`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\tlorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\tsit amet ipsum mauris.`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}</p>`;
 
       if (withCard) {
-        codeString += `\n\t\t </SAPanel>`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
+        codeString += `\n\t\t </SAPanel>`;
+        codeString += `\n\t </template>`;
+        codeString += `\n </Card>`;
       } else {
-        codeString += `\n </SAPanel>`
+        codeString += `\n </SAPanel>`;
       }
-      this.code = codeString
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -135,20 +135,20 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
       if (withCard) {
-        this.buildCode(true)
+        this.buildCode(true);
       } else {
-        this.buildCode()
+        this.buildCode();
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          console.log('Code copied to clipboard');
         })
         .catch((err) => {
-          console.error('Error copying code: ', err)
-        })
+          console.error('Error copying code: ', err);
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -156,8 +156,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that Panel.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that Panel.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -166,13 +166,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

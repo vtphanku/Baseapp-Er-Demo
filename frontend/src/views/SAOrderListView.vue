@@ -1,14 +1,14 @@
-// Provides the SAOrderList View. // @version 2.3.1_628_ecc239a_2025-08-21_11:03:45
+// Provides the SAOrderList View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SAOrderList from '@/components/standard/SAOrderList.vue'
-import Checkbox from 'primevue/checkbox'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import BackgroundContainer from '@/components/BackgroundContainer.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SAOrderList from '@/components/standard/SAOrderList.vue';
+import Checkbox from 'primevue/checkbox';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import BackgroundContainer from '@/components/BackgroundContainer.vue';
 
 export default {
   // Name of the component.
@@ -19,8 +19,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -47,7 +47,7 @@ export default {
         {name: 'Brussels', id: 'BRU'}
       ],
       withSecondaryColors: false
-    }
+    };
   },
 
   /* Props */
@@ -79,17 +79,17 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
       // noinspection VueMissingComponentImportInspection
       // start with the input text component
-      codeString = `<SAOrderList `
-      let numTabsToUse = 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:dataKey="id"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`
-      codeString += `\n />`
-      this.code = codeString
+      codeString = `<SAOrderList `;
+      let numTabsToUse = 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:dataKey="id"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="${this.hasError}"`;
+      codeString += `\n />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the primary button.
@@ -97,8 +97,8 @@ export default {
      * @returns {void}
      */
     handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
     },
     /**
      * Handles the click event for the copy button.
@@ -106,16 +106,16 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(whiteBackground = false) {
-      this.selectedOnWhiteBackground = whiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = whiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          console.log('Code copied to clipboard');
         })
         .catch((err) => {
-          console.error('Error copying code: ', err)
-        })
+          console.error('Error copying code: ', err);
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -123,8 +123,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that InputText.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that InputText.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -133,13 +133,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

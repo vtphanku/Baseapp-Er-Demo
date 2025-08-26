@@ -1,13 +1,13 @@
-// Provides the SAPaginator View. // @version 2.3.1_628_ecc239a_2025-08-21_11:03:45
+// Provides the SAPaginator View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SAPaginator from '@/components/standard/SAPaginator.vue'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import {toastError} from '@/composables/ToastHandlers.js'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SAPaginator from '@/components/standard/SAPaginator.vue';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import {toastError} from '@/composables/ToastHandlers.js';
 
 export default {
   // Name of the component.
@@ -18,7 +18,7 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
 
   /** Mounted **/
@@ -41,7 +41,7 @@ export default {
       showRowsPerPageDropdown: true,
       showJumpToInput: true,
       pageLinkSize: 3
-    }
+    };
   },
 
   /* Props */
@@ -71,51 +71,51 @@ export default {
      */
     buildTemplate() {
       // fill 7 spots in the array with 'x' as a placeholder
-      const templateArray = Array(7).fill('x', 0)
+      const templateArray = Array(7).fill('x', 0);
       // `FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput`
       if (this.showFirstPageButton) {
-        templateArray[0] = 'FirstPageLink'
+        templateArray[0] = 'FirstPageLink';
       }
       if (this.showPrevPageButton) {
-        templateArray[1] = 'PrevPageLink'
+        templateArray[1] = 'PrevPageLink';
       }
       if (this.showPageLinks) {
-        templateArray[2] = 'PageLinks'
+        templateArray[2] = 'PageLinks';
       }
       if (this.showNextPageButton) {
-        templateArray[3] = 'NextPageLink'
+        templateArray[3] = 'NextPageLink';
       }
       if (this.showLastPageButton) {
-        templateArray[4] = 'LastPageLink'
+        templateArray[4] = 'LastPageLink';
       }
       if (this.showRowsPerPageDropdown) {
-        templateArray[5] = 'RowsPerPageDropdown'
+        templateArray[5] = 'RowsPerPageDropdown';
       }
       if (this.showJumpToInput) {
-        templateArray[6] = 'JumpToPageInput'
+        templateArray[6] = 'JumpToPageInput';
       }
       // filter out the 'x' placeholders and join the array into a string
-      this.theTemplate = templateArray.filter((item) => item !== 'x').join(' ')
+      this.theTemplate = templateArray.filter((item) => item !== 'x').join(' ');
     },
     /**
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
      */
     buildCode() {
-      this.buildTemplate()
-      let tempCode = ``
-      tempCode = `<SAPaginator `
-      tempCode += `\n\t fieldID=""`
-      tempCode += `\n\t :totalRecords="40"`
-      tempCode += `\n\t :rows="5"`
-      tempCode += `\n\t :page-link-size="3"`
-      tempCode += `\n\t :rows-per-page-options="[5, 10, 20]"`
-      tempCode += `\n\t :has-white-background="${this.selectedOnWhiteBackground}"`
+      this.buildTemplate();
+      let tempCode = ``;
+      tempCode = `<SAPaginator `;
+      tempCode += `\n\t fieldID=""`;
+      tempCode += `\n\t :totalRecords="40"`;
+      tempCode += `\n\t :rows="5"`;
+      tempCode += `\n\t :page-link-size="3"`;
+      tempCode += `\n\t :rows-per-page-options="[5, 10, 20]"`;
+      tempCode += `\n\t :has-white-background="${this.selectedOnWhiteBackground}"`;
       if (!this.useResponsiveMode) {
-        tempCode += `\n\t :template="${this.theTemplate}"`
+        tempCode += `\n\t :template="${this.theTemplate}"`;
       }
-      tempCode += `\n />`
-      this.code = tempCode
+      tempCode += `\n />`;
+      this.code = tempCode;
     },
     /**
      * Handles the click event for the copy button.
@@ -124,9 +124,9 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false, responsive = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.useResponsiveMode = responsive
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.useResponsiveMode = responsive;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -134,7 +134,7 @@ export default {
         })
         .catch(() => {
           //console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -142,8 +142,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that Paginator.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that Paginator.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -152,13 +152,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -182,8 +182,8 @@ export default {
             name="showFirstPageButton"
             @update:modelValue="
               (value) => {
-                showFirstPageButton = value
-                buildCode()
+                showFirstPageButton = value;
+                buildCode();
               }
             " />
         </div>
@@ -201,8 +201,8 @@ export default {
             name="showPrevPageButton"
             @update:modelValue="
               (value) => {
-                showPrevPageButton = value
-                buildCode()
+                showPrevPageButton = value;
+                buildCode();
               }
             " />
         </div>
@@ -220,8 +220,8 @@ export default {
             name="showPageLinks"
             @update:modelValue="
               (value) => {
-                showPageLinks = value
-                buildCode()
+                showPageLinks = value;
+                buildCode();
               }
             " />
         </div>
@@ -239,8 +239,8 @@ export default {
             name="showNextPageButton"
             @update:modelValue="
               (value) => {
-                showNextPageButton = value
-                buildCode()
+                showNextPageButton = value;
+                buildCode();
               }
             " />
         </div>
@@ -258,8 +258,8 @@ export default {
             name="showLastPageButton"
             @update:modelValue="
               (value) => {
-                showLastPageButton = value
-                buildCode()
+                showLastPageButton = value;
+                buildCode();
               }
             " />
         </div>
@@ -277,8 +277,8 @@ export default {
             name="showRowsPerPageDropdown"
             @update:modelValue="
               (value) => {
-                showRowsPerPageDropdown = value
-                buildCode()
+                showRowsPerPageDropdown = value;
+                buildCode();
               }
             " />
         </div>
@@ -296,8 +296,8 @@ export default {
             name="showJumpToInput"
             @update:modelValue="
               (value) => {
-                showJumpToInput = value
-                buildCode()
+                showJumpToInput = value;
+                buildCode();
               }
             " />
         </div>

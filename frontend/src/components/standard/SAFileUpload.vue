@@ -1,4 +1,4 @@
-// Provides a file upload field. // * @version 2.3.1_639_98fca37_2025-08-25_13:01:23
+// Provides a file upload field. // * @version 2.3.1_649_ab5bcff_2025-08-26_10:23:31
 <script>
 import FileUpload from 'primevue/fileupload';
 import useVuelidate from '@vuelidate/core';
@@ -98,7 +98,7 @@ export default {
     dt: {type: [String, Object], default: null}, // Scoped CSS variables
     pt: {type: Object, default: null}, // Pass-through options for DOM elements
     ptOptions: {type: Object, default: null}, // Configuration for pass-through options
-    unstyled: {type: Boolean, default: false} // Remove component-related styles,
+    unstyled: {type: Boolean, default: false} // Remove component-related styles
   },
 
   /* Emits */

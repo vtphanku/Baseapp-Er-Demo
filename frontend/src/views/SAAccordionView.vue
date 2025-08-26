@@ -1,14 +1,14 @@
-// Provides the SAAccordion View. // @version 2.3.1_626_865c631_2025-08-21_11:00:41
+// Provides the SAAccordion View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SAAccordion from '@/components/standard/SAAccordion.vue'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import {useVuelidate} from '@vuelidate/core'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import BackgroundContainer from '@/components/BackgroundContainer.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SAAccordion from '@/components/standard/SAAccordion.vue';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import {useVuelidate} from '@vuelidate/core';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import BackgroundContainer from '@/components/BackgroundContainer.vue';
 
 export default {
   // Name of the component.
@@ -17,14 +17,14 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return {v$}
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -68,7 +68,7 @@ export default {
           value: '2'
         }
       ]
-    }
+    };
   },
 
   /* Props */
@@ -102,7 +102,7 @@ export default {
   validations() {
     // @see https://vuelidate-next.netlify.app/
     // Returning the validation rules for Vuelidate
-    return {}
+    return {};
   },
 
   /* Methods */
@@ -114,19 +114,19 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = '// If content has HTML, set hasHTML property of the panel to true.\n'
+      let codeString = '// If content has HTML, set hasHTML property of the panel to true.\n';
       // noinspection VueMissingComponentImportInspection
       // start with the input text component
-      codeString += `<SAAccordion `
-      let numTabsToUse = 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:panels="[`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Home Panel',  hasHTML: true, content: \`<p>SAAccordion component!</p>\`, value: '0' },`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'About Panel',  hasHTML: true, content: \`<p>About content.</p>\`, value: '1' },`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Contact Panel',  hasHTML: true, content: \`<p>Contact content.</p>\`, value: '2' }`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}]"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n />`
-      this.code = codeString
+      codeString += `<SAAccordion `;
+      let numTabsToUse = 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:panels="[`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Home Panel',  hasHTML: true, content: \`<p>SAAccordion component!</p>\`, value: '0' },`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'About Panel',  hasHTML: true, content: \`<p>About content.</p>\`, value: '1' },`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\t{ header: 'Contact Panel',  hasHTML: true, content: \`<p>Contact content.</p>\`, value: '2' }`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}]"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -134,8 +134,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -143,7 +143,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -151,8 +151,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that Accordion.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that Accordion.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -161,13 +161,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

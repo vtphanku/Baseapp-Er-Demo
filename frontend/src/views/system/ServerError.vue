@@ -1,5 +1,5 @@
-// Provides the component that will be displayed when the server throws a 500. // @version 2.3.1_612_8554acc_2025-08-15_15:43:21
-1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the component that will be displayed when the server throws a 500. // @version 2.3.1_656_cb61590_2025-08-26_10:42:04
+2.3.1_612_8554acc_2025-08-15_15:43:21 1.7.2_231_ceddecf_2025-06-03_11:05:59
 
 <template>
   <Fluid>
@@ -25,8 +25,8 @@
 </template>
 
 <script>
-import PVImage from 'primevue/image'
-import Fluid from 'primevue/fluid'
+import PVImage from 'primevue/image';
+import Fluid from 'primevue/fluid';
 
 export default {
   name: 'ServerError',
@@ -34,7 +34,7 @@ export default {
     PVImage,
     Fluid
   }
-}
+};
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
