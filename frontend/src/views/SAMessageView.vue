@@ -1,18 +1,18 @@
-// Provides the SAMessage View. // @version 2.3.1_628_ecc239a_2025-08-21_11:03:45
+// Provides the SAMessage View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Checkbox from 'primevue/checkbox'
-import SAMessage from '@/components/standard/SAMessage.vue'
-import SAInputNumber from '@/components/standard/SAInputNumber.vue'
-import SARadioButton from '@/components/standard/SARadioButton.vue'
-import {useVuelidate} from '@vuelidate/core'
-import {required} from '@vuelidate/validators'
-import {toastMessage} from '@/composables/ToastHandlers.js'
-import Toast from 'primevue/toast'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Checkbox from 'primevue/checkbox';
+import SAMessage from '@/components/standard/SAMessage.vue';
+import SAInputNumber from '@/components/standard/SAInputNumber.vue';
+import SARadioButton from '@/components/standard/SARadioButton.vue';
+import {useVuelidate} from '@vuelidate/core';
+import {required} from '@vuelidate/validators';
+import {toastMessage} from '@/composables/ToastHandlers.js';
+import Toast from 'primevue/toast';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -21,14 +21,14 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return {v$}
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastMessage = toastMessage.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastMessage = toastMessage.bind(this);
   },
 
   /** Mounted **/
@@ -51,7 +51,7 @@ export default {
         {label: 'Secondary', value: 'secondary', name: 'secondary', fieldID: 'secondary'},
         {label: 'Contrast', value: 'contrast', name: 'contrast', fieldID: 'contrast'}
       ]
-    }
+    };
   },
 
   /* Props */
@@ -90,7 +90,7 @@ export default {
       messageSeverity: {
         required
       }
-    }
+    };
   },
 
   /* Methods */
@@ -102,18 +102,18 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
       // show a button component's code with onClick event
-      codeString += `<SAMessage `
-      codeString += `\n\t fieldID="${this.fieldID}"`
-      codeString += `\n\t message="${this.label}"`
-      codeString += `\n\t severity="${this.messageSeverity}"`
-      codeString += `\n\t :sticky="${this.messageSticky}"`
-      codeString += `\n\t :life="${this.messageLife}"`
-      codeString += `\n\t :closable="true"`
-      codeString += `\n\t icon="pi pi-info-circle"`
-      codeString += `\n />`
-      this.code = codeString
+      codeString += `<SAMessage `;
+      codeString += `\n\t fieldID="${this.fieldID}"`;
+      codeString += `\n\t message="${this.label}"`;
+      codeString += `\n\t severity="${this.messageSeverity}"`;
+      codeString += `\n\t :sticky="${this.messageSticky}"`;
+      codeString += `\n\t :life="${this.messageLife}"`;
+      codeString += `\n\t :closable="true"`;
+      codeString += `\n\t icon="pi pi-info-circle"`;
+      codeString += `\n />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -121,13 +121,13 @@ export default {
      * @returns {void}
      */
     async handleCopyToClipboard(isOnWhiteBackground = false) {
-      const isFormValid = await this.v$.$validate()
+      const isFormValid = await this.v$.$validate();
       if (!isFormValid) {
-        this.toastMessage('error', 'Missing fields', `Please select message severity.`)
-        return
+        this.toastMessage('error', 'Missing fields', `Please select message severity.`);
+        return;
       }
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -135,7 +135,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -147,8 +147,8 @@ export default {
           'error',
           'Missing fields',
           `Please click on the clipboard icons to generate code for the Message component`
-        )
-        return
+        );
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -157,13 +157,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
