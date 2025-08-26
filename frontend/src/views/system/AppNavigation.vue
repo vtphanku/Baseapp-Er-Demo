@@ -1,4 +1,4 @@
-// Provides the navigation component // @version 2.3.1_647_62cf418_2025-08-25_16:37:59
+// Provides the navigation component // @version 2.3.1_657_23a89a6_2025-08-26_10:43:20
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -82,7 +82,7 @@ export default {
       <button
         tabindex="-1"
         class="fold-icon"
-        onclick="javascript:foldAction(this);"
+        onclick="foldAction(this);"
         aria-expanded="false"
         aria-label="About Submenu Toggle"
         aria-controls="about_submenu">
@@ -123,7 +123,7 @@ export default {
       <button
         tabindex="-1"
         class="fold-icon"
-        onclick="javascript:foldAction(this);"
+        onclick="foldAction(this);"
         aria-expanded="false"
         aria-label="Components"
         aria-controls="components_submenu">
