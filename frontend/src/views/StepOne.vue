@@ -1,9 +1,9 @@
-// Provides an example of how to handle forms within Vue. // @version 2.3.1_614_5ab2826_2025-08-15_16:00:24
+// Provides an example of how to handle forms within Vue. // @version 2.3.1_655_6a4dfa5_2025-08-26_10:40:47
 
 <script>
 // @see https://www.primefaces.org/primevue/tooltip
-import PageTitleManager from '@/composables/PageTitleManager'
-import SAButton from '@/components/standard/SAButton.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import SAButton from '@/components/standard/SAButton.vue';
 
 export default {
   // Name of the component.
@@ -22,7 +22,7 @@ export default {
   setup() {},
 
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
 
   // Mounting actions.
@@ -34,17 +34,17 @@ export default {
       pageTitle: 'Step One',
       // Determines if the loading overlay is showing.
       isLoading: false
-    }
+    };
   },
 
   // Methods available in this component.
   methods: {
     nextPage() {
-      this.$emit('nextPage')
+      this.$emit('nextPage');
     }
   },
   watch: {}
-}
+};
 </script>
 
 <template>

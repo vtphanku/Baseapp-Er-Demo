@@ -1,14 +1,14 @@
-// Provides the Card View. // @version 2.3.1_626_865c631_2025-08-21_11:00:41
+// Provides the Card View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import SACard from '@/components/standard/SACard.vue'
-import SAButton from '@/components/standard/SAButton.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import SACard from '@/components/standard/SACard.vue';
+import SAButton from '@/components/standard/SAButton.vue';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -17,13 +17,13 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return {}
+    return {};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -35,7 +35,7 @@ export default {
       pageTitle: 'Card component',
       code: '',
       id: 'card_'
-    }
+    };
   },
 
   /* Props */
@@ -66,9 +66,9 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = '<SACard '
-      codeString += `\n\tstyle="width: 25rem;" `
-      codeString += `\n\tid="enter_card_id_here_if_needed" >`
+      let codeString = '<SACard ';
+      codeString += `\n\tstyle="width: 25rem;" `;
+      codeString += `\n\tid="enter_card_id_here_if_needed" >`;
       codeString += `\n\t<template #header>
                 <div class="image-container">
                   <img alt="HokieBird"
@@ -101,17 +101,17 @@ export default {
                             customStyle="width: 45%;"
                   />
                 </div>
-              </template>`
-      codeString += `\n</SACard>`
+              </template>`;
+      codeString += `\n</SACard>`;
 
-      this.code = codeString
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
      * @returns {void}
      */
     handleCopyToClipboard() {
-      this.buildCode()
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -119,7 +119,7 @@ export default {
         })
         .catch(() => {
           //console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -127,8 +127,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for a Card.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for a Card.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -137,13 +137,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

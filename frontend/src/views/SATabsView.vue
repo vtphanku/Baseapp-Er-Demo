@@ -1,17 +1,17 @@
-// Provides the Tabs View. // @version 2.3.1_629_823ea2d_2025-08-21_11:05:12
+// Provides the Tabs View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import SATabs from '@/components/standard/SATabs.vue'
-import TabList from 'primevue/tablist'
-import Tab from 'primevue/tab'
-import TabPanels from 'primevue/tabpanels'
-import TabPanel from 'primevue/tabpanel'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import SATabs from '@/components/standard/SATabs.vue';
+import TabList from 'primevue/tablist';
+import Tab from 'primevue/tab';
+import TabPanels from 'primevue/tabpanels';
+import TabPanel from 'primevue/tabpanel';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -20,13 +20,13 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return {}
+    return {};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -39,7 +39,7 @@ export default {
       code: '',
       id: 'tabs_',
       selectedOnWhiteBackground: false
-    }
+    };
   },
 
   /* Props */
@@ -73,13 +73,13 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = `<SATabs `
-      codeString += `\n\t:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n\t:value="0"`
-      codeString += `\n\t:tabId="enterIDHere"`
-      codeString += `\n\t:scrollable="true"`
-      codeString += `\n\t:show-navigators="showNavigators"`
-      codeString += `\n\t@update:value="youCanEnterAFunctionHereIfDesired">`
+      let codeString = `<SATabs `;
+      codeString += `\n\t:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n\t:value="0"`;
+      codeString += `\n\t:tabId="enterIDHere"`;
+      codeString += `\n\t:scrollable="true"`;
+      codeString += `\n\t:show-navigators="showNavigators"`;
+      codeString += `\n\t@update:value="youCanEnterAFunctionHereIfDesired">`;
       codeString += `\n\t<TabList>
       <Tab value="0">Header I</Tab>
       <Tab value="1">Header II</Tab>
@@ -120,9 +120,9 @@ export default {
           placerat elit. Integer eu semper mi, sed maximus augue.
         </p>
       </TabPanel>
-    </TabPanels>`
-      codeString += `\n</SATabs>`
-      this.code = codeString
+    </TabPanels>`;
+      codeString += `\n</SATabs>`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -130,8 +130,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(onWhiteBackground = false) {
-      this.selectedOnWhiteBackground = onWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = onWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -139,7 +139,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -147,8 +147,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that type of tabviews.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that type of tabviews.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -157,13 +157,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

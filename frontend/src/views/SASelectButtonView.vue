@@ -1,14 +1,14 @@
-// Provides the SASelectButton View. // @version 2.3.1_629_823ea2d_2025-08-21_11:05:12
+// Provides the SASelectButton View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SASelectButton from '@/components/standard/SASelectButton.vue'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SASelectButton from '@/components/standard/SASelectButton.vue';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -19,8 +19,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -47,7 +47,7 @@ export default {
         {name: 'Istanbul', id: 'IST'},
         {name: 'Paris', id: 'PRS'}
       ]
-    }
+    };
   },
 
   /* Props */
@@ -78,28 +78,28 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
       // noinspection VueMissingComponentImportInspection
-      codeString = `<SASelectButton `
-      let numTabsToUse = 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="cities"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}option-label="name"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}option-value="id"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fullWidthLabel="${this.fullWidthLabel}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:allowVerticalLayout="${this.allowVerticalLayout}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:allowHorizontalScroll="${this.allowHorizontalScroll}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`
-      codeString += `\n />`
-      this.code = codeString
+      codeString = `<SASelectButton `;
+      let numTabsToUse = 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="cities"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}option-label="name"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}option-value="id"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:fullWidthLabel="${this.fullWidthLabel}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:allowVerticalLayout="${this.allowVerticalLayout}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:allowHorizontalScroll="${this.allowHorizontalScroll}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:disabled="this.pageLoading"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`;
+      codeString += `\n />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the primary button.
@@ -107,8 +107,8 @@ export default {
      * @returns {void}
      */
     handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
     },
     /**
      * Handles the click event for the copy button.
@@ -116,8 +116,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(whiteBackground = false) {
-      this.selectedOnWhiteBackground = whiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = whiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -125,7 +125,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -134,8 +134,8 @@ export default {
     copyCode() {
       if (!this.code) {
         this.toastError(`Please click on the clipboard icons to generate code for that
-        SelectButton component.`)
-        return
+        SelectButton component.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -144,16 +144,16 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Handles selecting the vertical layout option.
      * @param {boolean} value - The value of the checkbox.
      */
     handleSelectingVerticalLayout(value) {
-      this.allowVerticalLayout = value
+      this.allowVerticalLayout = value;
       if (value) {
-        this.allowHorizontalScroll = false
+        this.allowHorizontalScroll = false;
       }
     },
     /**
@@ -161,16 +161,16 @@ export default {
      * @param {boolean} value - The value of the checkbox.
      */
     handleSelectingHorizontalScroll(value) {
-      this.allowHorizontalScroll = value
+      this.allowHorizontalScroll = value;
       if (value) {
-        this.allowVerticalLayout = false
+        this.allowVerticalLayout = false;
       }
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

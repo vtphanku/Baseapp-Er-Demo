@@ -1,11 +1,10 @@
-// Provides an example of how to handle forms within Vue.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// Provides an example of how to handle forms within Vue. // @version 2.3.1_655_6a4dfa5_2025-08-26_10:40:47
 
 <script>
 // @see https://www.primefaces.org/primevue/tooltip
-import PageTitleManager from '@/composables/PageTitleManager'
-import Card from 'primevue/card'
-import Timeline from 'primevue/timeline'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Card from 'primevue/card';
+import Timeline from 'primevue/timeline';
 
 export default {
   // Name of the component.
@@ -14,7 +13,7 @@ export default {
   setup() {},
 
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
 
   // Mounting actions.
@@ -76,8 +75,7 @@ export default {
           label: 'Step 4',
           otherContent: 'Bob',
           subTitle: 'Aliquam et aliquet',
-          content:
-            'Mauris sit amet ipsum ut erat ornare aliquet. Ut tincidunt risus at luctus luctus.',
+          content: 'Mauris sit amet ipsum ut erat ornare aliquet. Ut tincidunt risus at luctus luctus.',
           icon: 'pi ',
           stateIcon: 'pi-circle'
         },
@@ -114,7 +112,7 @@ export default {
           stateIcon: 'pi-circle'
         }
       ]
-    }
+    };
   },
 
   emits: {},
@@ -131,50 +129,50 @@ export default {
   methods: {
     getRandomIcon() {
       let min = 0,
-        max = this.iconList.length - 1
+        max = this.iconList.length - 1;
 
-      return this.iconList[Math.floor(Math.random() * (max - min + 1) + min)]
+      return this.iconList[Math.floor(Math.random() * (max - min + 1) + min)];
     },
 
     markStateIconsUpToIndex() {
       for (let i = 0; i < this.timelineEvents.length; i++) {
         if (i <= this.timeLineIndex) {
-          this.timelineEvents[i].stateIcon = this.completedStateIcon
+          this.timelineEvents[i].stateIcon = this.completedStateIcon;
         } else {
-          this.timelineEvents[i].stateIcon = this.uncompletedStateIcon
+          this.timelineEvents[i].stateIcon = this.uncompletedStateIcon;
         }
       }
     },
 
     enableButtons() {
-      this.previousDisabled = false
-      this.nextDisabled = false
+      this.previousDisabled = false;
+      this.nextDisabled = false;
     },
 
     increaseIndex() {
-      this.enableButtons()
+      this.enableButtons();
 
       if (++this.timeLineIndex >= this.timelineEvents.length - 1) {
-        this.timeLineIndex = this.timelineEvents.length - 1
-        this.nextDisabled = true
+        this.timeLineIndex = this.timelineEvents.length - 1;
+        this.nextDisabled = true;
       }
 
-      this.markStateIconsUpToIndex()
+      this.markStateIconsUpToIndex();
     },
 
     decreaseIndex() {
-      this.enableButtons()
+      this.enableButtons();
 
       if (--this.timeLineIndex <= 0) {
-        this.timeLineIndex = 0
-        this.previousDisabled = true
+        this.timeLineIndex = 0;
+        this.previousDisabled = true;
       }
 
-      this.markStateIconsUpToIndex()
+      this.markStateIconsUpToIndex();
     }
   },
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -231,7 +229,9 @@ export default {
         <Card>
           <template #title> Vertical Alternate </template>
           <template #content>
-            <Timeline :value="timelineEvents" align="alternate">
+            <Timeline
+              :value="timelineEvents"
+              align="alternate">
               <template #opposite="slotProps">
                 <small class="p-text-secondary">{{ slotProps.item.otherContent }}</small>
               </template>
@@ -283,11 +283,17 @@ export default {
               </div>
               <div class="col-6">
                 Current index: {{ timeLineIndex }}<br /><br />
-                <button class="btn btn-primary" :disabled="previousDisabled" @click="decreaseIndex">
+                <button
+                  class="btn btn-primary"
+                  :disabled="previousDisabled"
+                  @click="decreaseIndex">
                   Previous
                 </button>
                 <br /><br />
-                <button class="btn btn-primary" :disabled="nextDisabled" @click="increaseIndex">
+                <button
+                  class="btn btn-primary"
+                  :disabled="nextDisabled"
+                  @click="increaseIndex">
                   Next
                 </button>
               </div>
@@ -305,8 +311,7 @@ export default {
               :value="timelineEvents"
               layout="horizontal"
               align="bottom"
-              class="horizontal_timeline"
-            >
+              class="horizontal_timeline">
               <template #content="slotProps">
                 {{ slotProps.item.label }}
               </template>
@@ -322,8 +327,7 @@ export default {
               :value="timelineEvents"
               layout="horizontal"
               align="bottom"
-              class="horizontal_timeline"
-            >
+              class="horizontal_timeline">
               <template #marker="slotProps">
                 <i :class="slotProps.item.icon + getRandomIcon()"></i>
               </template>
@@ -342,8 +346,7 @@ export default {
               :value="timelineEvents"
               layout="horizontal"
               class="horizontal_timeline"
-              align="alternate"
-            >
+              align="alternate">
               <template #opposite="slotProps">
                 <small class="p-text-secondary">{{ slotProps.item.otherContent }}</small>
               </template>
@@ -360,7 +363,10 @@ export default {
           <template #content>
             <div class="row">
               <div class="col-12">
-                <Timeline :value="timelineEvents" layout="horizontal" class="horizontal_timeline">
+                <Timeline
+                  :value="timelineEvents"
+                  layout="horizontal"
+                  class="horizontal_timeline">
                   <template #marker="slotProps">
                     <i :class="slotProps.item.icon + slotProps.item.stateIcon"></i>
                   </template>
@@ -371,11 +377,17 @@ export default {
               </div>
               <div class="col-12">
                 Current index: {{ timeLineIndex }}<br /><br />
-                <button class="btn btn-primary" :disabled="previousDisabled" @click="decreaseIndex">
+                <button
+                  class="btn btn-primary"
+                  :disabled="previousDisabled"
+                  @click="decreaseIndex">
                   Previous
                 </button>
                 <br /><br />
-                <button class="btn btn-primary" :disabled="nextDisabled" @click="increaseIndex">
+                <button
+                  class="btn btn-primary"
+                  :disabled="nextDisabled"
+                  @click="increaseIndex">
                   Next
                 </button>
               </div>

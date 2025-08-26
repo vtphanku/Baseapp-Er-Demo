@@ -1,17 +1,17 @@
-// Provides the SADatePicker View. // @version 2.3.1_633_ad3d431_2025-08-21_15:09:01
+// Provides the SADatePicker View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SADatePicker from '@/components/standard/SADatePicker.vue'
-import PVSelect from 'primevue/select'
-import Toast from 'primevue/toast'
-import {toastError} from '@/composables/ToastHandlers.js'
-import {between, required} from '@vuelidate/validators'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
-import {useVuelidate} from '@vuelidate/core'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
-import BackgroundContainer from '@/components/BackgroundContainer.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SADatePicker from '@/components/standard/SADatePicker.vue';
+import PVSelect from 'primevue/select';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import {between, required} from '@vuelidate/validators';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import {useVuelidate} from '@vuelidate/core';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import BackgroundContainer from '@/components/BackgroundContainer.vue';
 
 export default {
   // Name of the component.
@@ -20,15 +20,15 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return {v$}
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
-    this.setMinDate()
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
+    this.setMinDate();
   },
 
   /** Mounted **/
@@ -66,7 +66,7 @@ export default {
       floatTheLabel: true,
       helpText:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
-    }
+    };
   },
 
   /* Props */
@@ -114,7 +114,7 @@ export default {
       selectedDate3: {
         required
       }
-    }
+    };
   },
 
   /* Methods */
@@ -126,30 +126,30 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
       // noinspection VueMissingComponentImportInspection
       // start with the DatePicker component
-      codeString = `<SADatePicker `
+      codeString = `<SADatePicker `;
       if (this.selectedDateFormat === '') {
-        this.selectedDateFormat = 'mm/dd/yy'
+        this.selectedDateFormat = 'mm/dd/yy';
       }
-      let numTabsToUse = 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="someModelValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}dateFormat="${this.selectedDateFormat}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:minDate="enterDateHere"` // minDate is a Date object
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.someModelValueHere.$error"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="${this.errorMessage}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:showIcon="${this.showIcon}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:helpText="${this.showHelpText ? this.helpText : ''}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.someModelValueHere.$reset()"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValueHere = $event"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.someModelValueHere.$touch()"`
-      codeString += `\n />`
-      this.code = codeString
+      let numTabsToUse = 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="someModelValueHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}dateFormat="${this.selectedDateFormat}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:minDate="enterDateHere"`; // minDate is a Date object
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.someModelValueHere.$error"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="${this.errorMessage}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:showIcon="${this.showIcon}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:helpText="${this.showHelpText ? this.helpText : ''}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.someModelValueHere.$reset()"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="someModelValueHere = $event"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.someModelValueHere.$touch()"`;
+      codeString += `\n />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -157,8 +157,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -166,15 +166,15 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Sets the min date for the date picker.
      */
     setMinDate() {
       // set the min date to today
-      const today = new Date()
-      this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+      const today = new Date();
+      this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     },
     /**
      * Copies the code to the clipboard.
@@ -183,8 +183,8 @@ export default {
     copyCode() {
       if (!this.code) {
         this.toastError(`Please select a date or click on the clipboard icons to generate code for
-        that DatePicker.`)
-        return
+        that DatePicker.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -193,13 +193,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

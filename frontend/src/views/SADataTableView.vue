@@ -1,13 +1,13 @@
-// Provides the SADataTable View. // @version 2.3.1_632_4c38955_2025-08-21_15:04:54
+// Provides the SADataTable View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SADataTableExample from '@/components/standard/SADataTableExample.vue'
-import SACheckbox from '@/components/standard/SACheckbox.vue'
-import {toastError} from '@/composables/ToastHandlers.js'
-import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue'
-import CodeOutputSection from '@/components/CodeOutputSection.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SADataTableExample from '@/components/standard/SADataTableExample.vue';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import {toastError} from '@/composables/ToastHandlers.js';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -18,8 +18,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.setMinDate()
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.setMinDate();
   },
 
   /** Mounted **/
@@ -44,7 +44,7 @@ export default {
         '992px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
         default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
       }
-    }
+    };
   },
 
   /* Props */
@@ -74,9 +74,9 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
-      codeString += `\ndata() {`
-      codeString += `\n  return {`
+      let codeString = '';
+      codeString += `\ndata() {`;
+      codeString += `\n  return {`;
       if (!this.showJumpToPageInput) {
         codeString += `\npaginatorTemplate: {
           '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
@@ -86,7 +86,7 @@ export default {
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
           default:
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
-        }`
+        }`;
       } else {
         codeString += `\npaginatorTemplate: {
           '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown JumpToPageInput',
@@ -96,7 +96,7 @@ export default {
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
           default:
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
-        }`
+        }`;
       }
       codeString += `
         pcPaginatorOptions: {
@@ -119,17 +119,17 @@ export default {
             }
           }
         },
-      `
-      codeString += `\n  }`
+      `;
+      codeString += `\n  }`;
       // noinspection VueMissingComponentImportInspection
       codeString += `\n<DataTable
       :value="users"
       v-model:filters="filters"
       v-model:selection="selectedUser"
       :paginator="true"
-      :rowsPerPageOptions="[5, 10, 20]"`
+      :rowsPerPageOptions="[5, 10, 20]"`;
 
-      codeString += `\n\t:paginatorTemplate="{ ...paginatorTemplate }"`
+      codeString += `\n\t:paginatorTemplate="{ ...paginatorTemplate }"`;
 
       // noinspection VueMissingComponentImportInspection,VueUnrecognizedSlot
       codeString += `
@@ -172,17 +172,17 @@ export default {
       <Column field="name" header="Name" :sortable="true"></Column>
       <Column field="email" header="Email" :sortable="true"></Column>
       <Column field="status" header="Status" :sortable="true"></Column>
-    </DataTable>`
+    </DataTable>`;
 
-      this.code = codeString
+      this.code = codeString;
     },
     /**
      * Sets the min date for the date picker.
      */
     setMinDate() {
       // set the min date to today
-      const today = new Date()
-      this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+      const today = new Date();
+      this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     },
     /**
      * Handles the click event for the copy button.
@@ -190,8 +190,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -199,7 +199,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -207,8 +207,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for the DataTable.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for the DataTable.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -217,13 +217,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>

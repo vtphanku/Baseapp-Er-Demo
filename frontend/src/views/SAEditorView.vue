@@ -1,4 +1,4 @@
-// Provides the SAEditor View. // @version 2.3.1_637_7d49508_2025-08-25_11:27:32
+// Provides the SAEditor View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -48,7 +48,7 @@ export default {
         showClearFormatButton: false,
         showHeadingSelector: false,
         showTextStyleSelector: false,
-        showSizeSelector: false,
+        showSizeSelector: false
       },
       editorChangeNumber: 0
     };
@@ -153,8 +153,7 @@ export default {
   },
 
   /** Watch **/
-  watch: {},
-
+  watch: {}
 };
 </script>
 
