@@ -1,4 +1,4 @@
-// Provides a Dialog. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a Dialog. // * @version 2.3.1_662_185bb21_2025-09-11_10:21:26
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import PVDialog from 'primevue/dialog';
@@ -108,6 +108,7 @@ export default {
     :id="theFieldID"
     v-bind="$props"
     v-model:visible="theValue"
+    @after-hide="this.$emit('after-hide')"
     @update:visible="this.$emit('update:visible', $event)">
     <template
       v-if="$slots.header"
