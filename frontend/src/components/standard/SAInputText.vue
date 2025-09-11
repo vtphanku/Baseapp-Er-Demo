@@ -1,4 +1,4 @@
-// Provides an InputText field. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides an InputText field. // * @version 2.3.1_663_c9304ac_2025-09-11_10:22:07
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -74,6 +74,7 @@ export default {
     ariaLabel: {type: [String, null], default: null},
     ariaLabelledby: {type: [String, null], default: null},
     autofocus: {type: Boolean, default: null},
+    class: {type: [String, null], default: null},
     disabled: {type: Boolean, default: false},
     fluid: {type: [Boolean, null], default: null},
     inputmode: {type: String, default: null},
@@ -90,6 +91,7 @@ export default {
     required: {type: [Boolean, null], default: null},
     size: {type: null, default: 'base'}, // can be 'small', 'base', 'large'
     step: {type: [Number, null], default: 1},
+    style: {type: String, default: null},
     unstyled: {type: Boolean, default: false},
     variant: {type: String, default: 'filled'} // can be 'outlined' or 'filled'
   },
@@ -121,6 +123,7 @@ export default {
       } else {
         classes += ' outline-color-for-dark';
       }
+      if (this.class) classes += ' ' + this.class;
       if (this.hasError) classes += ' p-invalid';
       return classes;
     },
@@ -204,6 +207,7 @@ export default {
         :required="required"
         :size="size"
         :step="step"
+        :style="style"
         :type="inputType"
         :unstyled="unstyled"
         :variant="variant"
@@ -256,6 +260,7 @@ export default {
       :required="required"
       :size="size"
       :step="step"
+      :style="style"
       :type="inputType"
       :unstyled="unstyled"
       :variant="variant"
