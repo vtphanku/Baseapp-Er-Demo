@@ -360,11 +360,11 @@
     --p-datatable-header-cell-gap:1rem;/*datatable.header.cell.gap,--p-datatable-header-cell-gap,Gap of header cell*/
     --p-datatable-header-cell-hover-background:var(--vt-maroon);/*datatable.header.cell.hover.background,--p-datatable-header-cell-hover-background,Hover background of header cell*/
     --p-datatable-header-cell-hover-color:var(--vt-white);/*datatable.header.cell.hover.color,--p-datatable-header-cell-hover-color,Hover color of header cell*/
-    --p-datatable-header-cell-padding:2rem;/*datatable.header.cell.padding,--p-datatable-header-cell-padding,Padding of header cell*/
+    --p-datatable-header-cell-padding: 1rem;/*datatable.header.cell.padding,--p-datatable-header-cell-padding,Padding of header cell*/
     --p-datatable-header-cell-selected-background:#2a323d;/*datatable.header.cell.selected.background,--p-datatable-header-cell-selected-background,Selected background of header cell*/
     --p-datatable-header-cell-selected-color:#8dd0ff;/*datatable.header.cell.selected.color,--p-datatable-header-cell-selected-color,Selected color of header cell*/
     --p-datatable-header-color:#fff9;/*datatable.header.color,--p-datatable-header-color,Color of header*/
-    --p-datatable-header-padding:1rem 2rem;/*datatable.header.padding,--p-datatable-header-padding,Padding of header*/
+    --p-datatable-header-padding: 1rem;/*datatable.header.padding,--p-datatable-header-padding,Padding of header*/
     /*--p-datatable-loading-icon-size:;*//*datatable.loading.icon.size,--p-datatable-loading-icon-size,Size of loading icon*/
     /*--p-datatable-paginator-bottom-border-color:;*//*datatable.paginator.bottom.border.color,--p-datatable-paginator-bottom-border-color,Border color of paginator bottom*/
     /*--p-datatable-paginator-bottom-border-width:;*//*datatable.paginator.bottom.border.width,--p-datatable-paginator-bottom-border-width,Border width of paginator bottom*/
