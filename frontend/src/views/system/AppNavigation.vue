@@ -1,4 +1,4 @@
-// Provides the navigation component // @version 2.3.1_657_23a89a6_2025-08-26_10:43:20
+// Provides the navigation component // @version 2.3.1_661_ca3b2e9_2025-09-11_10:09:38
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -60,9 +60,18 @@ export default {
     };
   },
   methods: {
+    /**
+     * Closes the navigation menu.
+     * @returns {void} No return value.
+     */
     closeNavigation() {
       window.navToggle();
     },
+    /**
+     * Checks if the current user has the specified permission.
+     * @param permission {string} The permission to check for the current user.
+     * @returns {boolean|*} True if the user has the specified permission, false otherwise.
+     */
     hasPermission(permission) {
       return this.AppState.currentUser.hasPermission(permission);
     }
