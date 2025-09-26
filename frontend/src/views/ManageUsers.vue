@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.3.1_650_c976bbc_2025-08-26_10:25:01
+// Provides the Manage Users Page. // @version 2.3.1_665_a0734f0_2025-09-26_16:32:38
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -24,6 +24,7 @@ import SAButton from '@/components/standard/SAButton.vue';
 import SADialog from '@/components/standard/SADialog.vue';
 import SAInputText from '@/components/standard/SAInputText.vue';
 import SASelectButton from '@/components/standard/SASelectButton.vue';
+import {toastError, toastSuccess} from '@/composables/ToastHandlers.js';
 
 /**
  * Provides the manage users view.
@@ -196,6 +197,14 @@ export default {
 
   // Methods available in this component.
   methods: {
+    /** @inheritDoc **/
+    toastError,
+    /** @inheritDoc **/
+    toastSuccess,
+    /**
+     * Toggles the auto disable info popover.
+     * @param event The event.
+     */
     autoDisableInfoToggle(event) {
       this.$refs.disabled_account_info.toggle(event);
     },
@@ -256,23 +265,10 @@ export default {
           this.users.push(updatedUser);
 
           // Showing the toaster message.
-          this.$toast.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'The user has been updated.',
-            life: 3000
-          });
+          this.toastSuccess('The user has been updated.');
         })
         .catch((error) => {
-          // Displaying the errors to the user via toaster.
-          for (const property in error.error.response.data.messages) {
-            this.$toast.add({
-              severity: 'error',
-              summary: 'Error!',
-              detail: error.error.response.data.messages[property],
-              life: 3000
-            });
-          }
+          this.toastError(error);
         })
         .finally(() => {
           // Hiding the loading overlay.
@@ -292,12 +288,7 @@ export default {
 
       // if the length of matches is greater than 1, then the PID is not unique.
       if (matches.length > 1) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'Error!',
-          detail: 'The PID is already in use by another user.',
-          life: 3000
-        });
+        this.toastSuccess('The PID is already in use by another user.');
         this.isInvalidPid = true;
         return;
       }
@@ -329,12 +320,7 @@ export default {
           this.users.push(updatedUser);
 
           // Showing the toaster message.
-          this.$toast.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'The user has been updated.',
-            life: 3000
-          });
+          this.toastSuccess('The user has been updated.');
         })
         .catch((error) => {
           // Displaying the errors to the user via toaster.
@@ -345,12 +331,7 @@ export default {
               this.isInvalidPid = true;
             }
 
-            this.$toast.add({
-              severity: 'error',
-              summary: 'Error!',
-              detail: error.error.response.data.messages[property],
-              life: 3000
-            });
+            this.toastError(error);
           }
         })
         .finally(() => {
@@ -435,12 +416,7 @@ export default {
           // Hiding the create user dialog.
           this.createUserDialog = false;
           this.users.push(response.data);
-          this.$toast.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'The user has been created.',
-            life: 3000
-          });
+          this.toastSuccess('The user has been created.');
         })
         .catch((error) => {
           // Displaying the errors to the user via toaster.
@@ -451,12 +427,7 @@ export default {
               this.isInvalidPid = true;
             }
 
-            this.$toast.add({
-              severity: 'error',
-              summary: 'Error!',
-              detail: error.error.response.data.messages[property],
-              life: 3000
-            });
+            this.toastError(error);
 
             // Re-enabling the form buttons.
             this.isSubmitting = false;
@@ -502,23 +473,11 @@ export default {
               });
 
               // Displaying toaster message.
-              this.$toast.add({
-                severity: 'success',
-                summary: 'Success',
-                detail: 'The user has been deleted.',
-                life: 3000
-              });
+              this.toastSuccess('The user has been deleted.');
             })
             .catch((error) => {
               // Displaying the errors to the user via toaster.
-              for (const property in error.error.response.data.messages) {
-                this.$toast.add({
-                  severity: 'error',
-                  summary: 'Error!',
-                  detail: error.error.response.data.messages[property],
-                  life: 3000
-                });
-              }
+              this.toastError(error);
             })
             .finally(() => {
               // Disabling the loading overlay.
@@ -673,6 +632,7 @@ export default {
                   :hasWhiteBackground="false"
                   :hasError="false"
                   icon="pi pi-search"
+                  :showLabel="false"
                   placeholder="Keyword Search" />
               </div>
             </div>
@@ -688,7 +648,9 @@ export default {
             header="Last Name"
             :sortable="true">
             <template #editor="{data, field}">
-              <SAInputText :modelValue="data[field]" />
+              <SAInputText
+                :modelValue="data[field]"
+                @update:modelValue="data[field] = $event" />
             </template>
           </Column>
           <Column
@@ -696,7 +658,9 @@ export default {
             header="First Name"
             :sortable="true">
             <template #editor="{data, field}">
-              <SAInputText :modelValue="data[field]" />
+              <SAInputText
+                :modelValue="data[field]"
+                @update:modelValue="data[field] = $event" />
             </template>
           </Column>
           <Column
@@ -704,7 +668,9 @@ export default {
             header="PID"
             :sortable="true">
             <template #editor="{data, field}">
-              <SAInputText :modelValue="data[field]" />
+              <SAInputText
+                :modelValue="data[field]"
+                @update:modelValue="data[field] = $event" />
             </template>
           </Column>
           <Column
@@ -723,7 +689,7 @@ export default {
                 label=""
                 :hasWhiteBackground="false"
                 :hasError="false"
-                @update:modelValue="userGroups = $event" />
+                @update:modelValue="data[field] = $event" />
             </template>
           </Column>
           <Column
