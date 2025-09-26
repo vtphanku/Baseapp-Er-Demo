@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.3.1_665_a0734f0_2025-09-26_16:32:38
+// Provides the Manage Users Page. // @version 2.3.1_666_4b86b69_2025-09-26_16:40:19
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -228,12 +228,12 @@ export default {
     /**
      * Handles the event to enable or disable a user account.
      * @param event The event.
+     * @param userData The user data.
      */
-    enableDisableUser(event) {
-      let target = event.event.target.closest('.p-selectbutton'),
-        id = target.getAttribute('data-id'),
-        previousState = target.getAttribute('data-previous-state'),
-        updatedBy = target.getAttribute('data-updated_by'),
+    enableDisableUser(event, userData) {
+      let id = userData.id,
+        previousState = userData.enabled,
+        updatedBy = userData.updated_by,
         state = event.value;
 
       // There is nothing to do if the previous state is the same as the user selected state.
@@ -541,6 +541,7 @@ export default {
     ]).then(() => {
       // Disabling the datatables loading spinner.
       this.dataTableLoading = false;
+      this.isLoading = false;
     });
   },
   computed: {
@@ -701,7 +702,7 @@ export default {
                 :modelValue="slotProps.data.enabled"
                 :data-id="slotProps.data.id"
                 :data-previous-state="slotProps.data.enabled"
-                @change="enableDisableUser($event)"
+                @change="(e) => enableDisableUser(e, slotProps.data)"
                 :options="labelEnabledOptions"
                 optionLabel="label"
                 class="enableDisableButton"
