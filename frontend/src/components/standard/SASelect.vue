@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a Select (aka Dropdown) component. // * @version 2.3.1_680_96da8f0_2025-10-01_11:45:31
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -69,6 +69,7 @@ export default {
     helpText: {type: String, default: ''},
     required: {type: [Boolean, null], default: null},
     floatTheLabel: {type: Boolean, default: true},
+    showLabel: {type: Boolean, default: true},
     /**
      * The following props come directly from the Select component in PrimeVue.
      */
@@ -157,6 +158,13 @@ export default {
     resetError() {
       this.isError = false;
       this.$emit('update:is-error');
+    },
+    /**
+     * Returns the classes that whether to show the label.
+     * @returns {string}
+     */
+    getShowLabelClasses() {
+      return this.showLabel ? 'show_label' : 'dont_show_label';
     }
   },
 
@@ -215,6 +223,7 @@ export default {
         @update:model-value="this.$emit('update:model-value', $event)" />
       <label
         :for="theFieldID"
+        :class="getShowLabelClasses()"
         class="mb-0">
         <span
           v-if="required"
@@ -231,7 +240,7 @@ export default {
   <template v-else>
     <label
       :for="theFieldID"
-      :class="this.getNonFloatLabelClasses()">
+      :class="[getNonFloatLabelClasses(), getShowLabelClasses()]">
       <span
         v-if="required"
         class="required"
@@ -362,5 +371,13 @@ export default {
 }
 .outline-color-for-dark.p-invalid ~ label {
   color: var(--vt-white) !important;
+}
+/*noinspection CssUnusedSymbol*/
+.show_label {
+  display: inline-block;
+}
+/*noinspection CssUnusedSymbol*/
+.dont_show_label {
+  display: none;
 }
 </style>

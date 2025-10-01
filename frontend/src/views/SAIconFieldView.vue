@@ -1,4 +1,4 @@
-// Provides the SAIconField View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
+// Provides the SAIconField View. // @version 2.3.1_680_96da8f0_2025-10-01_11:45:31
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -48,7 +48,8 @@ export default {
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       inputTextValue1: '',
       inputTextValue2: '',
-      showPlaceholder: true
+      showPlaceholder: true,
+      showLabel: false
     };
   },
 
@@ -125,6 +126,9 @@ export default {
       }
       if (this.showPlaceholder) {
         codeString += `\n ${'\t'.repeat(numTabsToUse)}placeholder="Hello"`;
+      }
+      if (this.showLabel) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:showLabel="${this.showLabel}"`;
       }
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`;
@@ -230,6 +234,18 @@ export default {
             @update:modelValue="showPlaceholder = $event" />
         </div>
       </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showLabel"
+            label="Show Label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showLabel"
+            name="showLabel"
+            @update:modelValue="showLabel = $event" />
+        </div>
+      </div>
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
@@ -245,6 +261,7 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         :placeholder="showPlaceholder ? 'Search' : ''"
+        :showLabel="showLabel"
         @update:modelValue="inputTextValue1 = $event"
         @update:isError="this.v$.inputTextValue1.$reset()"
         @update:validate="this.v$.inputTextValue1.$touch()" />
@@ -263,6 +280,7 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         :placeholder="showPlaceholder ? 'Username' : ''"
+        :showLabel="showLabel"
         icon="pi pi-user"
         @update:modelValue="inputTextValue2 = $event"
         @update:isError="this.v$.inputTextValue2.$reset()"
