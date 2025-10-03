@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides the DataTable Example component. // @version 2.3.1_681_8604c72_2025-10-03_11:40:22
 
 <script>
 import Toast from 'primevue/toast';
@@ -302,7 +302,7 @@ export default {
           severity="secondary"
           :fullWidth="false"
           :hasWhiteBackground="false"
-          @click="console.log(slotProps.data)"
+          @click="showDialog = true"
           icon="pi pi-send"
           iconPos="left"
           :data-id="slotProps.data.id" />
