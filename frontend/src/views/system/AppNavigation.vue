@@ -1,4 +1,4 @@
-// Provides the navigation component // @version 2.3.1_661_ca3b2e9_2025-09-11_10:09:38
+// Provides the navigation component // @version 2.3.1_683_0966aa2_2025-10-03_12:53:15
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -47,6 +47,7 @@ export default {
         {label: 'Password', to: '/SAPassword'},
         {label: 'PickList', to: '/SAPickList'},
         {label: 'RadioButton', to: '/SARadioButton'},
+        {label: 'Responsive Table', to: '/SAResponsiveTable'},
         {label: 'Router Link', to: '/SARouterLink'},
         {label: 'Select', to: '/SASelect'},
         {label: 'SelectButton', to: '/SASelectButton'},

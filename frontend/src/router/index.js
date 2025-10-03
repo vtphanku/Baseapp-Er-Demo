@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.3.1_642_f5fd58e_2025-08-25_16:08:35
+// @version 2.3.1_683_0966aa2_2025-10-03_12:53:15
 
 // noinspection DuplicatedCode
 import {createRouter, createWebHashHistory} from 'vue-router'
@@ -42,6 +42,7 @@ const componentRoutes = [
   {path: '/SAPaginator', name: 'SAPaginator', component: () => import('../views/SAPaginatorView.vue')},
   {path: '/SAPickList', name: 'SAPickList', component: () => import('../views/SAPickListView.vue')},
   {path: '/SARadioButton', name: 'SARadioButton', component: () => import('../views/SARadioButtonView.vue')},
+  {path: '/SAResponsiveTable', name: 'SAResponsiveTable', component: () => import('../views/SAResponsiveTableView.vue')},
   {path: '/SASelect', name: 'SASelect', component: () => import('../views/SASelectView.vue')},
   {path: '/SASelectButton', name: 'SASelectButton', component: () => import('../views/SASelectButtonView.vue')},
   {path: '/SATabs', name: 'SATabs', component: () => import('../views/SATabsView.vue')},
