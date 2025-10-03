@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.3.1_681_8604c72_2025-10-03_11:40:22
+// Provides the DataTable Example component. // @version 2.3.1_682_b25763e_2025-10-03_12:51:15
 
 <script>
 import Toast from 'primevue/toast';
@@ -296,16 +296,21 @@ export default {
         header="Status"
         :sortable="true"></Column>
       <template #expansion="slotProps">
-        <SAButton
-          label="Send Email"
-          buttonType="button"
-          severity="secondary"
-          :fullWidth="false"
-          :hasWhiteBackground="false"
-          @click="showDialog = true"
-          icon="pi pi-send"
-          iconPos="left"
-          :data-id="slotProps.data.id" />
+        <div class="expansion-content">
+          <div><strong>ID:</strong> {{ slotProps.data.id }}</div>
+          <div><strong>Email:</strong> {{ slotProps.data.email }}</div>
+          <div><strong>Status:</strong> {{ slotProps.data.status }}</div>
+          <SAButton
+            label="Send Email"
+            buttonType="button"
+            severity="secondary"
+            :fullWidth="false"
+            :hasWhiteBackground="false"
+            @click="showDialog = true"
+            icon="pi pi-send"
+            iconPos="left"
+            :data-id="slotProps.data.id" />
+        </div>
       </template>
     </DataTable>
   </Fluid>
