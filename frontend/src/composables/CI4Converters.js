@@ -2,11 +2,11 @@
 
 /**
  * Provides standard converters for CI4 objects.
- * @version 1.5.2_194_522564f_2024-04-24_11:58:18
+ * @version 2.3.1_685_26778c1_2025-10-08_12:36:17
  */
 
 // @see https://momentjs.com/
-import moment from 'moment'
+import moment from 'moment';
 
 /**
  * Returns a promised unique ID.
@@ -15,7 +15,7 @@ import moment from 'moment'
 export function getUID() {
   return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
     (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)
-  )
+  );
 }
 
 /**
@@ -25,14 +25,14 @@ export function getUID() {
  */
 export function formatCI4Timestamps(timestamp) {
   if (timestamp === null) {
-    return 'N/A'
+    return 'N/A';
   }
 
   if (typeof timestamp.date !== 'string') {
-    throw new Error('Invalid object.')
+    throw new Error('Invalid object.');
   }
 
-  return moment(timestamp.date).format('MM-DD-YYYY LT')
+  return moment(timestamp.date).format('MM-DD-YYYY LT');
 }
 
 /**
@@ -42,9 +42,9 @@ export function formatCI4Timestamps(timestamp) {
  */
 export function formatNA(property) {
   if (!property || typeof property !== 'string') {
-    return 'N/A'
+    return 'N/A';
   }
-  return property
+  return property;
 }
 
 /**
@@ -54,8 +54,8 @@ export function formatNA(property) {
  */
 export function defaultUSACountry(property) {
   if (!property || typeof property !== 'string') {
-    return 'USA'
+    return 'USA';
   }
 
-  return property
+  return property;
 }
