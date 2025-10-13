@@ -1,4 +1,4 @@
-// Provides the navigation component // @version 2.3.1_683_0966aa2_2025-10-03_12:53:15
+// Provides the navigation component // @version 2.3.1_687_97b8c7a_2025-10-13_16:07:25
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -22,6 +22,7 @@ export default {
       ],
       componentNavigationItems: [
         {label: 'Accordion', to: '/SAAccordion'},
+        {label: 'Autocomplete', to: '/SAAutocomplete'},
         {label: 'Button', to: '/SAButton'},
         {label: 'Card', to: '/SACard'},
         {label: 'Checkbox', to: '/SACheckbox'},

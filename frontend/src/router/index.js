@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.3.1_683_0966aa2_2025-10-03_12:53:15
+// @version 2.3.1_687_97b8c7a_2025-10-13_16:07:25
 
 // noinspection DuplicatedCode
 import {createRouter, createWebHashHistory} from 'vue-router'
@@ -16,6 +16,7 @@ const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
 const componentRoutes = [
   {path: '/SAAccordion', name: 'SAAccordion', component: () => import('../views/SAAccordionView.vue')},
+  {path: '/SAAutoComplete', name: 'SAAutoComplete', component: () => import('../views/SAAutoCompleteView.vue')},
   {path: '/SACard', name: 'SACard', component: () => import('../views/SACardView.vue')},
   {path: '/SAButton', name: 'SAButton', component: () => import('../views/SAButtonView.vue')},
   {path: '/SACheckbox', name: 'SACheckbox', component: () => import('../views/SACheckboxView.vue')},
