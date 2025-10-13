@@ -3,9 +3,9 @@
  * This file defines the SAIT_VT_Preset that is used in the main.js file to style the application.
  * Lara is based off Bootstrap as per the PrimeVue documentation and is the base theme for SAIT VT.
  */
-import { definePreset } from '@primevue/themes'
+import {definePreset} from '@primevue/themes';
 // Lara is based off Bootstrap
-import Lara from '@primeuix/themes/lara'
+import Lara from '@primeuix/themes/lara';
 
 export const SAIT_VT_Preset = definePreset(Lara, {
   /**
@@ -20,4 +20,4 @@ export const SAIT_VT_Preset = definePreset(Lara, {
    * Component tokens. See this page for documentation: https://primevue.org/theming/styled/
    */
   components: {}
-})
+});

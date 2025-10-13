@@ -1,5 +1,5 @@
 // Provides the methods to handle displaying toast messages.
-// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// @version 2.3.1_685_26778c1_2025-10-08_12:36:17
 
 /**
  * Handles displaying messages from an error object from a failed service call.
@@ -8,15 +8,15 @@
  * @return {void}
  */
 export function toastError(error, life = 3000) {
-  if(error?.error?.response?.data?.messages === undefined) {
+  if (error?.error?.response?.data?.messages === undefined) {
     // Displaying toaster message.
     this.$toast.add({
       severity: 'error',
       summary: 'Error!',
       detail: error,
       life
-    })
-    return
+    });
+    return;
   }
   // Displaying the errors to the user via toaster.
   for (const property in error?.error?.response?.data?.messages) {
@@ -25,9 +25,8 @@ export function toastError(error, life = 3000) {
       summary: 'Error!',
       detail: error.error.response.data.messages[property],
       life
-    })
+    });
   }
-
 }
 
 /**
@@ -43,7 +42,7 @@ export function toastSuccess(message, life = 4000) {
     summary: 'Success',
     detail: message,
     life
-  })
+  });
 }
 
 /**
@@ -59,7 +58,7 @@ export function toastUserError(message, life = 3000) {
     summary: 'Error!',
     detail: message,
     life
-  })
+  });
 }
 
 /**
@@ -91,13 +90,13 @@ export function toastMessage(severity, title, message, sticky = false, life = 30
   const messageObject = {
     severity,
     summary: title,
-    detail: message,
-  }
+    detail: message
+  };
 
   if (!sticky) {
-    messageObject.life = life
+    messageObject.life = life;
   }
 
   // Displaying toaster message.
-  this.$toast.add(messageObject)
+  this.$toast.add(messageObject);
 }
