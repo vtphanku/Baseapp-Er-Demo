@@ -1,34 +1,34 @@
 // Provides code to manage the page title via SPA methods.
-// @version 1.7.1_220_8da5c4c_2024-06-27_10:01:19
+// @version 2.3.1_685_26778c1_2025-10-08_12:36:17
 
 // Importing the on mounted callback method from Vue.
-import { onMounted } from 'vue'
-import sroTemplate from './pageTitleTemplates/SroTemplate.hbs'
-import bcTemplate from './pageTitleTemplates/BcTemplate.hbs'
-import ptTemplate from './pageTitleTemplates/PtTemplate.hbs'
+import {onMounted} from 'vue';
+import sroTemplate from './pageTitleTemplates/SroTemplate.hbs';
+import bcTemplate from './pageTitleTemplates/BcTemplate.hbs';
+import ptTemplate from './pageTitleTemplates/PtTemplate.hbs';
 
 /**
  * Handles the page title for the application.
  */
 export default class PageTitleManager {
-  siteName = ''
-  URL = ''
-  pageTitle = ''
+  siteName = '';
+  URL = '';
+  pageTitle = '';
 
   /**
    * Constructor
    * @param pageTitle
    */
   constructor(pageTitle) {
-    this.pageTitle = pageTitle
-    this.URL = window.location.href
-    this.siteName = document.querySelector('#site_name').title
+    this.pageTitle = pageTitle;
+    this.URL = window.location.href;
+    this.siteName = document.querySelector('#site_name').title;
 
     onMounted(() => {
-      this.updatePageTitle()
-      this.updateBreadCrumb()
-      this.updateSroPageTitle()
-    })
+      this.updatePageTitle();
+      this.updateBreadCrumb();
+      this.updateSroPageTitle();
+    });
   }
 
   /**
@@ -47,7 +47,7 @@ export default class PageTitleManager {
    */
   updateSroPageTitle() {
     // Removing the previous link.
-    this.removeEle('#sr_only_page_title')
+    this.removeEle('#sr_only_page_title');
     // let cSroTemplate = template(sroTemplate);
     // noinspection JSValidateTypes
     this.appendEle(
@@ -56,7 +56,7 @@ export default class PageTitleManager {
         url: this.URL,
         pageTitle: this.pageTitle
       })
-    )
+    );
   }
 
   /**
@@ -64,7 +64,7 @@ export default class PageTitleManager {
    */
   updateBreadCrumb() {
     // Removing the previous link.
-    this.removeEle('#site_page_link')
+    this.removeEle('#site_page_link');
     // noinspection JSValidateTypes
     this.appendEle(
       '#vt_navtrail',
@@ -72,7 +72,7 @@ export default class PageTitleManager {
         url: this.URL,
         pageTitle: this.pageTitle
       })
-    )
+    );
   }
 
   /**
@@ -83,7 +83,7 @@ export default class PageTitleManager {
     document.title = ptTemplate({
       pageTitle: this.pageTitle,
       siteName: this.siteName
-    })
+    });
   }
 
   /**
@@ -91,7 +91,7 @@ export default class PageTitleManager {
    * @param tag The tag.
    */
   removeEle(tag) {
-    document.querySelector(tag).remove()
+    document.querySelector(tag).remove();
   }
 
   /**
@@ -100,6 +100,6 @@ export default class PageTitleManager {
    * @param ele The element.
    */
   appendEle(parentTag, ele) {
-    document.querySelector(parentTag).innerHTML += ele
+    document.querySelector(parentTag).innerHTML += ele;
   }
 }

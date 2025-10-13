@@ -92,7 +92,7 @@
     --p-button-focus-ring-offset:3px;/*button.focus.ring.offset,--p-button-focus-ring-offset,Focus ring offset of root*/
     --p-button-focus-ring-style:dashed;/*button.focus.ring.style,--p-button-focus-ring-style,Focus ring style of root*/
     --p-button-focus-ring-width:2px;/*button.focus.ring.width,--p-button-focus-ring-width,Focus ring width of root*/
-    --p-button-gap:0.5rem;/*button.gap,--p-button-gap,Gap of root*/
+    --p-button-gap:0.75rem;/*button.gap,--p-button-gap,Gap of root*/
     /*--p-button-help-active-background:;*//*button.help.active.background,--p-button-help-active-background,Help active background of root*/
     /*--p-button-help-active-border-color:;*//*button.help.active.border.color,--p-button-help-active-border-color,Help active border color of root*/
     /*--p-button-help-active-color:;*//*button.help.active.color,--p-button-help-active-color,Help active color of root*/

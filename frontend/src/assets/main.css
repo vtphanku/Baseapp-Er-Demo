@@ -1,4 +1,5 @@
 @import 'primeicons/primeicons.css';
+@import './css/autocomplete.css';
 @import './css/base.css';
 @import './css/brand-colors.css';
 @import './css/root-design-tokens.css';

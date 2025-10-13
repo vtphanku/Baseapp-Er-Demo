@@ -1,4 +1,4 @@
-// Provides a Masked Input field. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a Masked Input field. // * @version 2.3.1_686_fe13351_2025-10-08_12:46:44
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -205,15 +205,15 @@ export default {
         @update:model-value="this.$emit('update:model-value', $event)" />
       <label
         :for="theFieldID"
-        class="min_width"
-        >{{ theLabel }}</label
-      >
+        class="min_width">
+        {{ theLabel }}
+      </label>
       <label :for="theFieldID">
         <span
           v-if="required"
-          class="required"
-          >*</span
-        >
+          class="required">
+          *
+	      </span>
         {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
@@ -227,9 +227,9 @@ export default {
       :class="this.getNonFloatLabelClasses()">
       <span
         v-if="required"
-        class="required"
-        >*</span
-      >
+        class="required">
+	      *
+      </span>
       {{ ' ' + theLabel }}
     </label>
     <InputMask
