@@ -1,4 +1,4 @@
-// Provides an AutoComplete component with dropdowns support. // * @version 2.3.1_687_97b8c7a_2025-10-13_16:07:25
+// Provides an AutoComplete component with dropdowns support. // * @version 2.3.1_690_0024b5c_2025-10-14_10:54:39
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -6,8 +6,8 @@ import AutoComplete from 'primevue/autocomplete';
 import SAHelpText from '@/components/standard/SAHelpText.vue';
 
 /**
- * Provides an AutoComplete component with dropdowns support.
- * @version 2.3.1_687_97b8c7a_2025-10-13_16:07:25
+ * Provides an AutoComplete component with dropdown (SASelect) support.
+ * @version 2.3.1_690_0024b5c_2025-10-14_10:54:39
  * @copyright Virginia Tech, All Rights Reserved.
  **/
 export default {
@@ -39,7 +39,7 @@ export default {
       theErrorMessage: 'required',
       ptOptions: {
         dropdown: {
-          style: 'height: 3rem; background-color: ' +
+          style: 'min-height: 3rem; background-color: ' +
             'var(--vt-impactOrange); ' +
             'border: none; border-radius: 0 0.25rem 0.25rem 0; ' +
             'box-shadow: none;' +
@@ -135,7 +135,12 @@ export default {
       if (this.hasWhiteBackground) {
         classes += ' outline-color';
       } else {
-        classes += ' outline-color-for-dark';
+        classes += ' outline-color-for-dark dark';
+      }
+      if (this.multipleSelection) {
+        classes += ' align-items-stretch';
+      } else {
+        classes += ' align-items-center';
       }
       if (this.hasError) classes += ' p-invalid';
       return classes;
@@ -206,7 +211,7 @@ export default {
 
 <template>
   <template v-if="floatTheLabel">
-    <FloatLabel :class="this.getFloatLabelClasses">
+    <FloatLabel :class="getFloatLabelClasses()">
       <AutoComplete
         :id="theFieldID"
         :class="getClasses()"
@@ -251,7 +256,7 @@ export default {
         @complete="$emit('complete', $event)"
         @focus="resetError"
         @blur="$emit('update:validate', $event)"
-        @input="$emit('update:model-value', $event)" />
+        @update:modelValue="$emit('update:model-value', $event)" />
       <label
         :for="theFieldID"
         :class="getShowLabelClasses()"
@@ -322,7 +327,7 @@ export default {
       @complete="$emit('complete', $event)"
       @focus="resetError"
       @blur="$emit('update:validate', $event)"
-      @input="$emit('update:model-value', $event)" />
+      @update:modelValue="$emit('update:model-value', $event)" />
     <SAHelpText
       :hasWhiteBackground="hasWhiteBackground"
       :helpText="helpText" />
@@ -347,7 +352,7 @@ export default {
 
 .floatlabel_white_background.p-floatlabel .p-autocomplete.p-inputwrapper-filled ~ label,
 .floatlabel_white_background.p-floatlabel .p-autocomplete:has(:focus) ~ label {
-  color: #000;
+  color: var(--text-color);
   top: -1.2em;
 }
 
@@ -357,12 +362,6 @@ export default {
 .floatlabel_dark_background.p-floatlabel input:focus ~ label,
 .floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-filled) label {
   color: #fff !important;
-}
-
-/*noinspection CssUnusedSymbol*/
-.floatlabel_white_background .p-chip {
-  background-color: var(--vt-impactOrange);
-  color: var(#fff);
 }
 
 /*noinspection CssUnusedSymbol*/
@@ -378,32 +377,24 @@ export default {
 .floatlabel_dark_background.p-floatlabel:has(.p-select-open) label {
   color: var(--vt-white) !important;
 }
-.dark-background .p-inputtext:not(.p-invalid):not(.p-disabled) {
-  outline-color: #fff;
-}
 
 /*noinspection CssUnusedSymbol*/
 .not-floating-label {
   color: #000;
 }
-.outline-color, .outline-color-for-dark {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-}
-/*noinspection CssUnusedSymbol*/
-.outline-color input:not(.p-invalid):not(.p-disabled):focus-within {
-  outline: 1px solid var(--vt-impactOrange-9s);
-  outline-offset: 0;
-}
-/*noinspection CssUnusedSymbol*/
-.outline-color-for-dark input:not(.p-invalid):not(.p-disabled):focus-within {
-  outline: 2px dashed var(--vt-white)!important;
-  outline-offset: 0;
-}
 /*noinspection CssUnusedSymbol*/
 .not-floating-label-dark {
   color: var(--vt-white);
+}
+:deep(.outline-color-for-dark button) {
+  outline: 1px solid var(--vt-white)!important;
+  outline-offset: 0;
+}
+/*noinspection CssUnusedSymbol*/
+:deep(.outline-color-for-dark button:not(.p-disabled):focus-within),
+:deep(.outline-color-for-dark button:not(.p-disabled):focus){
+  outline: 2px dashed var(--vt-white)!important;
+  outline-offset: 0;
 }
 /*noinspection CssUnusedSymbol*/
 .show_label {
@@ -413,5 +404,4 @@ export default {
 .dont_show_label {
   display: none;
 }
-
 </style>
