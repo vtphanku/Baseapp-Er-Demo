@@ -1,4 +1,4 @@
-// Provides the Background container component. // @version 2.3.1_640_122af68_2025-08-25_16:06:18
+// Provides the Background container component. // @version 2.3.1_688_b7f2c88_2025-10-14_10:05:45
 
 <script>
 import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
@@ -66,7 +66,7 @@ export default {
       </div>
       <CopyToClipBoardIconButton
         :fieldID="`copy-to-clipboard-${hasWhiteBackground ? 'white' : 'dark'}-button`"
-        :hasWhiteBackground="false"
+        :hasWhiteBackground="hasWhiteBackground"
         @click="handleClick" />
     </div>
   </div>

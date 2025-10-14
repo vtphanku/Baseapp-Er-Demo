@@ -35,6 +35,71 @@
     /* --p-accordion-content-background: ; */ /* Background of content */
     /* --p-accordion-content-color: ; */ /* Color of content */
     /* --p-accordion-content-padding: ; */ /* Padding of content */
+    /*--p-autocomplete-background:*/
+    /*--p-autocomplete-disabled-background:*/
+    /*--p-autocomplete-filled-background:*/
+    /*--p-autocomplete-filled-hover-background:*/
+    /*--p-autocomplete-filled-focus-background:*/
+    /*--p-autocomplete-border-color:*/
+    /*--p-autocomplete-hover-border-color:*/
+    /*--p-autocomplete-focus-border-color:*/
+    /*--p-autocomplete-invalid-border-color:*/
+    /*--p-autocomplete-color:*/
+    /*--p-autocomplete-disabled-color:*/
+    /*--p-autocomplete-placeholder-color:*/
+    /*--p-autocomplete-invalid-placeholder-color:*/
+    /*--p-autocomplete-shadow:*/
+    /*--p-autocomplete-padding-x:*/
+    /*--p-autocomplete-padding-y:*/
+    /*--p-autocomplete-border-radius:*/
+    /*--p-autocomplete-focus-ring-width:*/
+    /*--p-autocomplete-focus-ring-style:*/
+    /*--p-autocomplete-focus-ring-color:*/
+    /*--p-autocomplete-focus-ring-offset:*/
+    /*--p-autocomplete-focus-ring-shadow:*/
+    /*--p-autocomplete-transition-duration:*/
+    /*--p-autocomplete-overlay-background:*/
+    /*--p-autocomplete-overlay-border-color:*/
+    /*--p-autocomplete-overlay-border-radius:*/
+    /*--p-autocomplete-overlay-color:*/
+    /*--p-autocomplete-overlay-shadow:*/
+    /*--p-autocomplete-list-padding:*/
+    /*--p-autocomplete-list-gap:*/
+    /*--p-autocomplete-option-focus-background:*/
+    /*--p-autocomplete-option-selected-background:*/
+    /*--p-autocomplete-option-selected-focus-background:*/
+    /*--p-autocomplete-option-color:*/
+    /*--p-autocomplete-option-focus-color:*/
+    /*--p-autocomplete-option-selected-color:*/
+    /*--p-autocomplete-option-selected-focus-color:*/
+    /*--p-autocomplete-option-padding:*/
+    /*--p-autocomplete-option-border-radius:*/
+    /*--p-autocomplete-option-group-background:*/
+    /*--p-autocomplete-option-group-color:*/
+    /*--p-autocomplete-option-group-font-weight:*/
+    /*--p-autocomplete-option-group-padding:*/
+    /*--p-autocomplete-dropdown-width:*/
+    /*--p-autocomplete-dropdown-sm-width:*/
+    /*--p-autocomplete-dropdown-lg-width:*/
+    /*--p-autocomplete-dropdown-border-color:*/
+    /*--p-autocomplete-dropdown-hover-border-color:*/
+    /*--p-autocomplete-dropdown-active-border-color:*/
+    /*--p-autocomplete-dropdown-border-radius:*/
+    /*--p-autocomplete-dropdown-focus-ring-width:*/
+    /*--p-autocomplete-dropdown-focus-ring-style:*/
+    /*--p-autocomplete-dropdown-focus-ring-color:*/
+    /*--p-autocomplete-dropdown-focus-ring-offset:*/
+    /*--p-autocomplete-dropdown-focus-ring-shadow:*/
+    /*--p-autocomplete-dropdown-background:*/
+    /*--p-autocomplete-dropdown-hover-background:*/
+    /*--p-autocomplete-dropdown-active-background:*/
+    /*--p-autocomplete-dropdown-color:*/
+    /*--p-autocomplete-dropdown-hover-color:*/
+    /*--p-autocomplete-dropdown-active-color:*/
+    /*--p-autocomplete-chip-border-radius:*/
+    /*--p-autocomplete-chip-focus-background:*/
+    /*--p-autocomplete-chip-focus-color:*/
+    /*--p-autocomplete-empty-message-padding:*/
     /*--p-badge-border-radius:;*/
     /*--p-badge-padding:;*/
     /*--p-badge-font-size:;*/
