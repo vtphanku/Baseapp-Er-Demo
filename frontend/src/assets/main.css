@@ -1,13 +1,15 @@
 @import 'primeicons/primeicons.css';
-@import './css/autocomplete.css';
 @import './css/base.css';
 @import './css/brand-colors.css';
 @import './css/root-design-tokens.css';
 @import './css/primevue-vt-theme.css';
+/* Put component-specific styles under this line. */
 @import './css/button.css';
 @import './css/paginator.css';
 @import './css/message-and-toast.css';
 @import './css/inputtext.css';
+/* AutoComplete comprises of inputtext, so it makes sense to put it after inputtext */
+@import './css/autocomplete.css';
 @import './css/textarea.css';
 @import './css/selectbutton.css';
 /* Make sure datepicker comes after inputtext */
