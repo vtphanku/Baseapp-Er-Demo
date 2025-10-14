@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 2.3.1_690_0024b5c_2025-10-14_10:54:39
+// Provides the SASelect (Dropdown) View. // @version 2.3.1_695_936b454_2025-10-14_11:11:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -38,6 +38,7 @@ export default {
       floatTheLabel: true,
       showHelpText: false,
       allowMultipleSelections: false,
+      showDropdown: true,
       helpText:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       selectedCity1: null,
@@ -86,12 +87,21 @@ export default {
       codeString = `<SAAutoComplete `;
       let numTabsToUse = 1;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:suggestions="enterOptionsHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:suggestions="enterSuggestionsHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterTheQuestionLabelHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`;
+      if (this.showHelpText) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}helpText="enterHelpTextHere"`;
+      }
+      if (this.allowMultipleSelections) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:multipleSelection="true"`;
+      }
+      if (!this.showDropdown) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:dropdown="false"`;
+      }
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`;
@@ -244,18 +254,30 @@ export default {
             @update:modelValue="allowMultipleSelections = $event" />
         </div>
       </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showDropdown"
+            label="Show Dropdown?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showDropdown"
+            name="showDropdown"
+            @update:modelValue="showDropdown = $event" />
+        </div>
+      </div>
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
       innerContainerClasses="col-12 col-md-6"
       @click="handleCopyToClipboard(true)">
       <SAAutoComplete
-        :key="'autocomplete1-' + allowMultipleSelections + floatTheLabel"
+        :key="'autocomplete1-' + allowMultipleSelections + floatTheLabel + showDropdown + showLabel"
         :modelValue="selectedCity1"
         :hasWhiteBackground="true"
         :label="this.label"
         :multipleSelection="allowMultipleSelections"
-        :dropdown="true"
+        :dropdown="showDropdown"
         :fieldID="this.fieldID + '1'"
         :hasError="hasError"
         :suggestions="cities"
@@ -276,7 +298,7 @@ export default {
         :hasWhiteBackground="false"
         :label="this.label"
         :multipleSelection="allowMultipleSelections"
-        :dropdown="true"
+        :dropdown="showDropdown"
         :fieldID="this.fieldID + '2'"
         :hasError="hasError"
         :suggestions="cities"
