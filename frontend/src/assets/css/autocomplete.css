@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
  * Partial AutoComplete CSS
- * @version 2.3.1_692_4c41377_2025-10-14_10:55:57
+ * @version 2.3.1_694_41444fa_2025-10-14_11:05:09
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -22,6 +22,7 @@
 }
 .p-autocomplete-input-chip {
     background: var(--p-inputtext-filled-background);
+    color: #fff;
 }
 .p-autocomplete-input-chip input {
     background-color: var(--p-inputtext-filled-background);
