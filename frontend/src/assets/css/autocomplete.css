@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
  * Partial AutoComplete CSS
- * @version 2.3.1_687_97b8c7a_2025-10-13_16:07:25
+ * @version 2.3.1_692_4c41377_2025-10-14_10:55:57
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -32,6 +32,10 @@
     box-shadow: none;
     display: flex;
     padding: 0.5rem;
+    border: 1px solid var(--vt-white);
+}
+.dark .p-autocomplete-input-multiple {
+    border: 1px solid #2a323d;
 }
 .p-autocomplete-input-multiple .p-autocomplete-chip-item .p-chip {
     background-color: var(--vt-impactOrange);
@@ -56,7 +60,6 @@
     gap: var(--p-select-list-gap);
 }
 .p-autocomplete-option {
-    padding: 0.5rem 1rem;
     cursor: pointer;
     color: var(--p-select-option-color);
     padding: var(--p-select-option-padding);
