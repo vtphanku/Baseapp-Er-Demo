@@ -1,4 +1,4 @@
-// Provides an AutoComplete component with dropdowns support. // * @version 2.3.1_696_4afbe93_2025-10-15_10:29:41
+// Provides an AutoComplete component with dropdowns support. // * @version 2.3.1_697_d6a823b_2025-10-15_10:54:09
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -7,7 +7,7 @@ import SAHelpText from '@/components/standard/SAHelpText.vue';
 
 /**
  * Provides an AutoComplete component with dropdown (SASelect) support.
- * @version 2.3.1_696_4afbe93_2025-10-15_10:29:41
+ * @version 2.3.1_697_d6a823b_2025-10-15_10:54:09
  * @copyright Virginia Tech, All Rights Reserved.
  **/
 export default {
@@ -269,9 +269,9 @@ export default {
         class="mb-0">
         <span
           v-if="required"
-          class="required"
-        >*</span
-        >
+          class="required">
+          *
+        </span>
         {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
@@ -362,10 +362,12 @@ export default {
   top: 50%;
 }
 
+/*noinspection CssUnusedSymbol*/
 .floatlabel_white_background.p-floatlabel .p-autocomplete.p-inputwrapper-filled ~ label,
 .floatlabel_white_background.p-floatlabel .p-autocomplete:has(:focus) ~ label {
   color: var(--text-color);
   top: -1.2em;
+  transform: none;
 }
 
 /*noinspection CssUnusedSymbol*/
@@ -421,6 +423,11 @@ export default {
 
 :deep(.outline-color-for-dark button) {
   outline: 1px solid var(--vt-white)!important;
+  outline-offset: -1px;
+}
+
+/*noinspection CssUnusedSymbol*/
+:deep(.outline-color-for-dark .p-inputtext:not(.p-invalid):not(.p-disabled)) {
   outline-offset: -1px;
 }
 /*noinspection CssUnusedSymbol*/
