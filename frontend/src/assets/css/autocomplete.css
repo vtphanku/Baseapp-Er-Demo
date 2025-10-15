@@ -1,10 +1,13 @@
 @import './brand-colors.css';
 /**
  * Partial AutoComplete CSS
- * @version 2.3.1_696_4afbe93_2025-10-15_10:29:41
+ * @version 2.3.1_698_3ff8e62_2025-10-15_12:37:31
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
+.p-autocomplete-list-container {
+    scrollbar-color:#d1d1d1 #2c2c2c;
+}
 
 .p-autocomplete {
     display: inline-grid;
