@@ -545,3 +545,7 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
     transform: translateY(-50%);
     color: var(--vt-white);
 }
+/* Dropdown select list scroll background colors */
+.p-select-list-container {
+    scrollbar-color: #d1d1d1 #2c2c2c;
+}
