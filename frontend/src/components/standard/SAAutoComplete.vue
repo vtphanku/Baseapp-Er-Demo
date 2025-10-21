@@ -1,4 +1,4 @@
-// Provides an AutoComplete component with dropdowns support. // * @version 2.3.1_690_0024b5c_2025-10-14_10:54:39
+// Provides an AutoComplete component with dropdowns support. // * @version 2.3.1_697_d6a823b_2025-10-15_10:54:09
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -7,7 +7,7 @@ import SAHelpText from '@/components/standard/SAHelpText.vue';
 
 /**
  * Provides an AutoComplete component with dropdown (SASelect) support.
- * @version 2.3.1_690_0024b5c_2025-10-14_10:54:39
+ * @version 2.3.1_697_d6a823b_2025-10-15_10:54:09
  * @copyright Virginia Tech, All Rights Reserved.
  **/
 export default {
@@ -39,12 +39,13 @@ export default {
       theErrorMessage: 'required',
       ptOptions: {
         dropdown: {
-          style: 'min-height: 3rem; background-color: ' +
+          style:
+            'min-height: 3rem; background-color: ' +
             'var(--vt-impactOrange); ' +
             'border: none; border-radius: 0 0.25rem 0.25rem 0; ' +
             'box-shadow: none;' +
-            'color: var(--vt-white);',
-        },
+            'color: var(--vt-white);'
+        }
       }
     };
   },
@@ -120,7 +121,7 @@ export default {
   components: {
     SAHelpText,
     FloatLabel,
-    AutoComplete,
+    AutoComplete
   },
 
   /* Methods */
@@ -136,6 +137,11 @@ export default {
         classes += ' outline-color';
       } else {
         classes += ' outline-color-for-dark dark';
+      }
+      if (this.dropdown) {
+        classes += ' grid-with-dropdown';
+      } else {
+        classes += ' grid-without-dropdown';
       }
       if (this.multipleSelection) {
         classes += ' align-items-stretch';
@@ -263,9 +269,9 @@ export default {
         class="mb-0">
         <span
           v-if="required"
-          class="required"
-        >*</span
-        >
+          class="required">
+          *
+        </span>
         {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
@@ -350,10 +356,32 @@ export default {
   top: 1.9em;
 }
 
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background.p-floatlabel .p-autocomplete.p-inputwrapper:has(.p-autocomplete-input-multiple) ~ label {
+  color: #fff;
+  top: 50%;
+}
+
+/*noinspection CssUnusedSymbol*/
 .floatlabel_white_background.p-floatlabel .p-autocomplete.p-inputwrapper-filled ~ label,
 .floatlabel_white_background.p-floatlabel .p-autocomplete:has(:focus) ~ label {
   color: var(--text-color);
   top: -1.2em;
+  transform: none;
+}
+
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background.p-floatlabel .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple) ~ label,
+.floatlabel_white_background.p-floatlabel .p-autocomplete:has(:focus):has(.p-autocomplete-input-multiple) ~ label {
+  color: var(--text-color);
+  top: -1.6em;
+}
+
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background.p-floatlabel .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple) ~ label,
+.floatlabel_dark_background.p-floatlabel .p-autocomplete:has(:focus):has(.p-autocomplete-input-multiple) ~ label {
+  color: #fff;
+  top: -1.6em;
 }
 
 /*noinspection CssUnusedSymbol*/
@@ -365,7 +393,7 @@ export default {
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel:has(.p-select-open) label {
+.floatlabel_dark_background.p-floatlabel:has(.p-autocomplete-open) label {
   color: #fff !important;
 }
 
@@ -374,7 +402,7 @@ export default {
 .floatlabel_dark_background.p-floatlabel:has(textarea.p-filled) label,
 .floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-filled) label,
 .floatlabel_dark_background.p-floatlabel:has(.p-inputwrapper-focus) label,
-.floatlabel_dark_background.p-floatlabel:has(.p-select-open) label {
+.floatlabel_dark_background.p-floatlabel:has(.p-autocomplete-open) label {
   color: var(--vt-white) !important;
 }
 
@@ -386,15 +414,27 @@ export default {
 .not-floating-label-dark {
   color: var(--vt-white);
 }
+
+/*noinspection CssUnusedSymbol*/
+:deep(.outline-color-for-dark.p-autocomplete:not(.p-disabled).p-focus .p-autocomplete-input-multiple) {
+  outline: 2px dashed var(--vt-white)!important;
+  outline-offset: 0;
+}
+
 :deep(.outline-color-for-dark button) {
   outline: 1px solid var(--vt-white)!important;
-  outline-offset: 0;
+  outline-offset: -1px;
+}
+
+/*noinspection CssUnusedSymbol*/
+:deep(.outline-color-for-dark .p-inputtext:not(.p-invalid):not(.p-disabled)) {
+  outline-offset: -1px;
 }
 /*noinspection CssUnusedSymbol*/
 :deep(.outline-color-for-dark button:not(.p-disabled):focus-within),
 :deep(.outline-color-for-dark button:not(.p-disabled):focus){
   outline: 2px dashed var(--vt-white)!important;
-  outline-offset: 0;
+  outline-offset: 3px;
 }
 /*noinspection CssUnusedSymbol*/
 .show_label {
@@ -403,5 +443,16 @@ export default {
 /*noinspection CssUnusedSymbol*/
 .dont_show_label {
   display: none;
+}
+/*noinspection CssUnusedSymbol*/
+.grid-with-dropdown {
+  grid-template-columns: 1fr 3rem;
+}
+:deep(.grid-with-dropdown button) {
+  margin-left: -2px;
+}
+/*noinspection CssUnusedSymbol*/
+.grid-without-dropdown {
+  grid-template-columns: auto;
 }
 </style>
