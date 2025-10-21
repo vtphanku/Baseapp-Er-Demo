@@ -1,9 +1,8 @@
-// Provides the SASelect (Dropdown) View. // @version 2.3.1_687_97b8c7a_2025-10-13_16:07:25
+// Provides the SASelect (Dropdown) View. // @version 2.3.1_695_936b454_2025-10-14_11:11:54
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
 import Fluid from 'primevue/fluid';
-import SASelect from '@/components/standard/SASelect.vue';
 import Toast from 'primevue/toast';
 import {toastError} from '@/composables/ToastHandlers.js';
 import SACheckbox from '@/components/standard/SACheckbox.vue';
@@ -13,7 +12,7 @@ import SAAutoComplete from '@/components/standard/SAAutoComplete.vue';
 
 export default {
   // Name of the component.
-  name: 'SASelectView',
+  name: 'SAAutoCompleteView',
 
   /** Setup **/
   setup() {},
@@ -30,7 +29,7 @@ export default {
   /** Data **/
   data() {
     return {
-      pageTitle: 'SA Select (Dropdown) View',
+      pageTitle: 'SAAutoComplete View',
       code: '',
       selectedOnWhiteBackground: false,
       fieldID: 'selected_city_',
@@ -39,6 +38,7 @@ export default {
       floatTheLabel: true,
       showHelpText: false,
       allowMultipleSelections: false,
+      showDropdown: true,
       helpText:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       selectedCity1: null,
@@ -70,8 +70,7 @@ export default {
     CodeOutputSection,
     SACheckbox,
     Toast,
-    Fluid,
-    SASelect
+    Fluid
   },
 
   /* Methods */
@@ -85,16 +84,24 @@ export default {
     buildCode() {
       let codeString = '';
       // noinspection VueMissingComponentImportInspection
-      codeString = `<SASelect `;
+      codeString = `<SAAutoComplete `;
       let numTabsToUse = 1;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="enterOptionsHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:suggestions="enterSuggestionsHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="id"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterTheQuestionLabelHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`;
+      if (this.showHelpText) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}helpText="enterHelpTextHere"`;
+      }
+      if (this.allowMultipleSelections) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:multipleSelection="true"`;
+      }
+      if (!this.showDropdown) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:dropdown="false"`;
+      }
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`;
@@ -238,13 +245,25 @@ export default {
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
           <SACheckbox
-              :modelValue="allowMultipleSelections"
-              label="Allow multiple selections?"
-              :hasWhiteBackground="true"
-              :binary="true"
-              fieldID="allowMultipleSelections"
-              name="allowMultipleSelections"
-              @update:modelValue="allowMultipleSelections = $event" />
+            :modelValue="allowMultipleSelections"
+            label="Allow multiple selections?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="allowMultipleSelections"
+            name="allowMultipleSelections"
+            @update:modelValue="allowMultipleSelections = $event" />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showDropdown"
+            label="Show Dropdown?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showDropdown"
+            name="showDropdown"
+            @update:modelValue="showDropdown = $event" />
         </div>
       </div>
     </div>
@@ -253,11 +272,12 @@ export default {
       innerContainerClasses="col-12 col-md-6"
       @click="handleCopyToClipboard(true)">
       <SAAutoComplete
+        :key="'autocomplete1-' + allowMultipleSelections + floatTheLabel + showDropdown + showLabel"
         :modelValue="selectedCity1"
         :hasWhiteBackground="true"
         :label="this.label"
         :multipleSelection="allowMultipleSelections"
-        :dropdown="true"
+        :dropdown="showDropdown"
         :fieldID="this.fieldID + '1'"
         :hasError="hasError"
         :suggestions="cities"
@@ -273,11 +293,12 @@ export default {
       innerContainerClasses="col-12 col-md-6"
       @click="handleCopyToClipboard(false)">
       <SAAutoComplete
+        :key="'autocomplete2-' + allowMultipleSelections + floatTheLabel"
         :modelValue="selectedCity1"
         :hasWhiteBackground="false"
         :label="this.label"
         :multipleSelection="allowMultipleSelections"
-        :dropdown="true"
+        :dropdown="showDropdown"
         :fieldID="this.fieldID + '2'"
         :hasError="hasError"
         :suggestions="cities"

@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
  * Partial Tabs CSS
- * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+ * @version 2.3.1_699_427ad97_2025-10-17_13:44:06
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -9,6 +9,9 @@
 /*
 * The Tabs component from PrimeVue
 */
+.p-tablist {
+    background: var(--card-bg);
+}
 .p-tablist-tab-list	{
     background: transparent;
 }

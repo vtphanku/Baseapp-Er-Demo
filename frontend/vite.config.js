@@ -21,7 +21,7 @@ export default defineConfig(({mode}) => {
             // This property being empty is correct.
             assetsDir: "",
             emptyOutDir: true,
-            //minify: 'terser',
+            minify: 'terser',
         },
 
         define: {
@@ -57,7 +57,6 @@ export default defineConfig(({mode}) => {
                 // A function that can determine whether a template is a partial.
                 isPartial: (name) => name.startsWith('_') // Default: as at left
             }),
-            obfuscator(),
         ],
         resolve: {
             alias: {

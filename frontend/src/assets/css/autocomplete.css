@@ -1,15 +1,17 @@
 @import './brand-colors.css';
 /**
  * Partial AutoComplete CSS
- * @version 2.3.1_687_97b8c7a_2025-10-13_16:07:25
+ * @version 2.3.1_698_3ff8e62_2025-10-15_12:37:31
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
+.p-autocomplete-list-container {
+    scrollbar-color:#d1d1d1 #2c2c2c;
+}
 
 .p-autocomplete {
     display: inline-grid;
     width: 100%;
-    grid-template-columns: 1fr 3rem;
 }
 
 .p-autocomplete-dropdown {
@@ -22,9 +24,11 @@
 }
 .p-autocomplete-input-chip {
     background: var(--p-inputtext-filled-background);
+    color: #fff;
 }
 .p-autocomplete-input-chip input {
     background-color: var(--p-inputtext-filled-background);
+    min-height: 1rem;
 }
 .p-autocomplete-input-multiple {
     background: var(--p-inputtext-filled-background);
@@ -32,13 +36,23 @@
     box-shadow: none;
     display: flex;
     padding: 0.5rem;
+    border: 1px solid #2a323d;
+}
+.dark .p-autocomplete-input-multiple {
+    outline: 1px solid var(--vt-white);
+    outline-offset: -1px;
 }
 .p-autocomplete-input-multiple .p-autocomplete-chip-item .p-chip {
     background-color: var(--vt-impactOrange);
     color: var(--vt-white);
 }
 .p-autocomplete:not(.p-disabled).p-focus .p-autocomplete-input-multiple {
-    border-color: #fff;
+    outline: 2px dashed #2a323d;
+    outline-offset: 3px;
+}
+.dark.p-autocomplete:not(.p-disabled).p-focus .p-autocomplete-input-multiple {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 3px;
 }
 .p-autocomplete-overlay {
     border: 1px solid var(--p-select-overlay-border-color);
@@ -46,20 +60,20 @@
 .p-autocomplete-list-container {
     background: var(--p-select-overlay-background);
     color: var(--p-select-overlay-color);
-    border: 1px solid var(--p-select-overlay-border-color);
     border-radius: var(--p-select-overlay-border-radius);
     box-shadow: var(--p-select-overlay-shadow);
+    max-height: 20rem;
 }
 .p-autocomplete-list {
-    max-height: 15rem;
+    max-height: inherit;
     overflow-y: auto;
     gap: var(--p-select-list-gap);
 }
 .p-autocomplete-option {
-    padding: 0.5rem 1rem;
     cursor: pointer;
     color: var(--p-select-option-color);
     padding: var(--p-select-option-padding);
+    min-height: 2.5rem;
 }
 .p-autocomplete-option:not(.p-autocomplete-option-selected):not(.p-disabled) {
     background: transparent;
