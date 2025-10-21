@@ -1,0 +1,3 @@
+[submodule "CIDSAF"]
+	path = CIDSAF
+	url = git@dms.students.vt.edu:vtstudentaffairs/cidsaf.git
