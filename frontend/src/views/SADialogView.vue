@@ -1,13 +1,14 @@
-// Provides the SADialog View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SADialog View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Toast from 'primevue/toast'
-import { toastMessage } from '@/composables/ToastHandlers.js'
-import SAButton from '@/components/new/SAButton.vue'
-import SADialog from '@/components/new/SADialog.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Toast from 'primevue/toast';
+import {toastError, toastMessage} from '@/composables/ToastHandlers.js';
+import SAButton from '@/components/standard/SAButton.vue';
+import SADialog from '@/components/standard/SADialog.vue';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -18,8 +19,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastMessage = toastMessage.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastMessage = toastMessage.bind(this);
   },
 
   /** Mounted **/
@@ -47,7 +48,7 @@ export default {
         icon: 'pi pi-times',
         severity: 'danger'
       }
-    }
+    };
   },
 
   /* Props */
@@ -61,7 +62,8 @@ export default {
 
   /* Components */
   components: {
-    SATextarea,
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     SAButton,
     Toast,
     Fluid,
@@ -71,49 +73,51 @@ export default {
   /* Methods */
   methods: {
     /** @inheritDoc **/
+    toastError,
+    /** @inheritDoc **/
     toastMessage,
     /**
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
-      codeString = `<SADialog`
-      codeString += `\n\t:visible="showDialog"`
-      codeString += `\n\t:fieldID="'enterUniqueIDHere'"`
-      codeString += `\n\theader="enterHeaderHere"`
-      codeString += `\n\t@update:visible="enterEventHandlerHere"`
-      codeString += `\n>`
-      codeString += `\n\t<div class="container-fluid text-white p-4">`
-      codeString += `\n\t\t<div class="row">`
-      codeString += `\n\t\t\t<div class="col-12">`
-      codeString += `\n\t\t\t\t<h2>Dialog 1</h2>`
-      codeString += `\n\t\t\t</div>`
-      codeString += `\n\t\t</div>`
-      codeString += `\n\t\t<div class="row">`
-      codeString += `\n\t\t\t<div class="col-12">`
-      codeString += `\n\t\t\t\t<p>`
-      codeString += `\n\t\t\t\t\tThis is a sample dialog. You can add any content you want here.`
-      codeString += `\n\t\t\t\t</p>`
-      codeString += `\n\t\t\t</div>`
-      codeString += `\n\t\t</div>`
-      codeString += `\n\t\t<div class="row">`
-      codeString += `\n\t\t\t<div class="col-12">`
-      codeString += `\n\t\t\t\t<SAButton`
-      codeString += `\n\t\t\t\t\tlabel="Yes"`
-      codeString += `\n\t\t\t\t\tbuttonType="button"`
-      codeString += `\n\t\t\t\t\tseverity="primary"`
-      codeString += `\n\t\t\t\t\t:fullWidth="false"`
-      codeString += `\n\t\t\t\t\t:hasWhiteBackground="false"`
-      codeString += `\n\t\t\t\t\t:onClick="handleClickSuccess1"`
-      codeString += `\n\t\t\t\t\tariaLabel="Yes"`
-      codeString += `\n\t\t\t\t\tcustom-style="width: 150px;"`
-      codeString += `\n\t\t\t\t/>`
-      codeString += `\n\t\t\t</div>`
-      codeString += `\n\t\t</div>`
-      codeString += `\n\t</div>`
-      codeString += `\n</SADialog>`
-      this.code = codeString
+      let codeString = '';
+      codeString = `<SADialog`;
+      codeString += `\n\t:visible="showDialog"`;
+      codeString += `\n\t:fieldID="'enterUniqueIDHere'"`;
+      codeString += `\n\theader="enterHeaderHere"`;
+      codeString += `\n\t@update:visible="enterEventHandlerHere"`;
+      codeString += `\n>`;
+      codeString += `\n\t<div class="container-fluid text-white p-4">`;
+      codeString += `\n\t\t<div class="row">`;
+      codeString += `\n\t\t\t<div class="col-12">`;
+      codeString += `\n\t\t\t\t<h2>Dialog 1</h2>`;
+      codeString += `\n\t\t\t</div>`;
+      codeString += `\n\t\t</div>`;
+      codeString += `\n\t\t<div class="row">`;
+      codeString += `\n\t\t\t<div class="col-12">`;
+      codeString += `\n\t\t\t\t<p>`;
+      codeString += `\n\t\t\t\t\tThis is a sample dialog. You can add any content you want here.`;
+      codeString += `\n\t\t\t\t</p>`;
+      codeString += `\n\t\t\t</div>`;
+      codeString += `\n\t\t</div>`;
+      codeString += `\n\t\t<div class="row">`;
+      codeString += `\n\t\t\t<div class="col-12">`;
+      codeString += `\n\t\t\t\t<SAButton`;
+      codeString += `\n\t\t\t\t\tlabel="Yes"`;
+      codeString += `\n\t\t\t\t\tbuttonType="button"`;
+      codeString += `\n\t\t\t\t\tseverity="primary"`;
+      codeString += `\n\t\t\t\t\t:fullWidth="false"`;
+      codeString += `\n\t\t\t\t\t:hasWhiteBackground="false"`;
+      codeString += `\n\t\t\t\t\t:onClick="handleClickSuccess1"`;
+      codeString += `\n\t\t\t\t\tariaLabel="Yes"`;
+      codeString += `\n\t\t\t\t\tcustom-style="width: 150px;"`;
+      codeString += `\n\t\t\t\t/>`;
+      codeString += `\n\t\t\t</div>`;
+      codeString += `\n\t\t</div>`;
+      codeString += `\n\t</div>`;
+      codeString += `\n</SADialog>`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -121,8 +125,8 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -130,51 +134,69 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Handles the click event of the button.
      */
     handleClick1() {
-      this.showDialog = true
+      this.showDialog = true;
     },
     /**
      * Handles the close event of the first dialog.
      */
     handleCloseDialog1(event) {
-      this.showDialog = event
+      this.showDialog = event;
     },
     /**
      * Handles the click event of the button.
      */
     handleClickSuccess1() {
-      this.showDialog = false
-      this.toastMessage('success', 'Success', 'The action was successful.')
+      this.showDialog = false;
+      this.toastMessage('success', 'Success', 'The action was successful.');
     },
     /**
      * Shows the second dialog.
      */
     handleClick2() {
-      this.showDialog2 = true
+      this.showDialog2 = true;
     },
     /**
      * Handles the close event of the second dialog.
      */
     handleCloseDialog2(event) {
-      this.showDialog2 = event
+      this.showDialog2 = event;
     },
     /**
      * Handles the click event of the button.
      */
     handleClickSuccess2() {
-      this.showDialog2 = false
-      this.toastMessage('success', 'Success', 'The action was successful.')
+      this.showDialog2 = false;
+      this.toastMessage('success', 'Success', 'The action was successful.');
     },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError(`Please click on the clipboard icons to generate code for the Dialog.`);
+        return;
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          console.log('Code copied to clipboard');
+        })
+        .catch((err) => {
+          console.error('Error copying code: ', err);
+        });
+    }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -197,18 +219,13 @@ export default {
               :onClick="handleClick1"
               ariaLabel="Confirm Dialog button"
               customStyle="width: 150px;"
-              :autofocus="false"
-            />
+              :autofocus="false" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -223,42 +240,24 @@ export default {
               :hasWhiteBackground="false"
               :onClick="handleClick2"
               ariaLabel="Save"
-              customStyle="width: 150px;"
-            />
+              customStyle="width: 150px;" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <SADialog
     :visible="showDialog"
-    :fieldID="'dialog1'"
+    fieldID="dialog1"
     header="This is Dialog 1"
-    @update:visible="handleCloseDialog1"
-  >
+    @update:visible="handleCloseDialog1">
     <div class="container-fluid text-white p-4">
       <div class="row">
         <div class="col-12">
@@ -267,9 +266,7 @@ export default {
       </div>
       <div class="row">
         <div class="col-12">
-          <p>
-            This is a sample dialog. You can add any content you want here.
-          </p>
+          <p>This is a sample dialog. You can add any content you want here.</p>
         </div>
       </div>
       <div class="row">
@@ -282,18 +279,16 @@ export default {
             :hasWhiteBackground="false"
             :onClick="handleClickSuccess1"
             ariaLabel="Yes"
-            custom-style="width: 150px;"
-          />
+            custom-style="width: 150px;" />
         </div>
       </div>
     </div>
   </SADialog>
   <SADialog
     :visible="showDialog2"
-    :fieldID="'dialog2'"
+    fieldID="dialog2"
     header="This is Dialog 2"
-    @update:visible="handleCloseDialog2"
-  >
+    @update:visible="handleCloseDialog2">
     <div class="container-fluid text-white p-4">
       <div class="row">
         <div class="col-12">
@@ -310,8 +305,7 @@ export default {
             :hasWhiteBackground="false"
             :onClick="handleClickSuccess2"
             ariaLabel="Save"
-            custom-style="width: 150px;"
-          />
+            custom-style="width: 150px;" />
         </div>
       </div>
     </div>
@@ -328,17 +322,6 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/

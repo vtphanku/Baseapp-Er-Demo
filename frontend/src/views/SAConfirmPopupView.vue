@@ -1,13 +1,14 @@
-// Provides the ConfirmPopup View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the ConfirmPopup View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Toast from 'primevue/toast'
-import { toastMessage } from '@/composables/ToastHandlers.js'
-import SAButton from '@/components/new/SAButton.vue'
-import ConfirmPopup from 'primevue/confirmpopup'
-import SATextarea from '@/components/new/SATextarea.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Toast from 'primevue/toast';
+import {toastError, toastMessage} from '@/composables/ToastHandlers.js';
+import SAButton from '@/components/standard/SAButton.vue';
+import ConfirmPopup from 'primevue/confirmpopup';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -18,8 +19,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastMessage = toastMessage.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastMessage = toastMessage.bind(this);
   },
 
   /** Mounted **/
@@ -44,7 +45,7 @@ export default {
         icon: 'pi pi-times',
         severity: 'danger'
       }
-    }
+    };
   },
 
   /* Props */
@@ -58,7 +59,8 @@ export default {
 
   /* Components */
   components: {
-    SATextarea,
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     SAButton,
     Toast,
     Fluid,
@@ -68,56 +70,58 @@ export default {
   /* Methods */
   methods: {
     /** @inheritDoc **/
+    toastError,
+    /** @inheritDoc **/
     toastMessage,
     /**
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
 
       // Show a comment saying import the component
-      codeString = `import ConfirmPopup from 'primevue/confirmpopup'`
-      codeString += `\n`
-      codeString += `methods: {`
-      codeString += `\n\thandleClick() {`
-      codeString += `\n\t\tthis.$confirm.require({`
-      codeString += `\n\t\t\tmessage: this.message,`
-      codeString += `\n\t\t\theader: this.header,`
-      codeString += `\n\t\t\ticon: this.icon,`
-      codeString += `\n\t\t\trejectProps: {,`
-      codeString += `\n\t\t\t\tlabel: 'No',`
-      codeString += `\n\t\t\t\ticon: 'pi pi-times',`
-      codeString += `\n\t\t\t\tseverity: 'danger'`
-      codeString += `\n\t\t\t},`
-      codeString += `\n\t\t\tacceptProps: {,`
-      codeString += `\n\t\t\t\tlabel: 'Yes',`
-      codeString += `\n\t\t\t\ticon: 'pi pi-check',`
-      codeString += `\n\t\t\t\tseverity: 'success'`
-      codeString += `\n\t\t\t},`
-      codeString += `\n\t\t\taccept: () => {`
-      codeString += `\n\t\t\t\tthis.toastMessage('success', 'Success', 'The action was successful.')`
-      codeString += `\n\t\t\t},`
-      codeString += `\n\t\t\treject: () => {`
-      codeString += `\n\t\t\t\tthis.toastMessage('error', 'Cancelled', 'The action was cancelled.')`
-      codeString += `\n\t\t\t}`
-      codeString += `\n\t\t})`
-      codeString += `\n\t}`
-      codeString += `\n},`
-      codeString += `\n`
-      codeString += `\n<SAButton `
-      codeString += `\n\t label="enterYourLabelHere"` // label is not used in the component
-      codeString += `\n\t buttonType="button"` // buttonType is not used in the component
-      codeString += `\n\t severity="secondary"` // severity is not used in the component
-      codeString += `\n\t :fullWidth="false"` // fullWidth is not used in the component
-      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n\t :onClick="handleClick"` // onClick is not used in the component
-      codeString += `\n\t ariaLabel="Confirm Popup button"` // ariaLabel is not used in the component
-      codeString += `\n\t custom-style="width: 150px;"` // custom-style is not used in the component
-      codeString += `\n/>`
-      codeString += `\n`
-      codeString += `\n<ConfirmPopup />`
-      this.code = codeString
+      codeString = `import ConfirmPopup from 'primevue/confirmpopup'`;
+      codeString += `\n`;
+      codeString += `methods: {`;
+      codeString += `\n\thandleClick() {`;
+      codeString += `\n\t\tthis.$confirm.require({`;
+      codeString += `\n\t\t\tmessage: this.message,`;
+      codeString += `\n\t\t\theader: this.header,`;
+      codeString += `\n\t\t\ticon: this.icon,`;
+      codeString += `\n\t\t\trejectProps: {,`;
+      codeString += `\n\t\t\t\tlabel: 'No',`;
+      codeString += `\n\t\t\t\ticon: 'pi pi-times',`;
+      codeString += `\n\t\t\t\tseverity: 'danger'`;
+      codeString += `\n\t\t\t},`;
+      codeString += `\n\t\t\tacceptProps: {,`;
+      codeString += `\n\t\t\t\tlabel: 'Yes',`;
+      codeString += `\n\t\t\t\ticon: 'pi pi-check',`;
+      codeString += `\n\t\t\t\tseverity: 'success'`;
+      codeString += `\n\t\t\t},`;
+      codeString += `\n\t\t\taccept: () => {`;
+      codeString += `\n\t\t\t\tthis.toastMessage('success', 'Success', 'The action was successful.')`;
+      codeString += `\n\t\t\t},`;
+      codeString += `\n\t\t\treject: () => {`;
+      codeString += `\n\t\t\t\tthis.toastMessage('error', 'Cancelled', 'The action was cancelled.')`;
+      codeString += `\n\t\t\t}`;
+      codeString += `\n\t\t})`;
+      codeString += `\n\t}`;
+      codeString += `\n},`;
+      codeString += `\n`;
+      codeString += `\n<SAButton `;
+      codeString += `\n\t label="enterYourLabelHere"`; // label is not used in the component
+      codeString += `\n\t buttonType="button"`; // buttonType is not used in the component
+      codeString += `\n\t severity="secondary"`; // severity is not used in the component
+      codeString += `\n\t :fullWidth="false"`; // fullWidth is not used in the component
+      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n\t :onClick="handleClick"`; // onClick is not used in the component
+      codeString += `\n\t ariaLabel="Confirm Popup button"`; // ariaLabel is not used in the component
+      codeString += `\n\t custom-style="width: 150px;"`; // custom-style is not used in the component
+      codeString += `\n/>`;
+      codeString += `\n`;
+      codeString += `\n<ConfirmPopup />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -125,16 +129,16 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
-        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        });
     },
     /**
      * Handles the click event of the button.
@@ -148,12 +152,12 @@ export default {
         acceptProps: this.acceptProps,
 
         accept: () => {
-          this.toastMessage('success', 'Success', 'The action was successful.')
+          this.toastMessage('success', 'Success', 'The action was successful.');
         },
         reject: () => {
-          this.toastMessage('error', 'Cancelled', 'The action was cancelled.')
+          this.toastMessage('error', 'Cancelled', 'The action was cancelled.');
         }
-      })
+      });
     },
     /**
      * Shows the popup with the given options.
@@ -170,18 +174,36 @@ export default {
         },
 
         accept: () => {
-          this.toastMessage('success', 'Success', 'The action was successful.')
+          this.toastMessage('success', 'Success', 'The action was successful.');
         },
         reject: () => {
-          this.toastMessage('error', 'Cancelled', 'The action was cancelled.')
+          this.toastMessage('error', 'Cancelled', 'The action was cancelled.');
         }
-      })
+      });
+    },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError(`Please click on the clipboard icons to generate code for a ConfirmPopup component.`);
+        return;
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
+        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -203,18 +225,13 @@ export default {
               :hasWhiteBackground="true"
               :onClick="handleClick"
               ariaLabel="Confirm Popup button"
-              custom-style="width: 150px;"
-            />
+              custom-style="width: 150px;" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -229,35 +246,18 @@ export default {
               :hasWhiteBackground="false"
               :onClick="showPopup2"
               ariaLabel="Confirm Popup button"
-              custom-style="width: 150px;"
-            />
+              custom-style="width: 150px;" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <ConfirmPopup />
   <Toast position="top-left" />
@@ -272,17 +272,6 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 /*noinspection CssUnusedSymbol*/

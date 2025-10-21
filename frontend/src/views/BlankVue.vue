@@ -1,5 +1,4 @@
-// Provides the blank component view.
-// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the blank component view. // @version 2.3.1_618_ff10edc_2025-08-19_15:05:14
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -27,7 +26,7 @@ export default {
     return {
       pageTitle: 'Blank',
       showDialog: false
-    }
+    };
   },
 
   /* Props */
@@ -51,7 +50,7 @@ export default {
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -63,11 +62,14 @@ export default {
     </div>
   </Fluid>
 
-  <PVDialog v-model:visible="showDialog" header="Search Results" :modal="true"> </PVDialog>
+  <PVDialog
+    v-model:visible="showDialog"
+    header="Search Results"
+    :modal="true">
+  </PVDialog>
 
   <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-</style>
+<style scoped></style>

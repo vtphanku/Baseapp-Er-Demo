@@ -1,17 +1,17 @@
-// Provides the Tabs View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the Tabs View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Card from 'primevue/card'
-import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
-import SATextarea from '@/components/new/SATextarea.vue'
-import SATabs from '@/components/new/SATabs.vue'
-import TabList from 'primevue/tablist'
-import Tab from 'primevue/tab'
-import TabPanels from 'primevue/tabpanels'
-import TabPanel from 'primevue/tabpanel'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import SATabs from '@/components/standard/SATabs.vue';
+import TabList from 'primevue/tablist';
+import Tab from 'primevue/tab';
+import TabPanels from 'primevue/tabpanels';
+import TabPanel from 'primevue/tabpanel';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -20,13 +20,13 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return {}
+    return {};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -37,8 +37,9 @@ export default {
     return {
       pageTitle: 'Tabs component',
       code: '',
-      fieldID: 'tabs_'
-    }
+      id: 'tabs_',
+      selectedOnWhiteBackground: false
+    };
   },
 
   /* Props */
@@ -52,11 +53,11 @@ export default {
 
   /* Components */
   components: {
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     SATabs,
-    SATextarea,
     Toast,
     Fluid,
-    Card,
     TabList,
     Tab,
     TabPanels,
@@ -69,33 +70,17 @@ export default {
     toastError,
     /**
      * Generates the code for the button component to display in the textarea.
-     * @param {boolean} withCard - Indicates if the button is inside a card.
      * @returns {void}
      */
-    buildCode(withCard = false) {
-      let codeString = ''
-      // noinspection VueMissingComponentImportInspection
-      if (withCard) {
-        // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SATabs `
-      } else {
-        // start with the input text component
-        codeString = `<SATabs `
-      }
-      let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n${'\t'.repeat(numTabsToUse)}:scrollable="true"
-        :lazy="lazy"
-        :show-navigators="showNavigators"
-        :tabindex="tabindex"
-        :select-on-focus="selectOnFocus"
-        :dt="dt"
-        :pt="pt"
-        :pt-options="ptOptions"
-        :unstyled="unstyled"
-        @update:value="this.$emit('value')">
-    <TabList>
+    buildCode() {
+      let codeString = `<SATabs `;
+      codeString += `\n\t:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n\t:value="0"`;
+      codeString += `\n\t:tabId="enterIDHere"`;
+      codeString += `\n\t:scrollable="true"`;
+      codeString += `\n\t:show-navigators="showNavigators"`;
+      codeString += `\n\t@update:value="youCanEnterAFunctionHereIfDesired">`;
+      codeString += `\n\t<TabList>
       <Tab value="0">Header I</Tab>
       <Tab value="1">Header II</Tab>
       <Tab value="2">Header III</Tab>
@@ -135,35 +120,26 @@ export default {
           placerat elit. Integer eu semper mi, sed maximus augue.
         </p>
       </TabPanel>
-    </TabPanels>`
-      if (withCard) {
-        codeString += `\n\t\t</SATabs>`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
-      } else {
-        codeString += `\n</SATabs>`
-      }
-      this.code = codeString
+    </TabPanels>`;
+      codeString += `\n</SATabs>`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
+     * @param {boolean} onWhiteBackground - Whether to generate code for white background tabs.
      * @returns {void}
      */
-    handleCopyToClipboard(withCard = false) {
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+    handleCopyToClipboard(onWhiteBackground = false) {
+      this.selectedOnWhiteBackground = onWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
-        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -171,10 +147,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(
-          `Please click on the clipboard icons to generate code for that type of tabviews.`
-        )
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that type of tabviews.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -183,13 +157,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -203,7 +177,10 @@ export default {
       <div class="col-12 white-background p-4 position-relative">
         <div class="row mt-4 mb-4">
           <div class="col-12">
-            <SATabs :fieldID="this.fieldID + '1'">
+            <SATabs
+              :tabId="this.id + '1'"
+              value="0"
+              :hasWhiteBackground="true">
               <TabList>
                 <Tab value="0">Header I</Tab>
                 <Tab value="1">Header II</Tab>
@@ -212,148 +189,111 @@ export default {
               <TabPanels>
                 <TabPanel value="0">
                   <p>
-                    rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                    Ipsum has been the industry's standard dummy text ever since the 1500s, when an
-                    unknown printer took a galley of type and scrambled it to make a type specimen
-                    book. It has survived not only five centuries, but also the leap into electronic
-                    typesetting, remaining essentially unchanged. It was popularised in the 1960s
-                    with the release of Letraset sheets containing Lorem Ipsum passages, and more
-                    recently with desktop publishing software like Aldus PageMaker including
-                    versions of Lorem Ipsum
+                    rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type
+                    and scrambled it to make a type specimen book. It has survived not only five centuries, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s
+                    with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop
+                    publishing software like Aldus PageMaker including versions of Lorem Ipsum
                   </p>
                 </TabPanel>
-                <TabPanel value="1" header="About">
+                <TabPanel
+                  value="1"
+                  header="About">
                   <p>
-                    Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor.
-                    Proin vitae dolor mollis urna accumsan molestie sed vitae erat. Nunc ac lectus
-                    dui. Integer elementum rhoncus varius. Mauris magna metus, tincidunt ac viverra
-                    id, mattis at elit. Nulla pretium eu mi a porta. Aenean molestie tortor a lorem
-                    blandit aliquet. Vestibulum non ante eget sem pulvinar porttitor. Pellentesque a
-                    tortor gravida nibh maximus egestas. Maecenas egestas eros at nisi viverra, at
-                    posuere sem mattis. In hac habitasse platea dictumst. Aliquam finibus erat
-                    ligula, nec vehicula arcu mollis id. Suspendisse quam lorem, molestie et justo
-                    eu, elementum tempus ex.
+                    Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor. Proin vitae dolor
+                    mollis urna accumsan molestie sed vitae erat. Nunc ac lectus dui. Integer elementum rhoncus varius.
+                    Mauris magna metus, tincidunt ac viverra id, mattis at elit. Nulla pretium eu mi a porta. Aenean
+                    molestie tortor a lorem blandit aliquet. Vestibulum non ante eget sem pulvinar porttitor.
+                    Pellentesque a tortor gravida nibh maximus egestas. Maecenas egestas eros at nisi viverra, at
+                    posuere sem mattis. In hac habitasse platea dictumst. Aliquam finibus erat ligula, nec vehicula arcu
+                    mollis id. Suspendisse quam lorem, molestie et justo eu, elementum tempus ex.
                   </p>
                 </TabPanel>
-                <TabPanel value="2" header="Profile">
+                <TabPanel
+                  value="2"
+                  header="Profile">
                   <p>
-                    Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus
-                    sit amet blandit sem. Cras et tellus in justo efficitur fringilla nec sit amet
-                    ex. Aenean tempus neque tellus, nec suscipit sapien maximus ac. Morbi congue
-                    eros ut feugiat aliquet. Quisque quis porttitor metus, quis interdum arcu. Donec
-                    eget mauris rhoncus ligula blandit vestibulum ac eget felis. Vivamus efficitur
-                    eget sem vitae pellentesque. Ut eu odio tortor. Vivamus eu varius purus. Aenean
-                    vitae sapien tristique, maximus libero in, placerat elit. Integer eu semper mi,
-                    sed maximus augue.
+                    Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus sit amet blandit
+                    sem. Cras et tellus in justo efficitur fringilla nec sit amet ex. Aenean tempus neque tellus, nec
+                    suscipit sapien maximus ac. Morbi congue eros ut feugiat aliquet. Quisque quis porttitor metus, quis
+                    interdum arcu. Donec eget mauris rhoncus ligula blandit vestibulum ac eget felis. Vivamus efficitur
+                    eget sem vitae pellentesque. Ut eu odio tortor. Vivamus eu varius purus. Aenean vitae sapien
+                    tristique, maximus libero in, placerat elit. Integer eu semper mi, sed maximus augue.
                   </p>
                 </TabPanel>
               </TabPanels>
             </SATabs>
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card>
-          <template #content>
-            <Card>
-              <template #content>
-                <SATabs :fieldID="this.fieldID + '2'">
-                  <TabList>
-                    <Tab value="0">Header I</Tab>
-                    <Tab value="1">Header II</Tab>
-                    <Tab value="2">Header III</Tab>
-                  </TabList>
-                  <TabPanels>
-                    <TabPanel value="0">
-                      <p>
-                        rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                        Ipsum has been the industry's standard dummy text ever since the 1500s, when an
-                        unknown printer took a galley of type and scrambled it to make a type specimen
-                        book. It has survived not only five centuries, but also the leap into electronic
-                        typesetting, remaining essentially unchanged. It was popularised in the 1960s
-                        with the release of Letraset sheets containing Lorem Ipsum passages, and more
-                        recently with desktop publishing software like Aldus PageMaker including
-                        versions of Lorem Ipsum
-                      </p>
-                    </TabPanel>
-                    <TabPanel value="1" header="About">
-                      <p>
-                        Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor.
-                        Proin vitae dolor mollis urna accumsan molestie sed vitae erat. Nunc ac lectus
-                        dui. Integer elementum rhoncus varius. Mauris magna metus, tincidunt ac viverra
-                        id, mattis at elit. Nulla pretium eu mi a porta. Aenean molestie tortor a lorem
-                        blandit aliquet. Vestibulum non ante eget sem pulvinar porttitor. Pellentesque a
-                        tortor gravida nibh maximus egestas. Maecenas egestas eros at nisi viverra, at
-                        posuere sem mattis. In hac habitasse platea dictumst. Aliquam finibus erat
-                        ligula, nec vehicula arcu mollis id. Suspendisse quam lorem, molestie et justo
-                        eu, elementum tempus ex.
-                      </p>
-                    </TabPanel>
-                    <TabPanel value="2" header="Profile">
-                      <p>
-                        Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus
-                        sit amet blandit sem. Cras et tellus in justo efficitur fringilla nec sit amet
-                        ex. Aenean tempus neque tellus, nec suscipit sapien maximus ac. Morbi congue
-                        eros ut feugiat aliquet. Quisque quis porttitor metus, quis interdum arcu. Donec
-                        eget mauris rhoncus ligula blandit vestibulum ac eget felis. Vivamus efficitur
-                        eget sem vitae pellentesque. Ut eu odio tortor. Vivamus eu varius purus. Aenean
-                        vitae sapien tristique, maximus libero in, placerat elit. Integer eu semper mi,
-                        sed maximus augue.
-                      </p>
-                    </TabPanel>
-                  </TabPanels>
-                </SATabs>
-              </template>
-            </Card>
-          </template>
-        </Card>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-card-button"
-          title="Copy with card"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-        />
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
-    <div class="row">
-      <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
+    <div class="row mt-4">
+      <div class="col-12 dark-background p-4 position-relative">
+        <div class="row mt-4 mb-4">
+          <div class="col-12">
+            <SATabs
+              :tabId="this.id + '2'"
+              :hasWhiteBackground="false"
+              value="0">
+              <TabList>
+                <Tab value="0">Header I</Tab>
+                <Tab value="1">Header II</Tab>
+                <Tab value="2">Header III</Tab>
+              </TabList>
+              <TabPanels>
+                <TabPanel value="0">
+                  <p>
+                    rem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type
+                    and scrambled it to make a type specimen book. It has survived not only five centuries, but also the
+                    leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s
+                    with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop
+                    publishing software like Aldus PageMaker including versions of Lorem Ipsum
+                  </p>
+                </TabPanel>
+                <TabPanel
+                  value="1"
+                  header="About">
+                  <p>
+                    Nam eget dui finibus, tristique quam a, dictum odio. Vivamus nec interdum dolor. Proin vitae dolor
+                    mollis urna accumsan molestie sed vitae erat. Nunc ac lectus dui. Integer elementum rhoncus varius.
+                    Mauris magna metus, tincidunt ac viverra id, mattis at elit. Nulla pretium eu mi a porta. Aenean
+                    molestie tortor a lorem blandit aliquet. Vestibulum non ante eget sem pulvinar porttitor.
+                    Pellentesque a tortor gravida nibh maximus egestas. Maecenas egestas eros at nisi viverra, at
+                    posuere sem mattis. In hac habitasse platea dictumst. Aliquam finibus erat ligula, nec vehicula arcu
+                    mollis id. Suspendisse quam lorem, molestie et justo eu, elementum tempus ex.
+                  </p>
+                </TabPanel>
+                <TabPanel
+                  value="2"
+                  header="Profile">
+                  <p>
+                    Integer ut finibus tellus. Donec lobortis dignissim velit non pretium. Phasellus sit amet blandit
+                    sem. Cras et tellus in justo efficitur fringilla nec sit amet ex. Aenean tempus neque tellus, nec
+                    suscipit sapien maximus ac. Morbi congue eros ut feugiat aliquet. Quisque quis porttitor metus, quis
+                    interdum arcu. Donec eget mauris rhoncus ligula blandit vestibulum ac eget felis. Vivamus efficitur
+                    eget sem vitae pellentesque. Ut eu odio tortor. Vivamus eu varius purus. Aenean vitae sapien
+                    tristique, maximus libero in, placerat elit. Integer eu semper mi, sed maximus augue.
+                  </p>
+                </TabPanel>
+              </TabPanels>
+            </SATabs>
+          </div>
+        </div>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -365,25 +305,7 @@ export default {
   box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
 }
 
-/*noinspection CssUnusedSymbol*/
-.custom-width {
-  width: fit-content;
-  padding: 0.5rem;
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
-}
-
-/*noinspection CssUnusedSymbol*/
-.p-floatlabel:has(.p-textarea:focus) label {
-  top: -1.5em !important;
+.dark-background {
+  background-color: var(--card-bg);
 }
 </style>

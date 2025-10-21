@@ -1,18 +1,18 @@
-// Provides the SAMessage View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SAMessage View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Checkbox from 'primevue/checkbox'
-import SAMessage from '@/components/new/SAMessage.vue'
-import SAInputNumber from '@/components/new/SAInputNumber.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
-import SARadioButton from '@/components/new/SARadioButton.vue'
-import SAButton from '@/components/new/SAButton.vue'
-import { useVuelidate } from '@vuelidate/core'
-import { required } from '@vuelidate/validators'
-import { toastMessage } from '@/composables/ToastHandlers.js'
-import Toast from 'primevue/toast'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Checkbox from 'primevue/checkbox';
+import SAMessage from '@/components/standard/SAMessage.vue';
+import SAInputNumber from '@/components/standard/SAInputNumber.vue';
+import SARadioButton from '@/components/standard/SARadioButton.vue';
+import {useVuelidate} from '@vuelidate/core';
+import {required} from '@vuelidate/validators';
+import {toastMessage} from '@/composables/ToastHandlers.js';
+import Toast from 'primevue/toast';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -21,14 +21,14 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return { v$ }
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastMessage = toastMessage.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastMessage = toastMessage.bind(this);
   },
 
   /** Mounted **/
@@ -44,14 +44,14 @@ export default {
       messageSticky: false,
       messageLife: 3000,
       messageSeverityOptions: [
-        { label: 'Success', value: 'success', name: 'success', fieldID: 'success' },
-        { label: 'Info', value: 'info', name: 'info', fieldID: 'info' },
-        { label: 'Warn', value: 'warn', name: 'warn', fieldID: 'warn' },
-        { label: 'Error', value: 'error', name: 'error', fieldID: 'error' },
-        { label: 'Secondary', value: 'secondary', name: 'secondary', fieldID: 'secondary' },
-        { label: 'Contrast', value: 'contrast', name: 'contrast', fieldID: 'contrast' }
+        {label: 'Success', value: 'success', name: 'success', fieldID: 'success'},
+        {label: 'Info', value: 'info', name: 'info', fieldID: 'info'},
+        {label: 'Warn', value: 'warn', name: 'warn', fieldID: 'warn'},
+        {label: 'Error', value: 'error', name: 'error', fieldID: 'error'},
+        {label: 'Secondary', value: 'secondary', name: 'secondary', fieldID: 'secondary'},
+        {label: 'Contrast', value: 'contrast', name: 'contrast', fieldID: 'contrast'}
       ]
-    }
+    };
   },
 
   /* Props */
@@ -65,9 +65,9 @@ export default {
 
   /* Components */
   components: {
-    SAButton,
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     SARadioButton,
-    SATextarea,
     SAMessage,
     Fluid,
     Checkbox,
@@ -90,7 +90,7 @@ export default {
       messageSeverity: {
         required
       }
-    }
+    };
   },
 
   /* Methods */
@@ -102,18 +102,18 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
       // show a button component's code with onClick event
-      codeString += `<SAMessage `
-      codeString += `\n\t fieldID="${this.fieldID}"`
-      codeString += `\n\t message="${this.label}"`
-      codeString += `\n\t severity="${this.messageSeverity}"`
-      codeString += `\n\t :sticky="${this.messageSticky}"`
-      codeString += `\n\t :life="${this.messageLife}"`
-      codeString += `\n\t :closable="true"`
-      codeString += `\n\t icon="pi pi-info-circle"`
-      codeString += `\n />`
-      this.code = codeString
+      codeString += `<SAMessage `;
+      codeString += `\n\t fieldID="${this.fieldID}"`;
+      codeString += `\n\t message="${this.label}"`;
+      codeString += `\n\t severity="${this.messageSeverity}"`;
+      codeString += `\n\t :sticky="${this.messageSticky}"`;
+      codeString += `\n\t :life="${this.messageLife}"`;
+      codeString += `\n\t :closable="true"`;
+      codeString += `\n\t icon="pi pi-info-circle"`;
+      codeString += `\n />`;
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -121,13 +121,13 @@ export default {
      * @returns {void}
      */
     async handleCopyToClipboard(isOnWhiteBackground = false) {
-      const isFormValid = await this.v$.$validate()
+      const isFormValid = await this.v$.$validate();
       if (!isFormValid) {
-        this.toastMessage('error', 'Missing fields', `Please select message severity.`)
-        return
+        this.toastMessage('error', 'Missing fields', `Please select message severity.`);
+        return;
       }
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
@@ -135,7 +135,7 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -143,9 +143,12 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastMessage('error', 'Missing fields', `Please click on the
-        clipboard icons to generate code for the Message component`)
-        return
+        this.toastMessage(
+          'error',
+          'Missing fields',
+          `Please click on the clipboard icons to generate code for the Message component`
+        );
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -154,13 +157,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -173,8 +176,15 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="messageSticky" class="mr-2"> Message sticky? </label>
-          <Checkbox v-model="messageSticky" binary inputId="messageSticky" />
+          <label
+            for="messageSticky"
+            class="mr-2">
+            Message sticky?
+          </label>
+          <Checkbox
+            v-model="messageSticky"
+            binary
+            inputId="messageSticky" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -184,8 +194,7 @@ export default {
           :step="1000"
           label="Message life (duration)"
           :has-white-background="true"
-          inputId="messageLife"
-        />
+          inputId="messageLife" />
       </div>
     </div>
     <div class="row">
@@ -200,8 +209,7 @@ export default {
           :radioOptions="messageSeverityOptions"
           @update:modelValue="messageSeverity = $event"
           @update:isError="this.v$.messageSeverity.$reset()"
-          @update:validate="this.v$.messageSeverity.$touch()"
-        />
+          @update:validate="this.v$.messageSeverity.$touch()" />
       </div>
     </div>
     <div class="row mt-4">
@@ -211,53 +219,43 @@ export default {
             <SAMessage
               message="This is an example of a success message."
               severity="success"
-              icon="pi pi-check"
-            />
+              icon="pi pi-check" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a informational message."
               severity="info"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a warning message."
               severity="warn"
-              icon="pi pi-exclamation-triangle"
-            />
+              icon="pi pi-exclamation-triangle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a error message."
               severity="error"
-              icon="pi pi-times"
-            />
+              icon="pi pi-times" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a secondary message."
               severity="secondary"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a contrast message."
               severity="contrast"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -267,85 +265,48 @@ export default {
             <SAMessage
               message="This is an example of a success message."
               severity="success"
-              icon="pi pi-check"
-            />
+              icon="pi pi-check" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a informational message."
               severity="info"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a warning message."
               severity="warn"
-              icon="pi pi-exclamation-triangle"
-            />
+              icon="pi pi-exclamation-triangle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a error message."
               severity="error"
-              icon="pi pi-times"
-            />
+              icon="pi pi-times" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a secondary message."
               severity="secondary"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
           <div class="col-12">
             <SAMessage
               message="This is an example of a contrast message."
               severity="contrast"
-              icon="pi pi-info-circle"
-            />
+              icon="pi pi-info-circle" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :modelValue="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <SAButton
-          label="Copy Code"
-          fieldID="copy-code-button"
-          buttonType="button"
-          severity="secondary"
-          :fullWidth="false"
-          :hasWhiteBackground="true"
-          @click="copyCode"
-          icon="pi pi-send"
-          iconPos="left"
-        />
-      </div>
-    </div>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -359,17 +320,6 @@ export default {
 
 .dark-background {
   background-color: var(--card-bg);
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 
 .custom-width {

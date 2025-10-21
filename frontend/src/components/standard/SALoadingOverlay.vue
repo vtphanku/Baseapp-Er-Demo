@@ -1,9 +1,8 @@
-/** * Provides the loading overlay for the entire application. * @version 1.7.1_209_cec6e40_2024-05-21_15:42:30
-0.1.0_196_a1702b4_2024-03-21_15:25:49 */
+// Provides the loading overlay for the entire application. // @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
 // @see https://www.npmjs.com/package/vue-loading-overlay
-import Loading from 'vue-loading-overlay'
-import 'vue-loading-overlay/dist/css/index.css'
+import Loading from 'vue-loading-overlay';
+import 'vue-loading-overlay/dist/css/index.css';
 
 /**
  * Provides the manage users view.
@@ -25,9 +24,9 @@ export default {
         loader: 'spinner',
         backgroundColor: '#f2f0f2'
       }
-    }
+    };
   }
-}
+};
 </script>
 
 <template>
@@ -38,7 +37,6 @@ export default {
     :width="loadingOverlayConfig.iconWidth"
     :color="loadingOverlayConfig.color"
     :loader="loadingOverlayConfig.loader"
-    :background-color="loadingOverlayConfig.backgroundColor"
-  >
+    :background-color="loadingOverlayConfig.backgroundColor">
   </Loading>
 </template>

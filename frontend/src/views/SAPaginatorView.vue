@@ -1,11 +1,13 @@
-// Provides the SAPaginator View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SAPaginator View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SAPaginator from '@/components/new/SAPaginator.vue'
-import SACheckbox from '@/components/new/SACheckbox.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SAPaginator from '@/components/standard/SAPaginator.vue';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import {toastError} from '@/composables/ToastHandlers.js';
 
 export default {
   // Name of the component.
@@ -16,7 +18,7 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
 
   /** Mounted **/
@@ -39,7 +41,7 @@ export default {
       showRowsPerPageDropdown: true,
       showJumpToInput: true,
       pageLinkSize: 3
-    }
+    };
   },
 
   /* Props */
@@ -53,64 +55,67 @@ export default {
 
   /* Components */
   components: {
-    SATextarea,
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     SACheckbox,
     SAPaginator,
-    Fluid,
+    Fluid
   },
 
   /* Methods */
   methods: {
+    /** @inheritDoc **/
+    toastError,
     /**
      * Builds the template for the Paginator component.
      */
     buildTemplate() {
       // fill 7 spots in the array with 'x' as a placeholder
-      const templateArray = Array(7).fill('x', 0)
+      const templateArray = Array(7).fill('x', 0);
       // `FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput`
       if (this.showFirstPageButton) {
-        templateArray[0] = 'FirstPageLink'
+        templateArray[0] = 'FirstPageLink';
       }
       if (this.showPrevPageButton) {
-        templateArray[1] = 'PrevPageLink'
+        templateArray[1] = 'PrevPageLink';
       }
       if (this.showPageLinks) {
-        templateArray[2] = 'PageLinks'
+        templateArray[2] = 'PageLinks';
       }
       if (this.showNextPageButton) {
-        templateArray[3] = 'NextPageLink'
+        templateArray[3] = 'NextPageLink';
       }
       if (this.showLastPageButton) {
-        templateArray[4] = 'LastPageLink'
+        templateArray[4] = 'LastPageLink';
       }
       if (this.showRowsPerPageDropdown) {
-        templateArray[5] = 'RowsPerPageDropdown'
+        templateArray[5] = 'RowsPerPageDropdown';
       }
       if (this.showJumpToInput) {
-        templateArray[6] = 'JumpToPageInput'
+        templateArray[6] = 'JumpToPageInput';
       }
       // filter out the 'x' placeholders and join the array into a string
-      this.theTemplate = templateArray.filter((item) => item !== 'x').join(' ')
+      this.theTemplate = templateArray.filter((item) => item !== 'x').join(' ');
     },
     /**
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
      */
     buildCode() {
-      this.buildTemplate()
-      let tempCode = ``
-      tempCode = `<SAPaginator `
-      tempCode += `\n\t fieldID=""`
-      tempCode += `\n\t :totalRecords="40"`
-      tempCode += `\n\t :rows="5"`
-      tempCode += `\n\t :page-link-size="3"`
-      tempCode += `\n\t :rows-per-page-options="[5, 10, 20]"`
-      tempCode += `\n\t :has-white-background="${this.selectedOnWhiteBackground}"`
+      this.buildTemplate();
+      let tempCode = ``;
+      tempCode = `<SAPaginator `;
+      tempCode += `\n\t fieldID=""`;
+      tempCode += `\n\t :totalRecords="40"`;
+      tempCode += `\n\t :rows="5"`;
+      tempCode += `\n\t :page-link-size="3"`;
+      tempCode += `\n\t :rows-per-page-options="[5, 10, 20]"`;
+      tempCode += `\n\t :has-white-background="${this.selectedOnWhiteBackground}"`;
       if (!this.useResponsiveMode) {
-        tempCode += `\n\t :template="${this.theTemplate}"`
+        tempCode += `\n\t :template="${this.theTemplate}"`;
       }
-      tempCode += `\n />`
-      this.code = tempCode
+      tempCode += `\n />`;
+      this.code = tempCode;
     },
     /**
      * Handles the click event for the copy button.
@@ -119,23 +124,41 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false, responsive = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.useResponsiveMode = responsive
-      this.buildCode()
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.useResponsiveMode = responsive;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          //console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
+        .catch(() => {
+          //console.error('Error copying code: ', err)
+        });
+    },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError(`Please click on the clipboard icons to generate code for that Paginator.`);
+        return;
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
         })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -159,11 +182,10 @@ export default {
             name="showFirstPageButton"
             @update:modelValue="
               (value) => {
-                showFirstPageButton = value
-                buildCode()
+                showFirstPageButton = value;
+                buildCode();
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -179,11 +201,10 @@ export default {
             name="showPrevPageButton"
             @update:modelValue="
               (value) => {
-                showPrevPageButton = value
-                buildCode()
+                showPrevPageButton = value;
+                buildCode();
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -199,11 +220,10 @@ export default {
             name="showPageLinks"
             @update:modelValue="
               (value) => {
-                showPageLinks = value
-                buildCode()
+                showPageLinks = value;
+                buildCode();
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -219,11 +239,10 @@ export default {
             name="showNextPageButton"
             @update:modelValue="
               (value) => {
-                showNextPageButton = value
-                buildCode()
+                showNextPageButton = value;
+                buildCode();
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -239,11 +258,10 @@ export default {
             name="showLastPageButton"
             @update:modelValue="
               (value) => {
-                showLastPageButton = value
-                buildCode()
+                showLastPageButton = value;
+                buildCode();
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -259,11 +277,10 @@ export default {
             name="showRowsPerPageDropdown"
             @update:modelValue="
               (value) => {
-                showRowsPerPageDropdown = value
-                buildCode()
+                showRowsPerPageDropdown = value;
+                buildCode();
               }
-            "
-          />
+            " />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -279,11 +296,10 @@ export default {
             name="showJumpToInput"
             @update:modelValue="
               (value) => {
-                showJumpToInput = value
-                buildCode()
+                showJumpToInput = value;
+                buildCode();
               }
-            "
-          />
+            " />
         </div>
       </div>
     </div>
@@ -298,18 +314,13 @@ export default {
               :page-link-size="3"
               :rows-per-page-options="[5, 10, 20]"
               :has-white-background="true"
-              :template="this.theTemplate"
-            />
+              :template="this.theTemplate" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true, false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
+          :hasWhiteBackground="true"
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -323,18 +334,13 @@ export default {
               :page-link-size="3"
               :rows-per-page-options="[5, 10, 20]"
               :has-white-background="false"
-              :template="this.theTemplate"
-            />
+              :template="this.theTemplate" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
-          @click="() => handleCopyToClipboard(false, false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
     <div class="row mt-4">
@@ -355,35 +361,18 @@ export default {
               :rows="5"
               :page-link-size="3"
               :rows-per-page-options="[5, 10, 20]"
-              :has-white-background="false"
-            />
+              :has-white-background="false" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
-          @click="() => handleCopyToClipboard(false, true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-dark-button"
+          :hasWhiteBackground="false"
+          @click="handleCopyToClipboard(false)" />
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -402,16 +391,5 @@ export default {
 .custom-width {
   width: fit-content;
   padding: 0.5rem;
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
 }
 </style>

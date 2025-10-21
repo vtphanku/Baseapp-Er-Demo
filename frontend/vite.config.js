@@ -2,7 +2,6 @@ import {fileURLToPath, URL} from 'node:url'
 import {defineConfig, loadEnv} from 'vite'
 import vue from '@vitejs/plugin-vue'
 import hbs from 'rollup-plugin-hbs';
-import {obfuscator} from 'rollup-obfuscator';
 
 // https://vitejs.dev/config/
 export default defineConfig(({mode}) => {
@@ -21,7 +20,7 @@ export default defineConfig(({mode}) => {
             // This property being empty is correct.
             assetsDir: "",
             emptyOutDir: true,
-            //minify: 'terser',
+            minify: 'terser',
         },
 
         define: {
@@ -57,7 +56,6 @@ export default defineConfig(({mode}) => {
                 // A function that can determine whether a template is a partial.
                 isPartial: (name) => name.startsWith('_') // Default: as at left
             }),
-            obfuscator(),
         ],
         resolve: {
             alias: {

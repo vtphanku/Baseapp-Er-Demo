@@ -3,8 +3,8 @@
  */
 
 .p-icon {
-    width: 1rem!important;
-    height: 1rem!important;
+    width: 1rem !important;
+    height: 1rem !important;
 }
 
 
@@ -32,6 +32,7 @@
     background: var(--secondary);
     border-color: var(--secondary);
 }
+
 .fc.fc-theme-standard .fc-view-harness .fc-event.fc-daygrid-block-event .fc-event-main {
     color: var(--vt-white);
 }
@@ -57,6 +58,7 @@
     background: var(--primary);
     border: 1px solid var(--secondary);
 }
+
 .fc.fc-theme-standard .fc-toolbar .fc-button .fc-icon-chevron-left {
     line-height: 0.5;
 }
@@ -243,6 +245,7 @@
     outline: 1px solid var(--vt-white);
     outline-offset: 3px;
 }
+
 .p-card-content .p-inputtext:focus,
 .p-card-content .p-inputtext:focus-within {
     outline: 2px dashed var(--vt-white);
@@ -259,20 +262,6 @@
 .p-dropdown:not(.p-disabled):focus-within {
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 3px;
-}
-
-/* Show outline over the textarea when it is not disabled and has focus */
-.p-textarea:not(.p-disabled):focus-within {
-    outline: 2px dashed var(--vt-impactOrange-9s);
-    outline-offset: 3px;
-}
-/* Move label off a little bit in textarea */
-.float_label_white_background.p-float-label textarea ~ label {
-    margin-top: 0.1rem;
-}
-/* Move label off a little bit more in textarea when focused */
-.float_label_white_background.p-float-label textarea:focus ~ label {
-    margin-top: -0.5rem;
 }
 
 /* Selects the $ symbol in span that shows up before currency input */
@@ -296,7 +285,7 @@
 }
 
 .p-select {
-    display: inline-grid!important;
+    display: inline-grid !important;
     grid-template-columns: 1fr 16px;
     align-items: center;
     width: 100%;
@@ -304,25 +293,28 @@
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
 }
+
 .p-select-label {
-    width: 100%!important;
+    width: 100% !important;
 }
+
 .p-select-dropdown {
-    justify-content: flex-end!important;
+    justify-content: flex-end !important;
 }
+
 .p-floatlabel:has(input.p-filled) label,
-.p-floatlabel:has(textarea.p-filled) label,
 .p-floatlabel:has(.p-inputwrapper-filled) label,
 .p-floatlabel:has(.p-select-open) label {
-    color: #000000!important;
+    color: #000000 !important;
 }
+
 .p-card-content .p-floatlabel:has(input.p-filled) label,
-.p-card-content .p-floatlabel:has(textarea.p-filled) label,
 .p-card-content .p-floatlabel:has(.p-inputwrapper-filled) label,
 .p-card-content .p-floatlabel:has(.p-inputwrapper-focus) label,
 .p-card-content .p-floatlabel:has(.p-select-open) label {
-    color: var(--vt-white)!important;
+    color: var(--vt-white) !important;
 }
+
 /* Inside of class field where there is a floatlabel and input or other element*/
 .field .p-floatlabel:first-child {
     margin-bottom: 1em;
@@ -349,11 +341,13 @@
     background: #c64600;
     border: 1px solid #c64600;
 }
+
 .user_delete_container > button {
     color: var(--vt-white);
     background-color: transparent;
     border: none;
 }
+
 .p-confirmpopup-footer button {
     background: transparent;
     color: #8dd0ff;
@@ -361,6 +355,7 @@
     border-color: transparent;
     border-radius: 0;
 }
+
 .p-confirmpopup-footer button:not(:first-child) {
     background: #8dd0ff;
     color: #151515;
@@ -368,27 +363,29 @@
     border-color: transparent;
     border-radius: 0;
 }
+
 .p-confirmpopup-footer button.p-button-text:not(:disabled):active {
     background: #8dd0ff29;
     color: #8dd0ff;
     border-color: transparent;
 }
+
 .p-confirmpopup-footer button:not(:disabled):active {
     background: #1dadff;
     color: #151515;
     border-color: #1dadff;
 }
+
 .p-confirmpopup-footer button:not(:disabled):hover {
     background: #56bdff;
     color: #151515;
     border-color: #56bdff;
 }
+
 .p-select {
     padding: 0.4em;
 }
-.p-floatlabel:has(textarea.p-filled) label {
-    top: -1.5rem;
-}
+
 /** Move the input text to the right so that the icon is on the left */
 .p-iconfield .p-inputtext {
     padding-left: 2.5rem;
@@ -399,8 +396,4 @@
     font-size: 0.875rem;
     line-height: 1.5;
     border-radius: 0.25rem;
-}
-
-textarea {
-    min-height: 250px;
 }

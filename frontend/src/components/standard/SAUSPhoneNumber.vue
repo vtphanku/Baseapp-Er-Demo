@@ -1,23 +1,21 @@
-// Provides a input field for accepting US phone numbers.
-// * @version 1.7.1_214_b94d19e_2024-06-06_13:03:39
+// Provides a Masked Input field for accepting US phone numbers. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
 <script>
-
-import {getUID} from "@/composables/CI4Converters.js";
+import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
-import InputMask from "primevue/inputmask";
-
+import InputMask from 'primevue/inputmask';
+import SAHelpText from '@/components/standard/SAHelpText.vue';
 /*
 Usage:
 
 -- On dark background
-<SAUSPhoneNumber v-model="this.newEmployee.phone_number"
+<SAUSPhoneNumber modelValue="this.newEmployee.phone_number"
                :hasError="this.v$.newEmployee.phone_number.$error"
                :is-loading="this.pageLoading"
                label="Employee phone number"
                @update:isError="this.v$.newEmployee.phone_number.$reset()"/>
 
 -- On white background
-<SAUSPhoneNumber v-model="this.newEmployee.phone_number"
+<SAUSPhoneNumber modelValue="this.newEmployee.phone_number"
                :hasError="this.v$.newEmployee.phone_number.$error"
                :is-loading="this.pageLoading"
                :onWhiteBackground="true"
@@ -30,8 +28,7 @@ export default {
   name: 'SAUSPhoneNumber',
 
   /** Setup **/
-  setup() {
-  },
+  setup() {},
 
   /** Created **/
   created() {
@@ -43,59 +40,122 @@ export default {
   },
 
   /** Mounted **/
-  mounted() {
-  },
+  mounted() {},
 
   /** Data **/
   data() {
     return {
       theFieldID: '',
       theLabel: 'Phone number',
-      phoneMask: "(999) 999-9999",
       theValue: '',
       isError: false,
-      theErrorMessage: "Phone number is required.",
-    }
+      theErrorMessage: 'Phone number is required.',
+      phoneMask: '(999) 999-9999'
+    };
   },
 
   /* Props */
   props: {
-    modelValue: {type: [null, String], default: null},
-    slotChar: {type: String, default: '_'},
-    mask: {type: [null, String], default: null},
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    helpText: {type: String, default: ''},
+    floatTheLabel: {type: Boolean, default: true},
+    required: {type: [Boolean, null], default: null},
+    /**
+     * The following props come directly from the InputMask component in PrimeVue.
+     */
+    ariaLabel: {type: [String, null], default: null},
+    ariaLabelledby: {type: [String, null], default: null},
     autoClear: {type: Boolean, default: true},
-    unmask: Boolean,
-    readonly: Boolean,
+    class: {type: [String, Object, null], default: null},
+    defaultValue: {type: [Number, null], default: null},
+    disabled: {type: Boolean, default: false},
+    fluid: {type: [Boolean, null], default: null},
+    id: {type: [String, null], default: null},
+    invalid: {type: Boolean, default: false},
+    mask: {type: [String, null], default: null},
+    modelValue: {type: [Number, null], default: null},
+    name: {type: [String, null], default: null},
+    placeholder: {type: [String, null], default: null},
     pt: {type: [null, Object], default: null},
     ptOptions: {type: [null, Object], default: null},
-    hasError: Boolean,
-    errorMessage: String,
-    disabled: Boolean,
-    fieldID: String,
-    label: String,
-    // Defines if the float label will turn dark when the element has focus.
-    onWhiteBackground: Boolean,
-    // Determines if the control will take the full width of the container.
-    maxWidth: {type: Boolean, default: true}
+    readonly: {type: Boolean, default: false},
+    size: {type: [String, null], default: null},
+    slotChar: {type: String, default: '_'},
+    unmask: {type: Boolean, default: false},
+    unstyled: {type: Boolean, default: false},
+    variant: {type: [String, null], default: null}
   },
 
   /* Emits */
-  emits: [
-    'update:isError',
-    'update:modelValue',
-  ],
+  emits: ['update:is-error', 'update:model-value', 'update:validate'],
 
   /* Directives */
   directives: {},
 
   /* Components */
   components: {
+    SAHelpText,
     FloatLabel,
-    InputMask,
+    InputMask
   },
 
   /* Methods */
-  methods: {},
+  methods: {
+    /**
+     * Returns the classes for the button.
+     * @returns {string}
+     */
+    getClasses() {
+      let classes = '';
+      if (!this.hasWhiteBackground) {
+        classes += ' dark';
+      }
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
+    },
+    /**
+     * Returns the classes for the float label.
+     * @returns {string}
+     */
+    getFloatLabelClasses() {
+      let classes = '';
+      if (this.hasWhiteBackground) {
+        classes += ' floatlabel_white_background';
+      } else {
+        classes += ' floatlabel_dark_background';
+      }
+      return classes;
+    },
+    /**
+     * Returns the classes for the non-float label.
+     * @returns {string}
+     */
+    getNonFloatLabelClasses() {
+      let classes = '';
+      if (this.hasWhiteBackground) {
+        classes += ' not-floating-label';
+      } else {
+        classes += ' not-floating-label-dark';
+      }
+      return classes;
+    },
+    /**
+     * Resets the error state.
+     */
+    resetError() {
+      this.isError = false;
+      this.$emit('update:is-error');
+    }
+  },
 
   /** Watch **/
   watch: {
@@ -106,48 +166,165 @@ export default {
     modelValue(newValue) {
       this.theValue = newValue;
     },
-
     /**
-     * Watches for the changes in the has error prop.
-     * @param newVal
+     * Watches for the changes in the hasError prop.
+     * @param newValue The new value.
      */
-    'hasError': function (newVal) {
-      this.isError = newVal;
-    },
+    hasError(newValue) {
+      this.isError = newValue;
+      this.theErrorMessage = this.$props.errorMessage;
+    }
   }
-}
+};
 </script>
 
 <template>
-  <FloatLabel :class="{'float_label_white_background': onWhiteBackground}">
-    <InputMask :id="theFieldID"
-               v-model="theValue"
-               :class="{'p-invalid': isError, 'max_width': maxWidth}"
-               :disabled="disabled"
-               :invalid="isError"
-               :mask="phoneMask"
-               :pt="pt"
-               :ptOptions="ptOptions"
-               :unmask="true"
-               @blur="this.$emit('update:modelValue', $event.target.value)"
-               @focus="this.isError = false; this.$emit('update:isError')"/>
-    <label :for="theFieldID">{{ theLabel }}</label>
-  </FloatLabel>
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+  <template v-if="floatTheLabel">
+    <FloatLabel :class="this.getFloatLabelClasses()">
+      <InputMask
+        :id="theFieldID"
+        v-model="theValue"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :autoClear="autoClear"
+        :class="this.getClasses()"
+        :disabled="disabled"
+        :fluid="fluid"
+        :invalid="isError"
+        :mask="phoneMask"
+        :name="name"
+        :placeholder="placeholder"
+        :pt="pt"
+        :ptOptions="ptOptions"
+        :readonly="readonly"
+        :required="required"
+        :size="size"
+        :slotChar="slotChar"
+        :unmask="unmask"
+        :variant="variant"
+        @blur="this.$emit('update:validate', $event.target.value)"
+        @focus="this.resetError()"
+        @update:model-value="this.$emit('update:model-value', $event)" />
+      <label
+        :for="theFieldID"
+        class="min_width"
+        >{{ theLabel }}</label
+      >
+      <label :for="theFieldID">
+        <span
+          v-if="required"
+          class="required"
+          >*</span
+        >
+        {{ ' ' + theLabel }}
+      </label>
+    </FloatLabel>
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
+  </template>
+  <template v-else>
+    <label
+      :for="theFieldID"
+      :class="this.getNonFloatLabelClasses()">
+      <span
+        v-if="required"
+        class="required"
+        >*</span
+      >
+      {{ ' ' + theLabel }}
+    </label>
+    <InputMask
+      :id="theFieldID"
+      v-model="theValue"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
+      :autoClear="autoClear"
+      :class="this.getClasses()"
+      :disabled="disabled"
+      :fluid="fluid"
+      :invalid="isError"
+      :mask="phoneMask"
+      :name="name"
+      :placeholder="placeholder"
+      :pt="pt"
+      :ptOptions="ptOptions"
+      :readonly="readonly"
+      :required="required"
+      :size="size"
+      :slotChar="slotChar"
+      :unmask="unmask"
+      :variant="variant"
+      @blur="this.$emit('update:validate', $event.target.value)"
+      @focus="this.resetError()"
+      @update:model-value="this.$emit('update:model-value', $event)" />
+    <SAHelpText
+      :hasWhiteBackground="hasWhiteBackground"
+      :helpText="helpText" />
+  </template>
+  <small
+    v-if="isError"
+    class="p-error"
+    :class="helpText !== '' ? 'mt-2' : ''">
+    {{ theErrorMessage }}
+  </small>
 </template>
 
 <style scoped>
+/*noinspection CssUnusedSymbol*/
 .max_width {
   width: 100%;
 }
-
-.p-float-label > label {
+/*noinspection CssUnusedSymbol*/
+.not-floating-label {
+  color: #000;
+}
+/*noinspection CssUnusedSymbol*/
+.not-floating-label-dark {
+  color: var(--vt-white);
+}
+.floatlabel_white_background .p-inputmask ~ label {
   color: #fff;
+  background-color: var(--p-inputtext-background);
+  min-width: 50%;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background .p-inputmask::placeholder {
+  color: transparent;
+}
+.floatlabel_white_background .p-inputmask.p-filled ~ label,
+.floatlabel_white_background .p-inputmask:focus-within ~ label {
+  color: #000;
+  background-color: transparent;
 }
 
-.float_label_white_background.p-float-label input.p-filled ~ label,
-.float_label_white_background.p-float-label input:focus ~ label {
-  color: #000;
-  font-size: 12px;
+/*noinspection CssUnusedSymbol*/
+.floatlabel_white_background .p-inputmask.p-filled::placeholder,
+.floatlabel_white_background .p-inputmask:focus-within::placeholder {
+  color: var(--p-inputtext-placeholder-color);
+}
+
+/***** Dark background styles *****/
+
+.floatlabel_dark_background .p-inputmask ~ label {
+  color: #fff;
+  background-color: var(--p-inputtext-background);
+  min-width: 50%;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputmask::placeholder {
+  color: transparent;
+}
+
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputmask.p-filled ~ label,
+.floatlabel_dark_background .p-inputmask:focus-within ~ label {
+  color: #fff !important;
+  background-color: var(--card-bg) !important;
+}
+/*noinspection CssUnusedSymbol*/
+.floatlabel_dark_background .p-inputmask.p-filled::placeholder,
+.floatlabel_dark_background .p-inputmask:focus-within::placeholder {
+  color: var(--p-inputtext-placeholder-color) !important;
 }
 </style>

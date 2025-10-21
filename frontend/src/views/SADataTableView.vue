@@ -1,11 +1,13 @@
-// Provides the SADataTable View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SADataTable View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SADataTableExample from '@/components/new/SADataTableExample.vue'
-import SACheckbox from '@/components/new/SACheckbox.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SADataTableExample from '@/components/standard/SADataTableExample.vue';
+import SACheckbox from '@/components/standard/SACheckbox.vue';
+import {toastError} from '@/composables/ToastHandlers.js';
+import CopyToClipBoardIconButton from '@/components/CopyToClipBoardIconButton.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -16,8 +18,8 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.setMinDate()
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.setMinDate();
   },
 
   /** Mounted **/
@@ -32,23 +34,17 @@ export default {
       showJumpToPageInput: false,
       paginatorTemplate: {
         '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
-        '768px':
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
-        '992px':
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
-        default:
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
+        '768px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        '992px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+        default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
       },
       paginatorTemplateWithJumpToPageInput: {
         '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown JumpToPageInput',
-        '768px':
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
-        '992px':
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
-        default:
-          'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
+        '768px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        '992px': 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
+        default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
       }
-    }
+    };
   },
 
   /* Props */
@@ -62,7 +58,8 @@ export default {
 
   /* Components */
   components: {
-    SATextarea,
+    CodeOutputSection,
+    CopyToClipBoardIconButton,
     Fluid,
     SADataTableExample,
     SACheckbox
@@ -70,14 +67,16 @@ export default {
 
   /* Methods */
   methods: {
+    /** @inheritDoc **/
+    toastError,
     /**
      * Generates the code for the button component to display in the textarea.
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
-      codeString += `\ndata() {`
-      codeString += `\n  return {`
+      let codeString = '';
+      codeString += `\ndata() {`;
+      codeString += `\n  return {`;
       if (!this.showJumpToPageInput) {
         codeString += `\npaginatorTemplate: {
           '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
@@ -87,7 +86,7 @@ export default {
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
           default:
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
-        }`
+        }`;
       } else {
         codeString += `\npaginatorTemplate: {
           '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown JumpToPageInput',
@@ -97,18 +96,41 @@ export default {
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
           default:
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
-        }`
+        }`;
       }
-      codeString += `\n  }`
+      codeString += `
+        pcPaginatorOptions: {
+          pcPaginator: {
+            root: {
+              style:
+                'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+            },
+            firstIcon: {
+              style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+            },
+            lastIcon: {
+              style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+            }
+          },
+          pageButton: {
+            root: {
+              style:
+                'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+            }
+          }
+        },
+      `;
+      codeString += `\n  }`;
       // noinspection VueMissingComponentImportInspection
       codeString += `\n<DataTable
       :value="users"
       v-model:filters="filters"
       v-model:selection="selectedUser"
       :paginator="true"
-      :rowsPerPageOptions="[5, 10, 20]"`
+      :rowsPerPageOptions="[5, 10, 20]"`;
 
-      codeString += `\n\t:paginatorTemplate="{ ...paginatorTemplate }"`
+      codeString += `\n\t:paginatorTemplate="{ ...paginatorTemplate }"`;
+
       // noinspection VueMissingComponentImportInspection,VueUnrecognizedSlot
       codeString += `
       data-key="id"
@@ -150,48 +172,34 @@ export default {
       <Column field="name" header="Name" :sortable="true"></Column>
       <Column field="email" header="Email" :sortable="true"></Column>
       <Column field="status" header="Status" :sortable="true"></Column>
-    </DataTable>`
+    </DataTable>`;
 
-      this.code = codeString
+      this.code = codeString;
     },
     /**
      * Sets the min date for the date picker.
      */
     setMinDate() {
       // set the min date to today
-      const today = new Date()
-      this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
-    },
-    /**
-     * Handles the click event for the DatePicker component.
-     * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @returns {void}
-     */
-    handleClick(isOnWhiteBackground = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      this.buildCode()
+      const today = new Date();
+      this.minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     },
     /**
      * Handles the click event for the copy button.
      * @param {boolean} isOnWhiteBackground - Indicates if the button is on a white background.
-     * @param withCard {boolean} - Indicates if the button is inside a card.
      * @returns {void}
      */
-    handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
-      if (withCard) {
-        this.buildCode(true)
-      } else {
-        this.buildCode()
-      }
+    handleCopyToClipboard(isOnWhiteBackground = false) {
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
+      this.buildCode();
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
-        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -199,24 +207,23 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please select a date or click on the clipboard icons to generate code for
-        that DatePicker.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for the DataTable.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          // console.log('Code copied to clipboard')
         })
-        .catch((err) => {
-          console.error('Error copying code: ', err)
-        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -229,8 +236,8 @@ export default {
     <div class="row">
       <div class="col-12">
         <p>
-          Due to the variety of options available for a DataTable, a standardized component is not
-          available, however a good working example is provided below.
+          Due to the variety of options available for a DataTable, a standardized component is not available, however a
+          good working example is provided below.
         </p>
       </div>
     </div>
@@ -246,8 +253,7 @@ export default {
           fieldID="showJumpToPageInput"
           name="showJumpToPageInput"
           label-position="left"
-          @update:modelValue="showJumpToPageInput = $event"
-        />
+          @update:modelValue="showJumpToPageInput = $event" />
       </div>
     </div>
     <div class="row mt-4">
@@ -257,38 +263,15 @@ export default {
             <SADataTableExample :showJumpToPageInput="showJumpToPageInput" />
           </div>
         </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
+        <CopyToClipBoardIconButton
+          fieldID="copy-to-clipboard-white-button"
           :hasWhiteBackground="true"
-        />
+          @click="handleCopyToClipboard(true)" />
       </div>
     </div>
-    <div class="row">
-      <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
-      </div>
-    </div>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
@@ -300,17 +283,7 @@ export default {
   box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
 }
 
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
-}
-
+/*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;
 }

@@ -1,12 +1,11 @@
-// Provides the loading overlay for the entire application.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// Provides the loading overlay for the entire application. // @version 2.3.1_658_62c1292_2025-08-26_16:11:10
 
 <script>
-import InputText from 'primevue/inputtext'
-import Calendar from 'primevue/calendar'
-import useVuelidate from '@vuelidate/core'
-import { required } from '@vuelidate/validators'
-import moment from 'moment'
+import InputText from 'primevue/inputtext';
+import Calendar from 'primevue/calendar';
+import useVuelidate from '@vuelidate/core';
+import {required} from '@vuelidate/validators';
+import moment from 'moment';
 
 /**
  * Provides the manage users view.
@@ -30,13 +29,13 @@ export default {
    */
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return { v$: useVuelidate() }
+    return {v$: useVuelidate()};
   },
 
   mounted() {
     if (this.currentEvent) {
-      this.newEvent = this.currentEvent
-      this.newEvent.end = this.calculateInclusiveEndDate(this.newEvent.end)
+      this.newEvent = this.currentEvent;
+      this.newEvent.end = this.calculateInclusiveEndDate(this.newEvent.end);
     }
   },
 
@@ -55,14 +54,14 @@ export default {
         start: null,
         end: null
       }
-    }
+    };
   },
 
   // Defines the watchers for this component.
   watch: {
     submitted(newValue) {
       if (newValue) {
-        this.validateForm()
+        this.validateForm();
       }
     }
   },
@@ -75,7 +74,7 @@ export default {
      * @returns {string|*}
      */
     calculateInclusiveEndDate(date) {
-      return new Date(new moment(date).subtract(1, 'days').format('MM/DD/YYYY'))
+      return new Date(new moment(date).subtract(1, 'days').format('MM/DD/YYYY'));
     },
 
     /**
@@ -84,15 +83,15 @@ export default {
      * @returns {string} The formatted date string.
      */
     calculateExclusiveEndDate(date) {
-      return new moment(date).add(1, 'days').format('YYYY-MM-DD')
+      return new moment(date).add(1, 'days').format('YYYY-MM-DD');
     },
 
     /**
      * Resets the custom validations.
      */
     clearCustomValidations() {
-      this.isNewEventsDatesInvalid = false
-      this.isValidating = false
+      this.isNewEventsDatesInvalid = false;
+      this.isValidating = false;
     },
 
     /**
@@ -101,38 +100,38 @@ export default {
      */
     async validateForm() {
       // Disabling the dialog box buttons.
-      this.$emit('disableDialogButtons', true)
+      this.$emit('disableDialogButtons', true);
       // Indicating the form is validating.
-      this.isValidating = true
-      this.isNewEventsDatesInvalid = false
+      this.isValidating = true;
+      this.isNewEventsDatesInvalid = false;
 
       // Telling the Vuelidate that the form is now dirty.
-      this.v$.$touch()
+      this.v$.$touch();
 
       //   this.isNewEventsDatesInvalid = false;
 
       // Requesting for Vuelidate to validate the form.
-      const isValid = await this.v$.$validate()
+      const isValid = await this.v$.$validate();
 
       if (!isValid) {
         // Is the data in the form invalid?
-        this.$emit('disableDialogButtons', false)
+        this.$emit('disableDialogButtons', false);
         // The data in the form is not valid.
         // Returning as there is nothing to do.
-        return
+        return;
       }
 
       if (!this.validateNewEventsDates(this.newEvent.start, this.newEvent.end)) {
-        this.isNewEventsDatesInvalid = true
+        this.isNewEventsDatesInvalid = true;
         // Is the data in the form invalid?
-        this.$emit('disableDialogButtons', false)
-        return
+        this.$emit('disableDialogButtons', false);
+        return;
       }
 
-      this.newEvent = this.convertNewEventDatesToISO(this.newEvent)
-      this.newEvent.end = this.calculateExclusiveEndDate(this.newEvent.end)
+      this.newEvent = this.convertNewEventDatesToISO(this.newEvent);
+      this.newEvent.end = this.calculateExclusiveEndDate(this.newEvent.end);
 
-      this.$emit('validSubmittedData', this.newEvent)
+      this.$emit('validSubmittedData', this.newEvent);
     },
 
     /**
@@ -142,10 +141,10 @@ export default {
      * @returns {boolean}
      */
     validateNewEventsDates(start, end) {
-      start = new moment(start)
-      end = new moment(end)
+      start = new moment(start);
+      end = new moment(end);
 
-      return start <= end
+      return start <= end;
     },
 
     /**
@@ -155,13 +154,13 @@ export default {
      */
     convertNewEventDatesToISO(newPayload) {
       function processDate(date) {
-        return new moment(date, 'L').format('YYYY-MM-DD')
+        return new moment(date, 'L').format('YYYY-MM-DD');
       }
 
-      newPayload.start = processDate(newPayload.start.toLocaleDateString())
-      newPayload.end = processDate(newPayload.end.toLocaleDateString())
+      newPayload.start = processDate(newPayload.start.toLocaleDateString());
+      newPayload.end = processDate(newPayload.end.toLocaleDateString());
 
-      return newPayload
+      return newPayload;
     }
   },
 
@@ -179,13 +178,13 @@ export default {
     // Returning the validation rules for Vuelidate
     return {
       newEvent: {
-        title: { required },
-        start: { required },
-        end: { required }
+        title: {required},
+        start: {required},
+        end: {required}
       }
-    }
+    };
   }
-}
+};
 </script>
 
 <template>
@@ -198,10 +197,11 @@ export default {
           type="text"
           v-model.trim="newEvent.title"
           autofocus
-          :class="{ 'p-invalid': isValidating && v$.newEvent.title.$error }"
-        />
+          :class="{'p-invalid': isValidating && v$.newEvent.title.$error}" />
         <div v-if="v$.newEvent.title.$error">
-          <div v-for="error in v$.newEvent.title.$errors" :key="error">
+          <div
+            v-for="error in v$.newEvent.title.$errors"
+            :key="error">
             <small class="p-error">{{ error.$message }}</small>
           </div>
         </div>
@@ -220,14 +220,17 @@ export default {
             :manualInput="false"
             :showTime="false"
             hourFormat="12"
-            @blur="clearCustomValidations"
-          />
+            @blur="clearCustomValidations" />
         </span>
-        <div v-if="isNewEventsDatesInvalid" class="p-error">
+        <div
+          v-if="isNewEventsDatesInvalid"
+          class="p-error">
           The start date cannot be before the end date.
         </div>
         <div v-if="isValidating && v$.newEvent.start.$error">
-          <div v-for="error in v$.newEvent.start.$errors" :key="error">
+          <div
+            v-for="error in v$.newEvent.start.$errors"
+            :key="error">
             <small class="p-error">{{ error.$message }}</small>
           </div>
         </div>
@@ -245,14 +248,17 @@ export default {
             }"
             :manualInput="false"
             :showTime="false"
-            @blur="clearCustomValidations"
-          />
+            @blur="clearCustomValidations" />
         </span>
-        <div v-if="isNewEventsDatesInvalid" class="p-error">
+        <div
+          v-if="isNewEventsDatesInvalid"
+          class="p-error">
           The start date cannot be before the end date.
         </div>
         <div v-if="isValidating && v$.newEvent.end.$error">
-          <div v-for="error in v$.newEvent.end.$errors" :key="error">
+          <div
+            v-for="error in v$.newEvent.end.$errors"
+            :key="error">
             <small class="p-error">{{ error.$message }}</small>
           </div>
         </div>

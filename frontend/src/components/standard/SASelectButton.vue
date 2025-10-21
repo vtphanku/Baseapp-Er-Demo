@@ -1,36 +1,25 @@
-// Provides a input field for alpha numerical.
-// * @version 1.7.1_214_b94d19e_2024-06-06_13:03:39
+// Provides a input field for alpha numerical. // * @version 2.3.1_664_7ac4485_2025-09-26_16:30:33
 <script>
-
-import {getUID} from "@/composables/CI4Converters.js";
-import SelectButton from "primevue/selectbutton";
+import {getUID} from '@/composables/CI4Converters.js';
+import SelectButton from 'primevue/selectbutton';
 
 /*
 Usage:
 
 -- On dark background
-<SASelectButton v-model="this.yesNo"
-                :disabled="this.pageLoading"
-                :hasError="this.v$.yesNo.$error"
-                :options="options"
-                dataKey="id"
-                optionLabel="label"
-                optionValue="value"
-                label="Yes or No"
-                @update:isError="this.v$.yesNo.$reset()"/>
+<SASelectButton v-model="this.newEmployee.preferred_name"
+             :hasError="this.v$.newEmployee.preferred_name.$error"
+             :disabled="this.pageLoading"
+             label="Preferred name"
+             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 
 -- On white background
-<SASelectButton v-model="this.yesNo"
-                :disabled="this.pageLoading"
-                :hasError="this.v$.yesNo.$error"
-                :options="options"
-                dataKey="id"
-                optionLabel="label"
-                optionValue="value"
-                label="Yes or No"
-                :onWhiteBackground="true"
-                @update:isError="this.v$.yesNo.$reset()"/>
-
+<SASelectButton v-model="this.newEmployee.preferred_name"
+             :hasError="this.v$.newEmployee.preferred_name.$error"
+             :disabled="this.pageLoading"
+             label="Preferred name"
+             :hasWhiteBackground="true"
+             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
 */
 
 export default {
@@ -38,8 +27,7 @@ export default {
   name: 'SASelectButton',
 
   /** Setup **/
-  setup() {
-  },
+  setup() {},
 
   /** Created **/
   created() {
@@ -51,59 +39,127 @@ export default {
   },
 
   /** Mounted **/
-  mounted() {
-  },
+  mounted() {},
 
   /** Data **/
   data() {
     return {
       theFieldID: '',
-      theLabel: 'Select an option',
+      theLabel: 'Text Label',
       theValue: '',
       isError: false,
-      theErrorMessage: "Please select an option.",
-    }
+      theErrorMessage: 'required'
+    };
   },
 
   /* Props */
   props: {
-    modelValue: null,
+    /**
+     * The props below are used for error messages and labels mainly
+     * but also for styling outlines and float labels on both white
+     * and dark background.
+     */
+    errorMessage: {type: String, default: 'An error occurred'},
+    fieldID: {type: String, default: ''},
+    hasError: {type: Boolean, default: false},
+    hasWhiteBackground: {type: Boolean, default: false},
+    label: {type: String, default: ''},
+    fullWidthLabel: {type: Boolean, default: false},
+    allowVerticalLayout: {type: Boolean, default: false},
+    allowHorizontalScroll: {type: Boolean, default: false},
+    required: {type: [Boolean, null], default: null},
+    showLabel: {type: Boolean, default: true},
+    /**
+     * The following props come directly from the SelectButton component in PrimeVue.
+     */
+    modelValue: {type: [null, String], default: null},
+    name: String,
     options: {type: Array, required: true},
     optionLabel: {type: [String, Function], default: 'label'},
     optionValue: {type: [String, Function], default: 'value'},
     optionDisabled: {type: [String, Function], default: null},
-    multiple: Boolean,
+    maxWidth: {type: Boolean, default: false},
+    multiple: {type: Boolean, default: false},
     disabled: Boolean,
-    dataKey: {type: String, default: 'id'},
-    allowEmpty: Boolean,
+    dataKey: {type: [null, String], default: null},
+    allowEmpty: {type: Boolean, default: false},
+    ariaLabelledby: {type: [null, String], default: null},
+    size: {type: null, default: null},
     pt: {type: [null, Object], default: null},
     ptOptions: {type: [null, Object], default: null},
-    hasError: Boolean,
-    errorMessage: String,
-    fieldID: String,
-    label: String,
-    // Defines if the float label will turn dark when the element has focus.
-    onWhiteBackground: Boolean,
-    // Determines if the control will take the full width of the container.
-    maxWidth: {type: Boolean, default: true},
+    loading: Boolean
   },
 
   /* Emits */
-  emits: [
-    'update:isError',
-    'update:modelValue',
-  ],
+  emits: ['update:is-error', 'update:model-value', 'change'],
 
   /* Directives */
   directives: {},
 
   /* Components */
   components: {
-    SelectButton,
+    SelectButton
   },
 
   /* Methods */
-  methods: {},
+  methods: {
+    /**
+     * Returns the classes for the button.
+     * @returns {string}
+     */
+    getLabelClasses() {
+      let classes = '';
+      if (this.hasWhiteBackground) {
+        classes += ' label_white_background';
+      } else {
+        classes += ' label_dark_background';
+      }
+      if (this.fullWidthLabel) {
+        classes += ' full_width_label';
+      }
+      return classes;
+    },
+    /**
+     * Returns the classes for the wrapper.
+     * @returns {string}
+     */
+    getWrapperClasses() {
+      let classes = '';
+      if (this.allowVerticalLayout) {
+        classes += ' select_button_wrapper_responsive';
+      } else if (this.allowHorizontalScroll) {
+        classes += ' select_button_wrapper_scrollable';
+      }
+      return classes;
+    },
+    /**
+     * Returns the classes for the button.
+     * @returns {string}
+     */
+    getClasses() {
+      let classes = '';
+      if (this.maxWidth) classes += ' max_width';
+      if (!this.hasWhiteBackground) {
+        classes += ' dark';
+      }
+      if (this.hasError) classes += ' p-invalid';
+      return classes;
+    },
+    /**
+     * Returns the classes that whether to show the label.
+     * @returns {string}
+     */
+    getShowLabelClasses() {
+      return this.showLabel ? 'show_label' : 'dont_show_label';
+    },
+    /**
+     * Resets the error state.
+     */
+    resetError() {
+      this.isError = false;
+      this.$emit('update:is-error');
+    }
+  },
 
   /** Watch **/
   watch: {
@@ -114,47 +170,97 @@ export default {
     modelValue(newValue) {
       this.theValue = newValue;
     },
-    
+
     /**
      * Watches for the changes in the has error prop.
      * @param newVal
      */
-    'hasError': function (newVal) {
+    hasError(newVal) {
       this.isError = newVal;
-    },
+      this.theErrorMessage = this.$props.errorMessage;
+    }
   }
-}
+};
 </script>
 
 <template>
-  <label :for="theFieldID" :class="{'label_white_background': onWhiteBackground}">{{ theLabel }}</label>
-  <SelectButton :id="theFieldID"
-                v-model="theValue"
-                :allowEmpty="allowEmpty"
-                :class="{'p-invalid': isError, 'max_width': maxWidth}"
-                :dataKey="dataKey"
-                :disabled="disabled"
-                :invalid="isError"
-                :multiple="multiple"
-                :optionDisabled="optionDisabled"
-                :optionLabel="optionLabel"
-                :optionValue="optionValue"
-                :options="options"
-                :pt="pt"
-                :ptOptions="ptOptions"
-                @focus="this.isError = false; this.$emit('update:isError')"
-                @update:modelValue="this.$emit('update:modelValue', $event)"
-  />
-  <small v-if="isError" class="p-error">{{ theErrorMessage }}</small>
+  <label
+    :for="theFieldID"
+    :class="[getLabelClasses(), getShowLabelClasses()]">
+    <span
+      v-if="required"
+      class="required"
+      >*</span
+    >{{ ' ' + theLabel }}
+  </label>
+  <div :class="this.getWrapperClasses()">
+    <SelectButton
+      :id="theFieldID"
+      v-model="theValue"
+      :allow-empty="allowEmpty"
+      :aria-labelledby="ariaLabelledby"
+      :class="this.getClasses()"
+      :data-key="dataKey"
+      :disabled="loading || disabled"
+      :invalid="isError"
+      :multiple="multiple"
+      :name="name"
+      :optionDisabled="optionDisabled"
+      :optionLabel="optionLabel"
+      :optionValue="optionValue"
+      :options="options"
+      :pt="pt"
+      :ptOptions="ptOptions"
+      :size="size"
+      @update:model-value="this.$emit('update:model-value', $event)"
+      @change="(event) => this.$emit('change', event)"
+      @blur="this.$emit('update:model-value', $event.target.value)"
+      @focus="this.resetError()" />
+  </div>
+  <small
+    v-if="isError"
+    class="p-error mt-2"
+    >{{ theErrorMessage }}</small
+  >
 </template>
 
 <style scoped>
+/*noinspection CssUnusedSymbol*/
+.select_button_wrapper_scrollable {
+  overflow-x: auto;
+  scrollbar-color: #d1d1d1 #2c2c2c;
+  padding: 0.5rem 0;
+}
+/*noinspection CssUnusedSymbol*/
+.select_button_wrapper_responsive {
+  container-type: inline-size;
+}
+/*noinspection CssUnusedSymbol*/
+.full_width_label {
+  display: block;
+  width: 100%;
+}
+
+/*noinspection CssUnusedSymbol*/
 .max_width {
   width: 100%;
 }
 
+/*noinspection CssUnusedSymbol*/
 .label_white_background {
   color: #000;
-  font-size: 12px;
+}
+
+/*noinspection CssUnusedSymbol*/
+.label_dark_background {
+  color: #fff;
+}
+/*noinspection CssUnusedSymbol*/
+.show_label {
+  display: inline-block;
+}
+/*noinspection CssUnusedSymbol*/
+.dont_show_label {
+  display: none;
 }
 </style>

@@ -1,9 +1,8 @@
-// Provides an example of how to handle forms within Vue.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// Provides an example of how to handle forms within Vue. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
 
 <script>
-import { library } from '@fortawesome/fontawesome-svg-core'
-import { faTrashCan, faPenToSquare, faCalendar } from '@fortawesome/free-regular-svg-icons'
+import {library} from '@fortawesome/fontawesome-svg-core';
+import {faTrashCan, faPenToSquare, faCalendar} from '@fortawesome/free-regular-svg-icons';
 import {
   faChrome,
   faFirefox,
@@ -13,9 +12,9 @@ import {
   faSnapchat,
   faTwitter,
   faInstagram
-} from '@fortawesome/free-brands-svg-icons'
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+} from '@fortawesome/free-brands-svg-icons';
+import {faMagnifyingGlass} from '@fortawesome/free-solid-svg-icons';
+import {FontAwesomeIcon} from '@fortawesome/vue-fontawesome';
 
 library.add(
   faTrashCan,
@@ -30,7 +29,7 @@ library.add(
   faTwitter,
   faInstagram,
   faMagnifyingGlass
-)
+);
 
 export default {
   // Name of the component.
@@ -44,7 +43,7 @@ export default {
   },
   // Setting up data points for this component.
   data() {
-    return {}
+    return {};
   },
   setup() {},
   created() {},
@@ -52,7 +51,7 @@ export default {
   methods: {},
   // Mounting actions.
   mounted() {}
-}
+};
 </script>
 
 <template>
@@ -108,5 +107,4 @@ export default {
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-</style>
+<style scoped></style>

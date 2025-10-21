@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
  * Partial MultiSelect CSS
- * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+ * @version 2.2.2_532_0bd603b_2025-06-25_15:16:52
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -25,4 +25,17 @@
 }
 .p-multiselect-dropdown .p-multiselect-option {
     padding-left: 1em;
+}
+.p-multiselect-chip {
+    background-color: var(--secondary);
+    color: var(--vt-white);
+}
+.p-multiselect-label .p-multiselect-chip-item .p-multiselect-chip svg {
+    fill: var(--vt-white);
+}
+.p-chip-remove-icon {
+    color: var(--vt-white);
+}
+.p-multiselect-list-container {
+    scrollbar-color: #d1d1d1 #2c2c2c;
 }

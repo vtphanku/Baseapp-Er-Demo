@@ -1,14 +1,14 @@
-// Provides the SAToast View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SAToast View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import Checkbox from 'primevue/checkbox'
-import Toast from 'primevue/toast'
-import { toastError, toastInfo, toastSuccess, toastMessage } from '@/composables/ToastHandlers.js'
-import SAButton from '@/components/new/SAButton.vue'
-import SAInputNumber from '@/components/new/SAInputNumber.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import Checkbox from 'primevue/checkbox';
+import Toast from 'primevue/toast';
+import {toastError, toastInfo, toastSuccess, toastMessage} from '@/composables/ToastHandlers.js';
+import SAButton from '@/components/standard/SAButton.vue';
+import SAInputNumber from '@/components/standard/SAInputNumber.vue';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
 
 export default {
   // Name of the component.
@@ -19,9 +19,9 @@ export default {
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
-    this.toastInfo = toastInfo.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
+    this.toastInfo = toastInfo.bind(this);
   },
 
   /** Mounted **/
@@ -40,7 +40,7 @@ export default {
       messageDetail: 'The message was successful.',
       messageSticky: false,
       messageLife: 3000
-    }
+    };
   },
 
   /* Props */
@@ -54,7 +54,7 @@ export default {
 
   /* Components */
   components: {
-    SATextarea,
+    CodeOutputSection,
     SAButton,
     Toast,
     Fluid,
@@ -74,49 +74,49 @@ export default {
      * @returns {void}
      */
     buildCode() {
-      let codeString = ''
+      let codeString = '';
 
       // Show a comment saying import the component
-      codeString += `import { toastMessage } from '@/composables/ToastHandlers.js'`
-      codeString += `\n`
-      codeString += `methods: {`
-      codeString += `\n\t  /** @inheritDoc **/`
-      codeString += `\n\t  toastMessage,`
-      codeString += `\n\t ... rest of your code`
-      codeString += `\n},`
+      codeString += `import { toastMessage } from '@/composables/ToastHandlers.js'`;
+      codeString += `\n`;
+      codeString += `methods: {`;
+      codeString += `\n\t  /** @inheritDoc **/`;
+      codeString += `\n\t  toastMessage,`;
+      codeString += `\n\t ... rest of your code`;
+      codeString += `\n},`;
       // show a button component's code with onClick event
-      codeString += `\n`
-      codeString += `\n <SAButton `
-      codeString += `\n\t fieldID="${this.fieldID}"`
-      codeString += `\n\t label="${this.label}"`
-      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`
-      codeString += `\n\t :hasError="${this.hasError}"`
+      codeString += `\n`;
+      codeString += `\n <SAButton `;
+      codeString += `\n\t fieldID="${this.fieldID}"`;
+      codeString += `\n\t label="${this.label}"`;
+      codeString += `\n\t :hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
+      codeString += `\n\t :hasError="${this.hasError}"`;
       if (this.messageSticky) {
-        codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}) }"`
+        codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}) }"`;
       } else if (parseInt(this.messageLife) !== 3000) {
-        codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}, ${this.messageLife}) }"`
+        codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}', ${this.messageSticky}, ${this.messageLife}) }"`;
       } else {
-        codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}') }"`
+        codeString += `\n\t :onClick="() => { this.toastMessage('${this.messageSeverity}', '${this.messageSummary}', '${this.messageDetail}') }"`;
       }
-      codeString += `\n />`
-      this.code = codeString
+      codeString += `\n />`;
+      this.code = codeString;
     },
     /**
      * Shows a success toast message
      * @returns {void}
      */
     showSuccess() {
-      this.messageSeverity = 'success'
-      this.messageSummary = 'Success message'
-      this.messageDetail = 'The message was successful.'
-      this.buildCode()
+      this.messageSeverity = 'success';
+      this.messageSummary = 'Success message';
+      this.messageDetail = 'The message was successful.';
+      this.buildCode();
       this.toastMessage(
         this.messageSeverity,
         this.messageSummary,
         this.messageDetail,
         this.messageSticky,
         this.messageLife
-      )
+      );
     },
     /**
      * Shows an info toast message.
@@ -124,17 +124,17 @@ export default {
      * @returns {void}
      */
     showInfo() {
-      this.messageSeverity = 'info'
-      this.messageSummary = 'Info message'
-      this.messageDetail = 'The message was informational.'
-      this.buildCode()
+      this.messageSeverity = 'info';
+      this.messageSummary = 'Info message';
+      this.messageDetail = 'The message was informational.';
+      this.buildCode();
       this.toastMessage(
         this.messageSeverity,
         this.messageSummary,
         this.messageDetail,
         this.messageSticky,
         this.messageLife
-      )
+      );
     },
     /**
      * Shows a warning toast message.
@@ -142,17 +142,17 @@ export default {
      * @returns {void}
      */
     showWarn() {
-      this.messageSeverity = 'warn'
-      this.messageSummary = 'Warning message'
-      this.messageDetail = 'The message was a warning!'
-      this.buildCode()
+      this.messageSeverity = 'warn';
+      this.messageSummary = 'Warning message';
+      this.messageDetail = 'The message was a warning!';
+      this.buildCode();
       this.toastMessage(
         this.messageSeverity,
         this.messageSummary,
         this.messageDetail,
         this.messageSticky,
         this.messageLife
-      )
+      );
     },
     /**
      * Shows an error toast message.
@@ -160,17 +160,17 @@ export default {
      * @returns {void}
      */
     showError() {
-      this.messageSeverity = 'error'
-      this.messageSummary = 'Error message'
-      this.messageDetail = 'The message was an error!'
-      this.buildCode()
+      this.messageSeverity = 'error';
+      this.messageSummary = 'Error message';
+      this.messageDetail = 'The message was an error!';
+      this.buildCode();
       this.toastMessage(
         this.messageSeverity,
         this.messageSummary,
         this.messageDetail,
         this.messageSticky,
         this.messageLife
-      )
+      );
     },
     /**
      * Shows a secondary toast message.
@@ -178,17 +178,17 @@ export default {
      * @returns {void}
      */
     showSecondary() {
-      this.messageSeverity = 'secondary'
-      this.messageSummary = 'Secondary message'
-      this.messageDetail = 'The message was secondary!'
-      this.buildCode()
+      this.messageSeverity = 'secondary';
+      this.messageSummary = 'Secondary message';
+      this.messageDetail = 'The message was secondary!';
+      this.buildCode();
       this.toastMessage(
         this.messageSeverity,
         this.messageSummary,
         this.messageDetail,
         this.messageSticky,
         this.messageLife
-      )
+      );
     },
     /**
      * Shows a contrast toast message.
@@ -196,23 +196,41 @@ export default {
      * @returns {void}
      */
     showContrast() {
-      this.messageSeverity = 'contrast'
-      this.messageSummary = 'Contrast message'
-      this.messageDetail = 'The message was constrasting!'
-      this.buildCode()
+      this.messageSeverity = 'contrast';
+      this.messageSummary = 'Contrast message';
+      this.messageDetail = 'The message was constrasting!';
+      this.buildCode();
       this.toastMessage(
         this.messageSeverity,
         this.messageSummary,
         this.messageDetail,
         this.messageSticky,
         this.messageLife
-      )
+      );
+    },
+    /**
+     * Copies the code to the clipboard.
+     * @returns {void}
+     */
+    copyCode() {
+      if (!this.code) {
+        this.toastError(`Please click on the buttons themselves to generate code for such toasts.`);
+        return;
+      }
+      navigator.clipboard
+        .writeText(this.code)
+        .then(() => {
+          // console.log('Code copied to clipboard')
+        })
+        .catch(() => {
+          // console.error('Error copying code: ', err)
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -225,8 +243,15 @@ export default {
     <div class="row mt-4">
       <div class="col-12 col-md-6 col-lg-3">
         <div class="d-flex custom-width">
-          <label for="messageSticky" class="mr-2"> Message sticky? </label>
-          <Checkbox v-model="messageSticky" binary inputId="messageSticky" />
+          <label
+            for="messageSticky"
+            class="mr-2">
+            Message sticky?
+          </label>
+          <Checkbox
+            v-model="messageSticky"
+            binary
+            inputId="messageSticky" />
         </div>
       </div>
       <div class="col-12 col-md-6 col-lg-3">
@@ -236,56 +261,51 @@ export default {
           :step="1000"
           label="Message life (duration)"
           :has-white-background="true"
-          inputId="messageLife"
-        />
+          inputId="messageLife" />
       </div>
     </div>
     <div class="row mt-4">
       <div class="col-12 white-background p-4">
         <div class="row mt-4 mb-4">
-          <div class="col-6 col-lg-3 d-flex justify-content-between" style="gap: 1rem">
+          <div
+            class="col-6 col-lg-3 d-flex justify-content-between"
+            style="gap: 1rem">
             <SAButton
               label="Success"
               :has-white-background="true"
               type="button"
               severity="success"
-              @click="showSuccess"
-            />
+              @click="showSuccess" />
             <SAButton
               label="Info"
               :has-white-background="true"
               type="button"
               severity="info"
-              @click="showInfo"
-            />
+              @click="showInfo" />
             <SAButton
               label="Warn"
               :has-white-background="true"
               type="button"
               severity="warn"
-              @click="showWarn"
-            />
+              @click="showWarn" />
             <SAButton
               label="Error"
               :has-white-background="true"
               type="button"
               severity="danger"
-              @click="showError"
-            />
+              @click="showError" />
             <SAButton
               label="Secondary"
               :has-white-background="true"
               type="button"
               severity="secondary"
-              @click="showSecondary"
-            />
+              @click="showSecondary" />
             <SAButton
               label="Contrast"
               :has-white-background="true"
               type="button"
               severity="contrast"
-              @click="showContrast"
-            />
+              @click="showContrast" />
           </div>
         </div>
       </div>
@@ -293,32 +313,46 @@ export default {
     <div class="row mt-4">
       <div class="col-12 dark-background p-4">
         <div class="row mt-4 mb-4">
-          <div class="col-6 col-lg-3 d-flex justify-content-between" style="gap: 1rem">
-            <SAButton label="Success" type="button" severity="success" @click="showSuccess" />
-            <SAButton label="Info" type="button" severity="info" @click="showInfo" />
-            <SAButton label="Warn" type="button" severity="warn" @click="showWarn" />
-            <SAButton label="Error" type="button" severity="danger" @click="showError" />
-            <SAButton label="Secondary" type="button" severity="secondary" @click="showSecondary" />
-            <SAButton label="Contrast" type="button" severity="contrast" @click="showContrast" />
+          <div
+            class="col-6 col-lg-3 d-flex justify-content-between"
+            style="gap: 1rem">
+            <SAButton
+              label="Success"
+              type="button"
+              severity="success"
+              @click="showSuccess" />
+            <SAButton
+              label="Info"
+              type="button"
+              severity="info"
+              @click="showInfo" />
+            <SAButton
+              label="Warn"
+              type="button"
+              severity="warn"
+              @click="showWarn" />
+            <SAButton
+              label="Error"
+              type="button"
+              severity="danger"
+              @click="showError" />
+            <SAButton
+              label="Secondary"
+              type="button"
+              severity="secondary"
+              @click="showSecondary" />
+            <SAButton
+              label="Contrast"
+              type="button"
+              severity="contrast"
+              @click="showContrast" />
           </div>
         </div>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Usage</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>

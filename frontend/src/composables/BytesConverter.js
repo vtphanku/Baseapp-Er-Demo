@@ -1,7 +1,7 @@
 // Provides a converter for converting bytes to human-readable format.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// @version 2.3.1_685_26778c1_2025-10-08_12:36:17
 
-import prettyBytes from 'pretty-bytes'
+import prettyBytes from 'pretty-bytes';
 
 /**
  * Converts the specified filesize number into a human-readable format.
@@ -12,10 +12,10 @@ import prettyBytes from 'pretty-bytes'
  */
 export function convertBytes(num, options = null) {
   // Ensuring that the options object is an object.
-  options = options || {}
+  options = options || {};
   if (isNaN(parseInt(num))) {
-    throw new Error('Number expected')
+    throw new Error('Number expected');
   }
 
-  return prettyBytes(parseInt(num, options))
+  return prettyBytes(parseInt(num, options));
 }

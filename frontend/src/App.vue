@@ -1,16 +1,13 @@
-// Provides the main view for the application.
-// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the main view for the application. // @version 2.3.1_685_26778c1_2025-10-08_12:36:17
 
 <script>
 export default {
   name: 'App'
-}
+};
 </script>
 
 <template>
   <router-view></router-view>
 </template>
 
-<style>
-@import '@/assets/main.css';
-</style>
+<style></style>

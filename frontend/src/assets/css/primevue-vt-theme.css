@@ -194,11 +194,6 @@
     color: #ff0000;
 }
 
-textarea {
-    background: #20262e;
-}
-
-textarea,
 .p-component.p-inputnumber,
 .p-component.p-calendar,
 .p-component.p-inputtext,
@@ -207,7 +202,6 @@ textarea,
 }
 
 .p-inputnumber.p-invalid.p-component > .p-inputtext,
-textarea.p-invalid,
 .p-dropdown.p-invalid,
 .p-dropdown.p-invalid.p-component,
 .p-editor-container.p-invalid,
@@ -254,8 +248,6 @@ textarea.p-invalid,
     color: var(--vt-white);
 }
 
-.float_label_white_background.p-float-label textarea:focus ~ label,
-.float_label_white_background.p-float-label textarea.p-filled ~ label,
 .float_label_white_background.p-float-label .p-inputwrapper-filled ~ label,
 .float_label_white_background.p-float-label input.p-filled ~ label,
 .float_label_white_background.p-float-label .p-inputwrapper-focus ~ label,
@@ -362,6 +354,7 @@ textarea.p-invalid,
 .p-dialog.white-content .p-dialog-content .container-fluid {
     color: var(--vt-white);
 }
+
 .p-dialog.white-content .p-dialog-content .p-fluid {
     color: var(--vt-white);
 }
@@ -478,7 +471,7 @@ textarea.p-invalid,
     margin-top: 1rem;
 }
 
-div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-checkbox{
+div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-checkbox {
     outline: 2px dashed var(--vt-impactOrange-9s);
     outline-offset: 2px;
 }
@@ -487,22 +480,17 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
     font-weight: 500
 }
 
-/* styles for Editor component
-TODO CHANGE BACKGROUND COLOR TO DARK */
-.p-editor-content {
-    background: var(--card-bg);
-    color: var(--vt-white);
-}
-
 /* Panel button */
 .p-panel-toggle-button {
     background: var(--secondary);
     border: var(--secondary)
 }
+
 .p-panel-toggle-button:focus-within {
     outline: 2px dashed var(--vt-white);
     outline-offset: 2px;
 }
+
 .p-panel-toggle-button:hover {
     color: var(--secondary);
     background: var(--vt-white);
@@ -516,6 +504,7 @@ TODO CHANGE BACKGROUND COLOR TO DARK */
     border-color: transparent;
     color: var(--vt-white);
 }
+
 .p-dialog-close-button.p-button:not(.p-highlight):not(.p-disabled):hover,
 .p-dialog-close-button.p-button-secondary:not(.p-highlight):not(.p-disabled):hover {
     background: transparent;
@@ -523,17 +512,40 @@ TODO CHANGE BACKGROUND COLOR TO DARK */
     border: 1px solid var(--vt-white);
     color: var(--vt-white);
 }
+
 .p-dialog-close-button.p-button:not(.p-highlight):not(.p-disabled):focus-within,
 .p-dialog-close-button.p-button-secondary:not(.p-highlight):not(.p-disabled):focus-within {
     outline: 2px dashed var(--vt-white);
     outline-offset: 2px;
     border: none;
 }
+
 .p-dialog-header-actions:focus-visible {
     outline: 0 dashed var(--vt-white);
 }
+
 .p-dialog-footer .p-button:not(.p-highlight):not(.p-disabled):focus-within {
     outline: 2px dashed var(--vt-white);
     outline-offset: 2px;
     border: none;
+}
+
+/* Listbox scroll background colors */
+.p-listbox-list-container {
+    scrollbar-color: #d1d1d1 #2c2c2c;
+}
+
+/* Fix location of select (dropdown) clear icon */
+.p-select:has(.p-select-clear-icon) {
+    grid-template-columns: 10fr 1fr 16px;
+}
+.p-select:has(.p-select-clear-icon) .p-select-clear-icon {
+    position: absolute;
+    right: 4rem;
+    transform: translateY(-50%);
+    color: var(--vt-white);
+}
+/* Dropdown select list scroll background colors */
+.p-select-list-container {
+    scrollbar-color: #d1d1d1 #2c2c2c;
 }

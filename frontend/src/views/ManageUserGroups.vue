@@ -1,22 +1,22 @@
-// Interface for managing user group permissions.
-// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Interface for managing user group permissions. // @version 2.3.1_650_c976bbc_2025-08-26_10:25:01
 
 <script>
-import { AppState } from '@/state/AppState'
-import useVuelidate from '@vuelidate/core'
-import Toast from 'primevue/toast'
-import SALoadingOverlay from '@/components/SALoadingOverlay.vue'
-import PickList from 'primevue/picklist'
-import UserGroupsService from '@/services/UserGroupsService'
-import UserGroupPermissionsService from '@/services/UserGroupPermissionsService'
-import PermissionsService from '@/services/PermissionsService'
-import Card from 'primevue/card'
-import Listbox from 'primevue/listbox'
-import PVDialog from 'primevue/dialog'
-import InputText from 'primevue/inputtext'
-import ConfirmPopup from 'primevue/confirmpopup'
-import PageTitleManager from '@/composables/PageTitleManager'
-import {required} from '@vuelidate/validators'
+import {AppState} from '@/state/AppState';
+import useVuelidate from '@vuelidate/core';
+import Toast from 'primevue/toast';
+import SALoadingOverlay from '@/components/SALoadingOverlay.vue';
+import UserGroupsService from '@/services/UserGroupsService';
+import UserGroupPermissionsService from '@/services/UserGroupPermissionsService';
+import PermissionsService from '@/services/PermissionsService';
+import Card from 'primevue/card';
+import SAListbox from '@/components/standard/SAListbox.vue';
+import SADialog from '@/components/standard/SADialog.vue';
+import SAInputText from '@/components/standard/SAInputText.vue';
+import SAPickList from '@/components/standard/SAPickList.vue';
+import SAButton from '@/components/standard/SAButton.vue';
+import ConfirmPopup from 'primevue/confirmpopup';
+import PageTitleManager from '@/composables/PageTitleManager';
+import {required} from '@vuelidate/validators';
 import Fluid from 'primevue/fluid';
 
 /**
@@ -34,14 +34,15 @@ export default {
 
   // Registering the other components used in this component.
   components: {
-    PickList,
+    SAPickList,
     Toast,
     SALoadingOverlay,
     ConfirmPopup,
     Card,
-    Listbox,
-    PVDialog,
-    InputText,
+    SAListbox,
+    SADialog,
+    SAInputText,
+    SAButton,
     Fluid
   },
   // Setting up data points for this component.
@@ -96,7 +97,7 @@ export default {
         '1920px': '50vw',
         '768px': '95vw'
       }
-    }
+    };
   },
 
   /**
@@ -104,7 +105,7 @@ export default {
    */
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    return { v$: useVuelidate() }
+    return {v$: useVuelidate()};
   },
 
   // Configurations for Vuelidate.
@@ -118,12 +119,12 @@ export default {
    */
   created() {
     // Establishing the user groups service.
-    this.userGroupsService = new UserGroupsService()
+    this.userGroupsService = new UserGroupsService();
     // Establishing the user group permissions service.
-    this.userGroupPermissionsService = new UserGroupPermissionsService()
+    this.userGroupPermissionsService = new UserGroupPermissionsService();
     // Establishing the user group permissions service.
-    this.PermissionsService = new PermissionsService()
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.PermissionsService = new PermissionsService();
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
   /**
    * Provides the validation rules for Vuelidate for the create user form.
@@ -133,9 +134,9 @@ export default {
     // Returning the validation rules for Vuelidate
     return {
       newUserGroup: {
-        name: { required }
+        name: {required}
       }
-    }
+    };
   },
   // Methods available in this component.
   methods: {
@@ -144,23 +145,23 @@ export default {
      * @param name
      */
     createUserGroup(name) {
-      let newName = document.getElementById(name).value
+      let newName = document.getElementById(name).value;
       this.userGroupsService
-        .createUserGroup({ name: newName })
+        .createUserGroup({name: newName})
         .then((response) => {
           this.$toast.add({
             severity: 'success',
             summary: 'Successfully Created User Group.',
             detail: response.statusText,
             life: 10000
-          })
-          this.refreshUserGroups()
+          });
+          this.refreshUserGroups();
           //Clear the input field
-          document.getElementById('newUserGroup').value = ''
+          document.getElementById('newUserGroup').value = '';
         })
         .catch((error) => {
-          this.throwError(error, 'User Group name already exists.')
-        })
+          this.throwError(error, 'User Group name already exists.');
+        });
     },
 
     /**
@@ -172,8 +173,8 @@ export default {
           severity: 'warn',
           summary: 'Please select a user group to delete.',
           life: 3000
-        })
-        return
+        });
+        return;
       }
 
       // noinspection JSUnresolvedVariable
@@ -182,8 +183,8 @@ export default {
           severity: 'error',
           summary: 'The user group cannot be deleted because there are users in the group.',
           life: 3000
-        })
-        return
+        });
+        return;
       }
 
       // noinspection JSDeprecatedSymbols
@@ -194,7 +195,7 @@ export default {
         accept: () => {
           // Displaying the loading overlay.
           // This prevents the user from submitting the form more than once.
-          this.isLoading = true
+          this.isLoading = true;
 
           this.userGroupsService
             .deleteUserGroup(this.selectedUserGroup.id)
@@ -206,16 +207,16 @@ export default {
                   summary: 'Success',
                   detail: 'The user group has been deleted.',
                   life: 3000
-                })
+                });
               }
 
               // The server responded with a successful response.
               // Filtering out the recently deleted user to update the user interface.
               this.userGroups = this.userGroups.filter((userGroup) => {
-                return userGroup.id !== this.selectedUserGroup.id
-              })
+                return userGroup.id !== this.selectedUserGroup.id;
+              });
 
-              this.selectedUserGroup = null
+              this.selectedUserGroup = null;
             })
             .catch((error) => {
               // Displaying the errors to the user via toaster.
@@ -225,15 +226,15 @@ export default {
                   summary: 'Error!',
                   detail: error.error.response.data.messages[property],
                   life: 3000
-                })
+                });
               }
             })
             .finally(() => {
               // Disabling the loading overlay.
-              this.isLoading = false
-            })
+              this.isLoading = false;
+            });
         }
-      })
+      });
     },
     /**
      * Iterate through in error response and display each in a toast!
@@ -241,9 +242,9 @@ export default {
      * @param altMessage Allow the users to optionally alter the Error Title
      */
     throwError(error, altMessage = null) {
-      let message = 'Error!'
+      let message = 'Error!';
       if (altMessage !== null) {
-        message = altMessage
+        message = altMessage;
       }
       // Displaying the errors to the user via toaster.
       if (!error.error.response.data.message) {
@@ -253,7 +254,7 @@ export default {
             summary: message,
             detail: error.error.response.data.messages[property],
             life: 10000
-          })
+          });
         }
       } else {
         this.$toast.add({
@@ -261,52 +262,52 @@ export default {
           summary: message,
           detail: error.error.response.data.message,
           life: 10000
-        })
+        });
       }
     },
     /**
      * Forces components with :key="componentKey" (the picklists) to re-render when called.
      */
     forceRerender() {
-      this.componentKey += 1
+      this.componentKey += 1;
     },
     /**
      * Re-queries the user groups model to get the updated user groups after an add or delete.
      */
     refreshUserGroups() {
       this.userGroupsService.readUserGroups().then((response) => {
-        this.userGroups = response.data
-        this.pickListGroups = []
+        this.userGroups = response.data;
+        this.pickListGroups = [];
         this.userGroups.forEach((group) => {
           // noinspection JSUnresolvedReference
-          this.pickListGroups.push(this.getPicklistByGroupID(group.id))
-        })
-        this.forceRerender()
-      })
+          this.pickListGroups.push(this.getPicklistByGroupID(group.id));
+        });
+        this.forceRerender();
+      });
     },
 
     /**
      * Resets the custom validators.
      */
     resetCustomValidations() {
-      this.userGroupAlreadyExists = false
+      this.userGroupAlreadyExists = false;
     },
 
     /**
      * Shows the new user group dialog.
      */
     showNewUserGroupDialog() {
-      this.newUserGroup = {}
-      this.isSubmitted = false
-      this.isSubmitting = false
-      this.createUserGroupDialog = true
+      this.newUserGroup = {};
+      this.isSubmitted = false;
+      this.isSubmitting = false;
+      this.createUserGroupDialog = true;
     },
 
     /**
      * Hides the new user group dialog.
      */
     hideNewUserGroupDialog() {
-      this.createUserGroupDialog = false
+      this.createUserGroupDialog = false;
     },
 
     /**
@@ -315,36 +316,34 @@ export default {
      */
     async createNewUserGroup() {
       // Flipping flag to indicate the user has attempted to submit the new user form.
-      this.isSubmitted = true
-      this.isSubmitting = true
+      this.isSubmitted = true;
+      this.isSubmitting = true;
       // Telling the Vuelidate that the form is now dirty.
-      this.v$.$touch()
+      this.v$.$touch();
 
       // Requesting for Vuelidate to validate the form.
-      const isValid = await this.v$.$validate()
+      const isValid = await this.v$.$validate();
 
       // Is the data in the form invalid?
       if (!isValid) {
-        this.isSubmitting = false
+        this.isSubmitting = false;
         // The data in the form is not valid.
         // Returning as there is nothing to do.
-        return
+        return;
       }
 
-      if (
-        this.userGroups.filter((userGroup) => this.newUserGroup.name === userGroup.name).length > 0
-      ) {
-        this.userGroupAlreadyExists = true
-        this.isSubmitting = false
-        return
+      if (this.userGroups.filter((userGroup) => this.newUserGroup.name === userGroup.name).length > 0) {
+        this.userGroupAlreadyExists = true;
+        this.isSubmitting = false;
+        return;
       }
 
-      this.isLoading = true
+      this.isLoading = true;
 
       this.userGroupsService
         .createUserGroup(this.newUserGroup)
         .then((response) => {
-          this.userGroups.push(response.data)
+          this.userGroups.push(response.data);
 
           // Displaying toaster message.
           this.$toast.add({
@@ -352,8 +351,8 @@ export default {
             summary: 'Success',
             detail: 'The user group has been created.',
             life: 3000
-          })
-          this.createUserGroupDialog = false
+          });
+          this.createUserGroupDialog = false;
         })
         .catch((error) => {
           // Displaying the errors to the user via toaster.
@@ -363,15 +362,15 @@ export default {
               summary: 'Error!',
               detail: error.error.response.data.messages[property],
               life: 3000
-            })
+            });
           }
         })
         .finally(() => {
           // Re-enabling the form buttons.
-          this.isSubmitting = false
+          this.isSubmitting = false;
           // Disabling the loading overlay.
-          this.isLoading = false
-        })
+          this.isLoading = false;
+        });
     },
 
     /**
@@ -380,16 +379,16 @@ export default {
      */
     async fetchUserGroupData() {
       await this.userGroupsService.readUserGroups().then((response) => {
-        this.userGroups = response.data
-      })
+        this.userGroups = response.data;
+      });
 
       await this.userGroupPermissionsService.readUserGroupPermissions().then((response) => {
-        this.userGroupPermissions = response.data
-      })
+        this.userGroupPermissions = response.data;
+      });
 
       await this.PermissionsService.readPermissions().then((response) => {
-        this.permissions = response.data
-      })
+        this.permissions = response.data;
+      });
     },
 
     /**
@@ -397,46 +396,46 @@ export default {
      * @param userGroup
      */
     userGroupSelected(userGroup) {
-      this.listUpdated = true
-      this.deleteDisabled = true
+      this.listUpdated = true;
+      this.deleteDisabled = true;
       if (!userGroup) {
-        this.selectedUserGroupPermissions = [[], []]
-        return
+        this.selectedUserGroupPermissions = [[], []];
+        return;
       }
 
       // noinspection JSUnresolvedVariable
       if (userGroup.user_count === 0) {
-        this.deleteDisabled = false
+        this.deleteDisabled = false;
       }
 
       let userGroupPermissionsFiltered = this.userGroupPermissions.filter((permission) => {
-          return permission.user_group_id === userGroup.id
+          return permission.user_group_id === userGroup.id;
         }),
         assigned = [],
-        available = []
+        available = [];
 
       userGroupPermissionsFiltered.forEach((userGroupPermission) => {
         assigned.push(
           this.permissions
             .filter((permission) => {
-              return userGroupPermission.permission_id === permission.id
+              return userGroupPermission.permission_id === permission.id;
             })
             .pop()
-        )
-      })
+        );
+      });
 
       this.permissions.forEach((permission) => {
         if (
           assigned.filter((assignedPermission) => {
-            return assignedPermission.id === permission.id
+            return assignedPermission.id === permission.id;
           }).length === 0
         ) {
-          available.push(permission)
+          available.push(permission);
         }
-      })
+      });
 
-      this.selectedUserGroupAssignedCount = assigned.length
-      this.selectedUserGroupPermissions = [available, assigned]
+      this.selectedUserGroupAssignedCount = assigned.length;
+      this.selectedUserGroupPermissions = [available, assigned];
     }
   },
 
@@ -446,10 +445,10 @@ export default {
   async mounted() {
     // Checking to see if the user has the permission to view this route.
     if (!AppState.currentUser.hasPermission('admin.user.group.manage')) {
-      await this.$router.push('/')
-      return
+      await this.$router.push('/');
+      return;
     }
-    await this.fetchUserGroupData()
+    await this.fetchUserGroupData();
   },
 
   /* Defines the watchers for this component. */
@@ -459,7 +458,7 @@ export default {
      * @param userGroup
      */
     selectedUserGroup(userGroup) {
-      this.userGroupSelected(userGroup)
+      this.userGroupSelected(userGroup);
     },
 
     /**
@@ -468,15 +467,15 @@ export default {
      */
     selectedUserGroupPermissions(permissions) {
       if (this.listUpdated) {
-        this.listUpdated = false
-        return
+        this.listUpdated = false;
+        return;
       }
 
       if (this.selectedUserGroupAssignedCount === permissions[1].length) {
-        return
+        return;
       }
 
-      this.isLoading = true
+      this.isLoading = true;
       this.userGroupPermissionsService
         .updateUserGroupPermission(this.selectedUserGroup.id, {
           permissions: permissions[1].map((permission) => permission.id)
@@ -484,8 +483,8 @@ export default {
         .then((response) => {
           if (response.status >= 200 || response.status < 300) {
             this.fetchUserGroupData().then(() => {
-              this.userGroupSelected(this.selectedUserGroup)
-            })
+              this.userGroupSelected(this.selectedUserGroup);
+            });
 
             // Displaying toaster message.
             this.$toast.add({
@@ -493,7 +492,7 @@ export default {
               summary: 'Success',
               detail: 'The user group permissions have been updated.',
               life: 3000
-            })
+            });
           }
         })
         .catch((error) => {
@@ -504,20 +503,20 @@ export default {
               summary: 'Error!',
               detail: error.error.response.data.messages[property],
               life: 3000
-            })
+            });
           }
         })
         .finally(() => {
           // Disabling the loading overlay.
-          this.isLoading = false
-        })
+          this.isLoading = false;
+        });
     }
   }
-}
+};
 </script>
 
 <template>
-  <SALoadingOverlay v-show="isLoading"/>
+  <SALoadingOverlay v-show="isLoading" />
   <Fluid>
     <div class="row">
       <div class="col-12">
@@ -527,64 +526,85 @@ export default {
     <div class="row">
       <div class="col-12">
         <Card>
-          <template #title>
-            <button
-              @click="showNewUserGroupDialog"
-              class="btn btn-primary"
-              v-if="
-                AppState.currentUser.hasPermissions([
-                  'admin.user.group.manage',
-                  'admin.user.group.read'
-                ])
-              "
-            >
-              New User Group
-            </button>
+          <template
+            #title
+            v-if="AppState.currentUser.hasPermissions(['admin.user.group.manage', 'admin.user.group.read'])">
+            <div class="row">
+              <div class="col-12">
+                <SAButton
+                  label="New User Group"
+                  fieldID="new_user_group_btn"
+                  buttonType="button"
+                  severity="primary"
+                  :fullWidth="false"
+                  :hasWhiteBackground="false"
+                  @click="showNewUserGroupDialog"
+                  icon="pi pi-plus"
+                  iconPos="left"
+                  customStyle="font-size: 1rem; max-width: 215px;" />
+              </div>
+            </div>
           </template>
           <template #content>
             <div class="row">
               <div class="col-md-4 col-12">
                 <h2 class="white_hr">User Group</h2>
-                <Listbox v-model="selectedUserGroup" :options="userGroups" optionLabel="name">
+                <SAListbox
+                  :modelValue="selectedUserGroup"
+                  :options="userGroups"
+                  optionLabel="name"
+                  :optionValue="(option) => option"
+                  dataKey="id"
+                  :hasWhiteBackground="false"
+                  @update:modelValue="selectedUserGroup = $event">
                   <template #option="slotProps">
                     <!--suppress JSUnresolvedReference -->
                     <div v-if="slotProps.option.name">
                       {{ slotProps.option.name }} ({{ slotProps.option.user_count }})
                     </div>
                   </template>
-                </Listbox>
+                </SAListbox>
               </div>
-              <div class="col-md-8 col-12">
+              <div class="col-md-8 col-12 mt-4 mt-md-0">
                 <h2 class="white_hr">Permissions</h2>
-                <PickList
-                  v-model="selectedUserGroupPermissions"
-                  :class="{ access_denied_update: true }"
+                <SAPickList
+                  :modelValue="selectedUserGroupPermissions"
                   dataKey="id"
-                  :pt="pickListPT"
-                >
-                  <template #sourceheader> Available </template>
-                  <template #targetheader> Assigned </template>
-                  <template #item="slotProps">
-                    {{ slotProps.item.label }}
+                  :hasWhiteBackground="false"
+                  :showSourceHeader="true"
+                  :showSourceControls="false"
+                  :showTargetHeader="true"
+                  :showTargetControls="false"
+                  :withSecondaryColors="true"
+                  @update:modelValue="selectedUserGroupPermissions = $event">
+                  <template #sourceheader> Available</template>
+                  <template #targetheader> Assigned</template>
+                  <template #option="slotProps">
+                    {{ slotProps.option.label }}
                   </template>
-                </PickList>
+                </SAPickList>
               </div>
             </div>
           </template>
-          <template #footer>
-            <button
-              @click="deleteUserGroup"
-              class="btn btn-primary"
-              :disabled="deleteDisabled"
-              v-if="
-                AppState.currentUser.hasPermissions([
-                  'admin.user.group.manage',
-                  'admin.user.group.delete'
-                ])
-              "
-            >
-              Delete User Group
-            </button>
+          <template
+            #footer
+            v-if="AppState.currentUser.hasPermissions(['admin.user.group.manage', 'admin.user.group.delete'])">
+            <div class="row mt-4">
+              <div class="col-12">
+                <SAButton
+                  label="Delete User Group"
+                  fieldID="deleteNewUserGroupButton"
+                  buttonType="button"
+                  severity="primary"
+                  :fullWidth="false"
+                  :hasWhiteBackground="false"
+                  @click="deleteUserGroup"
+                  :disabled="deleteDisabled"
+                  icon="pi pi-trash"
+                  iconPos="left"
+                  customStyle="max-width: 215px; font-size: 1rem;" />
+              </div>
+            </div>
           </template>
         </Card>
       </div>
@@ -592,69 +612,62 @@ export default {
   </Fluid>
 
   <!-- Sadly I am a fan of the dirty state.  -->
-  <PVDialog
+  <SADialog
     v-model:visible="createUserGroupDialog"
     header="New User Group"
     :modal="true"
-    class="p-fluid"
     :breakpoints="dialogBreakpoints"
     @closed="v$.$reset()">
     <Fluid>
       <div class="row">
         <div class="col-12 field mt-4">
-          <span class="p-float-label">
-            <InputText
-              id="newUserGroupName"
-              type="text"
-              v-model.trim="newUserGroup.name"
-              :class="{
-                'p-invalid': isSubmitted && (v$.newUserGroup.name.$error || userGroupAlreadyExists)
-              }"
-              @focus="v$.newUserGroup.name.$reset() && resetCustomValidations"
-            />
-            <label for="newUserGroupName">Name</label>
-          </span>
-          <small v-if="userGroupAlreadyExists" class="p-error"
-            >The user group already exists.
-          </small>
-          <small class="p-error" v-if="isSubmitted && v$.newUserGroup.name.$error"
-            >User group name is required.</small
-          >
+          <SAInputText
+            :modelValue="newUserGroup.name"
+            fieldID="newUserGroupName"
+            label="Name"
+            inputType="text"
+            :hasWhiteBackground="false"
+            :disabled="isSubmitting"
+            :float-the-label="true"
+            :hasError="isSubmitted && (v$.newUserGroup.name.$error || userGroupAlreadyExists)"
+            :autofocus="true"
+            @update:modelValue="newUserGroup.name = $event"
+            @update:isError="v$.newUserGroup.name.$reset() && resetCustomValidations"
+            @update:validate="this.v$.newUserGroup.name.$touch()" />
         </div>
       </div>
     </Fluid>
     <template #footer>
-      <button
-        class="pi pi-times btn btn-primary"
+      <SAButton
+        label="Cancel"
+        fieldID="cancelNewUserGroupButton"
+        buttonType="button"
+        severity="primary"
+        :fullWidth="false"
+        :hasWhiteBackground="false"
         @click="hideNewUserGroupDialog"
         :disabled="isSubmitting"
-      >
-        Cancel
-      </button>
-      <button
-        class="pi pi-check btn btn-primary"
+        icon="pi pi-times"
+        iconPos="left"
+        customStyle="max-width: 180px;" />
+      <SAButton
+        label="Save"
+        fieldID="saveNewUserGroupButton"
+        buttonType="button"
+        severity="primary"
+        :fullWidth="false"
+        :hasWhiteBackground="false"
         @click="createNewUserGroup"
         :disabled="isSubmitting"
-      >
-        Save
-      </button>
+        icon="pi pi-save"
+        iconPos="left"
+        customStyle="max-width: 180px;" />
     </template>
-  </PVDialog>
+  </SADialog>
 
-  <ConfirmPopup></ConfirmPopup>
+  <ConfirmPopup />
   <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-/*noinspection CssUnusedSymbol*/
-.p-datatable .p-sortable-column:not(.p-highlight):hover {
-  background: #861f41;
-  color: rgba(255, 255, 255, 0.87);
-}
-
-::v-deep(.editable-cells-table td.p-cell-editing) {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-</style>
+<style scoped></style>

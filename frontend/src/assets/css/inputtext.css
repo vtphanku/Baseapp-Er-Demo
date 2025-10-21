@@ -51,12 +51,10 @@
 }
 
 .p-floatlabel:has(input.p-filled) label,
-.p-floatlabel:has(textarea.p-filled) label,
 .p-floatlabel:has(.p-inputwrapper-filled) label {
     color: #000000!important;
 }
 .p-card-content .p-floatlabel:has(input.p-filled) label,
-.p-card-content .p-floatlabel:has(textarea.p-filled) label,
 .p-card-content .p-floatlabel:has(.p-inputwrapper-filled) label {
     color: var(--vt-white)!important;
 }
@@ -71,9 +69,6 @@
 /* Some Text area styles */
 .p-card-body {
     padding: 2rem 1rem;
-}
-.p-floatlabel:has(.p-textarea:focus) label {
-    top: -1.5em !important;
 }
 /* Adjusts icon location inside Password component */
 .p-password-toggle-mask-icon {

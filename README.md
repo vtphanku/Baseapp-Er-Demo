@@ -2,7 +2,7 @@ BaseApp
 ===================
 
 ###### DV: @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
-### Version: @tag 2.1.1
+### Version: @tag 2.3.1
 
 ## Description
 
@@ -45,6 +45,19 @@ git config core.hooksPath ./.githooks
 
 Review the [CIDSAF documentation] for information and usage.
 
+## Important Notes:
+
+Note that the following seeds located in the app\Database\Seeds directory are provided for ease of development only.
+They should NOT be run in PRODUCTION. Do NOT add them to the Initialize.php file. Instead, a helper seed called
+"RunDevOnlySeeds" has been created to run these seeds. These include:
+
+- Employees
+
+To run all of these "development only" seeds, use the following command from the project root:
+
+```bash
+php spark db:seed App\\Database\\Seeds\\DevelopmentOnlySeeds\\RunDevOnlySeeds
+```
 ## Topics
 
 ### Using Base app

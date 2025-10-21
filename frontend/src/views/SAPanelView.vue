@@ -1,14 +1,15 @@
-// Provides the SAPanel View. // @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the SAPanel View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager'
-import Fluid from 'primevue/fluid'
-import SAPanel from '@/components/new/SAPanel.vue'
-import SATextarea from '@/components/new/SATextarea.vue'
-import Toast from 'primevue/toast'
-import { toastError } from '@/composables/ToastHandlers.js'
-import { useVuelidate } from '@vuelidate/core'
-import { minLength, required } from '@vuelidate/validators'
+import PageTitleManager from '@/composables/PageTitleManager';
+import Fluid from 'primevue/fluid';
+import SAPanel from '@/components/standard/SAPanel.vue';
+import Toast from 'primevue/toast';
+import {toastError} from '@/composables/ToastHandlers.js';
+import {useVuelidate} from '@vuelidate/core';
+import {minLength, required} from '@vuelidate/validators';
+import CodeOutputSection from '@/components/CodeOutputSection.vue';
+import BackgroundContainer from '@/components/BackgroundContainer.vue';
 
 export default {
   // Name of the component.
@@ -17,14 +18,14 @@ export default {
   /** Setup **/
   setup() {
     // Informing Vue that vuelidate is going to be used.
-    const v$ = useVuelidate()
-    return { v$ }
+    const v$ = useVuelidate();
+    return {v$};
   },
 
   /** Created **/
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
-    this.toastError = toastError.bind(this)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+    this.toastError = toastError.bind(this);
   },
 
   /** Mounted **/
@@ -36,8 +37,8 @@ export default {
       pageTitle: 'SA Panel View',
       code: '',
       selectedOnWhiteBackground: false,
-      header: 'Hello',
-    }
+      header: 'Hello'
+    };
   },
 
   /* Props */
@@ -51,10 +52,11 @@ export default {
 
   /* Components */
   components: {
+    BackgroundContainer,
+    CodeOutputSection,
     Toast,
     Fluid,
-    SAPanel,
-    SATextarea,
+    SAPanel
   },
 
   // Configurations for Vuelidate.
@@ -83,7 +85,7 @@ export default {
         required,
         minLength: minLength(3)
       }
-    }
+    };
   },
 
   /* Methods */
@@ -96,35 +98,35 @@ export default {
      * @returns {void}
      */
     buildCode(withCard = false) {
-      let codeString = ''
+      let codeString = '';
       // noinspection VueMissingComponentImportInspection
       if (withCard) {
         // start with the card component
-        codeString = `<Card>`
-        codeString += `\n\t <template #content>`
-        codeString += `\n\t\t<SAPanel `
+        codeString = `<Card>`;
+        codeString += `\n\t <template #content>`;
+        codeString += `\n\t\t<SAPanel `;
       } else {
         // start with the input text component
-        codeString = `<SAPanel `
+        codeString = `<SAPanel `;
       }
-      let numTabsToUse = withCard ? 3 : 1
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:header="enterHeaderValueHere"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:toggleable="true"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:collapsed="false`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}>"`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}<p>`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\tlorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}\tsit amet ipsum mauris.`
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}</p>`
+      let numTabsToUse = withCard ? 3 : 1;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:header="enterHeaderValueHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:toggleable="true"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:collapsed="false`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}>"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}<p>`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\tlorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}\tsit amet ipsum mauris.`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}</p>`;
 
       if (withCard) {
-        codeString += `\n\t\t </SAPanel>`
-        codeString += `\n\t </template>`
-        codeString += `\n </Card>`
+        codeString += `\n\t\t </SAPanel>`;
+        codeString += `\n\t </template>`;
+        codeString += `\n </Card>`;
       } else {
-        codeString += `\n </SAPanel>`
+        codeString += `\n </SAPanel>`;
       }
-      this.code = codeString
+      this.code = codeString;
     },
     /**
      * Handles the click event for the copy button.
@@ -133,20 +135,20 @@ export default {
      * @returns {void}
      */
     handleCopyToClipboard(isOnWhiteBackground = false, withCard = false) {
-      this.selectedOnWhiteBackground = isOnWhiteBackground
+      this.selectedOnWhiteBackground = isOnWhiteBackground;
       if (withCard) {
-        this.buildCode(true)
+        this.buildCode(true);
       } else {
-        this.buildCode()
+        this.buildCode();
       }
       navigator.clipboard
         .writeText(this.code)
         .then(() => {
-          console.log('Code copied to clipboard')
+          console.log('Code copied to clipboard');
         })
         .catch((err) => {
-          console.error('Error copying code: ', err)
-        })
+          console.error('Error copying code: ', err);
+        });
     },
     /**
      * Copies the code to the clipboard.
@@ -154,8 +156,8 @@ export default {
      */
     copyCode() {
       if (!this.code) {
-        this.toastError(`Please click on the clipboard icons to generate code for that Panel.`)
-        return
+        this.toastError(`Please click on the clipboard icons to generate code for that Panel.`);
+        return;
       }
       navigator.clipboard
         .writeText(this.code)
@@ -164,13 +166,13 @@ export default {
         })
         .catch(() => {
           // console.error('Error copying code: ', err)
-        })
+        });
     }
   },
 
   /** Watch **/
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -180,106 +182,37 @@ export default {
         <h2>Panel component</h2>
       </div>
     </div>
-    <div class="row mt-4">
-      <div class="col-12 white-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAPanel :header="this.header" :toggleable="true" :collapsed="false">
-                <p>
-                  lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed
-                  sit amet ipsum mauris.
-                </p>
-                <p>
-                  Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et
-                  mollis dolor.
-                </p>
-            </SAPanel>
-          </div>
-        </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-white-button"
-          title="Copy on white background"
-          @click="() => handleCopyToClipboard(true)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 dark-background p-4 position-relative">
-        <div class="row mt-4 mb-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <SAPanel :header="this.header" :toggleable="true" :collapsed="true">
-                <p>
-                  lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed
-                  sit amet ipsum mauris.
-                </p>
-                <p>
-                  Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et
-                  mollis dolor.
-                </p>
-            </SAPanel>
-          </div>
-        </div>
-        <button
-          class="copy-icon"
-          id="copy-to-clipboard-dark-button"
-          title="Copy on dark background"
-          @click="() => handleCopyToClipboard(false)"
-        >
-          <i class="pi pi-clipboard"></i>
-        </button>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row mt-4">
-      <div class="col-12 pt-4 pb-4">
-        <SATextarea
-          :model-value="code"
-          label="Code Output"
-          fieldID="code_output"
-          :hasWhiteBackground="true"
-        />
-      </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <button class="btn btn-secondary" type="button" id="copy-code-button" @click="copyCode">
-          Copy Code
-        </button>
-      </div>
-    </div>
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="handleCopyToClipboard(true)">
+      <SAPanel
+        :header="this.header"
+        :toggleable="true"
+        :collapsed="false">
+        <p>lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris.</p>
+        <p>Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis dolor.</p>
+      </SAPanel>
+    </BackgroundContainer>
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="handleCopyToClipboard(false)">
+      <SAPanel
+        :header="this.header"
+        :toggleable="true"
+        :collapsed="true">
+        <p>lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris.</p>
+        <p>Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis dolor.</p>
+      </SAPanel>
+    </BackgroundContainer>
+    <CodeOutputSection
+      :code="code"
+      @click="copyCode" />
   </Fluid>
   <Toast position="top-left" />
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.white-background {
-  background-color: white;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.1);
-}
-
-.dark-background {
-  background-color: var(--card-bg);
-}
-
-.copy-icon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--secondary);
-  border: none;
-  cursor: pointer;
-  font-size: 1.2rem;
-  color: var(--vt-white);
-}
-
 /*noinspection CssUnusedSymbol*/
 .p-floatlabel:has(.p-textarea:focus) label {
   top: -1.5em !important;

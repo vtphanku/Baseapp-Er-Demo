@@ -1,0 +1,44 @@
+@import './brand-colors.css';
+
+/**
+ * CSS for the textarea element.
+ * @version 2.2.2_564_a53e275_2025-08-06_16:12:52
+ * @since 3.0.0_250_3339292_2019-05-07_13:19:15
+ * @copyright Virginia Tech
+ */
+textarea {
+    background: #20262e;
+    width: 100%;
+    min-height: 250px;
+}
+
+textarea.p-invalid {
+    outline: 3px dotted red;
+    outline-offset: 3px;
+    margin-bottom: 0.8rem;
+}
+
+/* Show outline over the textarea when it is not disabled and has focus */
+.p-textarea:not(.p-disabled):focus-within,
+.floatlabel_dark_background textarea:hover {
+    outline: 2px dashed var(--vt-impactOrange-9s);
+    outline-offset: 3px;
+}
+
+.p-floatlabel:has(textarea.p-filled) label {
+    color: #000000 !important;
+}
+
+.floatlabel_dark_background textarea:hover {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+.p-card-content .p-floatlabel:has(textarea.p-filled) label {
+    color: var(--vt-white) !important;
+}
+
+.p-floatlabel:has(textarea.p-filled) label,
+.p-floatlabel:has(.p-textarea:focus) label{
+    top: -2em !important;
+    color: #000000!important;
+}

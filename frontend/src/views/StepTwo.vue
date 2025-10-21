@@ -1,9 +1,9 @@
-// Provides an example of how to handle forms within Vue.
-// @version 1.5.2_194_522564f_2024-04-24_11:58:18
+// Provides an example of how to handle forms within Vue. // @version 2.3.1_655_6a4dfa5_2025-08-26_10:40:47
 
 <script>
 // @see https://www.primefaces.org/primevue/tooltip
-import PageTitleManager from '@/composables/PageTitleManager'
+import PageTitleManager from '@/composables/PageTitleManager';
+import SAButton from '@/components/standard/SAButton.vue';
 
 export default {
   // Name of the component.
@@ -12,7 +12,7 @@ export default {
   emits: ['nextPage', 'previousPage'],
 
   // Registering the other components used in this component.
-  components: {},
+  components: {SAButton},
 
   /*
    * Registers any Vue directives needed.
@@ -22,7 +22,7 @@ export default {
   setup() {},
 
   created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle)
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
 
   // Mounting actions.
@@ -34,20 +34,20 @@ export default {
       pageTitle: 'Step One',
       // Determines if the loading overlay is showing.
       isLoading: false
-    }
+    };
   },
 
   // Methods available in this component.
   methods: {
     nextPage() {
-      this.$emit('nextPage')
+      this.$emit('nextPage');
     },
     previousPage() {
-      this.$emit('previousPage')
+      this.$emit('previousPage');
     }
   },
   watch: {}
-}
+};
 </script>
 
 <template>
@@ -59,12 +59,32 @@ export default {
     </div>
     <div class="row">
       <div class="col-12">
-        <button class="btn btn-primary" @click="previousPage">Previous Page</button>
+        <SAButton
+          label="Previous Page"
+          fieldID="previousPage"
+          buttonType="button"
+          severity="primary"
+          :fullWidth="false"
+          :hasWhiteBackground="false"
+          @click="previousPage"
+          icon="pi pi-send"
+          iconPos="left"
+          customStyle="" />
       </div>
     </div>
     <div class="row">
       <div class="col-12">
-        <button class="btn btn-primary" @click="nextPage">Next Page</button>
+        <SAButton
+          label="Next Page"
+          fieldID="nextPage"
+          buttonType="button"
+          severity="primary"
+          :fullWidth="false"
+          :hasWhiteBackground="false"
+          @click="nextPage"
+          icon="pi pi-send"
+          iconPos="left"
+          customStyle="" />
       </div>
     </div>
   </section>
