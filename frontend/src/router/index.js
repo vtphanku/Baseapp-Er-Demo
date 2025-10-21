@@ -16,7 +16,7 @@ const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
 
 const componentRoutes = [
   {path: '/SAAccordion', name: 'SAAccordion', component: () => import('../views/SAAccordionView.vue')},
-  {path: '/SAAutoComplete', name: 'SAAutoComplete', component: () => import('../views/SAAutoCompleteView.vue')},
+  {path: '/SAAutoComplete', name: 'SAAutoComplete', component: () => import('../views/SAAutocompleteView.vue')},
   {path: '/SACard', name: 'SACard', component: () => import('../views/SACardView.vue')},
   {path: '/SAButton', name: 'SAButton', component: () => import('../views/SAButtonView.vue')},
   {path: '/SACheckbox', name: 'SACheckbox', component: () => import('../views/SACheckboxView.vue')},
