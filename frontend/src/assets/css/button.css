@@ -279,3 +279,10 @@ button:focus {
     border-color: transparent;
     background: transparent;
 }
+
+.btn-sml {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+}

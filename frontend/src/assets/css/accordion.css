@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
  * Partial Accordion CSS
- * @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+ * @version 2.3.1_704_e4f5e7f_2025-10-23_10:14:07
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -17,4 +17,25 @@
     outline: 4px solid var(--vt-impactOrange-4t);
     outline-offset: -4px;
     z-index: 1;
+}
+/* The following styles come from the Primevue 3 version */
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link,
+.p-accordion .p-accordion-content,
+.p-accordion .p-accordion-header .p-accordion-header-link {
+    border: 1px solid var(--vt-white);
+}
+
+.p-accordion .p-accordion-header:not(.p-highlight):not(.p-disabled):hover .p-accordion-header-link {
+    border: 1px solid #a03800;
+}
+
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight:hover .p-accordion-header-link {
+    background: var(--secondary);
+    border: 1px solid #a03800;
+    color: var(--vt-white);
+}
+
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link {
+    background: var(--secondary);
+    color: var(--vt-white);
 }

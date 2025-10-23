@@ -7,71 +7,11 @@
     height: 1rem !important;
 }
 
-
-.fc.fc-theme-standard .fc-view-harness .fc-scrollgrid {
-    border-color: var(--secondary);
-}
-
-.fc.fc-theme-standard .fc-view-harness th {
-    background: var(--vt-white);
-    border-color: var(--secondary);
-    color: rgba(255, 255, 255, 0.87);
-}
-
-.fc.fc-theme-standard .fc-view-harness td {
-    color: rgba(255, 255, 255, 0.87);
-    border-color: var(--secondary);
-}
-
-.fc.fc-theme-standard .fc-view-harness .fc-view {
-    background: var(--vt-white);
-}
-
-.fc.fc-theme-standard .fc-view-harness .fc-event.fc-daygrid-block-event {
-    color: var(--vt-white);
-    background: var(--secondary);
-    border-color: var(--secondary);
-}
-
-.fc.fc-theme-standard .fc-view-harness .fc-event.fc-daygrid-block-event .fc-event-main {
-    color: var(--vt-white);
-}
-
-.fc.fc-theme-standard .fc-toolbar .fc-button {
-    color: var(--vt-white);
-    background: var(--primary);
-    border: 1px solid var(--secondary);
-    font-size: 1rem;
-    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
-    border-radius: 4px;
-}
-
-.fc.fc-theme-standard .fc-toolbar .fc-button:enabled:hover {
-    background: var(--vt-white);
-    color: var(--primary);
-    border-color: var(--primary);
-}
-
-.fc.fc-theme-standard .fc-toolbar .fc-button:disabled {
-    opacity: 0.65;
-    color: var(--vt-white);
-    background: var(--primary);
-    border: 1px solid var(--secondary);
-}
-
-.fc.fc-theme-standard .fc-toolbar .fc-button .fc-icon-chevron-left {
-    line-height: 0.5;
-}
-
-.fc.fc-theme-standard .fc-toolbar .fc-button .fc-icon-chevron-right {
-    line-height: 0.5;
-}
-
-.p-orderlist .p-orderlist-list {
+.p-orderlist .p-listbox-list {
     outline: 0 none;
 }
 
-.p-picklist .p-picklist-list {
+.p-picklist .p-listbox-list {
     outline: 0 none;
 }
 
@@ -89,14 +29,6 @@
     border: 1px solid var(--secondary);
     background: var(--vt-white);
     color: rgba(0, 0, 0, 1);
-}
-
-.p-dialog .p-dialog-header {
-    border-bottom: 1px solid var(--vt-white);
-}
-
-.p-dialog .p-dialog-footer {
-    border-top: 1px solid var(--vt-white);
 }
 
 .p-overlaypanel:before {
@@ -132,33 +64,8 @@
     color: rgba(255, 255, 255, 0.87);
 }
 
-.fc-theme-standard td, .fc-theme-standard th {
-    border: 1px solid var(--secondary);
-}
-
 .list-group-item {
     border: 1px solid #000;
-}
-
-.p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link,
-.p-accordion .p-accordion-content,
-.p-accordion .p-accordion-header .p-accordion-header-link {
-    border: 1px solid var(--vt-white);
-}
-
-.p-accordion .p-accordion-header:not(.p-highlight):not(.p-disabled):hover .p-accordion-header-link {
-    border: 1px solid #a03800;
-}
-
-.p-accordion .p-accordion-header:not(.p-disabled).p-highlight:hover .p-accordion-header-link {
-    background: var(--secondary);
-    border: 1px solid #a03800;
-    color: var(--vt-white);
-}
-
-.p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link {
-    background: var(--secondary);
-    color: var(--vt-white);
 }
 
 .loading_spinner_container {
@@ -177,15 +84,6 @@
 
 .loading_spinner {
     color: #000000;
-}
-
-/*
- A Firefox specific CSS fix.
- https://stackoverflow.com/questions/7517127/borders-not-shown-in-firefox-with-border-collapse-on-table-position-relative-o
- */
-.fc.fc-theme-standard .fc-view-harness td,
-.fc.fc-theme-standard .fc-view-harness th {
-    background-clip: padding-box;
 }
 
 .p-divider-solid.p-divider-horizontal:before {
@@ -219,12 +117,6 @@
     background: linear-gradient(90deg, rgba(134, 31, 65, 0), rgba(134, 31, 65, 1), rgba(134, 31, 65, 0));
 }
 
-.fc.fc-theme-standard .fc-toolbar .fc-button:focus {
-    outline: unset;
-    outline-offset: 0;
-    box-shadow: 0 0 0 1px #000;
-}
-
 .p-panelmenu .p-panelmenu-header .p-panelmenu-header-content {
     border: 1px solid var(--vt-white);
     color: #ffffff;
@@ -235,10 +127,6 @@
     color: var(--vt-white);
     padding: 1rem 1.25rem;
     font-weight: 600;
-}
-
-.p-dropdown {
-    border: 1px solid var(--vt-white);
 }
 
 .p-card-content .p-inputtext {
@@ -252,18 +140,6 @@
     outline-offset: 3px;
 }
 
-.p-dropdown {
-    line-height: normal;
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
-}
-
-/* Show outline over the dropdown when it is not disabled and has focus */
-.p-dropdown:not(.p-disabled):focus-within {
-    outline: 2px dashed var(--vt-impactOrange-9s);
-    outline-offset: 3px;
-}
-
 /* Selects the $ symbol in span that shows up before currency input */
 .p-inputgroup-addon {
     color: var(--vt-white);
@@ -271,7 +147,7 @@
     margin-bottom: auto;
 }
 
-.p-calendar {
+.p-datepicker {
     border-radius: 0.2rem;
 }
 
@@ -282,24 +158,6 @@
     /* Styling the float label */
     --p-floatlabel-font-weight: 500;
     --p-floatlabel-label-active-font-weight: 500;
-}
-
-.p-select {
-    display: inline-grid !important;
-    grid-template-columns: 1fr 16px;
-    align-items: center;
-    width: 100%;
-    padding: 0.1em 0.4em 0.1em 0.2em;
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
-}
-
-.p-select-label {
-    width: 100% !important;
-}
-
-.p-select-dropdown {
-    justify-content: flex-end !important;
 }
 
 .p-floatlabel:has(input.p-filled) label,
@@ -382,18 +240,7 @@
     border-color: #56bdff;
 }
 
-.p-select {
-    padding: 0.4em;
-}
-
 /** Move the input text to the right so that the icon is on the left */
 .p-iconfield .p-inputtext {
     padding-left: 2.5rem;
-}
-
-.btn-sml {
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
-    line-height: 1.5;
-    border-radius: 0.25rem;
 }

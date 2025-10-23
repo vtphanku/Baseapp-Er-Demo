@@ -1,0 +1,82 @@
+/**
+ * Provides the CSS file for over ridding the FullCalendar styles.
+ */
+@import './brand-colors.css';
+
+/* FullCalendar Styles */
+.fc.fc-theme-standard .fc-view-harness .fc-scrollgrid {
+    border-color: var(--secondary);
+}
+
+.fc.fc-theme-standard .fc-view-harness th {
+    background: var(--vt-white);
+    border-color: var(--secondary);
+    color: rgba(255, 255, 255, 0.87);
+}
+
+.fc.fc-theme-standard .fc-view-harness td {
+    color: rgba(255, 255, 255, 0.87);
+    border-color: var(--secondary);
+}
+
+.fc.fc-theme-standard .fc-view-harness .fc-view {
+    background: var(--vt-white);
+}
+
+.fc.fc-theme-standard .fc-view-harness .fc-event.fc-daygrid-block-event {
+    color: var(--vt-white);
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.fc.fc-theme-standard .fc-view-harness .fc-event.fc-daygrid-block-event .fc-event-main {
+    color: var(--vt-white);
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button {
+    color: var(--vt-white);
+    background: var(--primary);
+    border: 1px solid var(--secondary);
+    font-size: 1rem;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    border-radius: 4px;
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button:enabled:hover {
+    background: var(--vt-white);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button:disabled {
+    opacity: 0.65;
+    color: var(--vt-white);
+    background: var(--primary);
+    border: 1px solid var(--secondary);
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button .fc-icon-chevron-left {
+    line-height: 0.5;
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button .fc-icon-chevron-right {
+    line-height: 0.5;
+}
+
+.fc-theme-standard td, .fc-theme-standard th {
+    border: 1px solid var(--secondary);
+}
+/*
+ A Firefox specific CSS fix.
+ https://stackoverflow.com/questions/7517127/borders-not-shown-in-firefox-with-border-collapse-on-table-position-relative-o
+ */
+.fc.fc-theme-standard .fc-view-harness td,
+.fc.fc-theme-standard .fc-view-harness th {
+    background-clip: padding-box;
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button:focus {
+    outline: unset;
+    outline-offset: 0;
+    box-shadow: 0 0 0 1px #000;
+}
