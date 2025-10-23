@@ -1,0 +1,11 @@
+/**
+ * Provides the CSS file for over ridding the dialog styles provided by Primevue.
+ */
+@import './brand-colors.css';
+.p-dialog .p-dialog-header {
+    border-bottom: 1px solid var(--vt-white);
+}
+
+.p-dialog .p-dialog-footer {
+    border-top: 1px solid var(--vt-white);
+}
