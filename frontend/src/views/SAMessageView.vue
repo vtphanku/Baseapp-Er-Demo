@@ -1,4 +1,4 @@
-// Provides the SAMessage View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
+// Provides the SAMessage View. // @version 2.3.1_703_18fd4d0_2025-10-23_10:11:42
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -223,7 +223,7 @@ export default {
           </div>
           <div class="col-12">
             <SAMessage
-              message="This is an example of a informational message."
+              message="This is an example of an informational message."
               severity="info"
               icon="pi pi-info-circle" />
           </div>
@@ -235,7 +235,7 @@ export default {
           </div>
           <div class="col-12">
             <SAMessage
-              message="This is an example of a error message."
+              message="This is an example of an error message."
               severity="error"
               icon="pi pi-times" />
           </div>
@@ -269,7 +269,7 @@ export default {
           </div>
           <div class="col-12">
             <SAMessage
-              message="This is an example of a informational message."
+              message="This is an example of an informational message."
               severity="info"
               icon="pi pi-info-circle" />
           </div>
@@ -281,7 +281,7 @@ export default {
           </div>
           <div class="col-12">
             <SAMessage
-              message="This is an example of a error message."
+              message="This is an example of an error message."
               severity="error"
               icon="pi pi-times" />
           </div>
