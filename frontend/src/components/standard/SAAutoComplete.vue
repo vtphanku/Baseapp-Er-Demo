@@ -1,4 +1,4 @@
-// Provides an AutoComplete component with dropdowns support. // * @version 2.3.1_697_d6a823b_2025-10-15_10:54:09
+// Provides an AutoComplete component with dropdowns support. // * @version 2.3.1_702_cbf54e5_2025-10-23_10:10:41
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -7,7 +7,7 @@ import SAHelpText from '@/components/standard/SAHelpText.vue';
 
 /**
  * Provides an AutoComplete component with dropdown (SASelect) support.
- * @version 2.3.1_697_d6a823b_2025-10-15_10:54:09
+ * @version 2.3.1_702_cbf54e5_2025-10-23_10:10:41
  * @copyright Virginia Tech, All Rights Reserved.
  **/
 export default {
@@ -40,8 +40,7 @@ export default {
       ptOptions: {
         dropdown: {
           style:
-            'min-height: 3rem; background-color: ' +
-            'var(--vt-impactOrange); ' +
+            'min-height: 3rem; ' +
             'border: none; border-radius: 0 0.25rem 0.25rem 0; ' +
             'box-shadow: none;' +
             'color: var(--vt-white);'
@@ -66,6 +65,7 @@ export default {
     required: {type: [Boolean, null], default: null},
     floatTheLabel: {type: Boolean, default: true},
     showLabel: {type: Boolean, default: true},
+    useSecondaryColors: {type: Boolean, default: false},
     /**
      * The following props come directly from the Select component in PrimeVue.
      */
@@ -147,6 +147,9 @@ export default {
         classes += ' align-items-stretch';
       } else {
         classes += ' align-items-center';
+      }
+      if (this.useSecondaryColors) {
+        classes += ' secondary';
       }
       if (this.hasError) classes += ' p-invalid';
       return classes;

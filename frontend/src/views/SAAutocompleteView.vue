@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 2.3.1_695_936b454_2025-10-14_11:11:54
+// Provides the SASelect (Dropdown) View. // @version 2.3.1_702_cbf54e5_2025-10-23_10:10:41
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -50,7 +50,8 @@ export default {
         {name: 'Istanbul', id: 'IST'},
         {name: 'Paris', id: 'PRS'}
       ],
-      showLabel: true
+      showLabel: true,
+      useSecondaryColors: false
     };
   },
 
@@ -101,6 +102,9 @@ export default {
       }
       if (!this.showDropdown) {
         codeString += `\n ${'\t'.repeat(numTabsToUse)}:dropdown="false"`;
+      }
+      if (this.useSecondaryColors) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:useSecondaryColors="true"`;
       }
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`;
@@ -266,13 +270,25 @@ export default {
             @update:modelValue="showDropdown = $event" />
         </div>
       </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="useSecondaryColors"
+            label="Use Secondary Colors?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="useSecondaryColors"
+            name="useSecondaryColors"
+            @update:modelValue="useSecondaryColors = $event" />
+        </div>
+      </div>
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
       innerContainerClasses="col-12 col-md-6"
       @click="handleCopyToClipboard(true)">
       <SAAutoComplete
-        :key="'autocomplete1-' + allowMultipleSelections + floatTheLabel + showDropdown + showLabel"
+        :key="'autocomplete1-' + allowMultipleSelections + floatTheLabel + showDropdown + showLabel + useSecondaryColors"
         :modelValue="selectedCity1"
         :hasWhiteBackground="true"
         :label="this.label"
@@ -284,6 +300,7 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         :showLabel="showLabel"
+        :useSecondaryColors="useSecondaryColors"
         optionLabel="name"
         @complete="onComplete"
         @update:modelValue="(e) => console.log(e)" />
@@ -293,7 +310,7 @@ export default {
       innerContainerClasses="col-12 col-md-6"
       @click="handleCopyToClipboard(false)">
       <SAAutoComplete
-        :key="'autocomplete2-' + allowMultipleSelections + floatTheLabel"
+        :key="'autocomplete2-' + allowMultipleSelections + floatTheLabel + showDropdown + showLabel + useSecondaryColors"
         :modelValue="selectedCity1"
         :hasWhiteBackground="false"
         :label="this.label"
@@ -305,6 +322,7 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         :showLabel="showLabel"
+        :useSecondaryColors="useSecondaryColors"
         optionLabel="name"
         @complete="onComplete"
         @update:modelValue="(e) => console.log(e)" />

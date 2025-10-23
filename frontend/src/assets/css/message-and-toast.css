@@ -13,14 +13,8 @@
     font-weight: 500!important;
     color: var(--text-color);
 }
-.p-message-info .p-message-content .p-message-text {
-    color: #004085;
-}
 .p-message-warn .p-message-content .p-message-text {
     color: var(--vt-yellow-9s);
-}
-.p-message-error .p-message-content .p-message-text {
-    color: var(--vt-pink);
 }
 .p-message-contrast .p-message-content .p-message-text {
     color: var(--vt-white);
