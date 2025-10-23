@@ -559,7 +559,6 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
     justify-content: flex-end !important;
 }
 
-
 /* Fix location of select (dropdown) clear icon */
 .p-select:has(.p-select-clear-icon) {
     grid-template-columns: 10fr 1fr 16px;

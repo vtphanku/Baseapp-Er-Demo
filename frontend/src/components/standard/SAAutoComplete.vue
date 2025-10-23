@@ -1,4 +1,4 @@
-// Provides an AutoComplete component with dropdowns support. // * @version 2.3.1_702_cbf54e5_2025-10-23_10:10:41
+// Provides an AutoComplete component with dropdown support. // * @version 2.3.1_707_c4d1bfa_2025-10-23_11:02:05
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -7,7 +7,7 @@ import SAHelpText from '@/components/standard/SAHelpText.vue';
 
 /**
  * Provides an AutoComplete component with dropdown (SASelect) support.
- * @version 2.3.1_702_cbf54e5_2025-10-23_10:10:41
+ * @version 2.3.1_707_c4d1bfa_2025-10-23_11:02:05
  * @copyright Virginia Tech, All Rights Reserved.
  **/
 export default {
