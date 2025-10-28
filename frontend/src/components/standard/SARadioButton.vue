@@ -1,24 +1,25 @@
-// Provides a radio button. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a radio button. // * @version 2.3.1_774_ad8b19d_2025-10-28_11:48:17
 <script>
 import RadioButton from 'primevue/radiobutton';
 
 /*
 Usage:
 
--- On dark background
-<SARadioButton v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SARadioButton v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SARadioButton
+	:modelValue="enterModelValueHere"
+	:hasError="false"
+	:hasWhiteBackground="false"
+	:showRadioButtonsVertically="true"
+	:radioOptions="[
+		{ label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'enterFieldIDHere' },
+		{ label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'enterFieldIDHere' },
+		{ label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'enterFieldIDHere' },
+		{ label: 'Onion', value: 'Onion', name: 'pizza', fieldID: 'enterFieldIDHere' },
+	]"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+/>
 */
 
 export default {

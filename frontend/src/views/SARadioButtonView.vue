@@ -1,10 +1,9 @@
-// Provides the SARadioButton View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
+// Provides the SARadioButton View. // @version 2.3.1_774_ad8b19d_2025-10-28_11:48:17
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
 import Fluid from 'primevue/fluid';
 import SARadioButton from '@/components/standard/SARadioButton.vue';
-import Card from 'primevue/card';
 import Toast from 'primevue/toast';
 import {toastError} from '@/composables/ToastHandlers.js';
 import SACheckbox from '@/components/standard/SACheckbox.vue';
@@ -39,7 +38,6 @@ export default {
       showRadioButtonsVertically: true,
       selectedIngredientForPizza: null,
       selectedIngredientForPizza2: null,
-      selectedIngredientForPizza3: null,
       ingredient: null
     };
   },
@@ -62,7 +60,6 @@ export default {
     Toast,
     Fluid,
     SARadioButton,
-    Card
   },
 
   /* Methods */
@@ -239,7 +236,7 @@ export default {
         :radioOptions="[
           {label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese2'},
           {label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom2'},
-          {label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper2'},
+          {label: 'Works with longer labels', value: 'Pepper', name: 'pizza', fieldID: 'Pepper2'},
           {
             label: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
             value: 'Onion',
@@ -249,40 +246,6 @@ export default {
         ]"
         @update:modelValue="selectedIngredientForPizza2 = $event" />
     </BackgroundContainer>
-    <div class="row mt-4">
-      <div class="col">
-        <h3>Inside a Card component</h3>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 position-relative pl-0 pr-0">
-        <Card class="p-4">
-          <template #content>
-            <SARadioButton
-              :modelValue="selectedIngredientForPizza3"
-              :hasError="hasError"
-              :hasWhiteBackground="false"
-              :showRadioButtonsVertically="showRadioButtonsVertically"
-              :radioOptions="[
-                {label: 'Cheese', value: 'Cheese', name: 'pizza', fieldID: 'Cheese3'},
-                {label: 'Mushroom', value: 'Mushroom', name: 'pizza', fieldID: 'Mushroom3'},
-                {label: 'Pepper', value: 'Pepper', name: 'pizza', fieldID: 'Pepper3'},
-                {
-                  label: 'Works with longer labels',
-                  value: 'Onion',
-                  name: 'pizza',
-                  fieldID: 'Onion3'
-                }
-              ]"
-              @update:modelValue="selectedIngredientForPizza3 = $event" />
-          </template>
-        </Card>
-        <CopyToClipBoardIconButton
-          fieldID="copy-to-clipboard-dark-button"
-          :hasWhiteBackground="false"
-          @click="handleCopyToClipboard(false)" />
-      </div>
-    </div>
     <CodeOutputSection
       :code="code"
       @click="copyCode" />
