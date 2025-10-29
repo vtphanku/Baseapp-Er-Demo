@@ -753,7 +753,7 @@
     /*--p-message-contrast-outlined-color:;*//*message.contrast.outlined.color,--p-message-contrast-outlined-color,Outlined color of contrast*/
     /*--p-message-contrast-shadow:;*//*message.contrast.shadow,--p-message-contrast-shadow,Shadow of contrast*/
     /*--p-message-contrast-simple-color:;*//*message.contrast.simple.color,--p-message-contrast-simple-color,Simple color of contrast*/
-    /*--p-message-error-background:;*//*message.error.background,--p-message-error-background,Background of error*/
+    --p-message-error-background:var(--vt-pink-9t);/*message.error.background,--p-message-error-background,Background of error*/
     --p-message-error-border-color:var(--p-message-error-color);/*message.error.border.color,--p-message-error-border-color,Border color of error*/
     /*--p-message-error-close-button-focus-ring-color:;*//*message.error.close.button.focus.ring.color,--p-message-error-close-button-focus-ring-color,Close button focus ring color of error*/
     /*--p-message-error-close-button-focus-ring-shadow:;*//*message.error.close.button.focus.ring.shadow,--p-message-error-close-button-focus-ring-shadow,Close button focus ring shadow of error*/
