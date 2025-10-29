@@ -1,4 +1,4 @@
-// Provides a Masked Input field. // * @version 2.3.1_686_fe13351_2025-10-08_12:46:44
+// Provides a Masked Input field. // * @version 2.3.1_775_1b536eb_2025-10-28_12:03:50
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -203,12 +203,8 @@ export default {
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
         @update:model-value="this.$emit('update:model-value', $event)" />
-      <label
-        :for="theFieldID"
-        class="min_width">
-        {{ theLabel }}
-      </label>
-      <label :for="theFieldID">
+      <label :for="theFieldID"
+             class="min_width">
         <span
           v-if="required"
           class="required">
@@ -218,6 +214,7 @@ export default {
       </label>
     </FloatLabel>
     <SAHelpText
+      v-if="helpText !== ''"
       :hasWhiteBackground="hasWhiteBackground"
       :helpText="helpText" />
   </template>
@@ -256,6 +253,7 @@ export default {
       @focus="this.resetError()"
       @update:model-value="this.$emit('update:model-value', $event)" />
     <SAHelpText
+      v-if="helpText !== ''"
       :hasWhiteBackground="hasWhiteBackground"
       :helpText="helpText" />
   </template>
@@ -283,6 +281,8 @@ export default {
   color: #fff;
   background-color: var(--p-inputtext-background);
   min-width: 50%;
+  top: 1.5rem;
+  transition: background-color 0s linear;
 }
 /*noinspection CssUnusedSymbol*/
 .floatlabel_white_background .p-inputmask::placeholder {
@@ -292,6 +292,7 @@ export default {
 .floatlabel_white_background .p-inputmask:focus-within ~ label {
   color: #000;
   background-color: transparent;
+  top: -1.4rem;
 }
 
 /*noinspection CssUnusedSymbol*/
@@ -306,6 +307,8 @@ export default {
   color: #fff;
   background-color: var(--p-inputtext-background);
   min-width: 50%;
+  top: 1.5rem;
+  transition: background-color 0s linear;
 }
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background .p-inputmask::placeholder {
@@ -317,6 +320,7 @@ export default {
 .floatlabel_dark_background .p-inputmask:focus-within ~ label {
   color: #fff !important;
   background-color: var(--card-bg) !important;
+  top: -1.4rem;
 }
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background .p-inputmask.p-filled::placeholder,

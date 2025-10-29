@@ -7,5 +7,6 @@
   "trailingComma": "none",
   "bracketSameLine": true,
   "bracketSpacing": false,
-  "singleAttributePerLine": true
+  "singleAttributePerLine": true,
+  "arrowParens": "always"
 }

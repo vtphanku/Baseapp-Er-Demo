@@ -534,6 +534,30 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
 .p-listbox-list-container {
     scrollbar-color: #d1d1d1 #2c2c2c;
 }
+.p-select {
+    display: inline-grid !important;
+    grid-template-columns: 1fr 16px;
+    align-items: center;
+    width: 100%;
+    /*padding: 0.1em 0.4em 0.1em 0.2em;*/
+    padding: 0.4em;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    line-height: normal;
+    border: 1px solid var(--vt-white);
+}
+/* Show outline over the dropdown when it is not disabled and has focus */
+.p-select:not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-impactOrange-9s);
+    outline-offset: 3px;
+}
+.p-select-label {
+    width: 100% !important;
+}
+
+.p-select-dropdown {
+    justify-content: flex-end !important;
+}
 
 /* Fix location of select (dropdown) clear icon */
 .p-select:has(.p-select-clear-icon) {
