@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.3.1_680_96da8f0_2025-10-01_11:45:31
+// Provides a Select (aka Dropdown) component. // * @version 2.3.1_777_030a9ce_2025-10-30_10:25:18
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -121,7 +121,7 @@ export default {
       if (this.hasWhiteBackground) {
         classes += ' outline-color';
       } else {
-        classes += ' outline-color-for-dark';
+        classes += ' outline-color-for-dark border_white';
       }
       if (this.hasError) classes += ' p-invalid';
       return classes;
@@ -336,6 +336,11 @@ export default {
 .not-floating-label-dark {
   color: var(--vt-white);
 }
+
+/*noinspection CssUnusedSymbol*/
+.border_white.p-select {
+  border: 1px solid #fff;
+}
 /*noinspection CssUnusedSymbol*/
 .outline-color {
   outline: 1px solid var(--vt-impactOrange-9s);
@@ -343,7 +348,7 @@ export default {
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color-for-dark {
-  outline: 1px solid var(--vt-white);
+  outline: none;
   outline-offset: 0;
 }
 /*noinspection CssUnusedSymbol*/
@@ -351,12 +356,14 @@ export default {
 .p-select-open.outline-color:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-impactOrange-9s);
   outline-offset: 3px;
+  border: none;
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color-for-dark:not(.p-disabled):focus-within,
 .p-select-open.outline-color-for-dark:not(.p-disabled):focus-within {
   outline: 2px dashed var(--vt-white);
   outline-offset: 3px;
+  border: none;
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color.p-invalid,
@@ -364,6 +371,7 @@ export default {
   outline: 3px dotted red;
   outline-offset: 3px;
   margin-bottom: 0.8rem;
+  border: none;
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color.p-invalid:not(> :has(.p-inputwrapper-filled)) ~ label {
@@ -372,6 +380,7 @@ export default {
 .outline-color-for-dark.p-invalid ~ label {
   color: var(--vt-white) !important;
 }
+
 /*noinspection CssUnusedSymbol*/
 .show_label {
   display: inline-block;

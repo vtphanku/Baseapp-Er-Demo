@@ -544,7 +544,8 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
     line-height: normal;
-    border: 1px solid var(--vt-white);
+    border: none;
+    transition: none;
 }
 /* Show outline over the dropdown when it is not disabled and has focus */
 .p-select:not(.p-disabled):focus-within {
