@@ -2,6 +2,7 @@
 /**
  * Provides the migrations for establishing the file access permissions table.
  * @noinspection PhpMultipleClassDeclarationsInspection
+ * @noinspection PhpIllegalPsrClassPathInspection
  * @noinspection PhpUnused
  * @noinspection SqlNoDataSourceInspection
  * @noinspection SqlDialectInspection
@@ -13,13 +14,17 @@ use CodeIgniter\Database\Migration;
 
 /**
  * Defines the file access permissions table.
- * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
+ * @version 2.3.1_779_025df3b_2025-10-31_16:36:20
  * @package App\Database\Migrations
  * @copyright Virginia Tech, All Rights Reserved.
  */
 class FileAccessPermissions extends Migration
 {
-    public function up()
+    /**
+     * Performs the database actions needed to establish the table.
+     * @return void
+     */
+    public function up(): void
     {
         $this->db->disableForeignKeyChecks();
 
@@ -48,7 +53,11 @@ class FileAccessPermissions extends Migration
         $this->db->enableForeignKeyChecks();
     }
 
-    public function down()
+    /**
+     * Performs the database actions needed to destruct the table.
+     * @return void
+     */
+    public function down(): void
     {
         $this->db->disableForeignKeyChecks();
         $this->forge->dropTable('file_upload_access_permissions');

@@ -14,7 +14,7 @@ use CodeIgniter\Database\Seeder;
 
 /**
  * Provides an optional seeds for adding fake users into the users table.
- * @version 1.3.0_156_9f12cdc_2023-04-28_15:43:18
+ * @version 2.3.1_779_025df3b_2025-10-31_16:36:20
  * @package App\Database\Seeds
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -24,7 +24,7 @@ class SampleUsers extends Seeder
      * Executes the running the seeds up.
      * @return void
      */
-    public function run()
+    public function run(): void
     {
         $data = [
             [
