@@ -109,6 +109,9 @@ nbactions.xml
 nb-configuration.xml
 .nb-gradle/
 
+# Mysql work bench
+*.mwb.bak
+
 # Sublime Text
 *.tmlanguage.cache
 *.tmPreferences.cache
