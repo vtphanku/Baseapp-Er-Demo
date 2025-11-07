@@ -1,4 +1,4 @@
-// Provides the SADataTable View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
+// Provides the SADataTable View. // @version 2.3.1_780_0826dcc_2025-11-07_09:41:23
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -96,7 +96,7 @@ export default {
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput',
           default:
             'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput'
-        }`;
+        },`;
       }
       codeString += `
         pcPaginatorOptions: {
