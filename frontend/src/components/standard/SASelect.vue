@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.3.1_777_030a9ce_2025-10-30_10:25:18
+// Provides a Select (aka Dropdown) component. // * @version 2.3.1_781_09963d4_2025-11-07_09:41:51
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -343,7 +343,7 @@ export default {
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color {
-  outline: 1px solid var(--vt-impactOrange-9s);
+  outline: none;
   outline-offset: 0;
 }
 /*noinspection CssUnusedSymbol*/
