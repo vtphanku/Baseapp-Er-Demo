@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.3.1_682_b25763e_2025-10-03_12:51:15
+// Provides the DataTable Example component. // @version 2.3.1_782_8862458_2025-11-10_15:43:12
 
 <script>
 import Toast from 'primevue/toast';
@@ -73,6 +73,9 @@ export default {
       usernameErrorMessages: [],
       pcPaginatorOptions: {
         pcPaginator: {
+	        paginatorContainer: {
+            style: 'border-bottom: none;'
+          },
           root: {
             style: 'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
           },
