@@ -1,4 +1,4 @@
-// Provides a checkbox field. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a checkbox field. // * @version 2.3.1_783_08f165e_2025-11-20_16:06:59
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import Checkbox from 'primevue/checkbox';
@@ -61,7 +61,8 @@ export default {
     hasError: {type: Boolean, default: false},
     hasWhiteBackground: {type: Boolean, default: false},
     label: {type: String, default: ''},
-    labelPosition: {type: String, default: 'left'}, // to the right, left, above or below the checkbox
+    labelPosition: {type: String, default: 'left'}, // to the right, left, above or below the checkbox,
+    showLabel: {type: Boolean, default: false},
     /**
      * The following props come directly from the DatePicker component in PrimeVue.
      */
@@ -135,6 +136,9 @@ export default {
         classes += ' wrapper_white_background';
       } else {
         classes += ' wrapper_dark_background';
+      }
+      if (!this.showLabel) {
+        classes += ' hide_label';
       }
       if (this.maxWidth) classes += ' max_width';
       return classes;
@@ -279,6 +283,9 @@ export default {
 .wrapper_dark_background:has(input.p-filled) > label,
 .wrapper_dark_background:has(input:focus) > label {
   color: #fff !important;
+}
+.hide_label > label {
+  display: none;
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within {
