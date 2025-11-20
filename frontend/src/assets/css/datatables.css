@@ -1,7 +1,8 @@
 @import './brand-colors.css';
+
 /**
 /* Partial CSS for Datatables style.*/
-/* @version 2.3.1_784_2b9803a_2025-11-20_16:08:01
+/* @version 2.3.1_785_b26b658_2025-11-20_16:08:38
 /* @since 3.0.0_250_3339292_2019-05-07_13:19:15*/
 /* @copyright Virginia Tech*/
 /*
@@ -329,42 +330,53 @@ table.p-datatable td.details-control-always.syncing:before {
     font-family: 'Font Awesome 5 Pro', serif;
     animation: a 2s infinite linear;
 }
+
 .p-datatable-table-container {
     scrollbar-color: #d1d1d1 #2c2c2c;
 }
+
 .p-datatable-table-container > table > tbody > tr > td:nth-child(1) {
     padding-left: 10px;
 }
+
 /* For different background color of alternate rows in a DataTable*/
-.p-datatable-tbody>tr:nth-child(2n) {
+.p-datatable-tbody > tr:nth-child(2n) {
     background: #182238;
 }
+
 .p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected, .p-datatable-row-expansion):hover {
     background-color: var(--secondary);
     color: var(--vt-white);
 }
+
 .p-datatable-hoverable .p-datatable-tbody > tr:nth-child(2n):not(.p-datatable-row-selected, .p-datatable-row-expansion):hover {
     background-color: var(--secondary);
     color: var(--vt-white);
 }
+
 .p-datatable-row-selected {
-    background-color: var(--secondary)!important;
+    background-color: var(--secondary) !important;
     color: var(--vt-white);
 }
+
 .p-datatable-header .p-inputtext:enabled:focus {
-    outline-color: var(--vt-white)!important;
+    outline-color: var(--vt-white) !important;
 }
+
 .p-datatable-table {
-    border-collapse: collapse!important;
+    border-collapse: collapse !important;
 }
-.p-datatable .p-datatable-tbody>tr>td {
-    border: 1px solid var(--vt-white)!important;
+
+.p-datatable .p-datatable-tbody > tr > td {
+    border: 1px solid var(--vt-white) !important;
 }
+
 /** Custom class for changing outline for any buttons in DataTable **/
 .p-datatable button:focus {
     outline: 2px dashed var(--vt-white);
     outline-offset: 4px;
 }
+
 /** Change background and text color on focus similar to what you see when hovering
  a sortable column that is currently highlighted (has .p-highlight) class on it. **/
 /* noinspection CssUnusedSymbol */
@@ -436,6 +448,7 @@ table.p-datatable td.details-control-always.syncing:before {
     flex-direction: row;
     flex-wrap: wrap;
 }
+
 @media (min-width: 576px) {
     .p-datatable .p-paginator-content {
         flex-wrap: nowrap;
@@ -444,12 +457,13 @@ table.p-datatable td.details-control-always.syncing:before {
 
 .p-datatable .p-paginator-content .p-paginator-rpp-dropdown {
     margin-left: 1em;
-    max-width: 150px!important;
-    min-width: 100px!important;
+    max-width: 150px !important;
+    min-width: 100px !important;
 }
+
 .p-paginator-rpp-dropdown:not(.p-disabled):not(.p-highlight):focus-within {
-    outline: 2px dashed var(--vt-white)!important;
-    outline-offset: 4px!important;
+    outline: 2px dashed var(--vt-white) !important;
+    outline-offset: 4px !important;
 }
 
 /* Change focus when tabbing over JumpToPageInput in Paginator in DataTable */
@@ -457,18 +471,22 @@ table.p-datatable td.details-control-always.syncing:before {
     justify-content: center;
     margin-left: 1em;
 }
+
 /* Change focus when tabbing over JumpToPageInput in Paginator in DataTable */
 .p-datatable .p-paginator-content .p-inputtext:not(.p-disabled):focus-within {
     outline: 2px dashed var(--vt-white);
     outline-offset: 3px;
 }
+
 /* Change color of icon within svg */
 .p-datatable-column-header-content span svg path {
     fill: var(--vt-white);
 }
+
 .p-datatable-column-sorted .p-datatable-column-header-content span svg path {
     fill: #8dd0ff;
 }
+
 .p-datatable-column-sorted .p-datatable-column-header-content {
     color: #8dd0ff;
 }
@@ -477,6 +495,7 @@ table.p-datatable td.details-control-always.syncing:before {
 .p-datatable-header-cell:has(.p-datatable-inline-filter):focus-within {
     background-color: #2a323d;
 }
+
 /* The styles for the Paginator are in paginator.css */
 /* The styles for the p-row-editor-button are in button.css */
 
