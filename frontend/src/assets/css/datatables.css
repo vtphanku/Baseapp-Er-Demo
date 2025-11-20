@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
 /* Partial CSS for Datatables style.*/
-/* @version 2.3.1_660_86c46f1_2025-09-11_10:08:28
+/* @version 2.3.1_784_2b9803a_2025-11-20_16:08:01
 /* @since 3.0.0_250_3339292_2019-05-07_13:19:15*/
 /* @copyright Virginia Tech*/
 /*
@@ -480,4 +480,9 @@ table.p-datatable td.details-control-always.syncing:before {
 /* The styles for the Paginator are in paginator.css */
 /* The styles for the p-row-editor-button are in button.css */
 
-
+/* The styles to use using JavaScript with groupBy cells are hovered */
+.p-datatable-tbody > tr > td:has(div.p-datatable-group-hover),
+.p-datatable-tbody > tr > td[role]:has(div.p-datatable-group-hover) {
+    background: var(--secondary) !important;
+    color: var(--vt-white);
+}
