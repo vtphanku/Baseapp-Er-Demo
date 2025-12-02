@@ -1,4 +1,4 @@
-// Provides the SAButton component. // @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides the SAButton component. // @version 2.3.1_787_bc91e27_2025-12-02_14:44:07
 
 <script>
 import PVButton from 'primevue/button';
@@ -114,6 +114,7 @@ export default {
       } else {
         classes += ' sa-btn-dark';
       }
+      if (this.rounded) classes += ' sa-btn-rounded';
       if (this.customClass) classes += ` ${this.customClass}`;
       return classes.trim(); // Ensure no leading/trailing spaces
     }
@@ -173,5 +174,10 @@ export default {
 /*noinspection CssUnusedSymbol*/
 .sa-btn-white {
   outline-color: var(--vt-impactOrange-9s) !important;
+}
+
+/*noinspection CssUnusedSymbol*/
+.sa-btn-rounded {
+  border-radius: 50px;
 }
 </style>

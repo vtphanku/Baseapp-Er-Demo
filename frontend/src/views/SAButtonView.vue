@@ -1,4 +1,4 @@
-// Provides the SAButton View. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
+// Provides the SAButton View. // @version 2.3.1_787_bc91e27_2025-12-02_14:44:07
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -371,7 +371,7 @@ export default {
                   :outlined="hasOutline"
                   :asChild="asChild"
                   :variant="variant"
-                  :isRounded="isRounded"
+                  :rounded="isRounded"
                   :icon="hasIcon ? 'pi pi-send' : ''"
                   :iconPos="iconPosition"
                   @click="handleButtonClick" />
@@ -403,7 +403,7 @@ export default {
                   :outlined="hasOutline"
                   :asChild="asChild"
                   :variant="variant"
-                  :isRounded="isRounded"
+                  :rounded="isRounded"
                   :icon="hasIcon ? 'pi pi-send' : ''"
                   :iconPos="iconPosition"
                   @click="handleButtonClick" />
