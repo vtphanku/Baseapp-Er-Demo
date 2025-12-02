@@ -567,7 +567,6 @@ div:has(> .p-checkbox:not(.p-disabled):not(.p-highlight)):focus-within > .p-chec
 .p-select:has(.p-select-clear-icon) .p-select-clear-icon {
     position: absolute;
     right: 4rem;
-    transform: translateY(-50%);
     color: var(--vt-white);
 }
 /* Dropdown select list scroll background colors */

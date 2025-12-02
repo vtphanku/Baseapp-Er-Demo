@@ -1,4 +1,4 @@
-// Provides the SASelect (Dropdown) View. // @version 2.3.1_680_96da8f0_2025-10-01_11:45:31
+// Provides the SASelect (Dropdown) View. // @version 2.3.1_788_a943adb_2025-12-02_14:44:58
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -48,7 +48,8 @@ export default {
         {name: 'Istanbul', id: 'IST'},
         {name: 'Paris', id: 'PRS'}
       ],
-      showLabel: true
+      showLabel: true,
+      showClear: true,
     };
   },
 
@@ -93,6 +94,12 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`;
+      if (this.showHelpText) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:helpText="'enterHelpTextHere'"`;
+      }
+      if (this.showClear) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:showClear="true"`;
+      }
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`;
@@ -215,6 +222,18 @@ export default {
             @update:modelValue="showLabel = $event" />
         </div>
       </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showClear"
+            label="Show Clear?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showClear"
+            name="showClear"
+            @update:modelValue="showClear = $event" />
+        </div>
+      </div>
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
@@ -229,6 +248,7 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         :showLabel="showLabel"
+        :showClear="showClear"
         optionLabel="name"
         optionValue="id"
         @update:modelValue="() => handleClick(true, $event, 1)" />
@@ -245,6 +265,7 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         :showLabel="showLabel"
+        :showClear="showClear"
         optionLabel="name"
         optionValue="id"
         @update:modelValue="() => handleClick(false, $event, 2)" />
