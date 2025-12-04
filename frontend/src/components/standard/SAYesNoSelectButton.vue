@@ -1,4 +1,4 @@
-// Provides a Yes/No SelectButton component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a Yes/No SelectButton component. // * @version 2.3.1_795_c652b95_2025-12-04_09:38:49
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import SelectButton from 'primevue/selectbutton';
@@ -67,6 +67,8 @@ export default {
     fullWidthLabel: {type: Boolean, default: false},
     allowVerticalLayout: {type: Boolean, default: false},
     allowHorizontalScroll: {type: Boolean, default: false},
+    required: {type: [Boolean, null], default: null},
+    showLabel: {type: Boolean, default: true},
     /**
      * The following props come directly from the SelectButton component in PrimeVue.
      */
@@ -89,7 +91,7 @@ export default {
   },
 
   /* Emits */
-  emits: ['update:is-error', 'update:model-value'],
+  emits: ['update:is-error', 'update:model-value', 'change'],
 
   /* Directives */
   directives: {},
@@ -124,9 +126,9 @@ export default {
     getWrapperClasses() {
       let classes = '';
       if (this.allowVerticalLayout) {
-        classes += ' select-button-wrapper_responsive';
+        classes += ' select_button_wrapper_responsive';
       } else if (this.allowHorizontalScroll) {
-        classes += ' select-button-wrapper_scrollable';
+        classes += ' select_button_wrapper_scrollable';
       }
       return classes;
     },
@@ -142,6 +144,13 @@ export default {
       }
       if (this.hasError) classes += ' p-invalid';
       return classes;
+    },
+    /**
+     * Returns the classes that whether to show the label.
+     * @returns {string}
+     */
+    getShowLabelClasses() {
+      return this.showLabel ? 'show_label' : 'dont_show_label';
     },
     /**
      * Resets the error state.
@@ -177,9 +186,13 @@ export default {
 <template>
   <label
     :for="theFieldID"
-    :class="this.getLabelClasses()"
-    >{{ theLabel }}</label
-  >
+    :class="[getLabelClasses(), getShowLabelClasses()]">
+    <span
+      v-if="required"
+      class="required"
+      >*</span
+    >{{ ' ' + theLabel }}
+  </label>
   <div :class="this.getWrapperClasses()">
     <SelectButton
       :id="theFieldID"
@@ -200,6 +213,7 @@ export default {
       :ptOptions="ptOptions"
       :size="size"
       @update:model-value="this.$emit('update:model-value', $event)"
+      @change="(event) => this.$emit('change', event)"
       @blur="this.$emit('update:model-value', $event.target.value)"
       @focus="this.resetError()" />
   </div>
@@ -212,13 +226,13 @@ export default {
 
 <style scoped>
 /*noinspection CssUnusedSymbol*/
-.select-button-wrapper_scrollable {
+.select_button_wrapper_scrollable {
   overflow-x: auto;
   scrollbar-color: #d1d1d1 #2c2c2c;
   padding: 0.5rem 0;
 }
 /*noinspection CssUnusedSymbol*/
-.select-button-wrapper_responsive {
+.select_button_wrapper_responsive {
   container-type: inline-size;
 }
 /*noinspection CssUnusedSymbol*/
@@ -240,5 +254,13 @@ export default {
 /*noinspection CssUnusedSymbol*/
 .label_dark_background {
   color: #fff;
+}
+/*noinspection CssUnusedSymbol*/
+.show_label {
+  display: inline-block;
+}
+/*noinspection CssUnusedSymbol*/
+.dont_show_label {
+  display: none;
 }
 </style>
