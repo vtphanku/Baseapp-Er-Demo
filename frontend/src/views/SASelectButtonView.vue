@@ -1,4 +1,4 @@
-// Provides the SASelectButton View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
+// Provides the SASelectButton View. // @version 2.3.1_792_2c8b4e3_2025-12-04_09:30:27
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -36,7 +36,9 @@ export default {
       label: 'Please select a city',
       inputType: 'text',
       hasError: false,
-      selectedCity: null,
+      selectedCity1: null,
+      selectedCity2: null,
+      selectedCity3: null,
       allowVerticalLayout: false,
       allowHorizontalScroll: false,
       fullWidthLabel: false,
@@ -82,11 +84,11 @@ export default {
       // noinspection VueMissingComponentImportInspection
       codeString = `<SASelectButton `;
       let numTabsToUse = 1;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:model-value="enterModelValueHere"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="enterModelValueHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="enterLabelHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:options="cities"`;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}option-label="name"`;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}option-value="id"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionLabel="name"`;
+      codeString += `\n ${'\t'.repeat(numTabsToUse)}optionValue="id"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="this.v$.enterModelValueHere.$error"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"`;
@@ -242,6 +244,7 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6">
             <SASelectButton
+              :modelValue="selectedCity1"
               :label="this.label"
               :fieldID="this.fieldID + '1'"
               :hasError="hasError"
@@ -266,6 +269,7 @@ export default {
         <div class="row mt-4 mb-4">
           <div class="col-12 col-md-6">
             <SASelectButton
+              :modelValue="selectedCity2"
               :label="this.label"
               :fieldID="this.fieldID + '2'"
               :hasError="hasError"
@@ -280,6 +284,7 @@ export default {
           </div>
           <div class="col-12 col-md-6 mt-4 mt-md-0">
             <SASelectButton
+              :modelValue="selectedCity3"
               :label="this.label"
               :fieldID="this.fieldID + '3'"
               :hasError="hasError"
