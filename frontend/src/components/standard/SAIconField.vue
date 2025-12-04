@@ -1,4 +1,4 @@
-// Provides an IconField component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides an IconField component. // * @version 2.3.1_797_9553dad_2025-12-04_10:11:23
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -71,6 +71,8 @@ export default {
     floatTheLabel: {type: Boolean, default: true},
     inputType: {type: String, default: null},
     showLabel: {type: Boolean, default: true},
+    customIconFieldClasses: {type: String, default: ''},
+    customInputIconClasses: {type: String, default: ''},
     /**
      * The following props come directly from the InputText component in PrimeVue.
      */
@@ -138,6 +140,9 @@ export default {
       } else {
         classes += ' outline-color-for-dark';
       }
+      if (this.customIconFieldClasses !== '') {
+        classes += ` ${this.customIconFieldClasses}`;
+      }
       if (this.hasError) classes += ' p-invalid';
       return classes;
     },
@@ -148,6 +153,9 @@ export default {
     getIconClasses() {
       let classes = '';
       classes += ` ${this.icon}`;
+      if (this.customInputIconClasses !== '') {
+        classes += ` ${this.customInputIconClasses}`;
+      }
       return classes;
     },
     /**
@@ -442,5 +450,9 @@ export default {
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background:has(.dont_show_label) .p-inputtext::placeholder {
   color: var(--p-inputtext-placeholder-color) !important;
+}
+.fit_width {
+  width: fit-content;
+  align-self: flex-end;
 }
 </style>

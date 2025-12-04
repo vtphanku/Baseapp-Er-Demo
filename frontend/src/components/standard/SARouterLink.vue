@@ -1,4 +1,5 @@
-// Provides the RouterLink component for use as internal links. // @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides the RouterLink component for use as internal or external links. 
+// @version 2.3.1_797_9553dad_2025-12-04_10:11:23
 
 <script>
 import {getUID} from '@/composables/CI4Converters.js';

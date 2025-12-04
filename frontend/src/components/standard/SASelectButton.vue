@@ -1,4 +1,4 @@
-// Provides a SelectButton component. // * @version 2.3.1_791_1bb173d_2025-12-04_09:28:57
+// Provides a SelectButton component. // * @version 2.3.1_797_9553dad_2025-12-04_10:11:23
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import SelectButton from 'primevue/selectbutton';
@@ -189,9 +189,10 @@ export default {
     :class="[getLabelClasses(), getShowLabelClasses()]">
     <span
       v-if="required"
-      class="required"
-      >*</span
-    >{{ ' ' + theLabel }}
+      class="required">
+      *
+    </span>
+    {{ ' ' + theLabel }}
   </label>
   <div :class="this.getWrapperClasses()">
     <SelectButton

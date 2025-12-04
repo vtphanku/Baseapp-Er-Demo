@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.3.1_790_67e150c_2025-12-04_09:28:26
+// Provides a Select (aka Dropdown) component. // * @version 2.3.1_797_9553dad_2025-12-04_10:11:23
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -211,8 +211,8 @@ export default {
         :labelId="labelId"
         :labelClass="labelClass"
         :labelStyle="labelStyle"
-        :overlay-class="overlayClass"
-        :overlay-style="overlayStyle"
+        :overlayClass="overlayClass"
+        :overlayStyle="overlayStyle"
         :loading="loading"
         :aria-label="ariaLabel"
         :aria-labelledby="ariaLabelledby"
