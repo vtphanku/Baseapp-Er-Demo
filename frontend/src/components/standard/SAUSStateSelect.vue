@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) element for selecting a US State. // * @version 2.3.1_793_b63831b_2025-12-04_09:32:16
+// Provides a Select (aka Dropdown) element for selecting a US State. // * @version 2.3.1_796_ce3bb93_2025-12-04_09:43:56
 2.3.0_581_58436e3_2025-08-08_15:17:01
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
@@ -83,7 +83,7 @@ export default {
     disabled: Boolean,
     name: String,
     options: {type: Array, default: () => []},
-    optionLabel: {type: String, default: 'id'},
+    optionLabel: {type: String, default: 'label'},
     optionValue: {type: [String, Function], default: 'id'},
     placeholder: String,
     fluid: Boolean,
