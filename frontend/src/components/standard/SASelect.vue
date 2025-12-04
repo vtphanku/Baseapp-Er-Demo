@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.3.1_781_09963d4_2025-11-07_09:41:51
+// Provides a Select (aka Dropdown) component. // * @version 2.3.1_790_67e150c_2025-12-04_09:28:26
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -81,7 +81,7 @@ export default {
     name: String,
     options: {type: Array, default: () => []},
     optionLabel: {type: String, default: 'id'},
-    optionValue: {type: String, default: 'id'},
+    optionValue: {type: [String, Function], default: 'id'},
     placeholder: String,
     fluid: Boolean,
     labelId: String,
