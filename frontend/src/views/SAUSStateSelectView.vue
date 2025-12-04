@@ -1,4 +1,4 @@
-// Provides the view for the SASelect (Dropdown) for selecting a US State. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
+// Provides the view for the SAUSStatesSelect (Dropdown) for selecting a US State. // @version 2.3.1_794_8a35bde_2025-12-04_09:37:32
 2.3.1_629_823ea2d_2025-08-21_11:05:12 2.3.0_586_ab867d7_2025-08-08_16:44:34 2.3.0_581_58436e3_2025-08-08_15:17:01
 2.2.2_571_7eb7797_2025-08-07_14:26:34
 
@@ -42,7 +42,9 @@ export default {
       helpText:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       selectedState1: null,
-      selectedState2: null
+      selectedState2: null,
+      showLabel: true,
+      showClear: true
     };
   },
 
@@ -83,11 +85,19 @@ export default {
       codeString += `\n ${'\t'.repeat(numTabsToUse)}fieldID="enterFieldIDHere"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasWhiteBackground="${this.selectedOnWhiteBackground}"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:floatTheLabel="${this.floatTheLabel}"`;
-      codeString += `\n ${'\t'.repeat(numTabsToUse)}:helpText="${this.helpText}"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:hasError="false"`;
+      if (this.showHelpText) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:helpText="${this.helpText}"`;
+      }
+      if (this.showClear) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:showClear="true"`;
+      }
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:modelValue="enterModelValueHere = $event"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:isError="this.v$.enterModelValueHere.$reset()"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}@update:validate="this.v$.enterModelValueHere.$touch()"`;
+      if (this.showLabel) {
+        codeString += `\n ${'\t'.repeat(numTabsToUse)}:showLabel="${this.showLabel}"`;
+      }
       codeString += `\n />`;
       this.code = codeString;
     },
@@ -192,6 +202,30 @@ export default {
             @update:modelValue="showHelpText = $event" />
         </div>
       </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showLabel"
+            label="Show Label?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showLabel"
+            name="showLabel"
+            @update:modelValue="showLabel = $event" />
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="d-flex custom-width">
+          <SACheckbox
+            :modelValue="showClear"
+            label="Show Clear?"
+            :hasWhiteBackground="true"
+            :binary="true"
+            fieldID="showClear"
+            name="showClear"
+            @update:modelValue="showClear = $event" />
+        </div>
+      </div>
     </div>
     <BackgroundContainer
       :hasWhiteBackground="true"
@@ -204,6 +238,8 @@ export default {
         :floatTheLabel="floatTheLabel"
         :helpText="showHelpText ? this.helpText : ''"
         :hasError="hasError"
+        :showLabel="showLabel"
+        :showClear="showClear"
         @update:modelValue="() => handleClick(true, $event, 1)" />
     </BackgroundContainer>
     <BackgroundContainer
@@ -217,6 +253,8 @@ export default {
         :floatTheLabel="floatTheLabel"
         :helpText="showHelpText ? this.helpText : ''"
         :hasError="hasError"
+        :showLabel="showLabel"
+        :showClear="showClear"
         @update:modelValue="() => handleClick(false, $event, 2)" />
     </BackgroundContainer>
     <CodeOutputSection
