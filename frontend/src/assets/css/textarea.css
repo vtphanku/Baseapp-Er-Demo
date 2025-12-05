@@ -2,7 +2,7 @@
 
 /**
  * CSS for the textarea element.
- * @version 2.2.2_564_a53e275_2025-08-06_16:12:52
+ * @version 2.3.1_799_c7b1f0e_2025-12-05_17:18:16
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -41,4 +41,8 @@ textarea.p-invalid {
 .p-floatlabel:has(.p-textarea:focus) label{
     top: -2em !important;
     color: #000000!important;
+}
+
+.p-textarea {
+    scrollbar-color: #d1d1d1 #2c2c2c;
 }
