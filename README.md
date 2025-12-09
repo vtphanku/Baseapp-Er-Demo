@@ -1,8 +1,8 @@
 BaseApp
 ===================
 
-###### DV: @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
-### Version: @tag 2.3.1
+###### DV: @version 2.4.0_804_6a31d81_2025-12-09_13:31:39
+### Version: @tag 2.4.0
 
 ## Description
 
@@ -11,10 +11,10 @@ This description should be replaced by a description
 
 ### Deployment locations
 
-| Environment | URL |
-|-------------|-----|
-| Production  | TBD |
-| Staging     | TBD |
+| Environment | URL                                  |
+|-------------|--------------------------------------|
+| Production  | TBD                                  |
+| Staging     | https://oli.students.vt.edu/baseapp/ |
 
 [Changelog](./CHANGELOG.md)
 
