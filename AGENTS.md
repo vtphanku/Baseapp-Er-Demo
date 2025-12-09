@@ -78,7 +78,7 @@ use [necessary imports];
 
 /**
  * [Controller Description]
- * @version 2.3.1_801_a43d316_2025-12-09_11:47:43
+ * @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
  * @package [namespace]
  * @copyright Virginia Tech, All Rights Reserved.
  * [Exception statements]
@@ -130,7 +130,7 @@ use CodeIgniter\Model;
 
 /**
  * Provides the user model.
- * @version 2.3.1_801_a43d316_2025-12-09_11:47:43
+ * @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
  * @package App\Models
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -151,7 +151,7 @@ namespace App\Traits;
 
 /**
  * Trait for logging.
- * @version 2.3.1_801_a43d316_2025-12-09_11:47:43
+ * @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -174,7 +174,7 @@ use CodeIgniter\Database\Migration;
 
 /**
  * Database migration for users table.
- * @version 2.3.1_801_a43d316_2025-12-09_11:47:43
+ * @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
  * @package App\Database\Migrations
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -255,10 +255,12 @@ frontend/
 ---
 ```
 // Provides the blank component view.
-// @version 2.3.1_801_a43d316_2025-12-09_11:47:43
+// @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
 
 <script>
 ```
+
+- When adding individual components within a .vue file, ensure to follow the Usage section included in a docblock at the top of each file in the src/components/standard directory for consistency.
 
 
 ## Summary

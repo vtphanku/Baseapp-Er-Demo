@@ -12,3 +12,8 @@
     Using #file:BlankService.js as a template, create a new view called ExampleService.js in the frontend directory.
     ```
 
+3) To create a new view and adding custom components to it using the standard directory, use this prompt:
+
+    ```
+    Using #file:BlankVue.vue as a template, create a new file called ExampleView.vue and then add a new SAPicklist component to it. Do not remove any of the boilerplate code provided in the BlankVue.vue file.
+    ```
