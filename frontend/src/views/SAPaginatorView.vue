@@ -1,4 +1,4 @@
-// Provides the SAPaginator View. // @version 2.3.1_654_04b37bf_2025-08-26_10:37:12
+// Provides the SAPaginator View. // @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -114,7 +114,7 @@ export default {
       if (!this.useResponsiveMode) {
         tempCode += `\n\t :template="${this.theTemplate}"`;
       }
-      tempCode += `\n />`;
+      tempCode += `\n/>`;
       this.code = tempCode;
     },
     /**

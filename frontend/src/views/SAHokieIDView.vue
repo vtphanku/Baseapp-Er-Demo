@@ -1,9 +1,9 @@
-// Provides the SAHokieID View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
+// Provides the SAHokieID View. // @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
 import Fluid from 'primevue/fluid';
-import SAInputMask from '@/components/standard/SAInputMask.vue';
+import SAHokieID from '@/components/standard/SAHokieID.vue';
 import SACheckbox from '@/components/standard/SACheckbox.vue';
 import Toast from 'primevue/toast';
 import {toastError} from '@/composables/ToastHandlers.js';
@@ -67,7 +67,7 @@ export default {
     CodeOutputSection,
     Toast,
     Fluid,
-    SAInputMask,
+    SAHokieID,
     SACheckbox
   },
 
@@ -108,7 +108,7 @@ export default {
       let codeString = '';
       // noinspection VueMissingComponentImportInspection
       // start with the input text component
-      codeString = `<SAInputMask `;
+      codeString = `<SAHokieID `;
       let numTabsToUse = 1;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}:modelValue="hokieID"`;
       codeString += `\n ${'\t'.repeat(numTabsToUse)}label="hokieID"`;
@@ -218,7 +218,7 @@ export default {
     <BackgroundContainer
       :hasWhiteBackground="true"
       @click="handleCopyToClipboard(true)">
-      <SAInputMask
+      <SAHokieID
         :model-value="hokieID1"
         :fieldID="this.fieldID + '1'"
         mask="999999999"
@@ -236,7 +236,7 @@ export default {
     <BackgroundContainer
       :hasWhiteBackground="false"
       @click="handleCopyToClipboard(false)">
-      <SAInputMask
+      <SAHokieID
         :model-value="hokieID2"
         :label="this.label"
         :fieldID="this.fieldID + '2'"

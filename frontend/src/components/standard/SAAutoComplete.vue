@@ -1,13 +1,32 @@
-// Provides an AutoComplete component with dropdown support. // * @version 2.3.1_770_9a3f37e_2025-10-23_11:09:14
+// Provides an AutoComplete component with dropdown support. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
 import AutoComplete from 'primevue/autocomplete';
 import SAHelpText from '@/components/standard/SAHelpText.vue';
 
+/*
+Usage:
+
+<SAAutoComplete
+ 	:modelValue="enterModelValueHere"
+ 	:suggestions="enterSuggestionsHere"
+ 	optionLabel="name"
+ 	label="enterTheQuestionLabelHere"
+ 	:hasWhiteBackground="false"
+ 	fieldID="enterFieldIDHere"
+ 	:floatTheLabel="true"
+ 	:hasError="false"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ 	:showLabel="true"
+/>
+*/
+
 /**
  * Provides an AutoComplete component with dropdown (SASelect) support.
- * @version 2.3.1_770_9a3f37e_2025-10-23_11:09:14
+ * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
  * @copyright Virginia Tech, All Rights Reserved.
  **/
 export default {
@@ -72,7 +91,7 @@ export default {
     dropdown: {type: Boolean, default: false},
     dropdownMode: {type: String, default: 'blank'}, // 'blank' | 'current',
     modelValue: {type: [null, String], default: null},
-    multipleSelection: {type: Boolean, default: false},// specifies if multiple values can be selected.
+    multipleSelection: {type: Boolean, default: false}, // specifies if multiple values can be selected.
     showClear: {type: Boolean, default: false}, // whether to display the clear icon to clear the value.
     placeholder: {type: String, default: null},
     loading: {type: Boolean, default: false},
@@ -289,7 +308,7 @@ export default {
       <span
         v-if="required"
         class="required"
-      >*</span
+        >*</span
       >
       {{ ' ' + theLabel }}
     </label>
@@ -374,14 +393,18 @@ export default {
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple) ~ label,
+.floatlabel_white_background.p-floatlabel
+  .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple)
+  ~ label,
 .floatlabel_white_background.p-floatlabel .p-autocomplete:has(:focus):has(.p-autocomplete-input-multiple) ~ label {
   color: var(--text-color);
   top: -1.6em;
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple) ~ label,
+.floatlabel_dark_background.p-floatlabel
+  .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple)
+  ~ label,
 .floatlabel_dark_background.p-floatlabel .p-autocomplete:has(:focus):has(.p-autocomplete-input-multiple) ~ label {
   color: #fff;
   top: -1.6em;
@@ -420,12 +443,12 @@ export default {
 
 /*noinspection CssUnusedSymbol*/
 :deep(.outline-color-for-dark.p-autocomplete:not(.p-disabled).p-focus .p-autocomplete-input-multiple) {
-  outline: 2px dashed var(--vt-white)!important;
+  outline: 2px dashed var(--vt-white) !important;
   outline-offset: 0;
 }
 
 :deep(.outline-color-for-dark button) {
-  outline: 1px solid var(--vt-white)!important;
+  outline: 1px solid var(--vt-white) !important;
   outline-offset: -1px;
 }
 
@@ -435,8 +458,8 @@ export default {
 }
 /*noinspection CssUnusedSymbol*/
 :deep(.outline-color-for-dark button:not(.p-disabled):focus-within),
-:deep(.outline-color-for-dark button:not(.p-disabled):focus){
-  outline: 2px dashed var(--vt-white)!important;
+:deep(.outline-color-for-dark button:not(.p-disabled):focus) {
+  outline: 2px dashed var(--vt-white) !important;
   outline-offset: 3px;
 }
 /*noinspection CssUnusedSymbol*/

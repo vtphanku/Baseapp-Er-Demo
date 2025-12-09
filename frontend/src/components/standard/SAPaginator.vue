@@ -1,24 +1,19 @@
-// Provides a Paginator component. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a Paginator component. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import Paginator from 'primevue/paginator';
 /*
 Usage:
 
--- On dark background
-<SAPaginator v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SAPaginator v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAPaginator
+	 fieldID=""
+	 :totalRecords="40"
+	 :rows="5"
+	 :page-link-size="3"
+	 :rows-per-page-options="[5, 10, 20]"
+	 :has-white-background="false"
+	 :template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput"
+"/>
 */
 
 export default {

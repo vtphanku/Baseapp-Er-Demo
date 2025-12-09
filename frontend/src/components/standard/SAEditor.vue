@@ -1,24 +1,20 @@
-// Provides a rich text editor. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a rich text editor. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import Editor from 'primevue/editor';
 /*
 Usage:
 
--- On dark background
-<SATextarea v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SATextarea v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAEditor
+ 	:modelValue="enterModelValueHere"
+ 	fieldID="enterFieldIDHere"
+ 	name="enterNameHere"
+ 	:hasWhiteBackground="false"
+ 	:showBoldButton="true"
+ 	:showItalicButton="true"
+ 	:showUnderlineButton="true"
+ 	@update:modelValue="enterModelValueHere = $event"
+/>
 */
 
 export default {

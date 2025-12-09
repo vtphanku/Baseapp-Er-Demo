@@ -1,4 +1,4 @@
-// Provides a Masked Input field. // * @version 2.3.1_775_1b536eb_2025-10-28_12:03:50
+// Provides a Masked Input field. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -7,20 +7,23 @@ import SAHelpText from '@/components/standard/SAHelpText.vue';
 /*
 Usage:
 
--- On dark background
-<SAInputMask v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SAInputMask v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAInputMask
+ 	:modelValue="enterModelValueHere"
+ 	label="enterLabelHere"
+ 	:fieldID="enterFieldIDHere"
+ 	mask="999999999"
+ 	placeholder="999999999"
+ 	:hasError="this.v$.enterModelValueHere.$error"
+ 	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
+ 	:hasWhiteBackground="false"
+ 	:disabled="this.pageLoading"
+ 	:floatTheLabel="true"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ 	:aria-label="enter aria label here"
+ 	:aria-labelledby="enter aria labelledby here"
+/>
 */
 
 export default {
@@ -203,13 +206,14 @@ export default {
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
         @update:model-value="this.$emit('update:model-value', $event)" />
-      <label :for="theFieldID"
-             class="min_width">
+      <label
+        :for="theFieldID"
+        class="min_width">
         <span
           v-if="required"
           class="required">
           *
-	      </span>
+        </span>
         {{ ' ' + theLabel }}
       </label>
     </FloatLabel>
@@ -225,7 +229,7 @@ export default {
       <span
         v-if="required"
         class="required">
-	      *
+        *
       </span>
       {{ ' ' + theLabel }}
     </label>

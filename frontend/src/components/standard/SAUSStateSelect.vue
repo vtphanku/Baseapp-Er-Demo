@@ -1,5 +1,5 @@
-// Provides a Select (aka Dropdown) element for selecting a US State. // * @version 2.3.1_796_ce3bb93_2025-12-04_09:43:56
-2.3.0_581_58436e3_2025-08-08_15:17:01
+// Provides a Select (aka Dropdown) element for selecting a US State. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+2.3.1_796_ce3bb93_2025-12-04_09:43:56 2.3.0_581_58436e3_2025-08-08_15:17:01
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -10,20 +10,19 @@ import {USStates} from '@/composables/CommonOptions.js';
 /*
 Usage:
 
--- On dark background
-<SASelect v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SASelect v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAUSStateSelect
+ 	:modelValue="enterModelValueHere"
+ 	label="enterTheQuestionLabelHere"
+ 	fieldID="enterFieldIDHere"
+ 	:hasWhiteBackground="false"
+ 	:floatTheLabel="true"
+ 	:hasError="false"
+ 	:showClear="true"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ 	:showLabel="true"
+/>
 */
 
 export default {

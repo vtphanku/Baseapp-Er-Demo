@@ -1,5 +1,5 @@
-// Provides the RouterLink component for use as internal or external links. 
-// @version 2.3.1_797_9553dad_2025-12-04_10:11:23
+// Provides the RouterLink component for use as internal or external links. // @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+2.3.1_797_9553dad_2025-12-04_10:11:23
 
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
@@ -8,7 +8,14 @@ import {AppState} from '@/state/AppState.js';
 /*
 Usage:
 
-<SAInternalLink  />
+<SARouterLink
+  :label="hasLabel ? severityOption.name : ''"
+  :severity="severityOption.id"
+  :hasWhiteBackground="true"
+  :icon="hasIcon ? (openInNewTab ? 'pi pi-external-link' : 'pi pi-link') : ''"
+  :iconPos="iconPosition"
+  to="/SARouterLink"
+  :onClick="handleButtonClick" />
 */
 
 export default {

@@ -1,4 +1,4 @@
-// Provides the DataTable Example component. // @version 2.3.1_782_8862458_2025-11-10_15:43:12
+// Provides the DataTable Example component. // @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 
 <script>
 import Toast from 'primevue/toast';
@@ -15,6 +15,91 @@ import SAIconField from '@/components/standard/SAIconField.vue';
 import SAInputText from '@/components/standard/SAInputText.vue';
 import SAButton from '@/components/standard/SAButton.vue';
 import SADialog from '@/components/standard/SADialog.vue';
+
+/*
+Usage:
+
+data() {
+  return {
+paginatorTemplate: {
+          '576px': 'PrevPageLink PageLinks NextPageLink RowsPerPageDropdown',
+          '768px':
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+          '992px':
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+          default:
+            'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
+        }
+        pcPaginatorOptions: {
+          pcPaginator: {
+            root: {
+              style:
+                'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+            },
+            firstIcon: {
+              style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+            },
+            lastIcon: {
+              style: 'background: color: var(--vt-white); outline-color: var(--vt-white);'
+            }
+          },
+          pageButton: {
+            root: {
+              style:
+                'background: var(--p-card-background); color: var(--vt-white); outline-color: var(--vt-white);'
+            }
+          }
+        },
+
+  }
+<DataTable
+      :value="users"
+      v-model:filters="filters"
+      v-model:selection="selectedUser"
+      :paginator="true"
+      :rowsPerPageOptions="[5, 10, 20]"
+	:paginatorTemplate="{ ...paginatorTemplate }"
+      data-key="id"
+      selection-mode="single"
+      :rows="10"
+      :row-hover="true"
+      :pt="pcPaginatorOptions"
+    >
+      <template #header>
+        <div class="row d-flex justify-content-between align-items-center">
+          <div class="col-12 col-md-6 d-flex justify-content-start">
+            <SAButton
+              :modelValue="showDialog"
+              :loading="loading"
+              label="Open Dialog"
+              fieldID="open_dialog_button"
+              buttonType="button"
+              severity="secondary"
+              icon="pi pi-plus"
+              icon-pos="left"
+              @click="openTheDialog"
+              custom-style="max-width: 200px"
+            />
+          </div>
+          <div class="col-12 col-md-6 mt-4 mt-md-0">
+            <SAIconField
+              v-model="filters['global'].value"
+              placeholder="Keyword Search"
+              label="Keyword Search"
+              fieldID="datatable_search_field_1"
+              :hasWhiteBackground="false"
+              :maxWidth="true"
+            />
+          </div>
+        </div>
+      </template>
+      <template #empty> No users found.</template>
+      <Column field="id" header="ID" :sortable="true"></Column>
+      <Column field="name" header="Name" :sortable="true"></Column>
+      <Column field="email" header="Email" :sortable="true"></Column>
+      <Column field="status" header="Status" :sortable="true"></Column>
+    </DataTable>
+ */
 
 export default {
   // Name of the component.
@@ -73,7 +158,7 @@ export default {
       usernameErrorMessages: [],
       pcPaginatorOptions: {
         pcPaginator: {
-	        paginatorContainer: {
+          paginatorContainer: {
             style: 'border-bottom: none;'
           },
           root: {

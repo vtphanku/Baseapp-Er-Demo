@@ -1,4 +1,4 @@
-// Provides a Select (aka Dropdown) component. // * @version 2.3.1_797_9553dad_2025-12-04_10:11:23
+// Provides a Select (aka Dropdown) component. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -8,20 +8,22 @@ import SAHelpText from '@/components/standard/SAHelpText.vue';
 /*
 Usage:
 
--- On dark background
-<SASelect v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SASelect v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SASelect
+ 	:modelValue="enterModelValueHere"
+ 	:options="enterOptionsHere"
+ 	optionLabel="name"
+ 	optionValue="id"
+ 	label="enterTheQuestionLabelHere"
+ 	:hasWhiteBackground="false"
+ 	fieldID="enterFieldIDHere"
+ 	:floatTheLabel="true"
+ 	:hasError="false"
+ 	:showClear="true"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ 	:showLabel="true"
+/>
 */
 
 export default {

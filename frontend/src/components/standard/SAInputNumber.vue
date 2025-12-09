@@ -1,4 +1,4 @@
-// Provides a InputNumber field for numbers. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a InputNumber field for numbers. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -8,33 +8,19 @@ import SAHelpText from '@/components/standard/SAHelpText.vue';
 /*
 Usage:
 
--- On dark background
 <SAInputNumber
- 	:model-value="enterModelValueHere"
+ 	:modelValue="enterModelValueHere"
  	label="enterLabelHere"
  	fieldID="enterFieldIDHere"
  	:hasError="this.v$.enterModelValueHere.$error"
  	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
  	:hasWhiteBackground="false"
  	:disabled="this.pageLoading"
+ 	:floatTheLabel="true"
  	@update:modelValue="enterModelValueHere = $event"
- 	@update:is-error="this.v$.enterModelValueHere.$reset()"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
  	@update:validate="this.v$.enterModelValueHere.$touch()"
- />
-
--- On white background
-<SAInputNumber
- 	:model-value="enterModelValueHere"
- 	label="enterLabelHere"
- 	fieldID="enterFieldIDHere"
- 	:hasError="this.v$.enterModelValueHere.$error"
- 	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
- 	:hasWhiteBackground="true"
- 	:disabled="this.pageLoading"
- 	@update:modelValue="enterModelValueHere = $event"
- 	@update:is-error="this.v$.enterModelValueHere.$reset()"
- 	@update:validate="this.v$.enterModelValueHere.$touch()"
- />
+/>
 */
 
 export default {

@@ -1,4 +1,4 @@
-// Provides a Password input field. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a Password input field. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -7,20 +7,16 @@ import Password from 'primevue/password';
 /*
 Usage:
 
--- On dark background
-<SAPassword v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
-
--- On white background
-<SAPassword v-model="this.newEmployee.preferred_name"
-             :hasError="this.v$.newEmployee.preferred_name.$error"
-             :disabled="this.pageLoading"
-             label="Preferred name"
-             :hasWhiteBackground="true"
-             @update:isError="this.v$.newEmployee.preferred_name.$reset()"/>
+<SAPassword
+ 	:modelValue="enterModelValueHere"
+ 	fieldID="password"
+ 	label="Please enter your password"
+ 	:hasError="false"
+ 	:hasWhiteBackground="false"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+/>
 */
 
 export default {

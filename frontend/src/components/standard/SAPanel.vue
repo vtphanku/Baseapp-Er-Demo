@@ -1,19 +1,20 @@
-// Provides an Panel. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides an Panel. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import Panel from 'primevue/panel';
 
 /*
 Usage:
 
--- On dark background
 <SAPanel
  	:header="enterHeaderValueHere"
-
- />
--- On white background
-<SAPanel
- 		:header="enterHeaderValueHere"
- />
+ 	:toggleable="true"
+ 	:collapsed="false
+ 	>"
+ 	<p>
+ 		lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed
+ 		sit amet ipsum mauris.
+ 	</p>
+</SAPanel>
 */
 
 export default {

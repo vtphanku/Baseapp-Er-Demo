@@ -1,4 +1,4 @@
-// Provides a Masked Input field for accepting US phone numbers. // * @version 2.3.1_659_5ac6648_2025-08-26_16:17:45
+// Provides a Masked Input field for accepting US phone numbers. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -7,20 +7,23 @@ import SAHelpText from '@/components/standard/SAHelpText.vue';
 /*
 Usage:
 
--- On dark background
-<SAUSPhoneNumber modelValue="this.newEmployee.phone_number"
-               :hasError="this.v$.newEmployee.phone_number.$error"
-               :is-loading="this.pageLoading"
-               label="Employee phone number"
-               @update:isError="this.v$.newEmployee.phone_number.$reset()"/>
-
--- On white background
-<SAUSPhoneNumber modelValue="this.newEmployee.phone_number"
-               :hasError="this.v$.newEmployee.phone_number.$error"
-               :is-loading="this.pageLoading"
-               :onWhiteBackground="true"
-               label="Employee phone number"
-               @update:isError="this.v$.newEmployee.phone_number.$reset()"/>
+<SAUSPhoneNumber
+ 	:modelValue="enterModelValueHere"
+ 	label="Phone Number"
+ 	:fieldID="enterFieldIDHere"
+ 	mask="(999) 999-9999"
+ 	placeholder="(999) 999-9999"
+ 	:hasError="this.v$.enterModelValueHere.$error"
+ 	:errorMessage="this.v$.enterModelValueHere.$errors[0]?.$message"
+ 	:hasWhiteBackground="false"
+ 	:disabled="this.pageLoading"
+ 	:floatTheLabel="true"
+ 	@update:modelValue="enterModelValueHere = $event"
+ 	@update:isError="this.v$.enterModelValueHere.$reset()"
+ 	@update:validate="this.v$.enterModelValueHere.$touch()"
+ 	:aria-label="enter aria label here"
+ 	:aria-labelledby="enter aria labelledby here"
+/>
 */
 
 export default {
@@ -205,11 +208,6 @@ export default {
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
         @update:model-value="this.$emit('update:model-value', $event)" />
-      <label
-        :for="theFieldID"
-        class="min_width"
-        >{{ theLabel }}</label
-      >
       <label :for="theFieldID">
         <span
           v-if="required"
@@ -287,6 +285,8 @@ export default {
   color: #fff;
   background-color: var(--p-inputtext-background);
   min-width: 50%;
+  top: 1.4rem;
+  transition: background-color 0s linear;
 }
 /*noinspection CssUnusedSymbol*/
 .floatlabel_white_background .p-inputmask::placeholder {
@@ -296,6 +296,7 @@ export default {
 .floatlabel_white_background .p-inputmask:focus-within ~ label {
   color: #000;
   background-color: transparent;
+  top: -1.4rem;
 }
 
 /*noinspection CssUnusedSymbol*/
@@ -308,8 +309,10 @@ export default {
 
 .floatlabel_dark_background .p-inputmask ~ label {
   color: #fff;
-  background-color: var(--p-inputtext-background);
+  background-color: transparent;
   min-width: 50%;
+  top: 1.4rem;
+  transition: background-color 0s linear;
 }
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background .p-inputmask::placeholder {
@@ -321,6 +324,7 @@ export default {
 .floatlabel_dark_background .p-inputmask:focus-within ~ label {
   color: #fff !important;
   background-color: var(--card-bg) !important;
+  top: -1.4rem;
 }
 /*noinspection CssUnusedSymbol*/
 .floatlabel_dark_background .p-inputmask.p-filled::placeholder,

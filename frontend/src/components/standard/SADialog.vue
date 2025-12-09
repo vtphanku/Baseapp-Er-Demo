@@ -1,4 +1,4 @@
-// Provides a Dialog. // * @version 2.3.1_662_185bb21_2025-09-11_10:21:26
+// Provides a Dialog. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import PVDialog from 'primevue/dialog';
@@ -6,14 +6,41 @@ import PVDialog from 'primevue/dialog';
 /*
 Usage:
 
--- On dark background
 <SADialog
-
- />
--- On white background
-<SADialog
-
- />
+	:visible="showDialog"
+	:fieldID="'enterUniqueIDHere'"
+	header="enterHeaderHere"
+	@update:visible="enterEventHandlerHere"
+>
+	<div class="container-fluid text-white p-4">
+		<div class="row">
+			<div class="col-12">
+				<h2>Dialog 1</h2>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-12">
+				<p>
+					This is a sample dialog. You can add any content you want here.
+				</p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-12">
+				<SAButton
+					label="Yes"
+					buttonType="button"
+					severity="primary"
+					:fullWidth="false"
+					:hasWhiteBackground="false"
+					:onClick="handleClickSuccess1"
+					ariaLabel="Yes"
+					custom-style="width: 150px;"
+				/>
+			</div>
+		</div>
+	</div>
+</SADialog>
 */
 
 export default {

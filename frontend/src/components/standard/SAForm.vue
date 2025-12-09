@@ -1,4 +1,4 @@
-// Provides the view for an example Form component. // @version 2.3.1_644_9ec9a80_2025-08-25_16:10:41
+// Provides the view for an example Form component. // @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
 <script>
 import PageTitleManager from '@/composables/PageTitleManager.js';
 import Toast from 'primevue/toast';
@@ -12,6 +12,18 @@ import SAPassword from '@/components/standard/SAPassword.vue';
 import SASelectButton from '@/components/standard/SASelectButton.vue';
 import {email} from '@vuelidate/validators';
 import SAButton from '@/components/standard/SAButton.vue';
+
+/*
+Usage:
+
+<SAForm
+ 	:label="Please enter your first name"
+ 	:fieldID="first_name"
+ 	:type="text"
+ 	:hasError="undefined"
+ 	:hasWhiteBackground="true"
+/>
+*/
 export default {
   // Name of the component.
   name: 'SAForm',
