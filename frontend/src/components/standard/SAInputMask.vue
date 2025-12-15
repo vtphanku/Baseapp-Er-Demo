@@ -1,9 +1,10 @@
-// Provides a Masked Input field. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+// Provides a Masked Input field. // * @version 2.4.0_807_efb0ea2_2025-12-15_16:06:57
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
 import InputMask from 'primevue/inputmask';
 import SAHelpText from '@/components/standard/SAHelpText.vue';
+
 /*
 Usage:
 

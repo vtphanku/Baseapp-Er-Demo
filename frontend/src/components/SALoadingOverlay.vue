@@ -1,4 +1,5 @@
-// Provides the loading overlay for the entire application. // @version 2.3.1_658_62c1292_2025-08-26_16:11:10
+// Provides the loading overlay for the entire application.
+// @version 2.4.0_807_efb0ea2_2025-12-15_16:06:57
 
 <script>
 // @see https://www.npmjs.com/package/vue-loading-overlay
