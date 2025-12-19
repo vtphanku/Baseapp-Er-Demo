@@ -1,4 +1,4 @@
-// Provides an AutoComplete component with dropdown support. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+// Provides an AutoComplete component with dropdowns support. // * @version 2.4.0_814_35d3bbc_2025-12-19_16:12:10
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -26,7 +26,7 @@ Usage:
 
 /**
  * Provides an AutoComplete component with dropdown (SASelect) support.
- * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+ * @version 2.4.0_814_35d3bbc_2025-12-19_16:12:10
  * @copyright Virginia Tech, All Rights Reserved.
  **/
 export default {
@@ -393,18 +393,14 @@ export default {
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel
-  .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple)
-  ~ label,
+.floatlabel_white_background.p-floatlabel .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple) ~ label,
 .floatlabel_white_background.p-floatlabel .p-autocomplete:has(:focus):has(.p-autocomplete-input-multiple) ~ label {
   color: var(--text-color);
   top: -1.6em;
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_dark_background.p-floatlabel
-  .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple)
-  ~ label,
+.floatlabel_dark_background.p-floatlabel .p-autocomplete.p-inputwrapper-filled:has(.p-autocomplete-input-multiple) ~ label,
 .floatlabel_dark_background.p-floatlabel .p-autocomplete:has(:focus):has(.p-autocomplete-input-multiple) ~ label {
   color: #fff;
   top: -1.6em;
