@@ -1,4 +1,4 @@
-// Provides a checkbox field. // * @version 2.3.1_786_4319fbc_2025-11-25_15:23:16
+// Provides a checkbox field. // * @version 2.4.0_815_9e5c9ad_2025-12-19_16:14:02
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import Checkbox from 'primevue/checkbox';
@@ -61,7 +61,7 @@ export default {
     hasError: {type: Boolean, default: false},
     hasWhiteBackground: {type: Boolean, default: false},
     label: {type: String, default: ''},
-    labelPosition: {type: String, default: 'left'}, // to the right, left, above or below the checkbox,
+    labelPosition: {type: String, default: 'left'}, // to the right, left, above or below the checkbox
     showLabel: {type: Boolean, default: true},
     /**
      * The following props come directly from the DatePicker component in PrimeVue.
@@ -289,13 +289,13 @@ export default {
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color:not(.p-disabled):focus-within {
-  outline: 2px dashed var(--vt-impactOrange-9s);
-  outline-offset: 3px;
+  outline: 2px dashed var(--vt-impactOrange-9s)!important;
+  outline-offset: 3px!important;
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color-for-dark:not(.p-disabled):focus-within {
-  outline: 2px dashed var(--vt-white);
-  outline-offset: 3px;
+  outline: 2px dashed var(--vt-white)!important;
+  outline-offset: 3px!important;
 }
 /*noinspection CssUnusedSymbol*/
 .outline-color.p-invalid,
