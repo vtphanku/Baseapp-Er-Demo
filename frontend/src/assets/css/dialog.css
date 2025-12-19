@@ -14,3 +14,51 @@
 .p-dialog-content {
     scrollbar-color: #d1d1d1 #2c2c2c;
 }
+
+.p-dialog.white-lines .p-dialog-header {
+    border-bottom: 1px solid #3f4b5b;
+    background: #2a323d;
+    color: hsla(0, 0%, 100%, 0.87);
+    padding: 1rem;
+    border-top-right-radius: 4px;
+    border-top-left-radius: 4px;
+}
+
+.p-dialog.white-content .p-dialog-content .container-fluid {
+    color: var(--vt-white);
+}
+
+.p-dialog.white-content .p-dialog-content .p-fluid {
+    color: var(--vt-white);
+}
+.p-dialog-close-button.p-button:not(.p-highlight):not(.p-disabled),
+.p-dialog-close-button.p-button-secondary:not(.p-highlight):not(.p-disabled) {
+    background: transparent;
+    border-color: transparent;
+    color: var(--vt-white);
+}
+
+.p-dialog-close-button.p-button:not(.p-highlight):not(.p-disabled):hover,
+.p-dialog-close-button.p-button-secondary:not(.p-highlight):not(.p-disabled):hover {
+    background: transparent;
+    border-color: var(--vt-white);
+    border: 1px solid var(--vt-white);
+    color: var(--vt-white);
+}
+
+.p-dialog-close-button.p-button:not(.p-highlight):not(.p-disabled):focus-within,
+.p-dialog-close-button.p-button-secondary:not(.p-highlight):not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 2px;
+    border: none;
+}
+
+.p-dialog-header-actions:focus-visible {
+    outline: 0 dashed var(--vt-white);
+}
+
+.p-dialog-footer .p-button:not(.p-highlight):not(.p-disabled):focus-within {
+    outline: 2px dashed var(--vt-white);
+    outline-offset: 3px;
+    border: none;
+}

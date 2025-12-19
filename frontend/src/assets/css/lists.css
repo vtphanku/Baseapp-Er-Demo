@@ -1,0 +1,57 @@
+@import './brand-colors.css';
+/**
+ * Partial CSS for OrderList, PickList, and ListBox components
+ * @version 2.4.0_808_343e93c_2025-12-19_15:58:10
+ * @since 3.0.0_250_3339292_2019-05-07_13:19:15
+ * @copyright Virginia Tech
+ */
+
+.p-listbox {
+    width: 100%;
+    border: 1px solid var(--vt-white);
+}
+
+.p-listbox-header {
+    border-bottom: 1px solid var(--vt-white);
+    padding-left: 1rem;
+}
+
+.p-listbox-list-padding {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-block-start: 0;
+    margin-block-end: 0;
+}
+
+/* Listbox scroll background colors */
+.p-listbox-list-container {
+    scrollbar-color: #d1d1d1 #2c2c2c;
+}
+
+.list-group-item {
+    border: 1px solid #000;
+}
+
+.p-picklist-transfer-controls button {
+    color: #fff;
+    background: #c64600;
+    border: 1px solid #c64600;
+}
+.p-picklist .p-picklist-list-wrapper,
+.p-picklist .p-picklist-header {
+    border: 1px solid var(--vt-white);
+}
+
+.p-picklist .p-picklist-buttons .p-button {
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+}
+
+.p-picklist .p-listbox-list {
+    outline: 0 none;
+}
+/* Listbox within an OrderList */
+.p-orderlist .p-listbox-list {
+    outline: 0 none;
+}
+
