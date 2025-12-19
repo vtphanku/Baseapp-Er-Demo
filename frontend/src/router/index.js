@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.3.1_687_97b8c7a_2025-10-13_16:07:25
+// @version 2.4.0_818_42ee07b_2025-12-19_16:22:40
 
 // noinspection DuplicatedCode
 import {createRouter, createWebHashHistory} from 'vue-router'
@@ -13,6 +13,7 @@ const ServerError = () => Promise.resolve(import('../views/system/ServerError.vu
 const SAFileUploadExample = () => Promise.resolve(import('../views/SAFileUploadExample.vue'))
 const FullCalendarExample = () => Promise.resolve(import('../views/FullCalendarExample.vue'))
 const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
+// const ApplicationConfigurations = () => Promise.resolve(import('../views/ApplicationConfigurations.vue'));
 
 const componentRoutes = [
   {path: '/SAAccordion', name: 'SAAccordion', component: () => import('../views/SAAccordionView.vue')},
@@ -64,6 +65,11 @@ const router = createRouter({
         {path: '/FileUpload', name: 'FileUploadExample', component: SAFileUploadExample},
         {path: '/FullCalendar', name: 'FullCalendar', component: FullCalendarExample},
         {path: "/BlankVue", name: "BlankVue", component: BlankVue},
+        // {
+        //     path: '/ApplicationConfigurations',
+        //     name: 'ApplicationConfigurations',
+        //     component: ApplicationConfigurations,
+        // },
         {path: '/serverError', name: 'ServerError', component: ServerError},
         // // Catch all for displaying 404 for a route not defined.
         {path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound}
