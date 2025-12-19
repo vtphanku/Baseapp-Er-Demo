@@ -1,13 +1,26 @@
-// Provides the component that will be displayed when a route is requested that does not exist. // @version 2.3.1_657_23a89a6_2025-08-26_10:43:20
-2.3.1_609_c84acd5_2025-08-15_15:11:43 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the component that will be displayed when a route is requested that does not exist. // @version 2.4.0_810_ca5cc14_2025-12-19_16:04:00
+<script>
+import PVImage from 'primevue/image';
+import Fluid from 'primevue/fluid';
+import PageTitle from '@/components/PageTitle.vue';
 
+export default {
+  name: 'NotFound',
+  data() {
+    return {
+      pageTitle: '404 - Not Found'
+    };
+  },
+  components: {
+    PageTitle,
+    PVImage,
+    Fluid
+  }
+};
+</script>
 <template>
   <Fluid>
-    <div class="row">
-      <div class="col-12">
-        <H1>404 - Not Found</H1>
-      </div>
-    </div>
+    <PageTitle :pageTitle="pageTitle" />
     <div class="row">
       <div class="col-8">
         <p>
@@ -23,19 +36,6 @@
     </div>
   </Fluid>
 </template>
-
-<script>
-import PVImage from 'primevue/image';
-import Fluid from 'primevue/fluid';
-
-export default {
-  name: 'NotFound',
-  components: {
-    PVImage,
-    Fluid
-  }
-};
-</script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped></style>

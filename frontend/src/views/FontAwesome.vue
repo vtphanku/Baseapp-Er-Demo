@@ -1,4 +1,5 @@
-// Provides an example of how to handle forms within Vue. // @version 2.3.1_652_2c9dd7e_2025-08-26_10:31:42
+// Provides an example of how to handle forms within Vue. 
+// @version 2.4.0_810_ca5cc14_2025-12-19_16:04:00
 
 <script>
 import {library} from '@fortawesome/fontawesome-svg-core';
@@ -15,6 +16,7 @@ import {
 } from '@fortawesome/free-brands-svg-icons';
 import {faMagnifyingGlass} from '@fortawesome/free-solid-svg-icons';
 import {FontAwesomeIcon} from '@fortawesome/vue-fontawesome';
+import PageTitle from '@/components/PageTitle.vue';
 
 library.add(
   faTrashCan,
@@ -34,16 +36,20 @@ library.add(
 export default {
   // Name of the component.
   name: 'FontAwesome',
+  computed: {},
   usersService: null,
   confirm: null,
   toast: null,
   // Registering the other components used in this component.
   components: {
+    PageTitle,
     FontAwesomeIcon
   },
   // Setting up data points for this component.
   data() {
-    return {};
+    return {
+      pageTitle: 'Font Awesome'
+    };
   },
   setup() {},
   created() {},
@@ -56,11 +62,7 @@ export default {
 
 <template>
   <section class="container-fluid">
-    <div class="row">
-      <div class="col-12">
-        <h1>Font Awesome</h1>
-      </div>
-    </div>
+    <PageTitle :pageTitle="pageTitle" />
     <div class="row">
       <div class="col-3">
         <FontAwesomeIcon :icon="['far', 'trash-can']"></FontAwesomeIcon>

@@ -1,10 +1,10 @@
-// Provides the blank component view. // @version 2.3.1_618_ff10edc_2025-08-19_15:05:14
+// Provides the blank component view. // @version 2.4.0_810_ca5cc14_2025-12-19_16:04:00
 
 <script>
-import PageTitleManager from '@/composables/PageTitleManager';
 import Toast from 'primevue/toast';
-import PVDialog from 'primevue/dialog';
+import SADialog from '@/components/standard/SADialog.vue';
 import Fluid from 'primevue/fluid';
+import PageTitle from '@/components/PageTitle.vue';
 
 export default {
   // Name of the component.
@@ -14,9 +14,7 @@ export default {
   setup() {},
 
   /** Created **/
-  created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
-  },
+  created() {},
 
   /** Mounted **/
   async mounted() {},
@@ -40,8 +38,9 @@ export default {
 
   /* Components */
   components: {
+    PageTitle,
     Toast,
-    PVDialog,
+    SADialog,
     Fluid
   },
 
@@ -55,18 +54,15 @@ export default {
 
 <template>
   <Fluid>
-    <div class="row">
-      <div class="col-12 mt-2">
-        <h2>Blank</h2>
-      </div>
-    </div>
+    <PageTitle :pageTitle="pageTitle" />
   </Fluid>
 
-  <PVDialog
-    v-model:visible="showDialog"
+  <SADialog
+    :visible="showDialog"
+    @update:visible="showDialog"
     header="Search Results"
     :modal="true">
-  </PVDialog>
+  </SADialog>
 
   <Toast position="top-left" />
 </template>

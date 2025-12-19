@@ -1,12 +1,29 @@
-// Provides the main view for the application. // @version 2.3.1_656_cb61590_2025-08-26_10:42:04
+// Provides the main view for the application. 
+// @version 2.4.0_810_ca5cc14_2025-12-19_16:04:00
+<script>
+import Fluid from 'primevue/fluid';
+import PageTitle from '@/components/PageTitle.vue';
 
+export default {
+  name: 'MainView',
+
+  components: {
+    PageTitle,
+    Fluid
+  },
+
+  data() {
+    return {
+      pageTitle: 'Home'
+    };
+  },
+  created() {},
+  mounted() {}
+};
+</script>
 <template>
   <Fluid>
-    <div class="row">
-      <div class="col">
-        <h1>Home</h1>
-      </div>
-    </div>
+    <PageTitle :pageTitle="pageTitle" />
     <div class="row">
       <div class="col-12">
         <h2>Welcome to CIDSAF 2.0.0</h2>
@@ -23,29 +40,6 @@
     </div>
   </Fluid>
 </template>
-
-<script>
-import PageTitleManager from '@/composables/PageTitleManager';
-import Fluid from 'primevue/fluid';
-
-export default {
-  name: 'MainView',
-
-  components: {
-    Fluid
-  },
-
-  data() {
-    return {
-      pageTitle: 'Home'
-    };
-  },
-  created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
-  },
-  mounted() {}
-};
-</script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped></style>
