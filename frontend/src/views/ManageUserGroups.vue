@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.3.1_650_c976bbc_2025-08-26_10:25:01
+// Interface for managing user group permissions. // @version 2.4.0_811_edeac19_2025-12-19_16:05:38
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -15,12 +15,12 @@ import SAInputText from '@/components/standard/SAInputText.vue';
 import SAPickList from '@/components/standard/SAPickList.vue';
 import SAButton from '@/components/standard/SAButton.vue';
 import ConfirmPopup from 'primevue/confirmpopup';
-import PageTitleManager from '@/composables/PageTitleManager';
 import {required} from '@vuelidate/validators';
 import Fluid from 'primevue/fluid';
+import PageTitle from '@/components/PageTitle.vue';
 
 /**
- * Provides the manage users view.
+ * Provides the manage user groups view.
  */
 export default {
   // Name of the component.
@@ -34,6 +34,7 @@ export default {
 
   // Registering the other components used in this component.
   components: {
+    PageTitle,
     SAPickList,
     Toast,
     SALoadingOverlay,
@@ -124,7 +125,6 @@ export default {
     this.userGroupPermissionsService = new UserGroupPermissionsService();
     // Establishing the user group permissions service.
     this.PermissionsService = new PermissionsService();
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
   /**
    * Provides the validation rules for Vuelidate for the create user form.
@@ -518,11 +518,7 @@ export default {
 <template>
   <SALoadingOverlay v-show="isLoading" />
   <Fluid>
-    <div class="row">
-      <div class="col-12">
-        <h1 class="mt-2">Manage user groups</h1>
-      </div>
-    </div>
+    <PageTitle :pageTitle="pageTitle" />
     <div class="row">
       <div class="col-12">
         <Card>
