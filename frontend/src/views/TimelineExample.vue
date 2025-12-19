@@ -1,10 +1,11 @@
-// Provides an example of how to handle forms within Vue. // @version 2.3.1_655_6a4dfa5_2025-08-26_10:40:47
+// Provides an example of how to handle forms within Vue. 
+// @version 2.4.0_816_f06e43c_2025-12-19_16:19:39
 
 <script>
 // @see https://www.primefaces.org/primevue/tooltip
-import PageTitleManager from '@/composables/PageTitleManager';
 import Card from 'primevue/card';
 import Timeline from 'primevue/timeline';
+import PageTitle from '@/components/PageTitle.vue';
 
 export default {
   // Name of the component.
@@ -12,9 +13,7 @@ export default {
 
   setup() {},
 
-  created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
-  },
+  created() {},
 
   // Mounting actions.
   mounted() {},
@@ -122,6 +121,7 @@ export default {
   directives: {},
   // Registering the other components used in this component.
   components: {
+    PageTitle,
     Card,
     Timeline
   },
@@ -177,11 +177,7 @@ export default {
 
 <template>
   <section class="container-fluid">
-    <div class="row">
-      <div class="col-12">
-        <h1>Timeline Example</h1>
-      </div>
-    </div>
+    <PageTitle :pageTitle="pageTitle" />
     <div class="row">
       <div class="col-12 col-md-3">
         <Card>

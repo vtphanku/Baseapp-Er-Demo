@@ -1,9 +1,10 @@
-// Provides an example of how to handle forms within Vue. // @version 2.3.1_655_6a4dfa5_2025-08-26_10:40:47
+// Provides an example of how to handle forms within Vue. 
+// @version 2.4.0_816_f06e43c_2025-12-19_16:19:39
 
 <script>
 // @see https://www.primefaces.org/primevue/tooltip
-import PageTitleManager from '@/composables/PageTitleManager';
 import SAButton from '@/components/standard/SAButton.vue';
+import PageTitle from '@/components/PageTitle.vue';
 
 export default {
   // Name of the component.
@@ -12,7 +13,7 @@ export default {
   emits: ['nextPage', 'previousPage'],
 
   // Registering the other components used in this component.
-  components: {SAButton},
+  components: {PageTitle, SAButton},
 
   /*
    * Registers any Vue directives needed.
@@ -21,9 +22,7 @@ export default {
 
   setup() {},
 
-  created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
-  },
+  created() {},
 
   // Mounting actions.
   mounted() {},
@@ -52,11 +51,7 @@ export default {
 
 <template>
   <section class="container-fluid">
-    <div class="row">
-      <div class="col-12">
-        <h2>Step Three</h2>
-      </div>
-    </div>
+    <PageTitle :pageTitle="pageTitle" />
     <div class="row">
       <div class="col-12">
         <SAButton
