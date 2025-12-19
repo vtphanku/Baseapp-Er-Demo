@@ -1,4 +1,4 @@
-// Provides a InputNumber field for numbers. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+// Provides a InputNumber field for numbers. // * @version 2.4.0_813_51474ee_2025-12-19_16:11:11
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -68,6 +68,7 @@ export default {
     helpText: {type: String, default: ''},
     floatTheLabel: {type: Boolean, default: true},
     required: {type: [Boolean, null], default: null},
+    showLabel: {type: Boolean, default: true},
     /**
      * The following props come directly from the InputNumber component in PrimeVue.
      */
@@ -224,7 +225,7 @@ export default {
         @blur="this.$emit('update:validate', $event.value)"
         @focus="this.resetError()"
         @update:model-value="this.$emit('update:model-value', $event)" />
-      <label :for="theFieldID">
+      <label :for="theFieldID" v-if="showLabel">
         <span
           v-if="required"
           class="required"
@@ -239,6 +240,7 @@ export default {
   </template>
   <template v-else>
     <label
+      v-if="showLabel"
       :for="theFieldID"
       :class="this.getNonFloatLabelClasses()">
       <span
@@ -302,9 +304,7 @@ export default {
 }
 
 /*noinspection CssUnusedSymbol*/
-.floatlabel_white_background.p-floatlabel
-  span.p-inputnumber:has(input:not(.p-filled):not(.p-invalid):not(.p-disabled))
-  input {
+.floatlabel_white_background.p-floatlabel span.p-inputnumber:has(input:not(.p-filled):not(.p-invalid):not(.p-disabled)) input {
   color: red !important;
 }
 

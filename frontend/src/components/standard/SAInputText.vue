@@ -1,4 +1,4 @@
-// Provides an InputText field. // * @version 2.4.0_806_ae8d17f_2025-12-15_16:03:15
+// Provides an InputText field. // * @version 2.4.0_813_51474ee_2025-12-19_16:11:11
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -9,7 +9,7 @@ import SAHelpText from '@/components/standard/SAHelpText.vue';
 Usage:
 
 <SAInputText
- 	:model-value="enterModelValueHere"
+ 	:modelValue="enterModelValueHere"
  	label="enterLabelHere"
  	fieldID="enterFieldIDHere"
  	type="text"
@@ -70,6 +70,7 @@ export default {
     helpText: {type: String, default: ''},
     floatTheLabel: {type: Boolean, default: true},
     inputType: {type: String, default: null},
+    showLabel: {type: Boolean, default: true},
     /**
      * The following props come directly from the InputText component in PrimeVue.
      */
@@ -218,7 +219,7 @@ export default {
         @blur="this.$emit('update:validate', $event.target.value)"
         @focus="this.resetError()"
         @update:modelValue="this.$emit('update:model-value', $event)" />
-      <label :for="theFieldID">
+      <label :for="theFieldID" v-if="showLabel">
         <span
           v-if="required"
           class="required"
@@ -233,6 +234,7 @@ export default {
   </template>
   <template v-else>
     <label
+      v-if="showLabel"
       :for="theFieldID"
       :class="this.getNonFloatLabelClasses()">
       <span
