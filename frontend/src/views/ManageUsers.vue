@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.3.1_666_4b86b69_2025-09-26_16:40:19
+// Provides the Manage Users Page. // @version 2.4.0_813_b24823c_2025-12-19_16:09:24
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -14,7 +14,6 @@ import ConfirmPopup from 'primevue/confirmpopup';
 import Column from 'primevue/column';
 import {formatCI4Timestamps, formatNA} from '@/composables/CI4Converters';
 import SALoadingOverlay from '@/components/SALoadingOverlay.vue';
-import PageTitleManager from '@/composables/PageTitleManager';
 import Popover from 'primevue/popover';
 import Fluid from 'primevue/fluid';
 import SASelect from '@/components/standard/SASelect.vue';
@@ -25,6 +24,7 @@ import SADialog from '@/components/standard/SADialog.vue';
 import SAInputText from '@/components/standard/SAInputText.vue';
 import SASelectButton from '@/components/standard/SASelectButton.vue';
 import {toastError, toastSuccess} from '@/composables/ToastHandlers.js';
+import PageTitle from '@/components/PageTitle.vue';
 
 /**
  * Provides the manage users view.
@@ -45,6 +45,7 @@ export default {
 
   // Registering the other components used in this component.
   components: {
+    PageTitle,
     DataTable,
     Column,
     ConfirmPopup,
@@ -174,7 +175,6 @@ export default {
     this.usersService = new UsersService();
     // Establishing the user groups service.
     this.userGroupsService = new UserGroupsService();
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
 
   /**
@@ -544,7 +544,49 @@ export default {
       this.isLoading = false;
     });
   },
+  /* Computed */
   computed: {
+    /**
+     * Returns the user guide message for the manage users page.
+     * @returns {string} The user guide message.
+     */
+    message() {
+      return `
+        <details>
+          <summary style="cursor: pointer;">
+            Click here to expand/collapse this <em style="font-weight: bold">Manage Users</em> page user guide.
+          </summary>
+          <div style="margin-top: 0.8em;">
+            This page allows you to manage users who may access the application. You can create, edit, enable/disable, and delete user accounts as needed.
+            <br />
+            <p class="mt-4 mb-2">
+              <strong>How to use this page:</strong>
+            </p>
+            <ul class="info-list" style="margin-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+              <li>
+                <strong>Creating a New User:</strong> Click the "New User" button to open the create user dialog. Fill in the required fields (PID, First Name, Last Name, User Group) and click "Create User" to add the new user.
+              </li>
+              <li>
+                <strong>Editing a User:</strong> Click the pencil icon next to a user to enable edit mode. Modify the desired fields and click the checkmark icon to save changes or the "X" icon to cancel.
+              </li>
+              <li>
+                <strong>Enabling/Disabling a User:</strong> Use the toggle button in the "Enabled" column to enable or disable a user account. The user of a disabled account will not be able to login to the application.
+              </li>
+              <li>
+                <strong>Deleting a User:</strong> Click the trash can icon next to a user to delete their account. You will be prompted to confirm this action.
+              </li>
+              <li>
+                <strong>Searching and Filtering:</strong> Use the search bar at the top of the table to filter users by keyword. You can also sort columns by clicking on the column headers.
+              </li>
+            </ul>
+          </div>
+        </details>
+      `;
+    },
+    /**
+     * Returns the error message for the PID field in the create user dialog.
+     * @returns {*|string}
+     */
     pidErrorMessage() {
       if (this.v$.newUser.pid.$errors.length > 0) {
         return this.v$.newUser.pid.$errors[0].$message;
@@ -562,16 +604,9 @@ export default {
 <template>
   <SALoadingOverlay v-show="isLoading" />
   <Fluid>
+    <PageTitle :pageTitle="pageTitle" />
     <div class="row">
       <div class="col-12">
-        <h1 class="mt-2">Manage users</h1>
-        <SAMessage
-          fieldID="disabled_account_info"
-          message="The user of a disabled account will not be able to login to the application."
-          severity="info"
-          icon="pi pi-info-circle"
-          :sticky="true"
-          :closable="false" />
         <SAMessage
           v-if="displayReEnableWarning"
           fieldID="re_enable_warning"
@@ -581,9 +616,16 @@ export default {
           class="message_black_border"
           severity="success"
           :message="`A user account will be automatically disabled if the user does not login within ${autoUserManagementConfigurations.reEnabledGracePeriod} after the account being re-enabled after being automatically disabled.`" />
+        <SAMessage
+          fieldID="manage_users_info_message"
+          :message="message"
+          severity="info"
+          :hasHTML="true"
+          icon="pi pi-info-circle" />
+
       </div>
     </div>
-    <div class="row">
+    <div class="row mt-4">
       <div class="col-12">
         <DataTable
           ref="dt"
@@ -604,13 +646,13 @@ export default {
           :sortOrder="1"
           :paginatorTemplate="{...paginatorTemplate}"
           :rowsPerPageOptions="[25, 50, 100]"
-          :row-hover="false"
+          :rowHover="false"
           :pt="pcPaginatorOptions">
           <template #empty> No users found. </template>
           <template #header>
             <div
               class="row d-flex align-items-center justify-content-between mt-4 mt-sm-0"
-              style="gap: 2rem">
+              style="gap: 1rem">
               <div v-if="AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.create'])">
                 <SAButton
                   label="New user"
@@ -634,7 +676,8 @@ export default {
                   :hasError="false"
                   icon="pi pi-search"
                   :showLabel="false"
-                  placeholder="Keyword Search" />
+                  placeholder="Keyword Search"
+                  @update:modelValue="dataTablesFilters['global'].value = $event" />
               </div>
             </div>
           </template>
