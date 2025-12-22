@@ -19,3 +19,8 @@
 .p-message-contrast .p-message-content .p-message-text {
     color: var(--vt-white);
 }
+
+.user_guide_content *:focus-visible {
+    outline: 2px dashed var(--vt-impactOrange-9s)!important;
+    outline-offset: 2px!important;
+}
