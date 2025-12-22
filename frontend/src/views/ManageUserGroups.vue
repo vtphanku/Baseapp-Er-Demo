@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.4.0_811_edeac19_2025-12-19_16:05:38
+// Interface for managing user group permissions. // @version 2.4.0_821_6e6a944_2025-12-22_11:01:00
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -18,6 +18,7 @@ import ConfirmPopup from 'primevue/confirmpopup';
 import {required} from '@vuelidate/validators';
 import Fluid from 'primevue/fluid';
 import PageTitle from '@/components/PageTitle.vue';
+import UserGuide from '@/components/standard/UserGuide.vue';
 
 /**
  * Provides the manage user groups view.
@@ -34,6 +35,7 @@ export default {
 
   // Registering the other components used in this component.
   components: {
+    UserGuide,
     PageTitle,
     SAPickList,
     Toast,
@@ -511,6 +513,40 @@ export default {
           this.isLoading = false;
         });
     }
+  },
+  /* Computed properties for this component. */
+  computed: {
+    /**
+     * Returns the user guide message for the manage users groups page.
+     * @returns {string} The user guide message.
+     */
+    message() {
+      return `
+        <details>
+          <summary style="cursor: pointer;">
+            Click here to expand/collapse this <em style="font-weight: bold">Manage User Groups</em> page user guide.
+          </summary>
+          <div style="margin-top: 0.8em;">
+            This page allows you to create new user groups and assign permissions to any of the user groups.
+            <br />
+            <p class="mt-4 mb-2">
+              <strong>How to use this page:</strong>
+            </p>
+            <ul class="info-list" style="margin-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+              <li>
+                <strong>Creating a New User Group:</strong> Click the "New User Group" button to open the 'New User Group' dialog. Fill in the required fields (Name) and click "Save" to add the new user group.
+              </li>
+              <li>
+                <strong>Assigning Permissions:</strong> Click on a user group from the "User Group" list on the left. Use the picklist on the right to move permissions between the "Available" and "Assigned" lists. Changes are saved automatically.
+              </li>
+            </ul>
+            <p class="mt-4 mb-2">
+              <strong>Note:</strong> Keep in mind that modifying permissions can affect user access and functionality within the application. Ensure that you understand the implications of the changes you make. If unsure, please reach out to the SAIT team.
+            </p>
+          </div>
+        </details>
+      `;
+    }
   }
 };
 </script>
@@ -519,7 +555,10 @@ export default {
   <SALoadingOverlay v-show="isLoading" />
   <Fluid>
     <PageTitle :pageTitle="pageTitle" />
-    <div class="row">
+    <UserGuide
+      fieldID="manage_user_groups_page_user_guide"
+      :messageHTMLOrSting="message" />
+    <div class="row mt-4">
       <div class="col-12">
         <Card>
           <template

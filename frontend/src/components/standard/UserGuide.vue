@@ -1,9 +1,20 @@
-// Provides the User Guide component. // @version 2.4.0_819_1331970_2025-12-22_10:15:38
+// Provides the User Guide component. // @version 2.4.0_821_6e6a944_2025-12-22_11:01:00
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
 import SAMessage from '@/components/standard/SAMessage.vue';
 import {getUID} from '@/composables/CI4Converters.js';
+
+/*
+Usage:
+
+<UserGuide
+   fieldID="user_guide_1"
+   :messageHTMLOrSting="`<p>This is a user guide message with <strong>HTML</strong> content.</p>`"
+   :hasHTML="true"
+   size="large"
+ />
+*/
 
 /**
  * Provides the user guide component.
@@ -15,7 +26,12 @@ export default {
   props: {
     fieldID: {type: String, default: ''},
     messageHTMLOrSting: {type: String, default: 'This is a User Guide component.'},
-    hasHTML: {type: Boolean, default: true}
+    hasHTML: {type: Boolean, default: true},
+    size: {
+      type: String,
+      default: null,
+      validator: (value) => ['small', 'large'].includes(value)
+    } // Size of the component
   },
 
   // Registering the other components used in this component.
@@ -27,14 +43,7 @@ export default {
   data() {
     // noinspection JSUnresolvedVariable
     return {
-      theFieldID: '',
-      // The class defined below in the ptOptions is used to style the content of the user guide message
-      // defined in the message-and-toast.css file.
-      ptOptions: {
-        content: {
-          class: 'user_guide_content'
-        }
-      }
+      theFieldID: ''
     };
   },
 
@@ -74,18 +83,34 @@ export default {
    */
   async mounted() {},
   /* Computed */
-  computed: {}
+  computed: {
+    ptOptions() {
+      return {
+        root: {
+          ...(this.size === 'small' ? {style: 'padding: 0.5rem 1rem;'} : {})
+        },
+        content: {
+          class: 'user_guide_content'
+        }
+      };
+    }
+  }
 };
 </script>
 
 <template>
-  <SAMessage
-    :fieldID="theFieldID"
-    :message="messageHTMLOrSting"
-    severity="info"
-    :hasHTML="hasHTML"
-    :pt="ptOptions"
-    icon="pi pi-info-circle" />
+  <div class="row">
+    <div class="col-12">
+      <SAMessage
+        :fieldID="theFieldID"
+        :message="messageHTMLOrSting"
+        severity="info"
+        :hasHTML="hasHTML"
+        :size="size"
+        :pt="ptOptions"
+        icon="pi pi-info-circle" />
+    </div>
+  </div>
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->

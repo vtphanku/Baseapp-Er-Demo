@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.4.0_820_7e79769_2025-12-22_10:16:21
+// Provides the Manage Users Page. // @version 2.4.0_821_6e6a944_2025-12-22_11:01:00
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -618,11 +618,11 @@ export default {
           class="message_black_border"
           severity="success"
           :message="`A user account will be automatically disabled if the user does not login within ${autoUserManagementConfigurations.reEnabledGracePeriod} after the account being re-enabled after being automatically disabled.`" />
-        <UserGuide
-          fieldID="manage_users_info_message"
-          :messageHTMLOrSting="message" />
       </div>
     </div>
+    <UserGuide
+      fieldID="manage_users_page_user_guide"
+      :messageHTMLOrSting="message" />
     <div class="row mt-4">
       <div class="col-12">
         <DataTable
@@ -650,7 +650,7 @@ export default {
           <template #header>
             <div
               class="row d-flex align-items-center justify-content-between mt-4 mt-sm-0"
-              style="gap: 1rem; padding-left: 1rem; padding-right: 1rem;">
+              style="gap: 1rem; padding-left: 1rem; padding-right: 1rem">
               <div v-if="AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.create'])">
                 <SAButton
                   label="New user"
