@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.4.0_813_b24823c_2025-12-19_16:09:24
+// Provides the Manage Users Page. // @version 2.4.0_820_7e79769_2025-12-22_10:16:21
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -25,6 +25,7 @@ import SAInputText from '@/components/standard/SAInputText.vue';
 import SASelectButton from '@/components/standard/SASelectButton.vue';
 import {toastError, toastSuccess} from '@/composables/ToastHandlers.js';
 import PageTitle from '@/components/PageTitle.vue';
+import UserGuide from '@/components/standard/UserGuide.vue';
 
 /**
  * Provides the manage users view.
@@ -59,7 +60,8 @@ export default {
     SAMessage,
     SADialog,
     SAInputText,
-    SASelectButton
+    SASelectButton,
+    UserGuide
   },
 
   // Setting up data points for this component.
@@ -616,13 +618,9 @@ export default {
           class="message_black_border"
           severity="success"
           :message="`A user account will be automatically disabled if the user does not login within ${autoUserManagementConfigurations.reEnabledGracePeriod} after the account being re-enabled after being automatically disabled.`" />
-        <SAMessage
+        <UserGuide
           fieldID="manage_users_info_message"
-          :message="message"
-          severity="info"
-          :hasHTML="true"
-          icon="pi pi-info-circle" />
-
+          :messageHTMLOrSting="message" />
       </div>
     </div>
     <div class="row mt-4">
@@ -652,7 +650,7 @@ export default {
           <template #header>
             <div
               class="row d-flex align-items-center justify-content-between mt-4 mt-sm-0"
-              style="gap: 1rem">
+              style="gap: 1rem; padding-left: 1rem; padding-right: 1rem;">
               <div v-if="AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.create'])">
                 <SAButton
                   label="New user"
