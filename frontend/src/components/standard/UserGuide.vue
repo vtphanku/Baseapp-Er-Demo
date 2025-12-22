@@ -1,4 +1,4 @@
-// Provides the User Guide component. // @version 2.4.0_821_6e6a944_2025-12-22_11:01:00
+// Provides the User Guide component. // @version 2.4.0_822_e2ab55b_2025-12-22_11:17:20
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -43,7 +43,14 @@ export default {
   data() {
     // noinspection JSUnresolvedVariable
     return {
-      theFieldID: ''
+      theFieldID: '',
+      // The class defined below in the ptOptions is used to style the content of the user guide message
+      // defined in the message-and-toast.css file.
+      ptOptions: {
+        content: {
+          class: 'user_guide_content'
+        }
+      }
     };
   },
 
@@ -83,18 +90,7 @@ export default {
    */
   async mounted() {},
   /* Computed */
-  computed: {
-    ptOptions() {
-      return {
-        root: {
-          ...(this.size === 'small' ? {style: 'padding: 0.5rem 1rem;'} : {})
-        },
-        content: {
-          class: 'user_guide_content'
-        }
-      };
-    }
-  }
+  computed: {}
 };
 </script>
 
