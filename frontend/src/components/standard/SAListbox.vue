@@ -1,4 +1,4 @@
-// Provides a Listbox component. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+// Provides a Listbox component. // * @version 2.4.0_824_f3f4ed3_2026-01-08_15:22:05
 <script>
 import Listbox from 'primevue/listbox';
 
@@ -193,6 +193,7 @@ export default {
 .max_width {
   width: 100%;
 }
+/*noinspection CssUnusedSymbol*/
 .p-listbox.p-invalid {
   outline: 3px dotted red;
   outline-offset: 3px;

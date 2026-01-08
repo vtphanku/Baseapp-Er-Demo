@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.4.0_821_6e6a944_2025-12-22_11:01:00
+// Provides the Manage Users Page. // @version 2.4.0_824_f3f4ed3_2026-01-08_15:22:05
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -650,7 +650,7 @@ export default {
           <template #header>
             <div
               class="row d-flex align-items-center justify-content-between mt-4 mt-sm-0"
-              style="gap: 1rem; padding-left: 1rem; padding-right: 1rem">
+              style="gap: 1rem; padding-left: 1rem; padding-right: 1rem;">
               <div v-if="AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.create'])">
                 <SAButton
                   label="New user"
