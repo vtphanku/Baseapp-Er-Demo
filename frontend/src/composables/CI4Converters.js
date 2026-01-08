@@ -2,7 +2,7 @@
 
 /**
  * Provides standard converters for CI4 objects.
- * @version 2.3.1_685_26778c1_2025-10-08_12:36:17
+ * @version 2.4.0_825_ed096bc_2026-01-08_15:22:57
  */
 
 // @see https://momentjs.com/
@@ -24,15 +24,22 @@ export function getUID() {
  * @returns {string} The human-readable timestamp.
  */
 export function formatCI4Timestamps(timestamp) {
-  if (timestamp === null) {
+  if (timestamp == null || timestamp === '') {
     return 'N/A';
   }
 
-  if (typeof timestamp.date !== 'string') {
-    throw new Error('Invalid object.');
+  let dateStr;
+  if (typeof timestamp === 'string') {
+    // Case: plain DB string
+    dateStr = timestamp;
+  } else if (typeof timestamp === 'object' && typeof timestamp.date === 'string') {
+    dateStr = timestamp.date;
+  } else {
+    console.warn('Unexpected timestamp format:', timestamp);
+    return 'N/A';
   }
 
-  return moment(timestamp.date).format('MM-DD-YYYY LT');
+  return moment(dateStr).format('MM-DD-YYYY LT');
 }
 
 /**
