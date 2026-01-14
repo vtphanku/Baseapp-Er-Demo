@@ -1,24 +1,24 @@
 // Provides the services needed for communicating with the users API endpoint.
-// @version 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// @version 2.4.0_830_7a600cf_2026-01-14_13:32:18
 
 // Imports
-import AjaxService from '@/services/AjaxService'
+import AjaxService from '@/services/AjaxService';
 
 // The API end point for this service.
 // Note: The URLs on linux servers are case-sensitive.
-const uri = 'Api/Restricted/Users/index/'
+const uri = 'Api/Restricted/Users/index/';
 
 export default class UsersService extends AjaxService {
   // Stores the compiled URL for the end point.
-  calculatedURL = ''
+  calculatedURL = '';
 
   /**
    * Constructor
    */
   constructor() {
-    super()
+    super();
     // Calculating the full URL for the API end point.
-    this.calculatedURL = this.prependAppBaseUrl(uri)
+    this.calculatedURL = this.prependAppBaseUrl(uri);
   }
 
   // noinspection JSValidateJSDoc
@@ -28,7 +28,7 @@ export default class UsersService extends AjaxService {
    * @returns {Promise<AxiosResponse<*>>}
    */
   async create(payload) {
-    return this.send(this.calculatedURL, AjaxService.POST, payload)
+    return this.send(this.calculatedURL, AjaxService.POST, payload);
   }
 
   // noinspection JSValidateJSDoc
@@ -39,10 +39,10 @@ export default class UsersService extends AjaxService {
    */
   async read(id) {
     if (!id) {
-      return this.readUsers()
+      return this.readUsers();
     }
 
-    return this.send(this.calculatedURL + id, AjaxService.GET, null)
+    return this.send(this.calculatedURL + id, AjaxService.GET, null);
   }
 
   // noinspection JSValidateJSDoc
@@ -53,8 +53,8 @@ export default class UsersService extends AjaxService {
    */
   async readByPid(pid) {
     // Note: The URLs on linux servers are case-sensitive.
-    let customURI = 'Api/Restricted/Users/ReadByPid/'
-    return this.send(this.prependAppBaseUrl(customURI + pid), AjaxService.GET, null)
+    let customURI = 'Api/Restricted/Users/ReadByPid/';
+    return this.send(this.prependAppBaseUrl(customURI + pid), AjaxService.GET, null);
   }
 
   // noinspection JSValidateJSDoc
@@ -64,10 +64,9 @@ export default class UsersService extends AjaxService {
    */
   async readAutoUserManagementConfigs() {
     // Note: The URLs on linux servers are case-sensitive.
-    let customURI = 'Api/Restricted/Users/ReadAutoUserManagementConfigs/'
-    return this.send(this.prependAppBaseUrl(customURI), AjaxService.GET, null)
+    let customURI = 'Api/Restricted/Users/ReadAutoUserManagementConfigs/';
+    return this.send(this.prependAppBaseUrl(customURI), AjaxService.GET, null);
   }
-
 
   // noinspection JSValidateJSDoc
   /**
@@ -75,7 +74,7 @@ export default class UsersService extends AjaxService {
    * @returns {Promise<AxiosResponse<*>>}
    */
   async readUsers() {
-    return this.send(this.calculatedURL, AjaxService.GET, null)
+    return this.send(this.calculatedURL, AjaxService.GET, null);
   }
 
   // noinspection JSValidateJSDoc
@@ -86,7 +85,7 @@ export default class UsersService extends AjaxService {
    * @returns {Promise<AxiosResponse<*>>}
    */
   async update(id, payload) {
-    return this.send(this.calculatedURL + id, AjaxService.PUT, payload)
+    return this.send(this.calculatedURL + id, AjaxService.PUT, payload);
   }
 
   // noinspection JSValidateJSDoc
@@ -96,7 +95,7 @@ export default class UsersService extends AjaxService {
    * @returns {Promise<AxiosResponse<*>>}
    */
   async delete(id) {
-    return this.send(this.calculatedURL + id, AjaxService.DELETE, null)
+    return this.send(this.calculatedURL + id, AjaxService.DELETE, null);
   }
 
   /**
@@ -105,7 +104,7 @@ export default class UsersService extends AjaxService {
    */
   async isValidPid(pid) {
     // Note: The URLs on linux servers are case-sensitive.
-    let customURI = 'Api/Restricted/Users/isValidPid/'
-    return this.send(this.prependAppBaseUrl(customURI + pid), AjaxService.GET, null)
+    let customURI = 'Api/Restricted/Users/isValidPid/';
+    return this.send(this.prependAppBaseUrl(customURI + pid), AjaxService.GET, null);
   }
 }
