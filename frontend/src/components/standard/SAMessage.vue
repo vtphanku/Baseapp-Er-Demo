@@ -1,4 +1,4 @@
-// Provides a Message component. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+// Provides a Message component. // * @version 2.4.0_827_1e011f4_2026-01-14_13:30:59
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import Message from 'primevue/message';
@@ -61,6 +61,7 @@ export default {
     sticky: {type: Boolean, default: true}, // Whether the message is sticky
     life: {type: Number, default: null}, // Auto-close delay in milliseconds
     icon: {type: String, default: null}, // Custom icon for the message
+    close: {type: Function, default: null}, // Function to call when the message is closed
     closeIcon: {type: String, default: null}, // Icon for the close button
     closeButtonProps: {type: Object, default: null}, // Props for the close button
     dt: {type: [String, Object], default: null}, // Scoped CSS variables
@@ -126,7 +127,8 @@ export default {
     :ptOptions="ptOptions"
     :unstyled="unstyled"
     :size="size"
-    :variant="variant">
+    :variant="variant"
+    @close="close">
     <slot>
       <span
         v-if="hasHTML"
