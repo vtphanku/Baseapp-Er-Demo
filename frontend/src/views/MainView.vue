@@ -1,4 +1,4 @@
-// Provides the main view for the application. // @version 2.4.0_821_6e6a944_2025-12-22_11:01:00
+// Provides the main view for the application. // @version 2.4.0_829_6e5d4f6_2026-01-14_13:31:48
 <script>
 import Fluid from 'primevue/fluid';
 import PageTitle from '@/components/PageTitle.vue';
@@ -23,10 +23,17 @@ export default {
   /* Computed properties for this component. */
   computed: {
     /**
-     * Returns the user guide message for the Home page.
+     * Returns the user guide title for the Home page.
+     * @returns {string} The user guide title.
+     */
+    userGuideTitle() {
+      return `Expand/collapse the <em style="font-weight: bold">Home</em> page user guide.`;
+    },
+    /**
+     * Returns the user guide content for the Home page.
      * @returns {string} The user guide message.
      */
-    message() {
+    userGuideContent() {
       return `
         This is the home page for this application. Please click on the links in the navigation menu to explore
         different features and sections of the application.
@@ -40,9 +47,8 @@ export default {
     <PageTitle :pageTitle="pageTitle" />
     <UserGuide
       fieldID="home_page_user_guide"
-      :messageHTMLOrSting="message"
-      size="small"
-      :hasHTML="false" />
+      :display="userGuideTitle"
+      :content="userGuideContent" />
     <div class="row mt-4">
       <div class="col-12">
         <h2>Welcome to CIDSAF 2.0.0</h2>

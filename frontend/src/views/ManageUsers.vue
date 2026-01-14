@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.4.0_824_f3f4ed3_2026-01-08_15:22:05
+// Provides the Manage Users Page. // @version 2.4.0_829_6e5d4f6_2026-01-14_13:31:48
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -549,15 +549,18 @@ export default {
   /* Computed */
   computed: {
     /**
+     * Returns the user guide title for the Manage Users page.
+     * @returns {string} The user guide title.
+     */
+    userGuideTitle() {
+      return `Expand/collapse the <em style="font-weight: bold">Manage Users</em> page user guide.`;
+    },
+    /**
      * Returns the user guide message for the manage users page.
      * @returns {string} The user guide message.
      */
-    message() {
+    userGuideContent() {
       return `
-        <details>
-          <summary style="cursor: pointer;">
-            Click here to expand/collapse this <em style="font-weight: bold">Manage Users</em> page user guide.
-          </summary>
           <div style="margin-top: 0.8em;">
             This page allows you to manage users who may access the application. You can create, edit, enable/disable, and delete user accounts as needed.
             <br />
@@ -582,7 +585,6 @@ export default {
               </li>
             </ul>
           </div>
-        </details>
       `;
     },
     /**
@@ -622,7 +624,8 @@ export default {
     </div>
     <UserGuide
       fieldID="manage_users_page_user_guide"
-      :messageHTMLOrSting="message" />
+      :display="userGuideTitle"
+      :content="userGuideContent" />
     <div class="row mt-4">
       <div class="col-12">
         <DataTable

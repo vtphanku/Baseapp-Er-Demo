@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.4.0_821_6e6a944_2025-12-22_11:01:00
+// Interface for managing user group permissions. // @version 2.4.0_829_6e5d4f6_2026-01-14_13:31:48
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -517,15 +517,18 @@ export default {
   /* Computed properties for this component. */
   computed: {
     /**
-     * Returns the user guide message for the manage users groups page.
+     * Returns the user guide title for the Manage User Groups page.
+     * @returns {string} The user guide title.
+     */
+    userGuideTitle() {
+      return `Expand/Collapse the <em style="font-weight: bold">Manage User Groups</em> page user guide.`;
+    },
+    /**
+     * Returns the user guide message for the Manage User Groups page.
      * @returns {string} The user guide message.
      */
-    message() {
+    userGuideContent() {
       return `
-        <details>
-          <summary style="cursor: pointer;">
-            Click here to expand/collapse this <em style="font-weight: bold">Manage User Groups</em> page user guide.
-          </summary>
           <div style="margin-top: 0.8em;">
             This page allows you to create new user groups and assign permissions to any of the user groups.
             <br />
@@ -544,7 +547,6 @@ export default {
               <strong>Note:</strong> Keep in mind that modifying permissions can affect user access and functionality within the application. Ensure that you understand the implications of the changes you make. If unsure, please reach out to the SAIT team.
             </p>
           </div>
-        </details>
       `;
     }
   }
@@ -557,7 +559,8 @@ export default {
     <PageTitle :pageTitle="pageTitle" />
     <UserGuide
       fieldID="manage_user_groups_page_user_guide"
-      :messageHTMLOrSting="message" />
+      :display="userGuideTitle"
+      :content="userGuideContent" />
     <div class="row mt-4">
       <div class="col-12">
         <Card>
