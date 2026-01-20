@@ -268,7 +268,7 @@ button:focus {
     color: #fff9;
     border: 0 none;
     background: transparent;
-    border-radius: 50%;
+    border-radius: 0;
     transition: color .15s, box-shadow .15s;
     outline-color: transparent;
 }
@@ -278,6 +278,15 @@ button:focus {
     color: #ffffffde;
     border-color: transparent;
     background: transparent;
+}
+.p-row-editor-init .p-datatable-row-editor-init:enabled:focus,
+.p-row-editor-init .p-datatable-row-editor-save:enabled:focus,
+.p-row-editor-init .p-datatable-row-editor-cancel:enabled:focus {
+    color: #ffffffde;
+    border-color: transparent;
+    background: transparent;
+    outline: 2px dashed white;
+    outline-offset: 3px;
 }
 
 .btn-sml {
