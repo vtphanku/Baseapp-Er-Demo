@@ -352,7 +352,7 @@
     --p-confirmdialog-icon-size:2rem;/*confirmdialog.icon.size,--p-confirmdialog-icon-size,Size of icon*/
     /*--p-confirmpopup-arrow-offset:;*//*confirmpopup.arrow.offset,--p-confirmpopup-arrow-offset,Arrow offset of root*/
     --p-confirmpopup-background:#2a323d;/*confirmpopup.background,--p-confirmpopup-background,Background of root*/
-    --p-confirmpopup-border-color: #3f4b5b;/*confirmpopup.border.color,--p-confirmpopup-border-color,Border color of root*/
+    --p-confirmpopup-border-color: #ffffff;/*confirmpopup.border.color,--p-confirmpopup-border-color,Border color of root*/
     --p-confirmpopup-border-radius: 4px;/*confirmpopup.border.radius,--p-confirmpopup-border-radius,Border radius of root*/
     --p-confirmpopup-color:#ffffffde;/*confirmpopup.color,--p-confirmpopup-color,Color of root*/
     --p-confirmpopup-content-gap:1rem;/*confirmpopup.content.gap,--p-confirmpopup-content-gap,Gap of content*/
