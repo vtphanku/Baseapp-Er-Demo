@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
  * Partial AutoComplete CSS
- * @version 2.3.1_702_cbf54e5_2025-10-23_10:10:41
+ * @version 2.4.0_832_a3ee491_2026-01-21_13:15:32
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -93,4 +93,7 @@
 .p-autocomplete-option.p-autocomplete-option-selected {
     background: var(--p-select-option-selected-focus-background);
     color: var(--p-select-option-selected-focus-color);
+}
+.p-autocomplete-overlay {
+    border: 1px solid white;
 }
