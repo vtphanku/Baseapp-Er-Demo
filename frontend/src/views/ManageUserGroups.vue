@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.4.0_829_6e5d4f6_2026-01-14_13:31:48
+// Interface for managing user group permissions. // @version 2.4.0_836_9347565_2026-01-22_10:18:40
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -521,7 +521,7 @@ export default {
      * @returns {string} The user guide title.
      */
     userGuideTitle() {
-      return `Expand/Collapse the <em style="font-weight: bold">Manage User Groups</em> page user guide.`;
+      return `<i class="pi pi-info-circle mr-2"></i>View the <em style="font-weight: bold">Manage User Groups</em> page user guide.`;
     },
     /**
      * Returns the user guide message for the Manage User Groups page.
@@ -530,16 +530,15 @@ export default {
     userGuideContent() {
       return `
           <div style="margin-top: 0.8em;">
-            This page allows you to create new user groups and assign permissions to any of the user groups.
-            <br />
-            <p class="mt-4 mb-2">
+          <p class="mb-3">This page allows you to create new user groups and assign permissions to any of the user groups.</p>
+          <p style="margin-bottom: 1em;">>
               <strong>How to use this page:</strong>
             </p>
-            <ul class="info-list" style="margin-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
-              <li>
+          <ul style="margin-left: 1.5rem; list-style-type: disc;">
+            <li style="margin-bottom: 0.5em;margin-left: 1em;">
                 <strong>Creating a New User Group:</strong> Click the "New User Group" button to open the 'New User Group' dialog. Fill in the required fields (Name) and click "Save" to add the new user group.
               </li>
-              <li>
+            <li style="margin-bottom: 0.5em;margin-left: 1em;">
                 <strong>Assigning Permissions:</strong> Click on a user group from the "User Group" list on the left. Use the picklist on the right to move permissions between the "Available" and "Assigned" lists. Changes are saved automatically.
               </li>
             </ul>
@@ -594,6 +593,7 @@ export default {
                   :optionValue="(option) => option"
                   dataKey="id"
                   :hasWhiteBackground="false"
+                  scrollHeight="500px"
                   @update:modelValue="selectedUserGroup = $event">
                   <template #option="slotProps">
                     <!--suppress JSUnresolvedReference -->
@@ -614,6 +614,7 @@ export default {
                   :showTargetHeader="true"
                   :showTargetControls="false"
                   :withSecondaryColors="true"
+                  scrollHeight="500px"
                   @update:modelValue="selectedUserGroupPermissions = $event">
                   <template #sourceheader> Available</template>
                   <template #targetheader> Assigned</template>
