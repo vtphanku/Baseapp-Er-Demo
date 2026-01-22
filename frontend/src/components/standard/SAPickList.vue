@@ -1,4 +1,4 @@
-// Provides a PickList component. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+// Provides a PickList component. // * @version 2.4.0_835_047c9ff_2026-01-22_10:17:35
 <script>
 import PickList from 'primevue/picklist';
 
@@ -133,6 +133,27 @@ export default {
     modelValue(newValue) {
       this.theValue = newValue;
     }
+  },
+  /* Computed */
+  computed: {
+    /**
+     * Merges internal passthrough properties with external ones.
+     * @returns {Object} The merged passthrough properties.
+     */
+    mergedPt() {
+      const internalPt = {
+        // Define your internal default passthrough properties here
+        // Example: sourceList: { class: 'custom-source-list' }
+        targetListContainer: {
+          style: 'min-height: 500px'
+        }
+      };
+
+      return {
+        ...internalPt,
+        ...this.pt
+      };
+    }
   }
 };
 </script>
@@ -163,7 +184,7 @@ export default {
     :aria-label="ariaLabel"
     :aria-labelledby="ariaLabelledby"
     :disabled="loading"
-    :pt="pt"
+    :pt="mergedPt"
     :ptOptions="ptOptions"
     :show-source-controls="showSourceControls"
     :show-target-controls="showTargetControls"
