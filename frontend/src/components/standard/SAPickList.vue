@@ -1,4 +1,4 @@
-// Provides a PickList component. // * @version 2.4.0_835_047c9ff_2026-01-22_10:17:35
+// Provides a PickList component. // * @version 2.4.0_837_d8730b8_2026-01-22_10:45:47
 <script>
 import PickList from 'primevue/picklist';
 
@@ -99,6 +99,8 @@ export default {
     ptOptions: {type: [null, Object], default: null},
     responsive: {type: Boolean, default: true},
     scrollHeight: {type: String, default: '14rem'},
+    /** Minimum height for scroll area when using PickList especially when there are no items in the list */
+    scrollHeightMinForPT: {type: [null, String], default: '500px'},
     selection: {
       type: Array,
       default: () => [[], []], // Two-dimensional array: [sourceItems, targetItems]
@@ -145,7 +147,7 @@ export default {
         // Define your internal default passthrough properties here
         // Example: sourceList: { class: 'custom-source-list' }
         targetListContainer: {
-          style: 'min-height: 500px'
+          style: `min-height: ${this.scrollHeightMinForPT}`
         }
       };
 
