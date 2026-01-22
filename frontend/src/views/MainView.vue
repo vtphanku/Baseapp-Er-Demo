@@ -1,4 +1,4 @@
-// Provides the main view for the application. // @version 2.4.0_829_6e5d4f6_2026-01-14_13:31:48
+// Provides the main view for the application. // @version 2.4.0_834_81182c4_2026-01-22_09:27:55
 <script>
 import Fluid from 'primevue/fluid';
 import PageTitle from '@/components/PageTitle.vue';
@@ -27,7 +27,7 @@ export default {
      * @returns {string} The user guide title.
      */
     userGuideTitle() {
-      return `Expand/collapse the <em style="font-weight: bold">Home</em> page user guide.`;
+      return `<i class="pi pi-info-circle mr-2"></i>View the <em style="font-weight: bold">Home</em> page user guide.`;
     },
     /**
      * Returns the user guide content for the Home page.

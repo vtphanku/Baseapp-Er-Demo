@@ -1,4 +1,4 @@
-// Provides the User Guide component. // @version 2.4.0_826_8e56d02_2026-01-14_13:30:36
+// Provides the User Guide component. // @version 2.4.0_834_81182c4_2026-01-22_09:27:55
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -67,7 +67,7 @@ export default {
 </script>
 
 <template>
-  <div class="row">
+  <div class="row mt-2">
     <div class="col-12">
       <details
         class="user_guide_container"
@@ -85,11 +85,15 @@ export default {
 <style scoped>
 /* User Guide container styles */
 .user_guide_container {
-  padding: 1rem;
+  padding: 0;
   background-color: var(--p-message-info-background);
   border: 1px solid var(--p-message-info-border-color);
   border-radius: 4px;
   color: var(--text-color);
+  font-family: 'Acherus', sans-serif;
+  font-size: 1.05em;
+  font-weight: 400;
+  line-height: 1.8;
 }
 .user_guide_container *:focus-visible {
   outline: 2px dashed var(--vt-impactOrange-9s) !important;
@@ -98,10 +102,38 @@ export default {
 .user_guide_container summary {
   cursor: pointer;
   background: none;
-  padding: 0.5em 0;
+  /* Added horizontal padding so the clickable area reaches the edges */
+  padding: 0.5em 1em;
+  /* Ensures the summary behaves as a block to fill the width */
+  display: list-item;
 }
+/* Optional: Removes the default arrow if you want a clean bar look */
+.user_guide_container summary::-webkit-details-marker {
+  display: none;
+}
+.user_guide_container summary em {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.user_guide_container summary strong {
+  font-weight: 600;
+}
+
 .user_guide_content {
-  margin-top: 1em;
-  font-size: 1rem;
+  /* Adjusted margin to align with the new summary padding */
+  margin: 0 1em 1em 1em;
+}
+
+.user_guide_content :deep(*) {
+  font-family: inherit;
+  font-size: 1.05em;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.user_guide_content :deep(strong),
+.user_guide_content :deep(b) {
+  font-weight: 600;
 }
 </style>
