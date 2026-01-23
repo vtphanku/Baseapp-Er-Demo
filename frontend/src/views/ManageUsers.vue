@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.4.0_829_6e5d4f6_2026-01-14_13:31:48
+// Provides the Manage Users Page. // @version 2.4.0_839_c568468_2026-01-23_13:38:43
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -553,34 +553,33 @@ export default {
      * @returns {string} The user guide title.
      */
     userGuideTitle() {
-      return `Expand/collapse the <em style="font-weight: bold">Manage Users</em> page user guide.`;
+      return `<i class="pi pi-info-circle mr-2"></i>View the <em style="font-weight: bold">Manage Users</em> page user guide.`;
     },
     /**
-     * Returns the user guide message for the manage users page.
+     * Returns the user guide content for the Manage Users page.
      * @returns {string} The user guide message.
      */
     userGuideContent() {
       return `
           <div style="margin-top: 0.8em;">
-            This page allows you to manage users who may access the application. You can create, edit, enable/disable, and delete user accounts as needed.
-            <br />
-            <p class="mt-4 mb-2">
+            <p class="mb-3">This page allows you to manage users who may access the application. You can create, edit, enable/disable, and delete user accounts as needed.</p>
+            <p style="margin-bottom: 1em;">
               <strong>How to use this page:</strong>
             </p>
-            <ul class="info-list" style="margin-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
-              <li>
+            <ul style="margin-left: 1.5rem; list-style-type: disc;">
+            	<li style="margin-bottom: 0.5em;margin-left: 1em;">
                 <strong>Creating a New User:</strong> Click the "New User" button to open the create user dialog. Fill in the required fields (PID, First Name, Last Name, User Group) and click "Create User" to add the new user.
               </li>
-              <li>
+              <li style="margin-bottom: 0.5em;margin-left: 1em;">
                 <strong>Editing a User:</strong> Click the pencil icon next to a user to enable edit mode. Modify the desired fields and click the checkmark icon to save changes or the "X" icon to cancel.
               </li>
-              <li>
+              <li style="margin-bottom: 0.5em;margin-left: 1em;">
                 <strong>Enabling/Disabling a User:</strong> Use the toggle button in the "Enabled" column to enable or disable a user account. The user of a disabled account will not be able to login to the application.
               </li>
-              <li>
+              <li style="margin-bottom: 0.5em;margin-left: 1em;">
                 <strong>Deleting a User:</strong> Click the trash can icon next to a user to delete their account. You will be prompted to confirm this action.
               </li>
-              <li>
+              <li style="margin-bottom: 0.5em;margin-left: 1em;">
                 <strong>Searching and Filtering:</strong> Use the search bar at the top of the table to filter users by keyword. You can also sort columns by clicking on the column headers.
               </li>
             </ul>
