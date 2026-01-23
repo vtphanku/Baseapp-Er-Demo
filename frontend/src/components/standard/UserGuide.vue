@@ -1,4 +1,4 @@
-// Provides the User Guide component. // @version 2.4.0_834_81182c4_2026-01-22_09:27:55
+// Provides the User Guide component. // @version 2.4.0_838_4ffcf90_2026-01-23_13:36:41
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -106,6 +106,7 @@ export default {
   padding: 0.5em 1em;
   /* Ensures the summary behaves as a block to fill the width */
   display: list-item;
+  font-size: 1.05em;
 }
 /* Optional: Removes the default arrow if you want a clean bar look */
 .user_guide_container summary::-webkit-details-marker {
