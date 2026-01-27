@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.4.0_839_c568468_2026-01-23_13:38:43
+// Provides the Manage Users Page. // @version 2.4.0_840_b97fe7a_2026-01-27_14:32:46
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -6,7 +6,7 @@ import UsersService from '@/services/UsersService';
 import UserGroupsService from '@/services/UserGroupsService';
 import {AppState} from '@/state/AppState';
 import useVuelidate from '@vuelidate/core';
-import {required, helpers} from '@vuelidate/validators';
+import {required, helpers, alpha} from '@vuelidate/validators';
 import DataTable from 'primevue/datatable';
 import {FilterMatchMode} from '@primevue/core/api';
 import Toast from 'primevue/toast';
@@ -26,6 +26,7 @@ import SASelectButton from '@/components/standard/SASelectButton.vue';
 import {toastError, toastSuccess} from '@/composables/ToastHandlers.js';
 import PageTitle from '@/components/PageTitle.vue';
 import UserGuide from '@/components/standard/UserGuide.vue';
+import {requiredWithFieldName} from '@/composables/ValidationHelpers.js';
 
 /**
  * Provides the manage users view.
@@ -188,10 +189,16 @@ export default {
     return {
       newUser: {
         pid: {
-          required: helpers.withMessage('PID is required.', required)
+          required: requiredWithFieldName('PID')
         },
-        first_name: {required},
-        last_name: {required},
+        first_name: {
+          required: requiredWithFieldName('First name'),
+          alpha: helpers.withMessage('First name must only contain alphabetic characters.', alpha)
+        },
+        last_name: {
+          required: requiredWithFieldName('Last name'),
+          alpha: helpers.withMessage('Last name must only contain alphabetic characters.', alpha)
+        },
         user_group_selected: {required}
       }
     };
@@ -839,7 +846,11 @@ export default {
             fieldID="newUserFirstName"
             type="text"
             :hasError="isSubmitted && v$.newUser.first_name.$error"
-            errorMessage="First name is required."
+            :errorMessage="
+              v$.newUser.first_name.$errors.length > 0
+                ? v$.newUser.first_name.$errors[0].$message
+                : 'First name is required and must only contain alphabetic characters.'
+            "
             :hasWhiteBackground="false"
             :disabled="this.isLoading"
             @update:modelValue="newUser.first_name = $event"
@@ -853,7 +864,11 @@ export default {
             fieldID="newUserLastName"
             type="text"
             :hasError="isSubmitted && v$.newUser.last_name.$error"
-            errorMessage="Last name is required."
+            :errorMessage="
+              v$.newUser.last_name.$errors.length > 0
+                ? v$.newUser.last_name.$errors[0].$message
+                : 'Last name is required and must only contain alphabetic characters.'
+            "
             :hasWhiteBackground="false"
             :disabled="this.isLoading"
             @update:modelValue="newUser.last_name = $event"
