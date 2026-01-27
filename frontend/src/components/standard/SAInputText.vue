@@ -1,4 +1,4 @@
-// Provides an InputText field. // * @version 2.4.0_813_51474ee_2025-12-19_16:11:11
+// Provides an InputText field. // * @version 2.4.0_842_9b44f9c_2026-01-27_15:36:54
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -317,7 +317,6 @@ export default {
 
 .floatlabel_dark_background.p-floatlabel input ~ label {
   color: #fff !important;
-  top: 1.4rem;
 }
 
 .floatlabel_dark_background.p-floatlabel input.p-filled ~ label,
