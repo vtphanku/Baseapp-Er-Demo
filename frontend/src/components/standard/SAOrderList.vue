@@ -1,4 +1,4 @@
-// Provides an OrderList component. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+// Provides an OrderList component. // * @version 2.4.0_841_2180e38_2026-01-27_15:19:13
 <script>
 import OrderList from 'primevue/orderlist';
 
@@ -78,10 +78,17 @@ export default {
     moveDownButtonProps: {type: [null, Object], default: null},
     moveTopButtonProps: {type: [null, Object], default: null},
     moveUpButtonProps: {type: [null, Object], default: null},
-    pt: {type: [null, Object], default: null},
+    pt: {
+      type: [null, Object],
+      default: () => {
+        return {};
+      }
+    },
     ptOptions: {type: [null, Object], default: null},
     responsive: {type: Boolean, default: true},
     scrollHeight: {type: String, default: '14rem'},
+    /** Minimum height for scroll area when using PickList especially when there are no items in the list */
+    scrollHeightMinForPT: {type: [null, String], default: '200px'},
     selection: {type: [null, Array], default: null},
     striped: {type: Boolean, default: false},
     tabindex: {type: [null, String, Number], default: null},
@@ -119,6 +126,29 @@ export default {
     hasError(newVal) {
       this.isError = newVal;
     }
+  },
+  /* Computed */
+  computed: {
+    /**
+     * Merges internal passthrough properties with external ones.
+     * @returns {Object} The merged passthrough properties.
+     */
+    mergedPt() {
+      const internalPt = {
+        // Define your internal default passthrough properties here
+        // Example: sourceList: { class: 'custom-source-list' }
+        pcListbox: {
+          listContainer: {
+            style: `min-height: ${this.scrollHeightMinForPT}`
+          }
+        }
+      };
+
+      return {
+        ...internalPt,
+        ...this.pt
+      };
+    }
   }
 };
 </script>
@@ -145,7 +175,7 @@ export default {
     :aria-label="ariaLabel"
     :aria-labelledby="ariaLabelledby"
     :disabled="loading"
-    :pt="pt"
+    :pt="mergedPt"
     :ptOptions="ptOptions"
     :unstyled="unstyled">
     <template #option="slotProps">

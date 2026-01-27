@@ -1,4 +1,4 @@
-// Provides a PickList component. // * @version 2.4.0_837_d8730b8_2026-01-22_10:45:47
+// Provides a PickList component. // * @version 2.4.0_841_2180e38_2026-01-27_15:19:13
 <script>
 import PickList from 'primevue/picklist';
 
@@ -95,12 +95,17 @@ export default {
     moveToSourceProps: {type: [null, Object], default: null},
     moveToTargetProps: {type: [null, Object], default: null},
     moveUpButtonProps: {type: [null, Object], default: null},
-    pt: {type: [null, Object], default: null},
+    pt: {
+      type: [null, Object],
+      default: () => {
+        return {};
+      }
+    },
     ptOptions: {type: [null, Object], default: null},
     responsive: {type: Boolean, default: true},
     scrollHeight: {type: String, default: '14rem'},
     /** Minimum height for scroll area when using PickList especially when there are no items in the list */
-    scrollHeightMinForPT: {type: [null, String], default: '500px'},
+    scrollHeightMinForPT: {type: [null, String], default: '200px'},
     selection: {
       type: Array,
       default: () => [[], []], // Two-dimensional array: [sourceItems, targetItems]

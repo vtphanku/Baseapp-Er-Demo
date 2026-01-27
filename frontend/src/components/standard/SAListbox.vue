@@ -1,4 +1,4 @@
-// Provides a Listbox component. // * @version 2.4.0_824_f3f4ed3_2026-01-08_15:22:05
+// Provides a Listbox component. // * @version 2.4.0_841_2180e38_2026-01-27_15:19:13
 <script>
 import Listbox from 'primevue/listbox';
 
@@ -80,9 +80,16 @@ export default {
     optionLabel: {type: [String, Function], default: 'label'},
     optionValue: {type: [String, Function], default: 'value'},
     options: {type: Array, required: true},
-    pt: {type: [null, Object], default: null},
+    pt: {
+      type: [null, Object],
+      default: () => {
+        return {};
+      }
+    },
     ptOptions: {type: [null, Object], default: null},
     scrollHeight: {type: String, default: '14rem'},
+    /** Minimum height for scroll area when using Listbox especially when there are no items in the list */
+    scrollHeightMinForPT: {type: [null, String], default: '200px'},
     striped: {type: Boolean, default: false},
     tabIndex: {type: [null, Number], default: 1}
   },
@@ -139,6 +146,27 @@ export default {
       this.isError = newValue;
       this.theErrorMessage = this.$props.errorMessage;
     }
+  },
+  /* Computed */
+  computed: {
+    /**
+     * Merges internal passthrough properties with external ones.
+     * @returns {Object} The merged passthrough properties.
+     */
+    mergedPt() {
+      const internalPt = {
+        // Define your internal default passthrough properties here
+        // Example: sourceList: { class: 'custom-source-list' }
+        listContainer: {
+          style: `min-height: ${this.scrollHeightMinForPT}`
+        }
+      };
+
+      return {
+        ...internalPt,
+        ...this.pt
+      };
+    }
   }
 };
 </script>
@@ -165,7 +193,7 @@ export default {
     :optionLabel="optionLabel"
     :optionValue="optionValue"
     :options="options"
-    :pt="pt"
+    :pt="mergedPt"
     :ptOptions="ptOptions"
     :scroll-height="scrollHeight"
     :striped="striped"
