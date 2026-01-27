@@ -1,4 +1,4 @@
-// For creating views that contain tabs. // * @version 2.3.1_802_f1ed596_2025-12-09_13:03:15
+// For creating views that contain tabs. // * @version 2.4.0_844_be53bb2_2026-01-27_16:37:14
 <script>
 import Tabs from 'primevue/tabs';
 
@@ -168,7 +168,7 @@ export default {
 }
 /*noinspection CssUnusedSymbol*/
 :deep(.p-tablist-tab-list) {
-  border-bottom: 1px solid #3f4b5b !important;
+  border-bottom: 1px solid #ffffff !important;
 }
 /*noinspection CssUnusedSymbol*/
 :deep(.p-tab) {
@@ -176,6 +176,6 @@ export default {
 }
 /*noinspection CssUnusedSymbol*/
 :deep(.p-tab-active) {
-  border-bottom: 1px solid #fff;
+  border-bottom: none;
 }
 </style>
