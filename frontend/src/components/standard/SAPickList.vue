@@ -1,4 +1,4 @@
-// Provides a PickList component. // * @version 2.4.0_841_2180e38_2026-01-27_15:19:13
+// Provides a PickList component. // * @version 2.4.0_843_de2eb31_2026-01-27_15:59:41
 <script>
 import PickList from 'primevue/picklist';
 
@@ -151,8 +151,10 @@ export default {
       const internalPt = {
         // Define your internal default passthrough properties here
         // Example: sourceList: { class: 'custom-source-list' }
-        targetListContainer: {
-          style: `min-height: ${this.scrollHeightMinForPT}`
+        pcListbox: {
+          listContainer: {
+            style: `min-height: ${this.scrollHeightMinForPT}`
+          }
         }
       };
 
