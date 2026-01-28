@@ -1,5 +1,5 @@
 // Provides code to manage the page title via SPA methods.
-// @version 2.3.1_685_26778c1_2025-10-08_12:36:17
+// @version 2.4.0_847_ea61ee6_2026-01-28_14:45:55
 
 // Importing the on mounted callback method from Vue.
 import {onMounted} from 'vue';
@@ -91,7 +91,9 @@ export default class PageTitleManager {
    * @param tag The tag.
    */
   removeEle(tag) {
-    document.querySelector(tag).remove();
+    if (document.querySelector(tag)) {
+      document.querySelector(tag).remove();
+    }
   }
 
   /**
@@ -100,6 +102,8 @@ export default class PageTitleManager {
    * @param ele The element.
    */
   appendEle(parentTag, ele) {
-    document.querySelector(parentTag).innerHTML += ele;
+    if(document.querySelector(parentTag)) {
+      document.querySelector(parentTag).innerHTML += ele;
+    }
   }
 }
