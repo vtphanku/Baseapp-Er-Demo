@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.4.0_840_b97fe7a_2026-01-27_14:32:46
+// Provides the Manage Users Page. // @version 2.4.0_845_9464735_2026-01-28_12:08:54
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -6,7 +6,7 @@ import UsersService from '@/services/UsersService';
 import UserGroupsService from '@/services/UserGroupsService';
 import {AppState} from '@/state/AppState';
 import useVuelidate from '@vuelidate/core';
-import {required, helpers, alpha} from '@vuelidate/validators';
+import {alpha, helpers, required} from '@vuelidate/validators';
 import DataTable from 'primevue/datatable';
 import {FilterMatchMode} from '@primevue/core/api';
 import Toast from 'primevue/toast';
@@ -824,7 +824,9 @@ export default {
     header="New User"
     @update:visible="createUserDialog = $event">
     <Fluid>
-      <div class="row">
+      <div
+        class="row d-flex"
+        style="gap: 1rem">
         <div class="col-12 col-md-6 field mt-4">
           <SAInputText
             :model-value="newUser.pid"
