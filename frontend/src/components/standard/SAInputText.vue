@@ -1,4 +1,4 @@
-// Provides an InputText field. // * @version 2.4.0_842_9b44f9c_2026-01-27_15:36:54
+// Provides an InputText field. // * @version 2.4.0_849_1ff9fdc_2026-01-28_14:47:22
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -42,7 +42,9 @@ export default {
   },
 
   /** Mounted **/
-  mounted() {},
+  mounted() {
+    this.errorId = this.theFieldID + '-error';
+  },
 
   /** Data **/
   data() {
@@ -51,7 +53,8 @@ export default {
       theLabel: 'Text Label',
       theValue: '',
       isError: false,
-      theErrorMessage: ''
+      theErrorMessage: '',
+      errorId: ''
     };
   },
 
@@ -198,6 +201,8 @@ export default {
         :fluid="fluid"
         :inputmode="inputmode"
         :invalid="isError"
+        :aria-invalid="isError ? 'true' : undefined"
+        :aria-describedby="isError ? errorId : undefined"
         :max="max"
         :maxlength="maxlength"
         :min="min"
@@ -252,6 +257,8 @@ export default {
       :fluid="fluid"
       :inputmode="inputmode"
       :invalid="isError"
+      :aria-invalid="isError ? 'true' : undefined"
+      :aria-describedby="isError ? errorId : undefined"
       :max="max"
       :maxlength="maxlength"
       :min="min"
@@ -280,6 +287,7 @@ export default {
   <small
     v-if="isError"
     class="p-error"
+    :id="errorId"
     :class="helpText !== '' ? 'mt-2' : ''">
     {{ theErrorMessage }}
   </small>
