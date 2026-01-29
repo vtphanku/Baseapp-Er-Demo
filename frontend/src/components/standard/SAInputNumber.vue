@@ -1,4 +1,4 @@
-// Provides a InputNumber field for numbers. // * @version 2.4.0_813_51474ee_2025-12-19_16:11:11
+// Provides a InputNumber field for numbers. // * @version 2.4.0_851_ac43f0e_2026-01-29_11:22:53
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -53,6 +53,17 @@ export default {
     };
   },
 
+  /** Computed **/
+  computed: {
+    /**
+     * Returns the error ID.
+     * @returns {string}
+     */
+    errorId() {
+      return this.theFieldID + '-error';
+    }
+  },
+
   /* Props */
   props: {
     /**
@@ -80,6 +91,7 @@ export default {
     fluid: {type: Boolean, default: true},
     format: {type: Boolean, default: true},
     invalid: {type: Boolean, default: false},
+    inputStyle: {type: Object, default: null},
     locale: {type: [String, null], default: null},
     max: {type: [Number, null], default: null},
     min: {type: [Number, null], default: null},
@@ -203,6 +215,7 @@ export default {
         :default-value="defaultValue"
         :class="this.getClasses()"
         :input-class="this.getInputClasses()"
+        :inputStyle="inputStyle"
         :name="name"
         :format="format"
         :showButtons="showButtons"
@@ -256,6 +269,7 @@ export default {
       :default-value="defaultValue"
       :class="this.getClasses()"
       :input-class="this.getInputClasses()"
+      :inputStyle="inputStyle"
       :name="name"
       :format="format"
       :showButtons="showButtons"
@@ -285,6 +299,7 @@ export default {
   <small
     v-if="isError"
     class="p-error"
+    :id="errorId"
     :class="helpText !== '' ? 'mt-2' : ''">
     {{ theErrorMessage }}
   </small>

@@ -1,4 +1,4 @@
-// Provides the SAInputNumber View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
+// Provides the SAInputNumber View. // @version 2.4.0_851_ac43f0e_2026-01-29_11:22:53
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -223,6 +223,11 @@ export default {
         :hasWhiteBackground="true"
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
+        :min="0"
+        :max="100"
+        :step="5"
+        :ariaLabel="this.ariaLabel"
+        :ariaLabelledby="this.ariaLabelledby"
         @update:modelValue="inputNumberValue1 = $event"
         @update:isError="this.v$.inputNumberValue1.$reset()"
         @update:validate="this.v$.inputNumberValue1.$touch()" />

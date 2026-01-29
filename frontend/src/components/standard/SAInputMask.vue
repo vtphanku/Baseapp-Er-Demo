@@ -1,4 +1,4 @@
-// Provides a Masked Input field. // * @version 2.4.0_807_efb0ea2_2025-12-15_16:06:57
+// Provides a Masked Input field. // * @version 2.4.0_851_ac43f0e_2026-01-29_11:22:53
 <script>
 import {getUID} from '@/composables/CI4Converters.js';
 import FloatLabel from 'primevue/floatlabel';
@@ -44,7 +44,9 @@ export default {
   },
 
   /** Mounted **/
-  mounted() {},
+  mounted() {
+    this.errorId = this.theFieldID + '-error';
+  },
 
   /** Data **/
   data() {
@@ -53,7 +55,8 @@ export default {
       theLabel: '',
       theValue: '',
       isError: false,
-      theErrorMessage: ''
+      theErrorMessage: '',
+      errorId: ''
     };
   },
 
@@ -79,13 +82,13 @@ export default {
     ariaLabelledby: {type: [String, null], default: null},
     autoClear: {type: Boolean, default: true},
     class: {type: [String, Object, null], default: null},
-    defaultValue: {type: [Number, null], default: null},
+    defaultValue: {type: [Number, String, null], default: null},
     disabled: {type: Boolean, default: false},
     fluid: {type: [Boolean, null], default: null},
     id: {type: [String, null], default: null},
     invalid: {type: Boolean, default: false},
     mask: {type: [String, null], default: null},
-    modelValue: {type: [Number, null], default: null},
+    modelValue: {type: [Number, String, null], default: null},
     name: {type: [String, null], default: null},
     placeholder: {type: [String, null], default: null},
     pt: {type: [null, Object], default: null},
@@ -189,6 +192,8 @@ export default {
         v-model="theValue"
         :aria-label="ariaLabel"
         :aria-labelledby="ariaLabelledby"
+        :aria-invalid="isError ? 'true' : undefined"
+        :aria-describedby="isError ? errorId : undefined"
         :autoClear="autoClear"
         :class="this.getClasses()"
         :disabled="disabled"
@@ -239,6 +244,8 @@ export default {
       v-model="theValue"
       :aria-label="ariaLabel"
       :aria-labelledby="ariaLabelledby"
+      :aria-invalid="isError ? 'true' : undefined"
+      :aria-describedby="isError ? errorId : undefined"
       :autoClear="autoClear"
       :class="this.getClasses()"
       :disabled="disabled"
@@ -265,6 +272,7 @@ export default {
   <small
     v-if="isError"
     class="p-error"
+    :id="errorId"
     :class="helpText !== '' ? 'mt-2' : ''">
     {{ theErrorMessage }}
   </small>
