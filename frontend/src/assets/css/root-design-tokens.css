@@ -986,7 +986,7 @@
     --p-select-option-selected-focus-background:#8dd0ff;/*select.option.selected.focus.background,--p-select-option-selected-focus-background,Selected focus background of option*/
     --p-select-option-selected-focus-color:#151515;/*select.option.selected.focus.color,--p-select-option-selected-focus-color,Selected focus color of option*/
     --p-select-overlay-background: #2a323d;/*select.overlay.background,--p-select-overlay-background,Background of overlay*/
-    --p-select-overlay-border-color:#3f4b5b;/*select.overlay.border.color,--p-select-overlay-border-color,Border color of overlay*/
+    --p-select-overlay-border-color:#fff;/*select.overlay.border.color,--p-select-overlay-border-color,Border color of overlay*/
     --p-select-overlay-border-radius:4px;/*select.overlay.border.radius,--p-select-overlay-border-radius,Border radius of overlay*/
     --p-select-overlay-color:#ffffffde;/*select.overlay.color,--p-select-overlay-color,Color of overlay*/
     --p-select-overlay-shadow:none;/*select.overlay.shadow,--p-select-overlay-shadow,Shadow of overlay*/
