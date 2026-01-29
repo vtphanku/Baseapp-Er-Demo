@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.4.0_836_9347565_2026-01-22_10:18:40
+// Interface for managing user group permissions. // @version 2.4.0_854_4155e72_2026-01-29_15:14:45
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -524,14 +524,14 @@ export default {
       return `<i class="pi pi-info-circle mr-2"></i>View the <em style="font-weight: bold">Manage User Groups</em> page user guide.`;
     },
     /**
-     * Returns the user guide message for the Manage User Groups page.
+     * Returns the user guide content for the Manage User Groups page.
      * @returns {string} The user guide message.
      */
     userGuideContent() {
       return `
           <div style="margin-top: 0.8em;">
           <p class="mb-3">This page allows you to create new user groups and assign permissions to any of the user groups.</p>
-          <p style="margin-bottom: 1em;">>
+          <p style="margin-bottom: 1em;">
               <strong>How to use this page:</strong>
             </p>
           <ul style="margin-left: 1.5rem; list-style-type: disc;">
