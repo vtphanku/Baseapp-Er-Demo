@@ -857,7 +857,7 @@
     --p-multiselect-option-selected-focus-background:var(--p-select-option-focus-background);/*multiselect.option.selected.focus.background,--p-multiselect-option-selected-focus-background,Selected focus background of option*/
     --p-multiselect-option-selected-focus-color:var(--p-select-option-focus-color);/*multiselect.option.selected.focus.color,--p-multiselect-option-selected-focus-color,Selected focus color of option*/
     --p-multiselect-overlay-background:var(--p-select-overlay-background);/*multiselect.overlay.background,--p-multiselect-overlay-background,Background of overlay*/
-    --p-multiselect-overlay-border-color:var(--p-select-border-color);/*multiselect.overlay.border.color,--p-multiselect-overlay-border-color,Border color of overlay*/
+    --p-multiselect-overlay-border-color:var(--p-select-overlay-border-color);/*multiselect.overlay.border.color,--p-multiselect-overlay-border-color,Border color of overlay*/
     --p-multiselect-overlay-border-radius:var(--p-select-overlay-border-radius);/*multiselect.overlay.border.radius,--p-multiselect-overlay-border-radius,Border radius of overlay*/
     --p-multiselect-overlay-color:var(--p-select-overlay-color);/*multiselect.overlay.color,--p-multiselect-overlay-color,Color of overlay*/
     --p-multiselect-overlay-shadow:var(--p-select-overlay-shadow);/*multiselect.overlay.shadow,--p-multiselect-overlay-shadow,Shadow of overlay*/
