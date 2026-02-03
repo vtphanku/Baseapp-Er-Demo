@@ -12,7 +12,7 @@ use RuntimeException;
 /**
  * EnvironmentTrait
  * Provides methods for identifying the environment of the application.
- * @version 1.3.0_157_cfdfa55_2023-04-28_15:44:46
+ * @version 2.4.0_855_294ec94_2026-02-03_16:28:48
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -33,7 +33,7 @@ trait EnvironmentTrait
      */
     function is_running_locally(): bool
     {
-        return strpos(env('app.baseURL', ""), 'localhost') !== false;
+        return str_contains(env('app.baseURL', ""), 'localhost');
     } // End _is_running_locally
 
     /**
