@@ -13,7 +13,7 @@ use CodeIgniter\HTTP\RequestInterface;
 
 /**
  * Provides a set of methods for logging the actions of the application.
- * @version 1.3.0_157_cfdfa55_2023-04-28_15:44:46
+ * @version 2.4.0_856_9b726a0_2026-02-03_16:29:18
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -28,7 +28,7 @@ trait LogTrait
      * @return void
      * @noinspection PhpPossiblePolymorphicInvocationInspection
      */
-    protected function logAccessDenied(RequestInterface $request)
+    protected function logAccessDenied(RequestInterface $request): void
     {
         $this->logMessage(
             'Access Denied: '
@@ -56,7 +56,7 @@ trait LogTrait
      * @throws InvalidArgumentException If the message is invalid.
      * @todo Determine if there is a way to add the IP address of the origin of the request to the logger.
      */
-    protected function logMessage(string $message = '', int $level = LOG_LEVEL_DEBUG, array $exception = [])
+    protected function logMessage(string $message = '', int $level = LOG_LEVEL_DEBUG, array $exception = []): void
     {
         if (!$this->is_valid_string($message)) {
             throw new InvalidArgumentException(lang('exception.invalid.data'), INVALID_ARGUMENT_EXCEPTION);
@@ -71,7 +71,7 @@ trait LogTrait
      * @return void
      * @noinspection PhpPossiblePolymorphicInvocationInspection
      */
-    protected function logAccessGranted(RequestInterface $request)
+    protected function logAccessGranted(RequestInterface $request): void
     {
         $this->logMessage(
             'Access Granted: '
