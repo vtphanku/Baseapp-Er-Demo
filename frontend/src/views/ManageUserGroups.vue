@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.4.0_857_f2ce55a_2026-02-05_12:53:25
+// Interface for managing user group permissions. // @version 2.4.0_858_240d30f_2026-02-05_13:26:15
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -17,7 +17,6 @@ import SAButton from '@/components/standard/SAButton.vue';
 import ConfirmPopup from 'primevue/confirmpopup';
 import {required} from '@vuelidate/validators';
 import Fluid from 'primevue/fluid';
-import PageTitle from '@/components/PageTitle.vue';
 import UserGuide from '@/components/standard/UserGuide.vue';
 import PageTitleManager from '@/composables/PageTitleManager.js';
 
@@ -37,7 +36,6 @@ export default {
   // Registering the other components used in this component.
   components: {
     UserGuide,
-    PageTitle,
     SAPickList,
     Toast,
     SALoadingOverlay,

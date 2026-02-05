@@ -1,4 +1,4 @@
-// Provides an example of how to handle forms within Vue. // @version 2.4.0_857_f2ce55a_2026-02-05_12:53:25
+// Provides an example of how to handle forms within Vue. // @version 2.4.0_858_240d30f_2026-02-05_13:26:15
 
 <script>
 import {library} from '@fortawesome/fontawesome-svg-core';
@@ -15,7 +15,6 @@ import {
 } from '@fortawesome/free-brands-svg-icons';
 import {faMagnifyingGlass} from '@fortawesome/free-solid-svg-icons';
 import {FontAwesomeIcon} from '@fortawesome/vue-fontawesome';
-import PageTitle from '@/components/PageTitle.vue';
 import PageTitleManager from '@/composables/PageTitleManager.js';
 
 library.add(
