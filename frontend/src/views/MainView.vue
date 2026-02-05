@@ -1,15 +1,14 @@
-// Provides the main view for the application. // @version 2.4.0_834_81182c4_2026-01-22_09:27:55
+// Provides the main view for the application. // @version 2.4.0_857_f2ce55a_2026-02-05_12:53:25
 <script>
 import Fluid from 'primevue/fluid';
-import PageTitle from '@/components/PageTitle.vue';
 import UserGuide from '@/components/standard/UserGuide.vue';
+import PageTitleManager from '@/composables/PageTitleManager.js';
 
 export default {
   name: 'MainView',
 
   components: {
     UserGuide,
-    PageTitle,
     Fluid
   },
 
@@ -18,7 +17,9 @@ export default {
       pageTitle: 'Home'
     };
   },
-  created() {},
+  created() {
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
+  },
   mounted() {},
   /* Computed properties for this component. */
   computed: {
@@ -44,7 +45,11 @@ export default {
 </script>
 <template>
   <Fluid>
-    <PageTitle :pageTitle="pageTitle" />
+    <div class="row">
+      <div class="col-12">
+        <h1>{{ pageTitle }}</h1>
+      </div>
+    </div>
     <UserGuide
       fieldID="home_page_user_guide"
       :display="userGuideTitle"

@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.4.0_854_4155e72_2026-01-29_15:14:45
+// Interface for managing user group permissions. // @version 2.4.0_857_f2ce55a_2026-02-05_12:53:25
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -19,6 +19,7 @@ import {required} from '@vuelidate/validators';
 import Fluid from 'primevue/fluid';
 import PageTitle from '@/components/PageTitle.vue';
 import UserGuide from '@/components/standard/UserGuide.vue';
+import PageTitleManager from '@/composables/PageTitleManager.js';
 
 /**
  * Provides the manage user groups view.
@@ -121,6 +122,7 @@ export default {
    * Created method.
    */
   created() {
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
     // Establishing the user groups service.
     this.userGroupsService = new UserGroupsService();
     // Establishing the user group permissions service.
@@ -555,7 +557,11 @@ export default {
 <template>
   <SALoadingOverlay v-show="isLoading" />
   <Fluid>
-    <PageTitle :pageTitle="pageTitle" />
+    <div class="row">
+      <div class="col-12">
+        <h1>{{ pageTitle }}</h1>
+      </div>
+    </div>
     <UserGuide
       fieldID="manage_user_groups_page_user_guide"
       :display="userGuideTitle"

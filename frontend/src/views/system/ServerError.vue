@@ -1,14 +1,12 @@
-// Provides the component that will be displayed when the server throws a 500. // @version 2.4.0_816_f06e43c_2025-12-19_16:19:39
-2.3.1_612_8554acc_2025-08-15_15:43:21 1.7.2_231_ceddecf_2025-06-03_11:05:59
+// Provides the component that will be displayed when the server throws a 500. // @version 2.4.0_857_f2ce55a_2026-02-05_12:53:25
+2.4.0_816_f06e43c_2025-12-19_16:19:39 2.3.1_612_8554acc_2025-08-15_15:43:21 1.7.2_231_ceddecf_2025-06-03_11:05:59
 <script>
 import PVImage from 'primevue/image';
 import Fluid from 'primevue/fluid';
-import PageTitle from '@/components/PageTitle.vue';
 
 export default {
   name: 'ServerError',
   components: {
-    PageTitle,
     PVImage,
     Fluid
   },
@@ -21,7 +19,11 @@ export default {
 </script>
 <template>
   <Fluid>
-    <PageTitle :pageTitle="pageTitle" />
+    <div class="row">
+      <div class="col-12">
+        <h1>{{ pageTitle }}</h1>
+      </div>
+    </div>
     <div class="row">
       <div class="col-8">
         <p>

@@ -1,4 +1,4 @@
-// Provides the Manage Users Page. // @version 2.4.0_845_9464735_2026-01-28_12:08:54
+// Provides the Manage Users Page. // @version 2.4.0_857_f2ce55a_2026-02-05_12:53:25
 
 <script>
 // It needs to be clear to the end devs what packages are being used and why. Better docs needed.
@@ -24,9 +24,9 @@ import SADialog from '@/components/standard/SADialog.vue';
 import SAInputText from '@/components/standard/SAInputText.vue';
 import SASelectButton from '@/components/standard/SASelectButton.vue';
 import {toastError, toastSuccess} from '@/composables/ToastHandlers.js';
-import PageTitle from '@/components/PageTitle.vue';
 import UserGuide from '@/components/standard/UserGuide.vue';
 import {requiredWithFieldName} from '@/composables/ValidationHelpers.js';
+import PageTitleManager from '@/composables/PageTitleManager.js';
 
 /**
  * Provides the manage users view.
@@ -47,7 +47,6 @@ export default {
 
   // Registering the other components used in this component.
   components: {
-    PageTitle,
     DataTable,
     Column,
     ConfirmPopup,
@@ -174,6 +173,7 @@ export default {
    * Created method.
    */
   created() {
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
     // Establishing the users service.
     this.usersService = new UsersService();
     // Establishing the user groups service.
@@ -614,7 +614,11 @@ export default {
 <template>
   <SALoadingOverlay v-show="isLoading" />
   <Fluid>
-    <PageTitle :pageTitle="pageTitle" />
+    <div class="row">
+      <div class="col-12">
+        <h1>{{ pageTitle }}</h1>
+      </div>
+    </div>
     <div class="row">
       <div class="col-12">
         <SAMessage
@@ -659,7 +663,7 @@ export default {
           <template #header>
             <div
               class="row d-flex align-items-center justify-content-between mt-4 mt-sm-0"
-              style="gap: 1rem; padding-left: 1rem; padding-right: 1rem;">
+              style="gap: 1rem; padding-left: 1rem; padding-right: 1rem">
               <div v-if="AppState.currentUser.hasPermissions(['admin.users.manage', 'admin.user.create'])">
                 <SAButton
                   label="New user"
