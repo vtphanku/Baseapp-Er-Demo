@@ -131,7 +131,7 @@
     /*--p-badge-contrast-background:;*/
     /*--p-badge-contrast-color:;*/
     /*--p-button-badge-size:;*//*button.badge.size,--p-button-badge-size,Badge size of root*/
-    --p-button-border-radius:4px;/*button.border.radius,--p-button-border-radius,Border radius of root*/
+    --p-button-border-radius:2px;/*button.border.radius,--p-button-border-radius,Border radius of root*/
     /*--p-button-contrast-active-background:;*//*button.contrast.active.background,--p-button-contrast-active-background,Contrast active background of root*/
     /*--p-button-contrast-active-border-color:;*//*button.contrast.active.border.color,--p-button-contrast-active-border-color,Contrast active border color of root*/
     /*--p-button-contrast-active-color:;*//*button.contrast.active.color,--p-button-contrast-active-color,Contrast active color of root*/

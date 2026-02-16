@@ -10,11 +10,9 @@
 * ------------------------------------
 */
 
-/*.p-button {*/
-/*    color: var(--vt-white);*/
-/*    background: var(--primary);*/
-/*    border: 1px solid var(--primary);*/
-/*}*/
+.p-button {
+    border-radius: var(--p-button-border-radius);
+}
 
 /*.p-button:enabled:hover {*/
 /*    background: var(--vt-white);*/
