@@ -1,0 +1,53 @@
+/**
+ * Provides the CSS file for over ridding the CSS themes provided by Primevue.
+ */
+@import './brand-colors.css';
+
+/* Override the default styles of the stepper component to match the application's design. */
+.sa-stepper {
+    /* Define local dynamic variables */
+    --stepper-active-color: var(--primary);
+    --stepper-text: var(--text-color);
+    --stepper-panel-bg: #fff;
+
+    /* Modifiers update the dynamic variables */
+    &.secondary {
+        --stepper-active-color: var(--secondary);
+    }
+
+    &.dark {
+        --stepper-text: #fff;
+        /* In your specific dark mode, the active title was also white */
+        --p-step-title-active-color: #fff;
+        --stepper-panel-bg: transparent;
+    }
+
+    /* Map to PrimeVue variables */
+
+    /* Step Title */
+    --p-stepper-step-title-color: var(--stepper-text);
+    --p-step-title-active-color: var(--stepper-active-color);
+
+    /* Step Number */
+    --p-stepper-step-number-color: var(--text-color);
+    --p-stepper-step-number-border-color: var(--text-color);
+    --p-stepper-step-number-background: #fff;
+
+    /* Step Number Active */
+    --p-step-number-active-background: var(--stepper-active-color);
+    --p-step-number-active-border-color: var(--stepper-active-color);
+    --p-step-number-active-color: #fff;
+
+    /* Step Separator */
+    --p-stepper-separator-background: var(--stepper-text);
+    --p-stepper-separator-active-background: var(--stepper-active-color);
+
+    /* StepPanel */
+    --p-stepper-steppanel-background: var(--stepper-panel-bg);
+    --p-stepper-steppanel-color: var(--stepper-text);
+}
+
+/* Scrollbar color for SAStepper component */
+.p-steplist {
+    scrollbar-color: #d1d1d1 #2c2c2c;
+}

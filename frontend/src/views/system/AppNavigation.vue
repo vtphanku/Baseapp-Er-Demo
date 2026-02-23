@@ -1,4 +1,4 @@
-// Provides the navigation component // @version 2.3.1_687_97b8c7a_2025-10-13_16:07:25
+// Provides the navigation component // @version 2.4.0_861_23b1e7b_2026-02-23_15:00:54
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -53,6 +53,7 @@ export default {
         {label: 'Select', to: '/SASelect'},
         {label: 'SelectButton', to: '/SASelectButton'},
         {label: 'Yes/No SelectButton', to: '/SAYesNoSelectButton'},
+        {label: 'Stepper', to: '/SAStepper'},
         {label: 'Tabs', to: '/SATabs'},
         {label: 'Textarea', to: '/SATextarea'},
         {label: 'Toast', to: '/SAToast'},
