@@ -1,8 +1,9 @@
-// Provides a Stepper component. // * @version 2.4.0_861_23b1e7b_2026-02-23_15:00:54
+// Provides a Stepper component. // * @version 2.4.0_862_c0a3628_2026-02-24_10:41:25
 <script>
 import Stepper from 'primevue/stepper';
 import StepList from 'primevue/steplist';
 import StepPanels from 'primevue/steppanels';
+import StepItem from 'primevue/stepitem';
 import Step from 'primevue/step';
 import StepPanel from 'primevue/steppanel';
 
@@ -18,6 +19,7 @@ Usage:
   :activeStep="currentStep"
   :linear="true"
   :hasWhiteBackground="false"
+  orientation="vertical"
   @update:activeStep="currentStep = $event"
 >
   <template #step-1>
@@ -119,6 +121,15 @@ export default {
     unstyled: {
       type: Boolean,
       default: false
+    },
+    /**
+     * Layout orientation of the stepper.
+     * Options: 'horizontal', 'vertical'
+     */
+    orientation: {
+      type: String,
+      default: 'horizontal',
+      validator: value => ['horizontal', 'vertical'].includes(value)
     }
   },
 
@@ -150,6 +161,7 @@ export default {
     Stepper,
     StepList,
     StepPanels,
+    StepItem,
     Step,
     StepPanel
   },
@@ -194,7 +206,9 @@ export default {
 </script>
 
 <template>
+  <!-- Horizontal layout: uses StepList + StepPanels -->
   <Stepper
+    v-if="orientation === 'horizontal'"
     :value="theActiveStep"
     :linear="linear"
     :pt="computedPt"
@@ -218,6 +232,27 @@ export default {
         <slot :name="`step-${step.value}`" />
       </StepPanel>
     </StepPanels>
+  </Stepper>
+
+  <!-- Vertical layout: uses StepItem wrapping each Step + StepPanel pair -->
+  <Stepper
+    v-else
+    :value="theActiveStep"
+    :linear="linear"
+    :pt="computedPt"
+    :ptOptions="ptOptions"
+    :unstyled="unstyled"
+    @update:value="onStepChange">
+    <StepItem
+      v-for="step in steps"
+      :key="step.value"
+      :value="step.value"
+      :disabled="step.disabled ?? false">
+      <Step>{{ step.label }}</Step>
+      <StepPanel>
+        <slot :name="`step-${step.value}`" />
+      </StepPanel>
+    </StepItem>
   </Stepper>
 </template>
 

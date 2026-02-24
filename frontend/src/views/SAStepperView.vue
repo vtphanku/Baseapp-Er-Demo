@@ -1,4 +1,4 @@
-// Provides the SAStepper View. // @version 2.4.0_861_23b1e7b_2026-02-23_15:00:54
+// Provides the SAStepper View. // @version 2.4.0_862_c0a3628_2026-02-24_10:41:25
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -38,6 +38,8 @@ export default {
       isSecondary: false,
       activeStep1: '1',
       activeStep2: '1',
+      activeStep3: '1',
+      activeStep4: '1',
       steps: [
         {value: '1', label: 'Step One'},
         {value: '2', label: 'Step Two'},
@@ -237,6 +239,101 @@ export default {
         :hasWhiteBackground="false"
         :colorScheme="isSecondary ? 'secondary' : 'primary'"
         @update:active-step="activeStep2 = $event">
+        <template #step-1>
+          <div class="p-3">
+            <h5>Step One Content</h5>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+              incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+              exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+          </div>
+        </template>
+        <template #step-2>
+          <div class="p-3">
+            <h5>Step Two Content</h5>
+            <p>
+              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+              fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa
+              qui officia deserunt mollit anim id est laborum.
+            </p>
+          </div>
+        </template>
+        <template #step-3>
+          <div class="p-3">
+            <h5>Step Three Content</h5>
+            <p>
+              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+              laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
+              architecto beatae vitae dicta sunt explicabo.
+            </p>
+          </div>
+        </template>
+      </SAStepper>
+    </BackgroundContainer>
+    <div class="row mt-4">
+      <div class="col-12">
+        <h3>Vertical Stepper</h3>
+      </div>
+    </div>
+    <BackgroundContainer
+      :hasWhiteBackground="true"
+      @click="handleCopyToClipboard(true)"
+      innerContainerClasses="col-12">
+      <SAStepper
+        :key="`white-vertical-${isLinear}-${isSecondary}`"
+        :steps="steps"
+        :activeStep="activeStep3"
+        :linear="isLinear"
+        :hasWhiteBackground="true"
+        :colorScheme="isSecondary ? 'secondary' : 'primary'"
+        orientation="vertical"
+        @update:active-step="activeStep3 = $event">
+        <template #step-1>
+          <div class="p-3">
+            <h5>Step One Content</h5>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+              incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+              exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+          </div>
+        </template>
+        <template #step-2>
+          <div class="p-3">
+            <h5>Step Two Content</h5>
+            <p>
+              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+              fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa
+              qui officia deserunt mollit anim id est laborum.
+            </p>
+          </div>
+        </template>
+        <template #step-3>
+          <div class="p-3">
+            <h5>Step Three Content</h5>
+            <p>
+              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+              laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
+              architecto beatae vitae dicta sunt explicabo.
+            </p>
+          </div>
+        </template>
+      </SAStepper>
+    </BackgroundContainer>
+    <BackgroundContainer
+      :hasWhiteBackground="false"
+      @click="handleCopyToClipboard(false)"
+      innerContainerClasses="col-12">
+      <SAStepper
+        :key="`dark-vertical-${isLinear}-${isSecondary}`"
+        :steps="steps"
+        :activeStep="activeStep4"
+        :linear="isLinear"
+        :hasWhiteBackground="false"
+        :colorScheme="isSecondary ? 'secondary' : 'primary'"
+        orientation="vertical"
+        @update:active-step="activeStep4 = $event">
         <template #step-1>
           <div class="p-3">
             <h5>Step One Content</h5>

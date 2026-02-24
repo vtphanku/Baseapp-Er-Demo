@@ -9,6 +9,7 @@
     --stepper-active-color: var(--primary);
     --stepper-text: var(--text-color);
     --stepper-panel-bg: #fff;
+    --stepper-separator-active: var(--stepper-active-color);
 
     /* Modifiers update the dynamic variables */
     &.secondary {
@@ -19,6 +20,7 @@
         --stepper-text: #fff;
         /* In your specific dark mode, the active title was also white */
         --p-step-title-active-color: #fff;
+        --stepper-separator-active: var(--vt-impactOrange-3t);
         --stepper-panel-bg: transparent;
     }
 
@@ -26,7 +28,8 @@
 
     /* Step Title */
     --p-stepper-step-title-color: var(--stepper-text);
-    --p-step-title-active-color: var(--stepper-active-color);
+    --p-stepper-step-title-active-color: var(--vt-impactOrange-2t);
+    --p-stepper-step-title-font-weight: 600;
 
     /* Step Number */
     --p-stepper-step-number-color: var(--text-color);
@@ -40,11 +43,16 @@
 
     /* Step Separator */
     --p-stepper-separator-background: var(--stepper-text);
-    --p-stepper-separator-active-background: var(--stepper-active-color);
+    --p-stepper-separator-active-background: var(--stepper-separator-active);
 
     /* StepPanel */
     --p-stepper-steppanel-background: var(--stepper-panel-bg);
     --p-stepper-steppanel-color: var(--stepper-text);
+}
+
+.p-step-title {
+    font-size: 1.2rem;
+    font-weight: 600;
 }
 
 /* Scrollbar color for SAStepper component */
