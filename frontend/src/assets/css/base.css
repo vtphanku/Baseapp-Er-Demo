@@ -16,3 +16,35 @@ body {
   text-align: left;
   background-color: #fff;
 }
+
+/* Override some of the colors from CIDSAF until CIDSAF is updated */
+:root {
+  --blue: rgb(0, 60, 113);
+  --indigo: #6610f2;
+  --purple: var(--vt-purple);
+  --pink: var(--vt-pink);
+  --red: rgb(134, 31, 65);
+  --orange: rgb(198, 70, 0);
+  --yellow: rgb(247, 234, 72);
+  --green: #28a745;
+  --teal: rgb(80, 133, 144);
+  --cyan: rgb(44, 213, 196);
+  --white: #fff;
+  --gray: #6c757d;
+  --gray-dark: #343a40;
+  --primary: rgb(202, 79, 0)!important; /* same as --vt-impactOrange */
+  --secondary: rgb(134, 31, 65); /* same as --vt-maroon */
+  --success: #28a745;
+  --info: rgb(44, 213, 196);
+  --warning: var(--vt-yellow-1t);
+  --danger: var(--vt-maroon);
+  --light: rgb(229, 225, 230);
+  --dark: rgb(0, 0, 0);
+  --breakpoint-xs: 0;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --font-family-sans-serif: "Acherus", sans-serif;
+  --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}

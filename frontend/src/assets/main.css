@@ -1,6 +1,6 @@
 @import 'primeicons/primeicons.css';
-@import './css/base.css';
 @import './css/brand-colors.css';
+@import './css/base.css';
 @import './css/root-design-tokens.css';
 @import './css/primevue-vt-theme.css';
 /* Put component-specific styles under this line. */
