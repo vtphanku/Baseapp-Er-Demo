@@ -1,4 +1,4 @@
-// Provides a file upload field. // * @version 2.3.1_649_ab5bcff_2025-08-26_10:23:31
+// Provides a file upload field. // * @version 2.4.0_864_2fa82cb_2026-03-02_09:24:44
 <script>
 import FileUpload from 'primevue/fileupload';
 import useVuelidate from '@vuelidate/core';
@@ -71,13 +71,13 @@ export default {
     maxFileSize: {type: Number, default: null}, // Maximum file size in bytes
     invalidFileSizeMessage: {
       type: String,
-      default: ': Invalid file size, file size should be smaller than {1.}'
+      default: 'Invalid file size, file size should be smaller than 1 MB.'
     }, // Invalid file size message
     invalidFileLimitMessage: {
       type: String,
-      default: 'Maximum number of files to be uploaded is {0.}'
+      default: 'Maximum number of files to be uploaded is not set.'
     }, // Exceed file limit message
-    invalidFileTypeMessage: {type: String, default: '{0}: Invalid file type.'}, // Invalid file type message
+    invalidFileTypeMessage: {type: String, default: 'Invalid file type.'}, // Invalid file type message
     fileLimit: {type: Number, default: null}, // Maximum number of files allowed
     withCredentials: {type: Boolean, default: false}, // Cross-site requests with credentials
     previewWidth: {type: Number, default: 50}, // Thumbnail width in pixels
@@ -96,8 +96,8 @@ export default {
     uploadButtonProps: {type: Object, default: null}, // Props for the upload button
     cancelButtonProps: {type: Object, default: null}, // Props for the cancel button
     dt: {type: [String, Object], default: null}, // Scoped CSS variables
-    pt: {type: Object, default: null}, // Pass-through options for DOM elements
-    ptOptions: {type: Object, default: null}, // Configuration for pass-through options
+    pt: {type: null, default: null}, // Pass-through options for DOM elements
+    ptOptions: {type: null, default: null}, // Configuration for pass-through options
     unstyled: {type: Boolean, default: false} // Remove component-related styles
   },
 
@@ -166,6 +166,10 @@ export default {
 
         // Showing the toast message.
         this.toastSuccess(`The file has been uploaded successfully.`);
+
+        // Clear the file uploader so the uploaded files are removed from the UI.
+        this.clear();
+
         await this.readFiles();
       } catch (error) {
         this.toastError(error);
@@ -187,6 +191,14 @@ export default {
         this.$emit('uploaderFunction', event);
       } else {
         this.uploader(event);
+      }
+    },
+    /**
+     * Clears the file uploader, removing all selected/uploaded files from the UI.
+     */
+    clear() {
+      if (this.$refs.fileUploadRef) {
+        this.$refs.fileUploadRef.clear();
       }
     },
     /**
@@ -218,6 +230,7 @@ export default {
     </template>
     <div class="col-12 mt-4 mb-4">
       <FileUpload
+        ref="fileUploadRef"
         :name="name"
         :url="url"
         :mode="mode"

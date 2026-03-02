@@ -1,4 +1,4 @@
-// Provides example of file upload and download. // @version 2.3.1_624_54fde69_2025-08-19_16:44:12
+// Provides example of file upload and download. // @version 2.4.0_864_2fa82cb_2026-03-02_09:24:44
 
 <script>
 import ConfirmPopup from 'primevue/confirmpopup';
@@ -244,6 +244,9 @@ export default {
 
           // Pushing the new record(s) into the list of files.
           this.files = [...this.files, ...response.data];
+
+          // Clear the file uploader so the uploaded files are removed from the UI.
+          this.$refs.fileUpload.clear();
         })
         .catch((error) => {
           // The server should only respond with an error message on the PID if the PID is invalid.
