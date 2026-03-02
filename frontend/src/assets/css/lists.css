@@ -1,7 +1,7 @@
 @import './brand-colors.css';
 /**
  * Partial CSS for OrderList, PickList, and ListBox components
- * @version 2.4.0_808_343e93c_2025-12-19_15:58:10
+ * @version 2.4.0_866_940cbd8_2026-03-02_11:37:47
  * @since 3.0.0_250_3339292_2019-05-07_13:19:15
  * @copyright Virginia Tech
  */
@@ -34,8 +34,8 @@
 
 .p-picklist-transfer-controls button {
     color: #fff;
-    background: #c64600;
-    border: 1px solid #c64600;
+    background: #CA4F00;
+    border: 1px solid #CA4F00;
 }
 .p-picklist .p-picklist-list-wrapper,
 .p-picklist .p-picklist-header {

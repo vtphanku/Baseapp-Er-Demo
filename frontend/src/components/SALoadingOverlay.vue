@@ -1,5 +1,5 @@
 // Provides the loading overlay for the entire application.
-// @version 2.4.0_807_efb0ea2_2025-12-15_16:06:57
+// @version 2.4.0_866_940cbd8_2026-03-02_11:37:47
 
 <script>
 // @see https://www.npmjs.com/package/vue-loading-overlay
@@ -22,7 +22,7 @@ export default {
         fullPage: true,
         iconHeight: 128,
         iconWidth: 128,
-        color: '#c64600',
+        color: '#CA4F00',
         loader: 'spinner',
         backgroundColor: '#f2f0f2'
       }

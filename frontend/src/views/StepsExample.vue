@@ -1,14 +1,15 @@
-// Provides an example of how to handle forms within Vue. // @version 2.4.0_857_f2ce55a_2026-02-05_12:53:25
+// Provides an example of how to handle forms within Vue. // @version 2.4.0_866_940cbd8_2026-03-02_11:37:47
 
 <script>
 const StepOne = () => Promise.resolve(import('./StepOne.vue'));
 const StepTwo = () => Promise.resolve(import('./StepTwo.vue'));
 const StepThree = () => Promise.resolve(import('./StepThree.vue'));
 const StepsExample = () => Promise.resolve(import('./StepsExample.vue'));
+
 // @see https://www.primefaces.org/primevue/tooltip
+import PageTitleManager from '@/composables/PageTitleManager';
 import Steps from 'primevue/steps';
 import Card from 'primevue/card';
-import PageTitleManager from '@/composables/PageTitleManager.js';
 
 export default {
   // Name of the component.
@@ -28,7 +29,6 @@ export default {
   setup() {},
 
   async created() {
-    this.pageTitleManager = new PageTitleManager(this.pageTitle);
     this.$router.addRoute({
       path: '/StepsExample/:step?',
       name: 'StepsExample',
@@ -52,6 +52,7 @@ export default {
       ]
     });
 
+    this.pageTitleManager = new PageTitleManager(this.pageTitle);
     this.$router.replace(this.$router.currentRoute.value.fullPath);
   },
 

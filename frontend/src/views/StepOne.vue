@@ -1,9 +1,9 @@
-// Provides an example of how to handle forms within Vue. // @version 2.4.0_857_f2ce55a_2026-02-05_12:53:25
+// Provides an example of how to handle forms within Vue. // @version 2.4.0_866_940cbd8_2026-03-02_11:37:47
 
 <script>
 // @see https://www.primefaces.org/primevue/tooltip
+import PageTitleManager from '@/composables/PageTitleManager';
 import SAButton from '@/components/standard/SAButton.vue';
-import PageTitleManager from '@/composables/PageTitleManager.js';
 
 export default {
   // Name of the component.
