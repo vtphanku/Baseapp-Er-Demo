@@ -1,4 +1,4 @@
-// Provides an example of how to handle forms within Vue. // @version 2.4.0_858_240d30f_2026-02-05_13:26:15
+// Provides an example of how to handle forms within Vue. // @version 2.4.0_867_7072878_2026-03-02_11:38:22
 
 <script>
 import {library} from '@fortawesome/fontawesome-svg-core';
@@ -35,7 +35,6 @@ library.add(
 export default {
   // Name of the component.
   name: 'FontAwesome',
-  computed: {},
   usersService: null,
   confirm: null,
   toast: null,
