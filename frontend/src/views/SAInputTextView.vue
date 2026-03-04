@@ -1,4 +1,4 @@
-// Provides the SAInputText View. // @version 2.3.1_653_c1685cc_2025-08-26_10:33:55
+// Provides the SAInputText View. // @version 2.4.0_868_ca7198c_2026-03-04_10:44:49
 
 <script>
 import PageTitleManager from '@/composables/PageTitleManager';
@@ -250,6 +250,8 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         :placeholder="showPlaceholder ? 'Hello' : ''"
+        ariaLabel="Input text example 1"
+        ariaLabelledby="inputTextExampleLabel1"
         @update:modelValue="inputTextValue1 = $event"
         @update:isError="this.v$.inputTextValue1.$reset()"
         @update:validate="this.v$.inputTextValue1.$touch()" />
@@ -268,6 +270,8 @@ export default {
         :helpText="showHelpText ? this.helpText : ''"
         :floatTheLabel="floatTheLabel"
         :placeholder="showPlaceholder ? 'Hello' : ''"
+        ariaLabel="Input text example 2"
+        ariaLabelledby="inputTextExampleLabel2"
         @update:modelValue="inputTextValue2 = $event"
         @update:isError="this.v$.inputTextValue2.$reset()"
         @update:validate="this.v$.inputTextValue2.$touch()" />

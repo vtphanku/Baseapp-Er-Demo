@@ -1,5 +1,5 @@
 // Provides code to manage the page title via SPA methods.
-// @version 2.4.0_847_ea61ee6_2026-01-28_14:45:55
+// @version 2.4.0_868_ca7198c_2026-03-04_10:44:49
 
 // Importing the on mounted callback method from Vue.
 import {onMounted} from 'vue';
@@ -32,17 +32,6 @@ export default class PageTitleManager {
   }
 
   /**
-   * Provides a method for updating the page title after the component has been mounted.
-   * @param title The page title.
-   */
-  setPageTitle(title) {
-    this.pageTitle = title;
-    this.updatePageTitle();
-    this.updateBreadCrumb();
-    this.updateSroPageTitle();
-  }
-
-  /**
    * Updates the SR only page title.
    */
   updateSroPageTitle() {
@@ -59,6 +48,16 @@ export default class PageTitleManager {
     );
   }
 
+  /**
+   * Provides a method for updating the page title after the component has been mounted.
+   * @param title The page title.
+   */
+  setPageTitle(title) {
+    this.pageTitle = title;
+    this.updatePageTitle();
+    this.updateBreadCrumb();
+    this.updateSroPageTitle();
+  }
   /**
    * Updates the page title in the bread crumbs.
    */

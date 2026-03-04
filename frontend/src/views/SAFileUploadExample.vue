@@ -1,4 +1,4 @@
-// Provides example of file upload and download. // @version 2.4.0_864_2fa82cb_2026-03-02_09:24:44
+// Provides example of file upload and download. // @version 2.4.0_868_ca7198c_2026-03-04_10:44:49
 
 <script>
 import ConfirmPopup from 'primevue/confirmpopup';
@@ -276,7 +276,7 @@ export default {
       :customUpload="true"
       @uploaderFunction="uploader"
       :multiple="true"
-      accept="image/*"
+      accept="image/*,text/*,application/pdf"
       :maxFileSize="1000000">
     </SAFileUpload>
     <div class="row">
