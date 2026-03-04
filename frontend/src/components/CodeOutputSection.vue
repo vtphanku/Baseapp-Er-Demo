@@ -1,4 +1,4 @@
-// Provides the CodeOutputSection component. // @version 2.3.1_658_62c1292_2025-08-26_16:11:10
+// Provides the CodeOutputSection component. // @version 2.4.0_869_fc319e0_2026-03-04_10:45:22
 
 <script>
 import SAButton from '@/components/standard/SAButton.vue';
@@ -68,7 +68,8 @@ export default {
         :modelValue="code"
         label="Code Output"
         fieldID="code_output"
-        :hasWhiteBackground="true" />
+        :hasWhiteBackground="true"
+        ariaLabel="Code Output" />
     </div>
   </div>
   <div class="row">
