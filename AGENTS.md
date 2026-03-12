@@ -3,6 +3,47 @@
 ## Project Overview and Architecture
 
 This is a CodeIgniter 4 application that serves a Vue.js-based frontend. The backend is structured using MVC principles, with Controllers handling requests, Models managing data interactions, and Entities representing data structures. The application also utilizes Traits for reusable code segments and includes database migrations, seeds, and fabrications for database management. The project also contains a submodule CIDSAF that works in conjunction with the main application. 
+### Backend Directory Map
+
+```
+app/
+├── Config/               # CI4 config classes (App, Routes, Filters, SEO, Analytics, ApplicationConstants, etc.)
+├── Controllers/
+│   ├── Api/
+│   │   ├── Restricted/   # Auth-guarded API endpoints (extend SAITRestController from CIDSAF)
+│   │   └── NonRestricted/# Public API endpoints
+│   └── Cli/              # CLI-only controllers
+├── Database/
+│   ├── Fabrications/     # Test data fabricators
+│   ├── Migrations/       # Database migrations
+│   └── Seeds/
+│       └── DevelopmentOnlySeeds/ # Dev-only seeds (never run in production)
+├── Entities/             # CI4 Entity classes
+├── Commands/             # CLI Spark commands (extend CodeIgniter\CLI\BaseCommand); none in this project by default — add here when needed
+├── Filters/              # App-specific filter overrides (.gitkeep only by default); base AuthGuard* implementations live in CIDSAF/app/Filters/
+├── Helpers/              # Global procedural helpers (formValidation_helper.php)
+├── Libraries/            # Custom libraries (QRCode.php)
+├── Models/               # CI4 Model classes
+├── Services/             # Application services (FrameWorkView.php)
+├── Traits/               # App-level reusable traits: LogTrait, ParameterValidationTrait, EnvironmentTrait
+│                         # CIDSAF provides additional shared traits: UserFactoryTrait, ModelEntityTrait, CasTrait, LdapTrait, AutoDisableUserTrait, UserLastLoginTrait
+└── Views/                # Views: system/ (build_version.php, etc.), email/ (notification templates), viewParts/, samples/
+```
+
+### Key Architecture Patterns
+
+- **Base controllers**: Web controllers extend `SAITController`; Vue SPA entry-point controllers extend `SAITVueController`; API controllers extend `SAITRestController`. All three are provided by the CIDSAF submodule (`CIDSAF/app/Controllers/Abstracted/`). The default route (`/`) maps to `HomeVue::index` which serves the Vue SPA via `SAITVueController`.
+- **Authentication**: CAS-based auth via `AuthGuard*` filters registered in `app/Config/Filters.php`. Available aliases: `authGuardCAS`, `authGuardCASAPI`, `authGuardCASPublic`, `authGuardCASAPIPublic`, `authGuardCLI`, `authGuardPublic`. API routes use `authGuardCASAPI`; web routes use `authGuardCAS`.
+- **Current user**: Injected as `$this->request->currentUser` (a `CurrentUser` library instance) by the CAS filter. Permission checks use `$this->request->currentUser->hasPermission('permission.key')`, `hasPermissions([...])`, or `hasOneOfPermissions([...])`.
+- **Global helpers**: `app/Common.php` defines `baseView()`, `frameWorkView()`, `accessDenied()`, and `getCurrentUser()` available in all controllers.
+- **Application constants**: `app/Config/ApplicationConstants.php` defines HTTP method constants (`HTTP_METHOD_GET`, etc.), log level constants (`LOG_LEVEL_DEBUG`, etc.), exception code constants, database error codes (`DATABASE_DUPLICATE_ENTRY`), common limits (`DATABASE_MINIMUM_RECORD_ID`, `NO_ERRORS`), date validation constants (`REQUIRED_YEAR_CHARACTER_COUNT`, etc.), file/email constants (`FILE_UPLOAD_PATH`, `EMAIL_DOMAIN_VT`), and view constants (`BASE_VIEW`, `DIRECTORY_EMAIL_VIEWS`, `USER_ACCOUNT_DISABLE_EMAIL_VIEW`). Always use these instead of raw values.
+- **API route pattern**: Routes follow `/Api/Restricted/{Resource}/index` with explicit `options`, `get`, `post`, `put`, `delete` declarations per method in `app/Config/Routes.php`. The `$methodsAllowed` array in each controller gates which HTTP verbs are accepted (see `ExampleAPI.php`).
+- **CLI commands**: Custom Spark commands belong in `app/Commands/` (directory not pre-created; add when needed) and extend `CodeIgniter\CLI\BaseCommand`. CIDSAF provides built-in commands in `CIDSAF/app/Commands/`.
+- **Email views**: Place application-specific email templates in `app/Views/email/`. The `app/Views/email/` directory ships empty (`.gitkeep` only). Use CIDSAF-provided email sending utilities as referenced in CIDSAF documentation.
+- **CIDSAF submodule**: To update CIDSAF in an established project after a git pull, run:
+  ```bash
+  git submodule update --init --recursive --remote
+  ```
 
 ## Access
 
@@ -38,6 +79,8 @@ Additional development-only seeds can be applied (if available in the project) u
 ```bash
 php spark db:seed App\\Database\\Seeds\\DevelopmentOnlySeeds\\RunDevOnlySeeds
 ```
+
+> **Note**: The `app/Database/Seeds/DevelopmentOnlySeeds/` directory does not exist by default in this project. The available seeds are `Initialize.php` (calls `FWInitialize` from CIDSAF and any app-specific seeds) and `SampleUsers.php` (fake users for development; never run in production).
 
 ## Code Style Guidelines
 
@@ -78,7 +121,7 @@ use [necessary imports];
 
 /**
  * [Controller Description]
- * @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
+ * @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
  * @package [namespace]
  * @copyright Virginia Tech, All Rights Reserved.
  * [Exception statements]
@@ -130,7 +173,7 @@ use CodeIgniter\Model;
 
 /**
  * Provides the user model.
- * @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
+ * @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
  * @package App\Models
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -151,7 +194,7 @@ namespace App\Traits;
 
 /**
  * Trait for logging.
- * @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
+ * @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -174,7 +217,7 @@ use CodeIgniter\Database\Migration;
 
 /**
  * Database migration for users table.
- * @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
+ * @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
  * @package App\Database\Migrations
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -220,15 +263,21 @@ frontend/
 ├── src/                  # Source code
 │   ├── assets/           # Static assets like images and stylesheets
 │   ├── components/       # Vue components
+│   │   ├── standard/     # Reusable SA standard components (SAButton, SADialog, SAForm, SAInputText, UserGuide, etc.)
+│   │   └── ...           # App-specific components (SAITDataTable.vue, SAITForm.vue, SALoadingOverlay.vue, CalendarEventForm.vue)
 │   ├── composables/      # Vue composables for reusable logic
-│   ├── exceptions/       # Custom exception handling
-│   ├── router/           # Vue router configuration
+│   ├── exceptions/       # Custom exception handling (AppException.js)
+│   ├── router/           # Vue router configuration (index.js)
 │   ├── services/         # API service calls
-│   ├── state/            # Custom state management (if applicable)
+│   ├── state/            # Application-wide reactive state (AppState.js)
+│   ├── tests/            # Frontend unit tests (Vitest + @vue/test-utils)
+│   │   └── unit/         # Component/view unit tests
 │   ├── views/            # Vue views for different pages
+│   │   └── system/       # System views (AppNavigation.vue, NotFound.vue, ServerError.vue)
 │   ├── App.vue           # Root Vue component
-│   └── main.js           # Entry point for the Vue application
-├── .eslintrc.cjs         # ESLint configuration
+│   ├── main.js           # Entry point for the Vue application
+│   └── vt-theme.js       # Custom PrimeVue Virginia Tech theme preset
+├── eslint.config.js      # ESLint configuration
 ├── .gitignore            # Git ignore file
 ├── .prettierrc.json      # Prettier configuration
 ├── index.html            # Main HTML file
@@ -255,14 +304,65 @@ frontend/
 ---
 ```
 // Provides the blank component view.
-// @version 2.3.1_803_7e8d63e_2025-12-09_13:19:52
+// @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
 
 <script>
 ```
 
 - When adding individual components within a .vue file, ensure to follow the Usage section included in a docblock at the top of each file in the src/components/standard directory for consistency.
 
+### Key Frontend Patterns
 
+- **UI library**: PrimeVue 4 (`primevue`, `@primevue/themes`) with a custom Virginia Tech preset defined in `src/vt-theme.js`. Always use SA-prefixed wrapper components from `src/components/standard/` (e.g., `SAButton`, `SADialog`, `SAForm`, `SAInputText`) rather than raw PrimeVue components. Use `Fluid` (from `primevue/fluid`) as the top-level layout wrapper in view templates.
+- **Application state**: `src/state/AppState.js` exports a singleton `reactive` object (`AppState`). Key properties: `AppState.currentUser` (user info, permissions, and helper methods `hasPermission()`, `hasPermissions()`, `hasOneOfPermissions()`), `AppState.csrf` (CSRF token via `.get()`/`.set()`), `AppState.baseUrl` (computed base URL via `.get()`).
+- **Toast notifications**: Import `toastError`, `toastSuccess`, `toastInfo`, `toastUserError`, `toastMessage` from `src/composables/ToastHandlers.js` and call them with `this` context. A `<Toast position="top-left" />` must be present in the template.
+- **Form validation**: Uses Vuelidate (`@vuelidate/core`, `@vuelidate/validators`). Custom validators are in `src/composables/ValidationHelpers.js`: `requiredWithFieldName` (validates non-empty field with a named error message). Additional validators `requiredWithCustomMessageFromAPI`, `requiredIfWithCustomMessageFromAPI`, `requireYesNoWithCustomMessage` may be added as needed following the same pattern.
+- **API services**: All services extend `AjaxService` (`src/services/AjaxService.js`), which wraps Axios and handles CSRF token refresh automatically. Use `BlankService.js` as the template when creating new services.
+- **Page titles**: Use `PageTitleManager` from `src/composables/PageTitleManager.js` — instantiate in `created()` hook as `this.pageTitleManager = new PageTitleManager(this.pageTitle)`.
+- **Utility composables**: `CI4Converters.js` (format CI4 timestamps/null values via `formatCI4Timestamps`, `formatNA`), `BytesConverter.js` (format byte sizes), `AppHelpers.js` (format phone numbers), `CommonOptions.js` (shared dropdown options: `USStates`, `YesNoOptions`, `YesNoBooleanOptions`), `Introduction.js` (console branding message, instantiated in `main.js`).
+- **Router**: Uses `createWebHashHistory` (`#`-based routing) — factor this in when constructing URLs or deep links.
+---
+
+## Testing
+
+### Backend (PHPUnit)
+
+```
+tests/
+├── database/                    # Database tests
+├── session/                     # Session tests
+├── unit/                        # Unit tests (e.g., HealthTest.php)
+└── _support/                    # Test support libraries
+```
+
+Run all backend tests from the project root:
+```bash
+php vendor/bin/phpunit
+```
+
+Run a specific test directory:
+```bash
+php vendor/bin/phpunit tests/unit
+```
+
+### Frontend (Vitest + Playwright)
+
+Run frontend unit tests:
+```bash
+cd frontend && npm run test:unit
+```
+
+Run end-to-end tests:
+```bash
+cd frontend && npm run test:e2e
+```
+
+Frontend unit tests use `vitest` + `@vue/test-utils`. Test files live in `frontend/src/tests/unit/` (subdirectories: `views/` and `components/`). When writing tests, 
+stub standard components (e.g., `SADialog`, `SASelect`) and mock `AppState` properties (see `MainView.test.js` for the 
+established pattern).
+
+---
 ## Summary
 
-Follow these standards for every file in the app and/or frontend directories to ensure documentation consistency and maintainability. If you update a file, always check and update the doc block to match these rules.
+Follow these standards for every file in the app and/or frontend directories to ensure documentation consistency and 
+maintainability. If you update a file, always check and update the doc block to match these rules.
