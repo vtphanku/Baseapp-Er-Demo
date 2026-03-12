@@ -1,7 +1,7 @@
 BaseApp
 ===================
 
-###### DV: @version 2.4.0_804_6a31d81_2025-12-09_13:31:39
+###### DV: @version 2.4.0_871_3a0ac84_2026-03-12_16:53:02
 ### Version: @tag 2.4.0
 
 ## Description
@@ -25,7 +25,7 @@ This description should be replaced by a description
 
 ## [CIDSAF] Requirement
 
-The Codeigniter Division of Student Affairs Framework ([CIDSAF]) is required as a submodule for this application.
+The CodeIgniter Division of Student Affairs Framework ([CIDSAF]) is required as a submodule for this application.
 PHPStorm should automatically download the [CIDSAF] submodule when this repository is cloned but Git CLI will not
 automatically clone down the submodule when cloning this project however a setup script has been provided to assist with
 setting up the project. The setup script should not be used on a project that is already established on a server.
