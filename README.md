@@ -1,13 +1,12 @@
-BaseApp
+HR Employee Relations Management System
 ===================
 
-###### DV: @version 2.4.0_871_3a0ac84_2026-03-12_16:53:02
+###### DV: @version 2.4.0_872_9082803_2026-03-20_16:35:59
 ### Version: @tag 2.4.0
 
 ## Description
 
-BaseApp is the starter application to be used for creating applications using CIDSAF 2.
-This description should be replaced by a description
+An **Employee Relations (ER) Case Tracker**.
 
 ### Deployment locations
 

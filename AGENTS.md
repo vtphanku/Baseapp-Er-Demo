@@ -3,6 +3,7 @@
 ## Project Overview and Architecture
 
 This is a CodeIgniter 4 application that serves a Vue.js-based frontend. The backend is structured using MVC principles, with Controllers handling requests, Models managing data interactions, and Entities representing data structures. The application also utilizes Traits for reusable code segments and includes database migrations, seeds, and fabrications for database management. The project also contains a submodule CIDSAF that works in conjunction with the main application. 
+
 ### Backend Directory Map
 
 ```
@@ -121,7 +122,7 @@ use [necessary imports];
 
 /**
  * [Controller Description]
- * @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
+ * @version 2.4.0_872_9082803_2026-03-20_16:35:59
  * @package [namespace]
  * @copyright Virginia Tech, All Rights Reserved.
  * [Exception statements]
@@ -173,7 +174,7 @@ use CodeIgniter\Model;
 
 /**
  * Provides the user model.
- * @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
+ * @version 2.4.0_872_9082803_2026-03-20_16:35:59
  * @package App\Models
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -194,7 +195,7 @@ namespace App\Traits;
 
 /**
  * Trait for logging.
- * @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
+ * @version 2.4.0_872_9082803_2026-03-20_16:35:59
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -217,7 +218,7 @@ use CodeIgniter\Database\Migration;
 
 /**
  * Database migration for users table.
- * @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
+ * @version 2.4.0_872_9082803_2026-03-20_16:35:59
  * @package App\Database\Migrations
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -304,7 +305,7 @@ frontend/
 ---
 ```
 // Provides the blank component view.
-// @version 2.4.0_870_8faa9f1_2026-03-12_14:42:45
+// @version 2.4.0_872_9082803_2026-03-20_16:35:59
 
 <script>
 ```
