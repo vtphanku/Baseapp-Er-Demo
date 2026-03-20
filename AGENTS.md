@@ -28,19 +28,21 @@ app/
 ├── Services/             # Application services (FrameWorkView.php)
 ├── Traits/               # App-level reusable traits: LogTrait, ParameterValidationTrait, EnvironmentTrait
 │                         # CIDSAF provides additional shared traits: UserFactoryTrait, ModelEntityTrait, CasTrait, LdapTrait, AutoDisableUserTrait, UserLastLoginTrait
-└── Views/                # Views: system/ (build_version.php, etc.), email/ (notification templates), viewParts/, samples/
+└── Views/                # Views: system/ (build_version.php, applicationNavigation.php, headIncludeCss.php, headIncludeJs.php, reportAnIssue.php), email/ (notification templates), viewParts/ (sendForm.php), samples/
 ```
 
 ### Key Architecture Patterns
 
-- **Base controllers**: Web controllers extend `SAITController`; Vue SPA entry-point controllers extend `SAITVueController`; API controllers extend `SAITRestController`. All three are provided by the CIDSAF submodule (`CIDSAF/app/Controllers/Abstracted/`). The default route (`/`) maps to `HomeVue::index` which serves the Vue SPA via `SAITVueController`.
+- **Base controllers**: Web controllers extend `SAITController`; Vue SPA entry-point controllers extend `SAITVueController`; API controllers extend `SAITRestController`; CLI-only controllers extend `SAITCLIController`. All four are provided by the CIDSAF submodule (`CIDSAF/app/Controllers/Abstracted/`). Import them as `use App\Controllers\Abstracted\SAITController` (etc.). The default route (`/`) maps to `HomeVue::index` which serves the Vue SPA via `SAITVueController`.
 - **Authentication**: CAS-based auth via `AuthGuard*` filters registered in `app/Config/Filters.php`. Available aliases: `authGuardCAS`, `authGuardCASAPI`, `authGuardCASPublic`, `authGuardCASAPIPublic`, `authGuardCLI`, `authGuardPublic`. API routes use `authGuardCASAPI`; web routes use `authGuardCAS`.
-- **Current user**: Injected as `$this->request->currentUser` (a `CurrentUser` library instance) by the CAS filter. Permission checks use `$this->request->currentUser->hasPermission('permission.key')`, `hasPermissions([...])`, or `hasOneOfPermissions([...])`.
+- **Current user**: Injected as `$this->request->currentUser` (a `CurrentUser` library instance) by the CAS filter. Permission checks use `$this->request->currentUser->hasPermission('permission.key')`, `hasPermissions([...])`, or `hasOneOfPermissions([...])`. In `initController`, store as `$this->currentUser = $this->request->currentUser ?? getCurrentUser();` to prepare for PHP 8.4+ dynamic property restrictions (see `ExampleAPI.php`).
 - **Global helpers**: `app/Common.php` defines `baseView()`, `frameWorkView()`, `accessDenied()`, and `getCurrentUser()` available in all controllers.
-- **Application constants**: `app/Config/ApplicationConstants.php` defines HTTP method constants (`HTTP_METHOD_GET`, etc.), log level constants (`LOG_LEVEL_DEBUG`, etc.), exception code constants, database error codes (`DATABASE_DUPLICATE_ENTRY`), common limits (`DATABASE_MINIMUM_RECORD_ID`, `NO_ERRORS`), date validation constants (`REQUIRED_YEAR_CHARACTER_COUNT`, etc.), file/email constants (`FILE_UPLOAD_PATH`, `EMAIL_DOMAIN_VT`), and view constants (`BASE_VIEW`, `DIRECTORY_EMAIL_VIEWS`, `USER_ACCOUNT_DISABLE_EMAIL_VIEW`). Always use these instead of raw values.
+- **Application constants**: `app/Config/ApplicationConstants.php` defines HTTP method constants (`HTTP_METHOD_GET`, etc.), log level constants (`LOG_LEVEL_DEBUG`, etc.), exception code constants, database error codes (`DATABASE_DUPLICATE_ENTRY`), common limits (`DATABASE_MINIMUM_RECORD_ID`, `NO_ERRORS`), date validation constants (`REQUIRED_YEAR_CHARACTER_COUNT`, etc.), file/email constants (`FILE_UPLOAD_PATH`, `EMAIL_DOMAIN_VT`), email subject constants (`USER_ACCOUNT_DISABLE_EMAIL_SUBJECT`), and view constants (`BASE_VIEW`, `DIRECTORY_EMAIL_VIEWS_ADMIN`, `USER_ACCOUNT_DISABLE_EMAIL_VIEW`). Note: the email directory constant is named `DIRECTORY_EMAIL_VIEWS_ADMIN` (not `DIRECTORY_EMAIL_VIEWS`). Always use these instead of raw values.
 - **API route pattern**: Routes follow `/Api/Restricted/{Resource}/index` with explicit `options`, `get`, `post`, `put`, `delete` declarations per method in `app/Config/Routes.php`. The `$methodsAllowed` array in each controller gates which HTTP verbs are accepted (see `ExampleAPI.php`).
 - **CLI commands**: Custom Spark commands belong in `app/Commands/` (directory not pre-created; add when needed) and extend `CodeIgniter\CLI\BaseCommand`. CIDSAF provides built-in commands in `CIDSAF/app/Commands/`.
 - **Email views**: Place application-specific email templates in `app/Views/email/`. The `app/Views/email/` directory ships empty (`.gitkeep` only). Use CIDSAF-provided email sending utilities as referenced in CIDSAF documentation.
+- **Application navigation**: The server-side navigation HTML lives in `app/Views/system/applicationNavigation.php` (renders the `#vt_main_nav` list). The Vue front end mounts a separate `NavApp` Vue instance on `#vt_main_nav` via `AppNavigation.vue` (`src/views/system/AppNavigation.vue`).
+- **App startup constants**: `ApplicationConstants.php` also defines `SAIT_LOGO` (path to the DSA logo file) and `IS_BASE_APP` (`true`), both guarded with `defined()`.
 - **CIDSAF submodule**: To update CIDSAF in an established project after a git pull, run:
   ```bash
   git submodule update --init --recursive --remote
@@ -81,7 +83,7 @@ Additional development-only seeds can be applied (if available in the project) u
 php spark db:seed App\\Database\\Seeds\\DevelopmentOnlySeeds\\RunDevOnlySeeds
 ```
 
-> **Note**: The `app/Database/Seeds/DevelopmentOnlySeeds/` directory does not exist by default in this project. The available seeds are `Initialize.php` (calls `FWInitialize` from CIDSAF and any app-specific seeds) and `SampleUsers.php` (fake users for development; never run in production).
+> **Note**: The `app/Database/Seeds/DevelopmentOnlySeeds/` directory does not exist by default in this project. The available seeds are `Initialize.php` (calls `FWInitialize` from CIDSAF and any app-specific seeds) and `SampleUsers.php` (fake users for development; never run in production). This project's README documents an `Employees` seed under `DevelopmentOnlySeeds` — add it there if/when created. Never run development-only seeds in production.
 
 ## Code Style Guidelines
 
@@ -122,7 +124,7 @@ use [necessary imports];
 
 /**
  * [Controller Description]
- * @version 2.4.0_872_9082803_2026-03-20_16:35:59
+ * @version 2.4.0_873_9d151f3_2026-03-20_16:46:56
  * @package [namespace]
  * @copyright Virginia Tech, All Rights Reserved.
  * [Exception statements]
@@ -174,7 +176,7 @@ use CodeIgniter\Model;
 
 /**
  * Provides the user model.
- * @version 2.4.0_872_9082803_2026-03-20_16:35:59
+ * @version 2.4.0_873_9d151f3_2026-03-20_16:46:56
  * @package App\Models
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -195,7 +197,7 @@ namespace App\Traits;
 
 /**
  * Trait for logging.
- * @version 2.4.0_872_9082803_2026-03-20_16:35:59
+ * @version 2.4.0_873_9d151f3_2026-03-20_16:46:56
  * @package App\Traits
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -218,7 +220,7 @@ use CodeIgniter\Database\Migration;
 
 /**
  * Database migration for users table.
- * @version 2.4.0_872_9082803_2026-03-20_16:35:59
+ * @version 2.4.0_873_9d151f3_2026-03-20_16:46:56
  * @package App\Database\Migrations
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -265,7 +267,8 @@ frontend/
 │   ├── assets/           # Static assets like images and stylesheets
 │   ├── components/       # Vue components
 │   │   ├── standard/     # Reusable SA standard components (SAButton, SADialog, SAForm, SAInputText, UserGuide, etc.)
-│   │   └── ...           # App-specific components (SAITDataTable.vue, SAITForm.vue, SALoadingOverlay.vue, CalendarEventForm.vue)
+│   │   ├── __tests__/    # Component unit tests
+│   │   └── ...           # App-specific components (SAITDataTable.vue, SAITForm.vue, SALoadingOverlay.vue, BackgroundContainer.vue, CodeOutputSection.vue, CopyToClipBoardIconButton.vue, SAResponsiveTableExample.vue, CalendarEventForm.vue)
 │   ├── composables/      # Vue composables for reusable logic
 │   ├── exceptions/       # Custom exception handling (AppException.js)
 │   ├── router/           # Vue router configuration (index.js)
@@ -305,7 +308,7 @@ frontend/
 ---
 ```
 // Provides the blank component view.
-// @version 2.4.0_872_9082803_2026-03-20_16:35:59
+// @version 2.4.0_873_9d151f3_2026-03-20_16:46:56
 
 <script>
 ```
@@ -318,9 +321,9 @@ frontend/
 - **Application state**: `src/state/AppState.js` exports a singleton `reactive` object (`AppState`). Key properties: `AppState.currentUser` (user info, permissions, and helper methods `hasPermission()`, `hasPermissions()`, `hasOneOfPermissions()`), `AppState.csrf` (CSRF token via `.get()`/`.set()`), `AppState.baseUrl` (computed base URL via `.get()`).
 - **Toast notifications**: Import `toastError`, `toastSuccess`, `toastInfo`, `toastUserError`, `toastMessage` from `src/composables/ToastHandlers.js` and call them with `this` context. A `<Toast position="top-left" />` must be present in the template.
 - **Form validation**: Uses Vuelidate (`@vuelidate/core`, `@vuelidate/validators`). Custom validators are in `src/composables/ValidationHelpers.js`: `requiredWithFieldName` (validates non-empty field with a named error message). Additional validators `requiredWithCustomMessageFromAPI`, `requiredIfWithCustomMessageFromAPI`, `requireYesNoWithCustomMessage` may be added as needed following the same pattern.
-- **API services**: All services extend `AjaxService` (`src/services/AjaxService.js`), which wraps Axios and handles CSRF token refresh automatically. Use `BlankService.js` as the template when creating new services.
-- **Page titles**: Use `PageTitleManager` from `src/composables/PageTitleManager.js` — instantiate in `created()` hook as `this.pageTitleManager = new PageTitleManager(this.pageTitle)`.
-- **Utility composables**: `CI4Converters.js` (format CI4 timestamps/null values via `formatCI4Timestamps`, `formatNA`), `BytesConverter.js` (format byte sizes), `AppHelpers.js` (format phone numbers), `CommonOptions.js` (shared dropdown options: `USStates`, `YesNoOptions`, `YesNoBooleanOptions`), `Introduction.js` (console branding message, instantiated in `main.js`).
+- **API services**: All services extend `AjaxService` (`src/services/AjaxService.js`), which wraps Axios and handles CSRF token refresh automatically. Use `BlankService.js` as the template when creating new services. Specialized built-in services: `CurrentUserService` (fetches current user on app init), `FileUploadService` (multipart/form-data uploads), `FileDownloadService` (blob downloads), `UsersService`, `UserGroupsService`, `PermissionsService`.
+- **Page titles**: Use `PageTitleManager` from `src/composables/PageTitleManager.js` — instantiate in `created()` hook as `this.pageTitleManager = new PageTitleManager(this.pageTitle)`. Call `this.pageTitleManager.setPageTitle(title)` to update the title dynamically after mount.
+- **Utility composables**: `CI4Converters.js` (format CI4 timestamps/null values via `formatCI4Timestamps`, `formatNA`; generate UUIDs via `getUID`), `BytesConverter.js` (format byte sizes), `AppHelpers.js` (format phone numbers), `CommonOptions.js` (shared dropdown options: `USStates`, `YesNoOptions`, `YesNoBooleanOptions`), `Introduction.js` (console branding message, instantiated in `main.js`).
 - **Router**: Uses `createWebHashHistory` (`#`-based routing) — factor this in when constructing URLs or deep links.
 ---
 
