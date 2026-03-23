@@ -1,4 +1,4 @@
-// Interface for managing user group permissions. // @version 2.4.0_858_240d30f_2026-02-05_13:26:15
+// Interface for managing user group permissions. // @version 2.4.0_875_ea79e3f_2026-03-23_13:38:58
 
 <script>
 import {AppState} from '@/state/AppState';
@@ -417,13 +417,14 @@ export default {
         available = [];
 
       userGroupPermissionsFiltered.forEach((userGroupPermission) => {
-        assigned.push(
-          this.permissions
-            .filter((permission) => {
-              return userGroupPermission.permission_id === permission.id;
-            })
-            .pop()
-        );
+        const match = this.permissions
+          .filter((permission) => {
+            return userGroupPermission.permission_id === permission.id;
+          })
+          .pop();
+        if (match !== undefined) {
+          assigned.push(match);
+        }
       });
 
       this.permissions.forEach((permission) => {

@@ -1,5 +1,5 @@
 // Provides the routing for the front end of the application.
-// @version 2.4.0_861_23b1e7b_2026-02-23_15:00:54
+// @version 2.4.0_875_ea79e3f_2026-03-23_13:38:58
 
 // noinspection DuplicatedCode
 import {createRouter, createWebHashHistory} from 'vue-router'
@@ -13,6 +13,7 @@ const ServerError = () => Promise.resolve(import('../views/system/ServerError.vu
 const SAFileUploadExample = () => Promise.resolve(import('../views/SAFileUploadExample.vue'))
 const FullCalendarExample = () => Promise.resolve(import('../views/FullCalendarExample.vue'))
 const BlankVue = () => Promise.resolve(import('../views/BlankVue.vue'));
+const ERCases = () => Promise.resolve(import('../views/ERCases.vue'));
 // const ApplicationConfigurations = () => Promise.resolve(import('../views/ApplicationConfigurations.vue'));
 
 const componentRoutes = [
@@ -66,6 +67,7 @@ const router = createRouter({
         {path: '/FileUpload', name: 'FileUploadExample', component: SAFileUploadExample},
         {path: '/FullCalendar', name: 'FullCalendar', component: FullCalendarExample},
         {path: "/BlankVue", name: "BlankVue", component: BlankVue},
+        {path: '/ERCases', name: 'ERCases', component: ERCases},
         // {
         //     path: '/ApplicationConfigurations',
         //     name: 'ApplicationConfigurations',

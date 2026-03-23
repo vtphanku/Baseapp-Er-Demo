@@ -1,7 +1,7 @@
 <?php
 /**
  * Provides the default navigation structure for the application.
- * @version 2.3.1_619_b1c50bc_2025-08-19_16:39:18
+ * @version 2.4.0_875_ea79e3f_2026-03-23_13:38:58
  * @package App\Views\system
  * @copyright Virginia Tech, All Rights Reserved.
  */

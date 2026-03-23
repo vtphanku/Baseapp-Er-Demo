@@ -1,75 +1,101 @@
-// Provides the main view for the application. // @version 2.4.0_857_f2ce55a_2026-02-05_12:53:25
+// Provides the home/landing view for the HR ER Case Tracker.
+// @version 2.4.0_875_ea79e3f_2026-03-23_13:38:58
+
 <script>
 import Fluid from 'primevue/fluid';
-import UserGuide from '@/components/standard/UserGuide.vue';
 import PageTitleManager from '@/composables/PageTitleManager.js';
+import {AppState} from '@/state/AppState';
 
 export default {
   name: 'MainView',
 
   components: {
-    UserGuide,
     Fluid
   },
 
   data() {
     return {
-      pageTitle: 'Home'
+      pageTitle: 'HR Employee Relations Case Tracker',
+      AppState
     };
   },
+
   created() {
     this.pageTitleManager = new PageTitleManager(this.pageTitle);
   },
+
   mounted() {},
-  /* Computed properties for this component. */
+
   computed: {
     /**
-     * Returns the user guide title for the Home page.
-     * @returns {string} The user guide title.
+     * Returns the quick-nav cards visible to the current user.
+     * @returns {Array}
      */
-    userGuideTitle() {
-      return `<i class="pi pi-info-circle mr-2"></i>View the <em style="font-weight: bold">Home</em> page user guide.`;
-    },
-    /**
-     * Returns the user guide content for the Home page.
-     * @returns {string} The user guide message.
-     */
-    userGuideContent() {
-      return `
-        This is the home page for this application. Please click on the links in the navigation menu to explore
-        different features and sections of the application.
-      `;
+    quickNavCards() {
+      return [
+        {
+          title: 'ER Cases',
+          description: 'View, create, and manage Employee Relations cases.',
+          to: '/ERCases',
+          icon: 'pi pi-briefcase'
+        },
+        {
+          title: 'Manage Users',
+          description: 'Manage application user accounts and access.',
+          to: '/ManageUsers',
+          icon: 'pi pi-users',
+          permission: 'admin.users.manage'
+        },
+        {
+          title: 'Manage User Groups',
+          description: 'Configure user groups and their permissions.',
+          to: '/ManageUserGroups',
+          icon: 'pi pi-sitemap',
+          permission: 'admin.users.manage'
+        }
+      ].filter(card => !card.permission || this.AppState.currentUser.hasPermission(card.permission));
     }
-  }
+  },
+
+  methods: {}
 };
 </script>
+
 <template>
   <Fluid>
-    <div class="row">
+    <div class="row mb-4">
       <div class="col-12">
         <h1>{{ pageTitle }}</h1>
+        <p class="lead">Welcome. Use the navigation menu or the links below to get started.</p>
       </div>
     </div>
-    <UserGuide
-      fieldID="home_page_user_guide"
-      :display="userGuideTitle"
-      :content="userGuideContent" />
-    <div class="row mt-4">
-      <div class="col-12">
-        <h2>Welcome to CIDSAF 2.0.0</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12">
-        <p>
-          This project contains the base framework that should be used within SAIT development.
-          <br />
-          This project contains examples for both SPA and NON-SPA examples.
-        </p>
+
+    <div class="row g-3">
+      <div
+        v-for="card in quickNavCards"
+        :key="card.title"
+        class="col-12 col-md-6 col-lg-4">
+        <router-link :to="card.to" class="text-decoration-none">
+          <div class="nav-card card h-100">
+            <div class="card-body d-flex flex-column align-items-start gap-2 p-4">
+              <i :class="card.icon" style="font-size: 2rem;"></i>
+              <h5 class="card-title mb-1">{{ card.title }}</h5>
+              <p class="card-text mb-0">{{ card.description }}</p>
+            </div>
+          </div>
+        </router-link>
       </div>
     </div>
   </Fluid>
 </template>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped></style>
+<style scoped>
+.nav-card {
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+.nav-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+</style>

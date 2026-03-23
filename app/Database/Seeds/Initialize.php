@@ -9,7 +9,7 @@ use CodeIgniter\Database\Seeder;
 
 /**
  * Initializes the data needed for the application to run.
- * @version 2.3.1_779_025df3b_2025-10-31_16:36:20
+ * @version 2.4.0_875_ea79e3f_2026-03-23_13:38:58
  * @package App\Database\Seeds
  * @copyright Virginia Tech, All Rights Reserved.
  */
@@ -23,7 +23,7 @@ class Initialize extends Seeder
     {
         $this->call('App\Database\Seeds\FWInitialize');
 
-        // Place application specific migrations here.
-        // $this->call('App\Database\Seeds\application_seed');
+        // Application-specific seeds.
+        $this->call('App\Database\Seeds\ERPermissions');
     }
 }
